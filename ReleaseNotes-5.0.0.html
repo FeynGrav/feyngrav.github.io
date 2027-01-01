@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="light" name="color-scheme"/>
-<meta content="FeynGrav 5.0.0 release notes · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<meta content="FeynGrav 5.0.0 release notes · FeynGrav 5.0.0 manual for the FeynCalc extension for gravity." name="description"/>
 <title>FeynGrav 5.0.0 release notes · FeynGrav documentation</title>
 <link href="data:," rel="icon"/>
 <link href="assets/manual.css" rel="stylesheet"/>
@@ -18,13 +18,10 @@
 <header class="bar"><div class="bar-inner">
 <a aria-label="FeynGrav documentation home" class="brand" href="index.html">Feyn<span>Grav</span></a>
 <span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
-<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<span class="build-state"><a class="version" href="https://github.com/FeynGrav/FeynGrav/releases/tag/v5.0.0" style="color:inherit;text-decoration:none">v5.0.0</a></span>
 <button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
 <button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
 </div></header>
-<div aria-label="Release status" class="release-notice" role="note">
-<strong>Pre-release edition of the FeynGrav 5.0.0 manual.</strong> See <a href="https://github.com/FeynGrav/FeynGrav/releases">GitHub releases</a> for the current package version.
-  </div>
 <div class="layout">
 <aside class="side" id="fg-nav">
 <nav aria-label="Manual navigation">
@@ -620,7 +617,21 @@ For a standard installation, the complete replacement is</p>
 <p>Example 08 now contains recalculated UV and infrared results for the five native scalar–gravity diagrams, including the half-weight identical-graviton bubble. Independent checks cover its off-shell UV tensor and the displayed leading long-distance coefficients. Examples 07, 09 and 11 have refreshed projector, coupling and Ward displays. The conventional pure-GR one-loop bridge remains restricted to its independently verified model fingerprint. <a href="Examples/index.html#Verification%20and%20saved-output%20status">Example verification</a></p>
 <p>The <a href="ScientificScope.html">scientific scope</a> identifies the verified interaction orders and kinematics. The <a href="Examples/index.html#Verification%20and%20saved-output%20status">example index</a> identifies the results saved in each notebook.</p>
 <h2 id="installation-and-version-identification">Installation and version identification</h2>
-<p>To install the 5.0.0 ZIP, use the accompanying <code>install.m</code> and select it with <code>FeynGravArchive</code>. The 4.2.0 installer expects the earlier converter layout. The installer defaults to <code>main</code> when no archive or reference is supplied. <a href="UserGuide.html#loading-a-local-installation">Local installation and loading</a></p>
+<p><strong>Upgrading from 4.2.0?</strong> Start a fresh kernel. A saved 4.2.0 installer still fetches <code>main</code> by default and expects the old converter directory. It can reject the new layout with <code>IncompletePackage</code>. Load the matching installer before installing a version.</p>
+<p>Choose <strong>one</strong> of the following routes. Evaluate the two cells in order and restart the kernel after installation. The first cell defines the installer. Only the second installs FeynGrav.</p>
+<p><strong>Current public branch <code>main</code>.</strong> This follows the public branch as it changes. To reproduce a release, choose its tagged pair below.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Import["https://raw.githubusercontent.com/FeynGrav/FeynGrav/main/install.m"]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Then evaluate the following in a <strong>separate input cell</strong>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">InstallFeynGrav[]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><strong>FeynGrav 5.0.0.</strong> Pin both the installer and the package archive to <code>v5.0.0</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Import["https://raw.githubusercontent.com/FeynGrav/FeynGrav/v5.0.0/install.m"]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Then evaluate the following in a <strong>separate input cell</strong>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">InstallFeynGrav[FeynGravReference -&gt; "v5.0.0"]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><strong>FeynGrav 4.2.0.</strong> To keep the earlier layout, pin both downloads to <code>v4.2.0</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Import["https://raw.githubusercontent.com/FeynGrav/FeynGrav/v4.2.0/install.m"]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Then evaluate the following in a <strong>separate input cell</strong>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">InstallFeynGrav[FeynGravReference -&gt; "v4.2.0"]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>For a local archive, load the accompanying <code>install.m</code> and select the ZIP with <code>FeynGravArchive</code>. See <a href="UserGuide.html#automatic-installation">installation options and backups</a> and <a href="UserGuide.html#loading-a-local-installation">loading a local installation</a>.</p>
 <p>The startup banner reads <strong>FeynGrav 5.0.0</strong>. Use the libraries and manual supplied with the same version.</p>
 <h2 id="einstein-and-curvature-square-rule-construction">Einstein and curvature-square rule construction</h2>
 <p>Einstein–Hilbert and quadratic-gravity rules now select ordered distinguished
@@ -644,7 +655,7 @@ source/library and existing native model contacts are unchanged.</p>
 and <a href="Services/RuleConstruction/QuadraticGravityVertex/QuadraticGravityVertex.html">quadratic-gravity rule</a>.
 Verification is finite and does not establish unrestricted higher-order
 amplitudes or loops. Performance depends on order and final expanded size.</p></article>
-<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="eb1973f62fbc56cd0f5d4241ae3007ea2071c861">eb1973f6</code></span><a href="#fg-content">Back to top ↑</a></footer>
 </main>
 <aside aria-label="On this page" class="outline">
 <p>On this page</p><nav><ul>

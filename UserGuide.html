@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="light" name="color-scheme"/>
-<meta content="UserGuide · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<meta content="UserGuide · FeynGrav 5.0.0 manual for the FeynCalc extension for gravity." name="description"/>
 <title>UserGuide · FeynGrav documentation</title>
 <link href="data:," rel="icon"/>
 <link href="assets/manual.css" rel="stylesheet"/>
@@ -18,13 +18,10 @@
 <header class="bar"><div class="bar-inner">
 <a aria-label="FeynGrav documentation home" class="brand" href="index.html">Feyn<span>Grav</span></a>
 <span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
-<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<span class="build-state"><a class="version" href="https://github.com/FeynGrav/FeynGrav/releases/tag/v5.0.0" style="color:inherit;text-decoration:none">v5.0.0</a></span>
 <button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
 <button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
 </div></header>
-<div aria-label="Release status" class="release-notice" role="note">
-<strong>Pre-release edition of the FeynGrav 5.0.0 manual.</strong> See <a href="https://github.com/FeynGrav/FeynGrav/releases">GitHub releases</a> for the current package version.
-  </div>
 <div class="layout">
 <aside class="side" id="fg-nav">
 <nav aria-label="Manual navigation">
@@ -90,12 +87,23 @@
 <p>For workflows using FeynArts, FeynHelpers/Package-X, or FORM/TFORM, follow <a href="OptionalDependencies.html">optional dependency setup and checks</a>. Install only the tools required by your chosen workflow.</p>
 <p><a name="Installation and help"></a></p>
 <h2 id="installation-and-help">Installation and help</h2>
-<h3 id="automatic-installation">Automatic installation</h3><div class="install-notice" role="note"><strong>Before you install</strong><br/>Use both pinned inputs below to install 4.2.0. Check <a href="https://github.com/FeynGrav/FeynGrav/releases">GitHub releases</a> for other versions.</div>
-<p>For FeynGrav 4.2.0, start a fresh kernel and load the matching installer. Importing the script only defines the installer.</p>
+<h3 id="automatic-installation">Automatic installation</h3>
+<p><strong>Upgrading from 4.2.0?</strong> Start a fresh kernel. A saved 4.2.0 installer still fetches <code>main</code> by default and expects the old converter directory. It can reject the new layout with <code>IncompletePackage</code>. Load the matching installer before installing a version.</p>
+<p>Choose <strong>one</strong> of the following routes. Evaluate the two cells in order and restart the kernel after installation. The first cell defines the installer. Only the second installs FeynGrav.</p>
+<p><strong>Current public branch <code>main</code>.</strong> This follows the public branch as it changes. To reproduce a release, choose its tagged pair below.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Import["https://raw.githubusercontent.com/FeynGrav/FeynGrav/main/install.m"]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Then evaluate the following in a <strong>separate input cell</strong>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">InstallFeynGrav[]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><strong>FeynGrav 5.0.0.</strong> Pin both the installer and the package archive to <code>v5.0.0</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Import["https://raw.githubusercontent.com/FeynGrav/FeynGrav/v5.0.0/install.m"]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Then evaluate the following in a <strong>separate input cell</strong>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">InstallFeynGrav[FeynGravReference -&gt; "v5.0.0"]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><strong>FeynGrav 4.2.0.</strong> To keep the earlier layout, pin both downloads to <code>v4.2.0</code>.</p>
 <div class="codewrap"><pre class="highlight"><code class="language-mathematica">Import["https://raw.githubusercontent.com/FeynGrav/FeynGrav/v4.2.0/install.m"]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
 <p>Then evaluate the following in a <strong>separate input cell</strong>.</p>
 <div class="codewrap"><pre class="highlight"><code class="language-mathematica">InstallFeynGrav[FeynGravReference -&gt; "v4.2.0"]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
-<p>For a local ZIP, use the <code>install.m</code> supplied with that version and set <code>FeynGravArchive</code> to its absolute path. The 4.2.0 installer expects the older directory layout. Use the matching installer when upgrading. A compatible FeynCalc installation and permission to start a fresh kernel are required. Downloads require Internet access to GitHub.</p>
+<p>For a local ZIP, load the <code>install.m</code> supplied with that version and use <code>FeynGravArchive</code> with the archive’s absolute path. The installer protects existing Git working copies. It checks the archive and bundled default libraries, verifies FeynCalc and the staged package in fresh kernels, and installs into <code>$UserBaseDirectory/Applications/FeynGrav</code> by default. A commit hash is also valid for <code>FeynGravReference</code>.</p>
+<p>Installation requires no Git, Python, FORM or administrator access. For downloads, Mathematica needs Internet access to GitHub. If Mathematica reports <code>InternetDisabled</code>, enable <code>$AllowInternet = True</code> in the current session or use a local archive with FeynCalc preinstalled. The installer respects your Internet setting. It must be able to start a fresh kernel. Verification fails if a kernel cannot start or the 180-second verification timeout expires.</p>
 <p>A compatible FeynCalc installation is retained. If FeynCalc is missing or older than 10.2.1, the installer asks before invoking the <a href="https://feyncalc.github.io/">official FeynCalc installer</a>, whose own prompts remain enabled. Its changes are separate from FeynGrav installation and are not rolled back by this installer. FORM/TFORM and additional library datasets are not installed. The FeynGrav installer does not change front-end preferences; the official FeynCalc installer may offer its own preference settings.</p>
 <p>When FeynGrav already exists, replacement is requested only after the new package passes verification. The complete old directory is retained beside it under a unique <code>FeynGrav.backup-...</code> name. Additional libraries, edited notebooks and configuration remain in that backup; they are not merged into the new installation automatically. If the replacement move fails, the installer attempts to restore the old directory and reports recovery paths if restoration fails.</p>
 <p>After installation, <strong>restart the kernel</strong>, then load the package with <code>&lt;&lt; FeynGrav`</code>. A successful call returns an association with <code>InstalledPath</code>, <code>Reference</code>, <code>Source</code>, <code>Verification</code> and <code>BackupPath</code>; failures return a <code>Failure</code> with an explanation. Incomplete archives report <code>MissingFiles</code>; failed fresh-kernel checks include stdout/stderr and exit status under <code>Verification["Diagnostics"]</code> (or directly in a probe failure). These diagnostics remain available after temporary files are cleaned up. <code>Reference</code> is <code>Null</code> for a local archive, whose provenance the installer cannot infer. A custom destination does not automatically change <code>$Path</code>; load its <code>FeynGrav.wl</code> by absolute path, or add its parent directory to <code>$Path</code> yourself.</p>
@@ -358,7 +366,7 @@ for suppression nesting, retained files and cancellation limits.</p>
 <li><strong>A FORM calculation returns <code>Failure</code>:</strong> read the native summary, then inspect the complete failure's nested cause, stage, process and available paths. Early refusals may create no job; a later analytic/conversion failure can follow successful full-job cleanup. Use <code>KeepFiles -&gt; True</code> in advance when those files are needed. The summary reports a retained directory only when it exists. See <a href="Services/Calculation/SavedFiles.html#diagnostic-files-and-failed-calls">saved diagnostics</a> and <a href="Services/Calculation/Guide.html#Troubleshooting">troubleshooting</a>.</li>
 <li><strong>Definitions appear inconsistent after an update:</strong> restart the kernel and rerun the notebook's setup cells.</li>
 </ul>
-<p>Report problems through <a href="https://github.com/BorisNLatosh/FeynGrav/issues">GitHub issues</a> or contact Dr Boris Latosh at <a href="mailto:latosh.boris@gmail.com">latosh.boris@gmail.com</a>. Include your operating system, Wolfram and FeynCalc versions, FeynGrav revision, and a minimal reproducible expression. For converter issues, include the FORM/TFORM version, options, full failure details, and relevant logs.</p>
+<p>Report problems through <a href="https://github.com/FeynGrav/FeynGrav/issues">GitHub issues</a> or contact Dr Boris Latosh at <a href="mailto:latosh.boris@gmail.com">latosh.boris@gmail.com</a>. Include your operating system, Wolfram and FeynCalc versions, FeynGrav revision, and a minimal reproducible expression. For converter issues, include the FORM/TFORM version, options, full failure details, and relevant logs.</p>
 <p><a name="Version history"></a></p>
 <h2 id="version-history">Version history</h2>
 <h3 id="version-500">Version 5.0.0</h3>
@@ -430,7 +438,7 @@ limits.</p>
 <h2 id="native-scalar-extensions">Native scalar extensions</h2>
 <p><code>Single-Scalar-Tensor-Minimal-Coupling</code>, <code>John</code> and <code>Einstein-scalar-Gauss-Bonnet</code> are supplied alongside <code>GR</code>, with matching generic/classes files in individual model folders. Use a fresh kernel and the same name for <code>Model</code> and <code>GenericModel</code>. The optional pure-GR bridge remains restricted to its existing processes. See <a href="Models/FeynArts.html">model index</a> for actions, native examples and verification limits. The EsGB source is checked against an independent curvature expansion through four gravitons; the corrected three-graviton library is included. The native bundle still uses only its unchanged two-graviton Gauss–Bonnet contacts. The shipped scalar models stop at order κ² per vertex; potential contacts can still require six legs.</p>
 <p><a href="Examples/index.html#Verification%20and%20saved-output%20status">Example 08</a> checks one loop calculation with the minimal scalar model: the five diagrams of the scalar–graviton vertex with both scalar-potential couplings set to zero. The checks cover the off-shell UV coefficients and selected on-shell long-distance terms. They do not establish other scalar loops, loops in the John or Einstein–scalar–Gauss–Bonnet models, or one-loop support in the separate pure-GR bridge.</p></article>
-<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="eb1973f62fbc56cd0f5d4241ae3007ea2071c861">eb1973f6</code></span><a href="#fg-content">Back to top ↑</a></footer>
 </main>
 <aside aria-label="On this page" class="outline">
 <p>On this page</p><nav><ul>

@@ -1,10 +1,9 @@
 {
-  "publicationStatus": "pre-release",
-  "edition": "transition",
-  "releaseStatusURL": "https://github.com/FeynGrav/FeynGrav/releases",
+  "publicationStatus": "stable",
+  "stableRelease": "v5.0.0",
   "package": "FeynGrav",
   "version": "5.0.0",
-  "sourceCommit": "8c8fec0146f7d3a5e1f700c440ff5ced23c6c822",
+  "sourceCommit": "eb1973f62fbc56cd0f5d4241ae3007ea2071c861",
   "draftContentSHA256": null,
   "compatibilityEntries": 43,
   "manualPages": 320,
@@ -12,12 +11,12 @@
   "htmlPages": 322,
   "symbolEntries": 267,
   "distinctShortNames": 234,
-  "localLinksAndAssetsCheckedPerMount": 12800,
+  "localLinksAndAssetsCheckedPerMount": 12801,
   "mountsChecked": [
     "/",
     "/FeynGrav/"
   ],
-  "sourceCodeBlocksPreserved": 398,
+  "sourceCodeBlocksPreserved": 408,
   "displayEquations": 166,
   "densityVierbeinDisplayEquations": 23,
   "notebooksMatchedToGit": 3
