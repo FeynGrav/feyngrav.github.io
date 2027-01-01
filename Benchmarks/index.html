@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="FeynGrav benchmarks · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>FeynGrav benchmarks · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../assets/manual.js"></script>
+</head>
+<body class="" data-home="../index.html" data-index="../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../index.html">Overview</a></li>
+<li><a href="../GettingStarted.html">Getting started</a></li>
+<li><a href="../UserGuide.html">User guide</a></li>
+<li><a href="../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../Topics.html">Commands by subject</a></li>
+<li><a href="../Symbols.html">Alphabetical index</a></li>
+<li><a href="../Models.html">Physical models</a></li>
+<li><a href="../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../Examples/index.html">Worked examples</a></li>
+<li><a aria-current="page" href="index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="index.html">Benchmarks</a></nav>
+<article><h1 id="feyngrav-benchmarks">FeynGrav benchmarks</h1>
+<p>Notebook names below are paths within the complete FeynGrav package, outside this Markdown vault. See <a href="../PackageFiles.html#Open%20a%20notebook">Opening notebooks</a>.</p>
+<p><a href="../index.html">Documentation home</a></p>
+<p>Open a notebook in Mathematica, evaluate its setup, choose <code>"Quick"</code> or <code>"Full"</code> in the configuration cell, then evaluate the remaining cells. The initial profile is <code>None</code>: evaluating an unchanged notebook does not start a benchmark. Opening a notebook never evaluates its input cells.</p>
+<p>The suite uses Mathematica, FeynGrav and its normal FeynCalc dependency. Execution requires FORM, and multiple workers require TFORM. No Python, shell scripts, Git, downloaded data or manual fixture preparation are required. Keep the notebooks inside the downloaded FeynGrav tree so their relative support paths resolve.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Notebook</th>
+<th>Measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 — Quick check (<code>Benchmark/01_Overview_and_Quick_Check.nb</code>)</td>
+<td>Known contractions, package setup, availability checks and complete public calls</td>
+</tr>
+<tr>
+<td>02 — Export (<code>Benchmark/02_Export.nb</code>)</td>
+<td>Public export with repeated/distinct objects, routed momenta, and factored/expanded inputs</td>
+</tr>
+<tr>
+<td>03 — Import (<code>Benchmark/03_Import.nb</code>)</td>
+<td>Public import of locally generated, unchanged result/mapping pairs</td>
+</tr>
+<tr>
+<td>04 — Thread scaling (<code>Benchmark/04_FORM_Thread_Scaling.nb</code>)</td>
+<td>Serial FORM and TFORM execution with alternating worker configurations</td>
+</tr>
+<tr>
+<td>05 — Representative calculations (<code>Benchmark/05_Representative_Calculations.nb</code>)</td>
+<td>Construction, export, execution, import and total time for package expressions</td>
+</tr>
+<tr>
+<td>06 — Library generation (<code>Benchmark/06_Library_Generation.nb</code>)</td>
+<td>Public generator calls, isolated generation stages and supplementary tensors</td>
+</tr>
+</tbody>
+</table></div>
+<p><a name="Verification and saved-output status"></a></p>
+<h2 id="verification-and-saved-output-status">Verification and saved-output status</h2>
+<p>Benchmark validation applies to an individual run and its recorded environment and source files. It does not establish independent physical correctness or certify every workload in both profiles. Inspect the generated report’s reference/consistency results, skips and failures before interpreting its timing summary.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Notebook</th>
+<th>Verification to inspect in a new run</th>
+<th>Saved-output status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 — Quick check</td>
+<td>Known contraction references and complete-call results.</td>
+<td>No saved output cells; choose a profile and run to obtain local results.</td>
+</tr>
+<tr>
+<td>02 — Export</td>
+<td>Export completion and the report’s per-case validation status.</td>
+<td>No saved output cells; generate a local report.</td>
+</tr>
+<tr>
+<td>03 — Import</td>
+<td>Complete-expression fingerprints for the locally generated fixtures.</td>
+<td>No saved output cells; generate a local report.</td>
+</tr>
+<tr>
+<td>04 — Thread scaling</td>
+<td>Serial/threaded agreement before comparing timings.</td>
+<td>No saved output cells; generate a local report.</td>
+</tr>
+<tr>
+<td>05 — Representative calculations</td>
+<td>Staged/public-call agreement and available reference checks.</td>
+<td>No saved output cells; generate a local report.</td>
+</tr>
+<tr>
+<td>06 — Library generation</td>
+<td>Expected file set, readability and serialisation read-back; no independent physics comparison.</td>
+<td>Saved output is present. Treat its timings as historical observations; run again for the installed source and local machine.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A completed driver run does not imply every case passed. Saved tables and charts do not substitute for the associated report; a new run is needed when the relevant source or configuration changes.</p>
+<h2 id="configuration">Configuration</h2>
+<p>Each notebook exposes <code>config</code>, an association from <code>BenchmarkConfiguration[]</code>:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Profile</code></td>
+<td><code>None</code>; explicitly choose <code>"Quick"</code> or <code>"Full"</code></td>
+</tr>
+<tr>
+<td><code>FORMExecutable</code>, <code>TFORMExecutable</code></td>
+<td><code>Automatic</code>: kernel PATH discovery; absolute paths are accepted</td>
+</tr>
+<tr>
+<td><code>GeneratorThreads</code></td>
+<td>Notebook 06 only: <code>Automatic</code> prefers up to eight TFORM workers with serial fallback; a positive integer selects an explicit count</td>
+</tr>
+<tr>
+<td><code>Workers</code></td>
+<td>Quick: <code>{2,4}</code>; Full: <code>{2,4,8}</code>; automatic lists are capped at <code>$ProcessorCount</code></td>
+</tr>
+<tr>
+<td><code>Repetitions</code></td>
+<td>Quick: 3 measured small/synthetic trials; Full: 5</td>
+</tr>
+<tr>
+<td><code>PhysicalRepetitions</code></td>
+<td>Quick: 1 measured substantial trial; Full: 3</td>
+</tr>
+<tr>
+<td><code>ExecutionTimeout</code></td>
+<td>Quick: 60 seconds per FORM execution; Full: 600</td>
+</tr>
+<tr>
+<td><code>OutputDirectory</code></td>
+<td>An existing parent directory; automatic uses <code>$TemporaryDirectory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>One warmup per case/configuration is recorded separately. Full adds 5,000-entry synthetic families and the full scalar-projected bubble. Expression sizes are measured after Mathematica evaluation; repeated terms can combine before export. Trials run sequentially in the current kernel. FORM worker counts do not configure Wolfram subkernels; generator rule definitions may themselves use parallel Wolfram evaluation.</p>
+<p>Use a fresh kernel and avoid other heavy calculations during measurement. Source hashes describe files at preparation time; restart the kernel after editing package code or switching package copies so the loaded definitions match those files. Missing executables are recorded; dependent trials are skipped. Export requires no FORM process. Nothing installs software. A time limit applies only to FORM execution, not input construction, export, import, validation or the complete notebook.</p>
+<h2 id="what-the-timings-mean">What the timings mean</h2>
+<ul>
+<li><strong>Construction:</strong> one preparation observation per workload, including package vertex evaluation; library loading is separate preparation.</li>
+<li><strong>Export:</strong> <code>CalcFormExport</code> including normalisation, serialisation and writes to a fresh target. No overwrite benchmark is mixed in.</li>
+<li><strong>Execute:</strong> the existing runtime process helper, including launch, log handling and final cleanup. Import and result snapshot copying are outside this timer.</li>
+<li><strong>Import:</strong> <code>CalcFormImport</code> including reads, mapping/digest validation and reconstruction. Fixture generation is separate preparation.</li>
+<li><strong>StageSum:</strong> the sum of separately timed export, execution and import operations.</li>
+<li><strong>Calculate:</strong> a separate <code>FeynGravSimplify</code> call, including its availability check and bookkeeping. It is not expected to equal StageSum exactly.</li>
+</ul>
+<p>The first observed benchmark import is flagged. It is not necessarily the first import in the kernel if you previously used the converter. First observations and warmups are excluded from measured medians. Timings do not identify which internal cache or initialisation step causes first-call overhead.</p>
+<p>Execution scaling compares validated measured medians to serial FORM. Timeouts have no assigned speedup. A single measured trial is labelled by its trial count and supplies no evidence of variability. Initialisation, filesystem caching, background activity and thermal conditions can change results; no machine-independent speedup is promised.</p>
+<h2 id="validation-and-reports">Validation and reports</h2>
+<p>Small contractions have known reference answers checked outside the timer. Larger outputs are checked using complete expression fingerprints for repeated imports, serial/threaded agreement and staged/public-call agreement. These are consistency checks, not independent validation of the physical model. Different expression forms can be algebraically equivalent; an unmatched fingerprint or an unresolved reference simplification is labelled inconclusive and excluded from the validated timing summary.</p>
+<p>Evaluate the preparation cell again before starting another run. Each prepared run can be executed once, so rerunning only the measurement cell cannot overwrite its previous report. Every run creates a unique directory with <code>report.json</code>, <code>summary.csv</code> and <code>jobs/</code>. JSON contains raw observations, configuration, environment, source hashes, input fingerprints, file sizes, available process diagnostics and validation status. CSV contains validated measured timing summaries. Wolfram kernel memory information is labelled separately; the suite does not measure FORM peak memory.</p>
+<p>The notebooks show a <code>Dataset</code> and a timing chart. Inspect the raw rows as well as medians: warmups, failures, skips and timeouts remain in the report. A report is checkpointed after each recorded row so completed observations survive an interrupted later stage. RunStatus describes whether the driver finished or was aborted, not whether every trial succeeded.</p>
+<p>Choose a persistent <code>OutputDirectory</code> before running if reports should survive system temporary-directory cleanup. <code>BenchmarkCleanup[report]</code> removes only successful working directories registered to that run in the current kernel. Reports and unsuccessful-job files remain. Cleanup is disabled by default and is never required to inspect results. To clean files after restarting the kernel, inspect and remove the reported run directory manually.</p>
+<h2 id="rerunning-and-display">Rerunning and display</h2>
+<p>Choose <code>Quick</code> or <code>Full</code> before running; the initial profile is unset. Serial FORM provides the baseline independently of automatic TFORM selection elsewhere. If an already-open notebook retains dynamic-table errors after updating, reopen the saved notebook. Keep any locally saved results before replacing notebook files during a package update.</p>
+<p><a name="Library generation (notebook 06)"></a></p>
+<h2 id="library-generation-notebook-06">Library generation (notebook 06)</h2>
+<p>Start a <strong>fresh kernel</strong> before switching between notebook 06 and notebooks 01–05. The generator workflow loads FeynCalc, CalcFormConverter and rule packages, without loading FeynGrav's main package. A guard rejects switching workflows in an already-used kernel.</p>
+<p>Quick runs the scalar, fermion and vector specific-generation commands at order one. Full adds their order-two counterparts, general relativity at order one, Yang–Mills at order one, quadratic gravity at orders one and two, Gauss–Bonnet at orders two and three, and Horndeski G2 <code>[0,2,1]</code>, G3 <code>[0,1,1]</code>, G4 <code>[0,1,1]</code>, G5 <code>[2,0,1]</code>. Axion, unresolved G5 and higher Gauss–Bonnet cases are deliberately excluded. This is representative coverage, not complete inventory regeneration.</p>
+<p>The supplementary section measures <code>ITensor</code>, <code>CTensorGeneral</code> with no external pairs, and <code>ETensor</code> with one external pair. Quick uses one and two internal pairs; Full uses one through four. Helper results are checked for successful completion without algebraic comparisons.</p>
+<p><code>GeneratorThreads</code> chooses one execution configuration. When it and both executable paths are automatic, the converter selects TFORM or falls back to FORM. With automatic threads and an explicit TFORM path, up to eight workers are requested; with only an explicit FORM path, one worker is requested. Explicit integer counts use the corresponding executable setting and never silently fall back. Notebook 04 remains the thread-scaling suite.</p>
+<p>For each workload the public command runs before isolated construction: a first observation, one warmup, and <code>PhysicalRepetitions</code> measured trials. Each trial has a fresh library destination. First observations are <strong>not cold timings</strong>: other cases may have warmed shared memoised tensors. No definitions or caches are cleared. Helper trials similarly use a first observation, warmup and <code>Repetitions</code> measurements.</p>
+<p>Isolated stages then run once as a warmup and for each measured repetition:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Included work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Construction</td>
+<td>Release the generator's held rule builder</td>
+</tr>
+<tr>
+<td>Export</td>
+<td>Public CalcFormExport, including file writes</td>
+</tr>
+<tr>
+<td>Execute</td>
+<td>Shared direct-process adapter and FORM output/log writing</td>
+</tr>
+<tr>
+<td>Import</td>
+<td>Public CalcFormImport</td>
+</tr>
+<tr>
+<td>WriteVerify</td>
+<td>Formal-symbol mapping, compact writing, read-back and exact comparison</td>
+</tr>
+<tr>
+<td>Publish</td>
+<td>Generator's publication helper on a new destination</td>
+</tr>
+<tr>
+<td>StageSum</td>
+<td>Sum of those six separately measured stages, per library</td>
+</tr>
+<tr>
+<td>Generate</td>
+<td>A separate public command including checks, normal progress printing and publication; multi-file commands are timed together</td>
+</tr>
+</tbody>
+</table></div>
+<p>Public calls retain converter job files inside the owned trial directory for diagnostics (<code>KeepFiles -&gt; True</code>). Public/staged comparisons, fingerprints and file sizes are outside timers. Staged timings describe warmed rule construction and need not sum to the public-command time. The timeout applies to FORM execution only.</p>
+<p>Generated files are checked for the expected file set and readability. No comparison against previous expressions or byte identity is performed. First observations and warmups are excluded from mean and median timings. Failed or incomplete stages retain diagnostics and do not enter timing summaries.</p>
+<p>Notebook 06 uses static StandardForm grids. Its reports include command arguments, filenames, byte sizes, fingerprints and generator/rule/procedure hashes. Successful files may be removed with the shared ownership-checked cleanup; reports and unsuccessful trials remain.</p>
+<p>Notebook 06 measures library generation in wall-clock time. Historical CPU timings for <code>Libs/Performance_Tests.nb</code> use a different clock and cannot be compared directly.</p>
+<h3 id="generator-timing-presentation">Generator timing presentation</h3>
+<p>Notebook 06 displays a compact environment table and mean/median times for successful measured observations. Public totals, helpers and individual stages have separate charts. First observations and warmups remain in JSON; only unsuccessful observations appear in the diagnostic table. Generated files are checked for presence and readability, without comparisons against previous expressions or byte equality. The generator retains its normal serialisation read-back check. Retained-file notices are suppressed locally; other warnings remain visible.</p>
+<p>Notebook 06 shows a progress bar counting completed cases, with the current case and stage. This is not an estimate of remaining time. Ordinary progress output is saved in <code>progress.log</code> in the run directory; warnings remain visible. Logging remains included in public-command timing. Reports and the progress log survive working-file cleanup.</p>
+<p>The existing converter workloads explicitly use <code>TensorDecomposition -&gt; False</code> when declaring loop momenta. They continue to measure integrand algebra; their saved results are not benchmarks of the new one-loop coefficient decomposition.</p>
+<p>Scalar one-loop master reduction is enabled by default with
+<code>ReduceToScalarMasters -&gt; True</code>. Set it to False to retain tensor coefficient
+functions. This includes necessary repeated-power reduction but does not
+evaluate scalar integrals. The benchmark integrand workflows explicitly disable
+this stage. See <a href="../Services/Calculation/Guide.html#Scalar%20master%20reduction">the converter guide</a>.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#verification-and-saved-output-status">Verification and saved-output status</a></li>
+<li><a href="#configuration">Configuration</a></li>
+<li><a href="#what-the-timings-mean">What the timings mean</a></li>
+<li><a href="#validation-and-reports">Validation and reports</a></li>
+<li><a href="#rerunning-and-display">Rerunning and display</a></li>
+<li><a href="#library-generation-notebook-06">Library generation (notebook 06)</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Spin-3/2 propagators · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Spin-3/2 propagators · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../Models.html">Physical models</a></nav>
+<article><h1 id="spin-32-propagators">Spin-3/2 propagators</h1>
+<p class="source-links"><a href="../../Reference.html#Propagators">Function reference</a> · <a href="../../Conventions.html">Conventions</a> · <a href="../../Services/RuleConstruction/RaritaSchwinger.html">Interaction constructors</a></p>
+<p>The main-package wrappers belong to <code>FeynGrav`</code>. Loading <code>Rules/RaritaSchwingerPropagators.wl</code> directly in a fresh kernel exposes the underlying commands in <code>RaritaSchwingerPropagators`</code>.</p>
+<p>The five commands below are available after loading <code>FeynGrav</code>. Their formulas
+live in <code>Rules/RaritaSchwingerPropagators.wl</code>; no vertex library is required.
+They use the existing FeynCalc gamma matrices, vectors, metrics and propagator
+denominators. They do not introduce a new matrix algebra or propagator format.</p>
+<p>These are flat-space Dirac vector-spinor propagators, with signature <code>(+---)</code>
+and Fourier phase <code>Exp[I p.x]</code>. An ordered two-point function has the unbarred
+field carrying <code>p</code> and the barred field carrying <code>-p</code>. Matrix multiplication
+is ordered. The returned expressions already include <code>I</code>.</p>
+<h2 id="commands">Commands</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Ordered contraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RaritaSchwingerPropagator[mu, nu, p, mass]</code></td>
+<td>Massive <code>psi_mu / barpsi_nu</code>; requires nonzero mass.</td>
+</tr>
+<tr>
+<td><code>MasslessRaritaSchwingerPropagator[mu, nu, p]</code></td>
+<td>Massless <code>psi_mu / barpsi_nu</code> in the strict gamma-trace multiplier gauge.</td>
+</tr>
+<tr>
+<td><code>RaritaSchwingerMixedPropagator[mu, p]</code></td>
+<td>Either <code>psi_mu / barB</code> or <code>B / barpsi_mu</code>, individually.</td>
+</tr>
+<tr>
+<td><code>RaritaSchwingerMultiplierPropagator[p]</code></td>
+<td><code>B / barB</code>, which is zero in this gauge.</td>
+</tr>
+<tr>
+<td><code>RaritaSchwingerGhostPropagator[left, right, p]</code></td>
+<td><code>left / bar(right)</code>, where each species is the string <code>"c"</code> or <code>"chi"</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the ghost command, the crossed choices <code>("c","chi")</code> and <code>("chi","c")</code>
+give <code>-I GSD[p] FAD[p]</code>; equal species give zero. Both crossed sectors must
+be retained. The fields commute, so their spinor indices do not imply an
+ordinary closed-fermion-loop minus sign. <code>barc</code> is the Dirac conjugate of <code>c</code>,
+not the antighost. The multiplier <code>B</code> is anticommuting.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`
+RaritaSchwingerPropagator[mu, nu, p, m]
+MasslessRaritaSchwingerPropagator[mu, nu, p]
+RaritaSchwingerMixedPropagator[mu, p]
+RaritaSchwingerMultiplierPropagator[p]
+RaritaSchwingerGhostPropagator["c", "chi", p]
+RaritaSchwingerGhostPropagator["chi", "c", p]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The mixed orientations have equal coefficients; do not multiply the common
+result by two. The vanishing multiplier diagonal does not justify dropping
+the mixed lines.</p>
+<h2 id="massive-inverse-and-sign">Massive inverse and sign</h2>
+<p>The quadratic operator is</p>
+<div class="arithmatex">\[
+K_m^{\mu\nu}=\gamma^{\mu\alpha\nu}p_\alpha-m\gamma^{\mu\nu}.
+\]</div>
+<p>The implemented propagator is</p>
+<div class="arithmatex">\[
+S_{\mu\nu}(p)=\frac{i(\widehat p-m)}{p^2-m^2+i0}
+\left[\eta_{\mu\nu}-\frac{\gamma_\mu\gamma_\nu}{D-1}
++\frac{\gamma_\mu p_\nu-p_\mu\gamma_\nu}{m(D-1)}
+-\frac{(D-2)p_\mu p_\nu}{m^2(D-1)}\right].
+\]</div>
+<p>The numerator sign follows from this operator and Fourier convention:
+on the gamma-traceless, transverse physical subspace, <code>K</code> acts as
+<code>slash(p)+m</code>. The inverse therefore contains <code>slash(p)-m</code>. Both off-shell
+inverse identities hold, without imposing the physical constraints on internal
+lines. The pole residue is transverse and gamma-traceless on shell; the full
+off-shell propagator is not.</p>
+<p>An explicit zero mass returns <code>Failure</code>. Taking <code>m -&gt; 0</code> in a previously
+constructed massive expression is singular and does not produce the massless
+gauge-fixed propagator. Massive <a href="ExternalStates.html">spin sums and the on-shell spin projector</a>
+are separate commands; their physical momentum must be related to this Fourier
+label before comparing a spin sum with a pole residue.</p>
+<h2 id="massless-mixed-inverse">Massless mixed inverse</h2>
+<p>In the field order <code>(psi_mu, B)</code>, the quadratic operator and propagator are</p>
+<div class="arithmatex">\[
+\mathscr K=\begin{pmatrix}K_0^{\mu\nu}&amp;\gamma^\mu\\\gamma^\nu&amp;0\end{pmatrix},
+\qquad
+\mathcal D=i\begin{pmatrix}A_{\mu\nu}&amp;p_\mu\widehat p/p^2\\
+\widehat p\,p_\nu/p^2&amp;0\end{pmatrix},
+\]</div>
+<p>where, away from the poles,</p>
+<div class="arithmatex">\[
+A_{\mu\nu}=\frac{\widehat p}{p^2}
+\left[\eta_{\mu\nu}-\frac{\gamma_\mu\gamma_\nu}{D-2}\right]
++\frac{2}{D-2}\frac{\widehat p\gamma_\mu\widehat p\,p_\nu}{(p^2)^2}.
+\]</div>
+<p>At <code>D=4</code> these coefficients are <code>1/2</code> and <code>1</code>. The double pole and both mixed
+blocks are essential. <code>A</code> alone is not an inverse of <code>K_0</code>. This is the strict
+gamma-trace multiplier gauge, without Gaussian gauge averaging or an additional
+Nielsen–Kallosh determinant.</p>
+<p>The ghost operator is <code>{{0,-slash(p)},{-slash(p),0}}</code> in the <code>(c,chi)</code> field
+order; its inverse gives the two crossed propagators above. The auxiliary and
+ghost fields are part of the gauge-fixed system, not additional physical
+spin-3/2 states.</p>
+<h2 id="dimensions-and-pole-prescription">Dimensions and pole prescription</h2>
+<p>The formulas retain symbolic <code>D</code> to match the package's Lorentz and Clifford
+notation. Their coefficients were obtained by inverting the operator in that
+algebra, rather than using four-dimensional coefficients with <code>GAD</code> objects.
+The massive inverse requires <code>D != 1</code>; the massless inverse requires <code>D != 2</code>.
+The physical model discussed here is four-dimensional. Formal inverse identities
+in <code>D</code> do not establish a quantum theory or a physical state space for arbitrary
+dimensions.</p>
+<p>For a completely four-dimensional expression, convert both the tensor spaces
+and the explicit dimension coefficients:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">ChangeDimension[MasslessRaritaSchwingerPropagator[mu, nu, p], 4] /. D -&gt; 4</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Apply the same conversion to vertices before combining expressions in one
+Lorentz space. Do not assign a value to the global symbol <code>D</code>.
+<a href="https://feyncalc.github.io/FeynCalcBook/ChangeDimension.html">FeynCalc's <code>ChangeDimension</code></a>
+changes typed tensors but leaves explicit scalar occurrences of <code>D</code> untouched.</p>
+<p>The common Feynman boundary values are understood for both simple and double
+poles. <code>FAD[{p,m}]</code>, <code>FAD[p]</code> and <code>FAD[p,p]</code> provide the existing denominator
+representation; the last represents the squared massless denominator.
+<a href="https://feyncalc.github.io/FeynCalcBook/FAD.html">FAD</a> supports repeated powers.
+Its legacy <code>PropagatorDenominator</code> representation does not itself encode the
+sign of an adjustable infinitesimal prescription; see
+<a href="https://feyncalc.github.io/FeynCalcBook/FeynAmpDenominator.html">FeynAmpDenominator</a>.
+No arbitrary prescription option is supplied by these commands.</p>
+<h2 id="validation-and-limits">Validation and limits</h2>
+<p>All commands reject unsupported arities and list/association arguments with
+<code>Failure</code>. Ghost species must be the documented strings. Dependency failures
+propagate, and calls are not memoised. Generic symbolic masses remain allowed;
+other singular momentum or parameter choices are the caller's responsibility.
+Loading the companion executes no FORM process and starts no worker kernels.
+The main package treats a failed companion load as an initialization failure
+and blocks these commands until a successful reload.</p>
+<p>Checks cover both symbolic-<code>D</code> inverse identities, every multiplier/ghost block,
+gamma traces, on-shell massive residues, agreement with the quadratic source
+rule and the four-dimensional massless formula, exact component matrices,
+negative controls, FORM transport and package loading/recovery.</p>
+<p>These momentum-space expressions are Minkowski Green functions. They are not
+translation-invariant Green functions for a general curved metric. The massless
+covariant BRST action remains restricted to fixed Ricci-flat backgrounds;
+these propagators do not establish an unrestricted dynamical-gravity coupling.
+The separate <a href="Vertices.html">interaction libraries</a> supply one- and two-graviton
+vertices after explicit import. No native FeynArts model is supplied.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#commands">Commands</a></li>
+<li><a href="#massive-inverse-and-sign">Massive inverse and sign</a></li>
+<li><a href="#massless-mixed-inverse">Massless mixed inverse</a></li>
+<li><a href="#dimensions-and-pole-prescription">Dimensions and pole prescription</a></li>
+<li><a href="#validation-and-limits">Validation and limits</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

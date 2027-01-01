@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Assumptions · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Assumptions · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="assumptions">Assumptions</h1>
+<p class="source-links"><a href="index.html">Options</a> · <a href="EvaluateIntegrals.html">Integral evaluation</a></p>
+<p><strong>Symbol:</strong> <code>System`Assumptions</code>. <strong>Owner:</strong> <code>FeynGravSimplify</code>.
+<strong>Default:</strong> <code>True</code>; read when <code>EvaluateIntegrals</code> is enabled or <code>ResultPart -&gt; "IR"</code> is selected.</p>
+<p>Supply conditions that establish the selected integral's analytic domain and
+scale positivity, for example <code>Assumptions -&gt; a &gt; 0 &amp;&amp; s &lt; 0</code>.
+The integral evaluator and IR classifier use these conditions for the
+kinematics and for Laurent expansion of the complete multipliers. They do
+not install scalar-product assignments or change ordinary FORM algebra.</p>
+<p>For example, at fixed <code>x == 0</code> the multiplier <code>(D-4)/(D-4+x)</code> equals one
+away from the expansion point. At fixed <code>x &gt; 0</code> its constant term vanishes.
+If the supplied conditions leave the leading denominator coefficient
+undecided, the calculation can return <code>Failure</code>. Supply a definite domain
+for the affected denominator. A denominator that vanishes identically on
+the selected domain requires a separate kinematic limit, even when the
+numerator vanishes there too. This includes denominators introduced by
+contraction. With <code>SPD[p,p] = 1/x</code>, evaluating <code>x FVD[p,mu]^2 A0[1]</code>
+at <code>x == 0</code> fails even though the factors cancel at generic <code>x</code>.
+When all parameters of an assigned divisor are constrained, prove that
+it is nonzero throughout the domain. Here <code>x &gt;= 0</code> still allows the
+singular endpoint. Unrelated parameters remain generic.
+The same check applies to external propagators before numerator cancellation.
+For example, <code>SPD[p] FAD[p,{q,1}]</code> with <code>LoopMomenta -&gt; {q}</code> contains a
+singular external line at <code>SPD[p] == 0</code>. Take any desired limit separately.
+An assignment unrelated to the calculation does not impose a condition.
+Clear the assignment before using <code>p</code> in another example.</p>
+<p>With <a href="ColourAlgebra.html">colour algebra</a> enabled, <code>SUNN</code>, <code>CA</code> and <code>CF</code>
+in scalar positions obey the same SU(N) identities during the domain check
+and after FORM returns. For example, at <code>SUNN == 3</code> this multiplier equals
+one for generic <code>D</code>, so it preserves the unit tadpole pole.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">w = (D-4)/(D-4+SUNN-3);
+FeynGravSimplify[w A0[1], EvaluateIntegrals -&gt; {eps,0,-1},
+  Assumptions -&gt; SUNN == 3]  (* 1/eps + O[eps]^0 *)</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The same expression at <code>SUNN == 4</code> has no negative power of <code>eps</code>.
+This also applies to assigned scalar products formed by a tensor contraction.
+A routed denominator is checked separately before its value can cancel
+against the numerator. These relations do not identify tensor indices or
+momentum labels. With
+<code>ColourAlgebra -&gt; False</code> the three scalar symbols remain independent.</p>
+<p>For integral evaluation and IR extraction, FeynGrav checks explicit scalar
+divisors before tensor contraction and again on the resulting coefficients.
+For example, <code>(x + FVD[p,mu] FVD[q,mu] - SPD[p,q])/x</code> reduces to one for
+generic <code>x</code>. At fixed <code>x == 0</code> it contains a zero divisor and the calculation
+returns <code>Failure</code>. Mathematica can cancel factors during ordinary input
+evaluation. FeynGrav can check only the factors that reach the command.</p>
+<p>The Laurent and IR calculations expand scalar products of supported rational
+linear combinations of momenta before deciding the order of a multiplier.
+For example, <code>SPD[p+q]</code> and <code>SPD[p] + 2 SPD[p,q] + SPD[q]</code> denote the same
+invariant, including when one appears in the expression and the other in
+<code>Assumptions</code>. The bilinear identity also holds with the default <code>True</code>.
+For UV, IR and analytic evaluation, the corresponding scalar slots of
+represented integrals also match when a common scalar multiplies the
+bilinear identity, even if all three elementary scalar products have been
+assigned values. The polynomial comparison is bounded and respects
+the original denominator checks and tensor labels.
+A constraint on <code>SPD[p]</code> alone leaves <code>SPD[p,q]</code> independent. The dimension
+tags of the two momenta are retained. Expanding more than 25,000 elementary
+products in a single normalization step returns <code>Failure</code>.</p>
+<p>Proved zeros in a multiplier's numerator can change the required expansion
+depth. For example, <code>1 + x/(D-4)</code> reduces to one at fixed <code>x == 0</code> away from
+the expansion point. At <code>x == 1</code> the extra pole remains.
+<a href="ResultPart.html">UV extraction</a> does not read this option.</p>
+<p><code>$Assumptions</code> is deliberately ignored. Both external FeynCalc notation such
+as <code>SPD[p] &lt; 0</code> and its internal <code>Pair[Momentum[p,D],Momentum[p,D]] &lt; 0</code> form
+are accepted. Dimension labels on these scalar products are preserved.
+The dimension/regulator must not occur as an algebraic variable in a domain
+assumption. An unproved condition does not justify analytic continuation.</p>
+<p>With <a href="../Calculation/InfraredPoles.html">ResultPart -&gt; "IR"</a>, explicit assumptions
+establish real invariants, zero or positive squared masses, channel signs and
+a positive integral scale. Global <code>$Assumptions</code> is not used. An undecided
+soft/collinear domain returns <code>Failure</code>; it is never treated as zero.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline" hidden="">
+<p>On this page</p><nav><ul>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

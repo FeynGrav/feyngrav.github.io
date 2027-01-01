@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Horndeski scalar–tensor gravity · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Horndeski scalar–tensor gravity · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../Models.html">Physical models</a></nav>
+<article><h1 id="horndeski-scalartensor-gravity">Horndeski scalar–tensor gravity</h1>
+<p class="source-links"><a href="../../Models.html">Model index</a> · <a href="../../Conventions.html">Common conventions</a> · <a href="../GeneralRelativity/index.html">General relativity</a></p>
+<p><strong>Applies to FeynGrav 5.0.0.</strong> The library checks below cover the specified monomials and graviton orders.
+FeynGrav provides four monomial interaction interfaces, <a href="HorndeskiG2.html"><code>HorndeskiG2</code></a> through
+<a href="HorndeskiG5.html"><code>HorndeskiG5</code></a>, and a finite set of stored vertices about flat spacetime.
+There is no general Horndeski FeynArts model or automatic compiler for arbitrary
+functions of the scalar and its kinetic invariant.</p>
+<p>The action below defines the convention used by the interaction commands.
+The shipped libraries have finite coverage, and higher-order construction has
+explicit bounds. Read <a href="../../ScientificScope.html#Horndeski">Scientific scope</a>
+for the checked cases and limitations before assembling an amplitude.</p>
+<p><a name="Contents"></a></p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#Fields%20and%20conventions">Fields and conventions</a></li>
+<li><a href="#Action">Action</a></li>
+<li><a href="#Translation%20from%20the%20literature">Translation from the literature</a></li>
+<li><a href="G4Derivation.html">G4 action and vertex derivation</a></li>
+<li><a href="#Monomials%20and%20coupling%20normalisation">Monomials and coupling normalisation</a></li>
+<li><a href="#Free%20fields%2C%20gauge%20fixing%20and%20ghosts">Free fields, gauge fixing and ghosts</a></li>
+<li><a href="#Commands%20and%20library%20inventory">Commands and library inventory</a></li>
+<li><a href="#Examples%20and%20FeynArts%20support">Examples and FeynArts support</a></li>
+<li><a href="#Rule%20generation%20and%20higher%20orders">Rule generation and higher orders</a></li>
+<li><a href="#Verified%20scope%20and%20limitations">Verification and open work</a></li>
+</ul>
+<p><a name="Fields and conventions"></a></p>
+<h2 id="fields-and-conventions">Fields and conventions</h2>
+<p>The physical theory contains a metric and one real scalar. The perturbative
+rules use</p>
+<div class="arithmatex">\[
+g_{\mu\nu}=\eta_{\mu\nu}+\kappa h_{\mu\nu},
+\qquad \eta_{\mu\nu}=\operatorname{diag}(+1,-1,-1,-1),
+\qquad \bar\phi=0.
+\]</div>
+<p>The scalar argument of the interaction is the fluctuation about zero. A
+nonzero background requires a separate expansion and a corresponding check of
+the quadratic action. It is not selected by assigning a value to a coupling.</p>
+<p>Use the curvature and positive Fourier phase in
+<a href="../../Conventions.html#Curvature">Common conventions</a>. Define</p>
+<div class="arithmatex">\[
+X=g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi,
+\qquad H_{\mu\nu}=\nabla_\mu\nabla_\nu\phi
+=\partial_\mu\partial_\nu\phi-\Gamma^\rho{}_{\mu\nu}\partial_\rho\phi.
+\]</div>
+<p>There is <strong>no factor of one-half in X</strong>. With all contractions performed using
+the full metric, write</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\left[H\right]&amp;=g^{\mu\nu}H_{\mu\nu}=\Box\phi,\\
+[H^2]&amp;=H^\mu{}_{\nu}H^\nu{}_{\mu}=H_{\mu\nu}H^{\mu\nu},\\
+[H^3]&amp;=H^\mu{}_{\nu}H^\nu{}_{\rho}H^\rho{}_{\mu},\\
+\mathcal H_2&amp;=[H]^2-[H^2],\\
+\mathcal H_3&amp;=[H]^3-3[H][H^2]+2[H^3].
+\end{aligned}
+\]</div>
+<p>The minus sign in the covariant Hessian follows from the connection acting on
+the covector <span class="arithmatex">\(\partial_\nu\phi\)</span>. Changing metric signature does not change that
+definition to a plus sign.</p>
+<p><a name="Action"></a></p>
+<h2 id="action">Action</h2>
+<p>In these conventions the four-dimensional Horndeski action is</p>
+<div class="arithmatex">\[
+S_{\mathrm H}=\int d^4x\,\sqrt{-g}
+\left(\mathcal L_2+\mathcal L_3+\mathcal L_4+\mathcal L_5\right),
+\]</div>
+<p>with</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\mathcal L_2&amp;=G_2(\phi,X),\\
+\mathcal L_3&amp;=G_3(\phi,X)[H],\\
+\mathcal L_4&amp;=G_4(\phi,X)R-2G_{4,X}(\phi,X)\mathcal H_2,\\
+\mathcal L_5&amp;=G_5(\phi,X)G^{\mu\nu}H_{\mu\nu}
++\frac13G_{5,X}(\phi,X)\mathcal H_3.
+\end{aligned}
+\]</div>
+<p>Here <span class="arithmatex">\(G_{i,X}=\partial G_i/\partial X\)</span> and
+<span class="arithmatex">\(G_{\mu\nu}=R_{\mu\nu}-g_{\mu\nu}R/2\)</span>. The function <span class="arithmatex">\(G_2\)</span> and the Einstein
+tensor <span class="arithmatex">\(G_{\mu\nu}\)</span> are different objects. The coefficients <span class="arithmatex">\(-2\)</span> and <span class="arithmatex">\(+1/3\)</span>
+are required by this definition of X and the stated metric/curvature convention;
+the translation is given below.</p>
+<p><strong>Convention difference from the reference paper.</strong> This action is written in
+FeynGrav conventions, which differ from those of
+<a href="https://doi.org/10.1143/PTP.126.511">Kobayashi, Yamaguchi and Yokoyama (2011), DOI: 10.1143/PTP.126.511</a>.
+Their metric signature is <span class="arithmatex">\((-,+,+,+)\)</span> and their kinetic variable is
+<span class="arithmatex">\(\widehat X=-\widehat g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi/2\)</span>;
+FeynGrav uses <span class="arithmatex">\((+,-,-,-)\)</span> and <span class="arithmatex">\(X=g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi\)</span>.
+Consequently, their displayed Lagrangian has different signs and numerical
+coefficients. The <a href="#Translation%20from%20the%20literature">translation below</a>
+relates the two descriptions of the same Horndeski action, including the
+necessary redefinition of the functions <span class="arithmatex">\(G_i\)</span>.</p>
+<p>The standard GR and canonical massive-scalar terms are obtained with</p>
+<div class="arithmatex">\[
+G_4=-\frac{2}{\kappa^2}+\Delta G_4,
+\qquad G_2=\frac12X-\frac12m^2\phi^2-V_{\mathrm{int}}(\phi)+\Delta G_2.
+\]</div>
+<p>When using the conventional pure-GR and minimal-scalar commands separately,
+add only the additional interactions: do not count their action terms again
+through a Horndeski monomial. Scalar tadpoles, vacuum energy, field mixing and
+kinetic normalisation must be consistent with the chosen flat background.</p>
+<p>The rules retain symbolic D as a dimensional continuation of the
+four-dimensional action. This is not a claim to implement the most general
+second-order scalar–tensor theory in every dimension, or perturbations about
+a cosmological background.</p>
+<p><a name="Translation from the literature"></a></p>
+<h2 id="translation-from-the-literature">Translation from the literature</h2>
+<p>The reference is T. Kobayashi, M. Yamaguchi and J. Yokoyama,
+<a href="https://doi.org/10.1143/PTP.126.511">“Generalized G-Inflation: Inflation with the Most General Second-Order Field Equations,”
+<em>Progress of Theoretical Physics</em> <strong>126</strong>, 511–529 (2011)</a>,
+<a href="https://arxiv.org/html/1105.5723v4#S2">arXiv:1105.5723, Eqs. (1)–(5)</a>.</p>
+<p>We mark the paper's quantities with hats to distinguish its conventions from
+FeynGrav's. The paper uses the mostly-plus metric,
+<span class="arithmatex">\(\widehat X=-\widehat g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi/2\)</span>,
+and <span class="arithmatex">\(\widehat{\mathcal L}_3=-\widehat G_3\widehat\Box\phi\)</span>.
+Its quadratic- and cubic-Hessian coefficients are
+<span class="arithmatex">\(+\widehat G_{4,\widehat X}\)</span> and <span class="arithmatex">\(-\widehat G_{5,\widehat X}/6\)</span>,
+respectively; FeynGrav's are <span class="arithmatex">\(-2G_{4,X}\)</span> and <span class="arithmatex">\(+G_{5,X}/3\)</span>.
+These coefficients must be compared together with the metric, kinetic variable
+and function definitions, rather than transferred unchanged between conventions.
+Keep the mixed-index Riemann definition fixed and set
+<span class="arithmatex">\(\widehat g_{\mu\nu}=-g_{\mu\nu}\)</span>. Then</p>
+<div class="arithmatex">\[
+\begin{gathered}
+\widehat X=X/2,\qquad
+\widehat\Gamma^\rho{}_{\mu\nu}=\Gamma^\rho{}_{\mu\nu},\qquad
+\widehat H_{\mu\nu}=H_{\mu\nu},\\
+\widehat R=-R,\qquad
+\widehat G_{\mu\nu}=G_{\mu\nu},\qquad
+\widehat{[H]}=-[H],\qquad
+\widehat{\mathcal H}_2=\mathcal H_2,\qquad
+\widehat{\mathcal H}_3=-\mathcal H_3.
+\end{gathered}
+\]</div>
+<p>Define the functions in this page by</p>
+<div class="arithmatex">\[
+\begin{aligned}
+G_2(\phi,X)&amp;=\widehat K(\phi,X/2),&amp;
+G_3(\phi,X)&amp;=\widehat G_3(\phi,X/2),\\
+G_4(\phi,X)&amp;=-\widehat G_4(\phi,X/2),&amp;
+G_5(\phi,X)&amp;=\widehat G_5(\phi,X/2).
+\end{aligned}
+\]</div>
+<p>Consequently <span class="arithmatex">\(\widehat G_{4,\widehat X}=-2G_{4,X}\)</span> and
+<span class="arithmatex">\(\widehat G_{5,\widehat X}=2G_{5,X}\)</span> at corresponding arguments. Substituting
+these relations gives the action above. This translates both the signature
+and the kinetic variable; it does not change only the sign of a Hessian term.</p>
+<p><strong>Difference from the original FeynGrav presentation.</strong>
+<a href="https://arxiv.org/html/2406.14872#S3.E27">FeynGrav 3.0, Eq. (27)</a>
+states <span class="arithmatex">\(X=(\nabla\phi)^2\)</span> but prints <span class="arithmatex">\(+G_{4,X}\mathcal H_2\)</span> and
+<span class="arithmatex">\(-G_{5,X}\mathcal H_3/6\)</span>. With the conventions fixed here, those relative
+coefficients must instead be <span class="arithmatex">\(-2G_{4,X}\)</span> and <span class="arithmatex">\(+G_{5,X}/3\)</span>.
+The corrected expressions are used by the current source rules and shipped
+libraries. The <a href="G4Derivation.html">G4 derivation</a> explains the geometric kernels;
+<a href="../../ScientificScope.html#Horndeski">scientific scope</a> and the
+<a href="../../ReleaseNotes-4.2.0.html#Horndeski%20scientific%20corrections">release notes</a>
+state the checked orders and which earlier results require recomputation.</p>
+<p>Two useful convention checks follow by integration by parts:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\mathcal H_2&amp;\simeq R_{\mu\nu}\partial^\mu\phi\partial^\nu\phi,\\
+-\frac{\beta}{2}XR+\beta\mathcal H_2
+&amp;\simeq \beta G^{\mu\nu}\partial_\mu\phi\partial_\nu\phi,\\
+-\beta\phi G^{\mu\nu}H_{\mu\nu}
+&amp;\simeq \beta G^{\mu\nu}\partial_\mu\phi\partial_\nu\phi.
+\end{aligned}
+\]</div>
+<p>Here <span class="arithmatex">\(\simeq\)</span> means equality of actions up to a boundary term. Thus John can
+be represented either by <span class="arithmatex">\(\Delta G_4=-\beta X/2\)</span> or by <span class="arithmatex">\(G_5=-\beta\phi\)</span>.
+These are alternative representations, not two contributions to add. The
+existing native John model uses the second route. For another check,
+<span class="arithmatex">\(G_3=f(\phi)\)</span> gives <span class="arithmatex">\(G_3\Box\phi\simeq-f_{,\phi}X\)</span>; a constant G5 is a boundary
+term. The full scalar and graviton permutation sums and momentum conservation
+matter when testing such identities as vertices.</p>
+<p><a name="Monomials and coupling normalisation"></a></p>
+<h2 id="monomials-and-coupling-normalisation">Monomials and coupling normalisation</h2>
+<p>The command interfaces use coefficients of <span class="arithmatex">\(\lambda\phi^a X^b\)</span> in each
+function, with explicit non-negative integers a and b. For one coefficient,
+the interaction densities in the corrected convention are</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\Delta\mathcal L_2&amp;=\lambda_2\phi^aX^b,\\
+\Delta\mathcal L_3&amp;=\lambda_3\phi^aX^b[H],\\
+\Delta\mathcal L_4&amp;=\lambda_4\phi^a
+\left(X^bR-2bX^{b-1}\mathcal H_2\right),\\
+\Delta\mathcal L_5&amp;=\lambda_5\phi^a
+\left(X^bG^{\mu\nu}H_{\mu\nu}+\frac b3X^{b-1}\mathcal H_3\right).
+\end{aligned}
+\]</div>
+<p>For b = 0, omit the differentiated-function term before evaluation; do not
+construct <span class="arithmatex">\(0X^{-1}\)</span>. The G5 stored selections have been checked against this
+action within the scope below. The G4 source is also checked against this
+action; the shipped G4 libraries and ordinary interface now return the corrected expressions.</p>
+<p>G2 source construction uses <a href="../../Services/RuleConstruction/HorndeskiG2/HorndeskiG2.html#weighted-scalar-pairings">weighted partial pairings of scalar labels</a>
+with weight <span class="arithmatex">\(a!2^b b!\)</span>. This preserves the monomial normalisation and all
+repeated-leg multiplicities of the full labelled permutation sum; it does
+not change the main-package interface or extend the stored library inventory.</p>
+<p>G3 source construction uses <a href="../../Services/RuleConstruction/HorndeskiG3/HorndeskiG3.html#weighted-hessian-and-scalar-pairings">labelled Hessian choices and weighted scalar pairings</a>.
+The direct and connection terms have different graviton weights, <span class="arithmatex">\(n!\)</span> and
+<span class="arithmatex">\((n-1)!\)</span> per distinguished connection leg. This preserves the existing
+normalisation and repeated-leg multiplicities without extending the source
+bounds or stored library inventory.</p>
+<p>G4 and G5 source construction uses ordered Hessian and differentiated-metric
+roles together with weighted unordered kinetic pairs. The factors are
+<span class="arithmatex">\(a!2^q q!\)</span> for scalar pairings and <span class="arithmatex">\((n-r)!\)</span> for the symmetric graviton
+remainder. The <a href="../../Services/RuleConstruction/HorndeskiG4/HorndeskiG4.html#weighted-scalar-and-graviton-roles">G4</a>
+and <a href="../../Services/RuleConstruction/HorndeskiG5/HorndeskiG5.html#weighted-scalar-and-graviton-roles">G5</a>
+references explain the term-dependent counts. Exact monomial normalisation,
+repeated-leg multiplicities and construction bounds are unchanged.</p>
+<p>The coupling argument is the coefficient of the monomial itself. There is no
+implicit <span class="arithmatex">\(1/a!\)</span>, <span class="arithmatex">\(1/b!\)</span> or <span class="arithmatex">\(2^{-b}\)</span> in that definition. If a model is written
+with such factors, include them in the coupling supplied to the command.
+The library convention includes the vertex phase, κ powers and field
+differentiation multiplicities; do not add another factor of i or a graviton
+factorial. The six historical G4 b=0 files omitted a!; the migration restores
+it without changing the coupling convention. Recompute affected old results. In particular, G2's
+graviton multiplicity was corrected separately
+from its scalar permutation sum.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Number of scalar momenta s</th>
+<th>Graviton data</th>
+<th>Meaning of a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G2</td>
+<td><span class="arithmatex">\(a+2b\)</span></td>
+<td>Flat list of n index pairs</td>
+<td><span class="arithmatex">\(a=s-2b\)</span></td>
+</tr>
+<tr>
+<td>G3</td>
+<td><span class="arithmatex">\(a+2b+1\)</span></td>
+<td>Flat list of n index–index–momentum triples</td>
+<td><span class="arithmatex">\(a=s-2b-1\)</span></td>
+</tr>
+<tr>
+<td>G4</td>
+<td><span class="arithmatex">\(a+2b\)</span></td>
+<td>Flat list of n triples</td>
+<td><span class="arithmatex">\(a=s-2b\)</span></td>
+</tr>
+<tr>
+<td>G5</td>
+<td><span class="arithmatex">\(a+2b+1\)</span></td>
+<td>Flat list of n triples</td>
+<td><span class="arithmatex">\(a=s-2b-1\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>For these additional monomials n counts attached gravitons and the metric
+expansion contributes <span class="arithmatex">\(\kappa^n\)</span>; a chosen coupling can itself contain κ.
+The separately supplied pure-GR r-graviton rule instead carries
+<span class="arithmatex">\(\kappa^{r-2}\)</span>. All scalar and graviton momenta are incoming.</p>
+<p><a name="Free fields, gauge fixing and ghosts"></a></p>
+<h2 id="free-fields-gauge-fixing-and-ghosts">Free fields, gauge fixing and ghosts</h2>
+<p>For the canonical GR plus scalar free action, use <code>ScalarPropagator[p, m]</code>,
+<code>GravitonPropagator[mu, nu, alpha, beta, p]</code> and the gravitational ghost sector
+described on the <a href="../GeneralRelativity/index.html#Gauge%20fixing%20and%20ghosts">GR page</a>.
+Its linear gauge choice is</p>
+<div class="arithmatex">\[
+F_\mu=\partial^\nu h_{\mu\nu}-\frac12\partial_\mu h,
+\qquad S_{\mathrm{gf}}=\frac{2}{\varepsilon}\int d^D x\,F_\mu F^\mu,
+\qquad \varepsilon=\texttt{GaugeFixingEpsilon}.
+\]</div>
+<p>The default is 2. With this metric-only gauge function there is no new
+independent scalar gauge symmetry or scalar FP species. The vector ghost and
+antighost retain the GR kinetic term and cubic graviton coupling, including
+the negative ordered ghost propagator.</p>
+<p>These propagators are not an automatic inversion of a general Horndeski
+quadratic action. If the chosen functions or background alter the scalar
+kinetic term, graviton normalisation or scalar–graviton mixing, first determine
+the appropriate free fields or explicitly treat the additional quadratic terms
+as perturbative insertions. Importing a Horndeski library does neither operation.</p>
+<p><a name="Commands and library inventory"></a></p>
+<h2 id="commands-and-library-inventory">Commands and library inventory</h2>
+<p>Use the ordinary FeynGrav interface in a fresh kernel, with D, κ and the
+couplings unassigned. Import only the families required for the calculation:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`
+FeynGravImportHorndeskiG2[];
+FeynGravImportHorndeskiG3[];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The four-argument public calls are:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Required importer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="HorndeskiG2.html"><code>HorndeskiG2[pairs, momenta, b, lambda]</code></a></td>
+<td><code>FeynGravImportHorndeskiG2[]</code></td>
+</tr>
+<tr>
+<td><a href="HorndeskiG3.html"><code>HorndeskiG3[triples, momenta, b, lambda]</code></a></td>
+<td><code>FeynGravImportHorndeskiG3[]</code></td>
+</tr>
+<tr>
+<td><a href="HorndeskiG4.html"><code>HorndeskiG4[triples, momenta, b, lambda]</code></a></td>
+<td><code>FeynGravImportHorndeskiG4[]</code>; all 14 shipped files independently checked</td>
+</tr>
+<tr>
+<td><a href="HorndeskiG5.html"><code>HorndeskiG5[triples, momenta, b, lambda]</code></a></td>
+<td><code>FeynGravImportHorndeskiG5[]</code>; audited stored selections; John unchanged</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the stored G2 monomial with a = 1, b = 1 and one graviton:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">v2 = HorndeskiG2[{\[Mu], \[Nu]}, {p1, p2, p3}, 1, \[Lambda]2];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>For the stored G3 monomial with a = 0, b = 1 and one graviton:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">v3 = HorndeskiG3[{\[Mu], \[Nu], k}, {p1, p2, p3}, 1, \[Lambda]3];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The graviton's momentum is unnecessary as an explicit G2 argument because
+that monomial has no metric derivatives. For G3 it is supplied in the triple;
+all-incoming conservation is <span class="arithmatex">\(k+p_1+p_2+p_3=0\)</span>. These calls retrieve individual
+vertices, without imposing that relation or calculating a scattering amplitude.</p>
+<p>Horndeski importers accept options but <strong>no order argument</strong>. They import every
+available matching file. <code>Verbose -&gt; False</code> is the default. To print an
+inventory use <code>FeynGravImportHorndeskiG2[Verbose -&gt; True]</code>; to inspect a successful
+import and its file identities, evaluate:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravLibraryInformation[FeynGravImportHorndeskiG2]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The extensionless filenames are <code>HorndeskiGi_a_b_n</code>. The package contains
+the following selections; each listed pair has <strong>both n = 1 and n = 2</strong>:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Installed (a,b) pairs</th>
+<th>Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G2</td>
+<td>(0,2), (0,3), (1,1), (1,2), (2,1), (2,2), (3,1), (4,1)</td>
+<td>16</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>(0,1), (0,2), (1,1), (1,2), (2,0), (2,1), (3,0), (3,1), (4,0), (5,0)</td>
+<td>20</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>(0,1), (0,2), (1,1), (2,0), (2,1), (3,0), (4,0)</td>
+<td>14</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>(0,1), (1,0), (1,1), (2,0), (3,0)</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a file inventory, not mathematical certification. An unmatched call
+does not mean a vertex is zero. The importer does not generate absent orders
+or compile a general G function. No zero-graviton Horndeski libraries are
+shipped: purely scalar derivative contacts can still exist and must be included
+when assembling a complete process. The inventory is not a complete amplitude
+prescription for an arbitrary choice of functions.</p>
+<p><a name="Examples and FeynArts support"></a></p>
+<h2 id="examples-and-feynarts-support">Examples and FeynArts support</h2>
+<p>There is no native <code>Horndeski</code> model. The supplied
+<a href="John/NativeModel.html">John bundle</a> implements GR, a canonical
+massive scalar and <span class="arithmatex">\(\beta G^{\mu\nu}\partial_\mu\phi\partial_\nu\phi\)</span> through κ²
+per vertex. It uses G5 with a = 1, b = 0 and coupling <span class="arithmatex">\(-\beta\)</span>, so the
+G5 differentiated-function term is absent. Its independent verification does
+not validate the general G4 family or G5 cases with b &gt; 0.</p>
+<p>Use example 10 (<code>Examples/10. Scalar_Scattering_John_Tree_Level_FeynArts.nb</code>)
+for scalar elastic scattering in that model. The separate
+<a href="../ScalarGaussBonnet/NativeModel.html">EsGB bundle and example</a>
+use explicit scalar–Gauss–Bonnet rules; that workflow does not establish support
+for a non-polynomial Horndeski representation. See the
+<a href="../../Examples/index.html">example index</a> for the remaining calculations.</p>
+<p><code>FeynGravSimplify</code> can simplify supported expressions assembled from these
+vertices. It does not choose the action, repair a rule, supply omitted contacts,
+derive a free propagator or establish gauge invariance automatically.</p>
+<p><a name="Rule generation and higher orders"></a></p>
+<h2 id="rule-generation-and-higher-orders">Rule generation and higher orders</h2>
+<p>The routines in <code>Rules/</code> are distinct from the four-argument library interface:
+their public G2–G5 constructors and <code>Uncontracted</code> variants take <strong>three</strong>
+arguments, with unit monomial coupling. Use a separate fresh generator kernel
+to avoid collisions between identical short names. Read the
+<a href="../../Services/RuleConstruction/Contracts.html">rule contracts</a> and <a href="../../Services/LibraryGeneration/Guide.html">generator guide</a>.</p>
+<p><code>GenerateHorndeskiG2Specific[a, b, n]</code> and the corresponding G3–G5 commands
+construct a selected library; n must be positive. The generator uses the
+uncontracted rule before algebraic processing.</p>
+<p><strong>Batch selection and exclusions.</strong> In <code>GenerateHorndeskiG2[S, n]</code> and the
+corresponding G3–G5 commands, S is the maximum number of scalar legs, and the
+batch selects graviton orders 1 through n. For nonnegative integer a and b,
+the generator (<code>Libs/Generator.wl</code>) selects the following monomials:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Batch command</th>
+<th>Scalar legs s</th>
+<th>Selection condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GenerateHorndeskiG2[S, n]</code></td>
+<td>a + 2b</td>
+<td>b &gt;= 1 and 3 &lt;= s &lt;= S</td>
+</tr>
+<tr>
+<td><code>GenerateHorndeskiG3[S, n]</code></td>
+<td>a + 2b + 1</td>
+<td>3 &lt;= s &lt;= S</td>
+</tr>
+<tr>
+<td><code>GenerateHorndeskiG4[S, n]</code></td>
+<td>a + 2b</td>
+<td>2 &lt;= s &lt;= S</td>
+</tr>
+<tr>
+<td><code>GenerateHorndeskiG5[S, n]</code></td>
+<td>a + 2b + 1</td>
+<td>3 &lt;= s &lt;= S</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thus G2 batches omit every b = 0 potential term and the a = 0, b = 1 kinetic
+term. G4 batches omit a = b = 0 (the pure curvature term) and a = 1, b = 0
+(the scalar–curvature term). G3 and G5 batches omit all terms with fewer than
+three scalar legs. In particular, <strong>no G5 batch includes the John interaction</strong>
+a = 1, b = 0, even when S is increased. Use
+<code>GenerateHorndeskiG5Specific[1, 0, n]</code> to generate its library at the selected
+graviton order; <code>GenerateHorndeskiG5[2, n]</code> selects no libraries.</p>
+<p>The <code>Specific</code> commands bypass these batch filters, but remain subject to the
+source construction bounds below. Conversely, selection by a batch does not
+guarantee source support: the batch filters do not enforce those bounds.</p>
+<p><strong>G2 and G3 construction bounds.</strong> The shared
+<code>CTensorGeneral</code> (<code>Rules/CTensorGeneral.wl</code>) constructor supports at
+most seven inverse-metric pairs. The
+G2 rule (<code>Rules/HorndeskiG2.wl</code>) requires b pairs, hence 0 &lt;= b &lt;= 7.
+The connection term in the G3 rule (<code>Rules/HorndeskiG3.wl</code>) requires
+b + 2 pairs, hence 0 &lt;= b &lt;= 5 at every supported graviton order n &gt;= 1.
+Both allow nonnegative integer a. These are implementation bounds, not
+restrictions on the Horndeski action, guarantees of practical runtime or
+claims that every allowed case has been independently verified. They also
+do not imply that a corresponding stored library is shipped.</p>
+<p>G5's TII contribution now supports every graviton order. Its four classes contain
+zero through three connections; further gravitons enter through the determinant
+and inverse metrics. The direct source bounds are b &lt;= 4 for n = 1, b &lt;= 3 for
+n = 2 and b &lt;= 2 for n &gt;= 3, with nonnegative a and b. They reflect the shared
+seven-inverse-metric limit, not a runtime guarantee. The b = 0 route remains
+separate. G2 accepts an empty graviton list; direct G3–G5 require at least one
+triple. The checks summarised in <a href="../../ScientificScope.html#Horndeski">Scientific scope</a>
+include the complete four-graviton a = 0, b = 1 vertex and selected T8 sectors.
+No higher-order stored library is added by this extension.</p>
+<p>For any extension, first validate the relevant source against the corrected
+action, including permutations, coupling and Fourier factors. Generate into
+a separate candidate directory, compare the candidate and public import
+against that reference, then document the supported domain. The corrected G4
+source has dependency bounds b &lt;= 5 for one graviton and b &lt;= 4 for two or more,
+with nonnegative a and b. Its checked cases and the incomplete generic b=5 comparison
+are summarised in <a href="../../ScientificScope.html#Horndeski">Scientific scope</a>; these bounds
+are not arbitrary-order runtime guarantees. All 14 shipped G4 libraries have been regenerated and checked. The checks cover
+ordinary public imports and the John identities.
+Native model files require their own rebuild and checks only if an affected rule
+feeds them; none of the shipped bundles uses general G4.</p>
+<p><a id="verification-and-open-work"></a>
+<a name="Verified scope and limitations"></a></p>
+<h2 id="verified-scope-and-limitations">Verified scope and limitations</h2>
+<p>The <a href="../../ScientificScope.html#Horndeski">scientific-scope summary</a> distinguishes
+source comparisons, stored-library checks and complete processes. All 60 shipped
+selections have recorded provenance. The 14 G4 libraries and four G5 b=1 files
+were corrected; G2/G3 and the six G5 b=0 files are unchanged by that migration.
+The <a href="John/NativeModel.html#Verification">John model</a> has
+its own cubic/quartic off-shell and selected tree Ward checks.</p>
+<p>Higher-order G5 construction includes all connection classes, but its finite
+checks do not certify every vertex. The generic G4 b=5 comparison is incomplete;
+no full five-graviton G5 or general Horndeski loop validation is claimed.</p>
+<p>Restart the kernel and recompute results using any old G4 library or the four
+affected G5 b=1 files. A global rescaling is generally insufficient. Existing
+notebook outputs are not recomputed by an import or package update.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#contents">Contents</a></li>
+<li><a href="#fields-and-conventions">Fields and conventions</a></li>
+<li><a href="#action">Action</a></li>
+<li><a href="#translation-from-the-literature">Translation from the literature</a></li>
+<li><a href="#monomials-and-coupling-normalisation">Monomials and coupling normalisation</a></li>
+<li><a href="#free-fields-gauge-fixing-and-ghosts">Free fields, gauge fixing and ghosts</a></li>
+<li><a href="#commands-and-library-inventory">Commands and library inventory</a></li>
+<li><a href="#examples-and-feynarts-support">Examples and FeynArts support</a></li>
+<li><a href="#rule-generation-and-higher-orders">Rule generation and higher orders</a></li>
+<li><a href="#verified-scope-and-limitations">Verified scope and limitations</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

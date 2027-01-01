@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="IntegralScale · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>IntegralScale · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="integralscale">IntegralScale</h1>
+<p class="source-links"><a href="index.html">Options</a> · <a href="EvaluateIntegrals.html">Integral evaluation</a></p>
+<p><strong>Symbol:</strong> <code>CalcFormConverter`IntegralScale</code>. <strong>Owner:</strong> <code>FeynGravSimplify</code>.
+<strong>Default:</strong> <code>1</code>; read when <code>EvaluateIntegrals</code> is enabled or <code>ResultPart -&gt; "IR"</code> is selected.</p>
+<p>A positive real scalar <code>mu</code> inserts <code>mu^(4-D)</code> for each evaluated one-loop
+master. The scale must be independent of the dimension and regulator. For a
+symbolic scale, establish positivity explicitly with
+<a href="Assumptions.html"><code>Assumptions -&gt; mu &gt; 0</code></a>, even when the requested terms
+are scale independent. Integral-free terms are unchanged.</p>
+<p>The scale and assumptions use the same FeynCalc scalar-product notation.
+For example, <code>IntegralScale -&gt; Sqrt[-SPD[p]]</code> accepts <code>Assumptions -&gt; SPD[p] &lt; 0</code>.
+The independence check also applies after expanding routed scalar products
+with assigned values. Each assigned divisor must also be defined on the
+chosen domain. For instance, if <code>SPD[p,p] = 1/x</code> and both <code>SPD[p,k]</code> and
+<code>SPD[k,k]</code> vanish, the scale <code>x SPD[p+k]</code> is one for <code>x &gt; 0</code>. It is
+undefined at <code>x == 0</code>. The condition <code>x &gt;= 0</code> includes this endpoint and
+is insufficient. Use <code>x &gt; 0</code> or another condition that excludes the pole.
+This check also detects a common zero in a polynomial with additional
+generic parameters. For instance, <code>x^2+x y</code> vanishes at <code>x == 0</code> for
+every <code>y</code>. Writing it as <code>x (x+y)</code> gives the same domain check.
+With colour algebra enabled, the check first identifies <code>CA</code> with <code>SUNN</code>
+in each such divisor. The divisor <code>x + CA - SUNN</code> therefore also excludes
+the endpoint <code>x == 0</code>.</p>
+<p>For example, the residue of <code>A0[3]</code> is <code>3</code> at any positive scale. With
+<code>IntegralScale -&gt; mu</code> and <code>Assumptions -&gt; mu &gt; 0</code>, its finite coefficient
+acquires the term <code>6 Log[mu]</code> relative to unit scale.</p>
+<p>The default preserves the bare <code>1/(I Pi^2)</code> coefficient convention. For the
+conventional <code>(2 Pi mu)^(4-D)</code> factor, use <code>IntegralScale -&gt; 2 Pi mu</code> and
+<code>Assumptions -&gt; mu &gt; 0</code> together with the needed kinematic assumptions.
+Nothing automatically recognises or removes a scale factor already supplied
+by the caller. This option does not choose MS or MS-bar subtraction.</p>
+<p>For the selected raw two-loop vacuum family, the factor is <code>mu^(8-2D)</code>, one
+factor per loop. Its raw measure is <code>(I Pi^2)^2</code>; no scale or measure is inferred
+from arbitrary products of represented one-loop masters. See the
+<a href="EvaluateIntegrals.html#selected-two-loop-vacuum-family">two-loop contract</a>.</p>
+<p>In <a href="../Calculation/InfraredPoles.html">IR mode</a>, the scale multiplies each integral
+by <code>mu^(4-D)</code> before pole projection. A double pole therefore generates a
+single-pole scale logarithm. It never multiplies explicit integral-free
+counterterms. This option remains inactive in UV-only mode.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline" hidden="">
+<p>On this page</p><nav><ul>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

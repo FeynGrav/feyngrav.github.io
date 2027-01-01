@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="FeynGrav 4.1.0 — release notes · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>FeynGrav 4.1.0 — release notes · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="assets/manual.css" rel="stylesheet"/>
+<script defer="" src="assets/manual.js"></script>
+</head>
+<body class="" data-home="index.html" data-index="assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="GettingStarted.html">Getting started</a></li>
+<li><a href="UserGuide.html">User guide</a></li>
+<li><a href="Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="Topics.html">Commands by subject</a></li>
+<li><a href="Symbols.html">Alphabetical index</a></li>
+<li><a href="Models.html">Physical models</a></li>
+<li><a href="Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="Examples/index.html">Worked examples</a></li>
+<li><a href="Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="ScientificScope.html">Scientific scope</a></li>
+<li><a href="ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="ReleaseNotes-5.0.0.html">Release notes</a></nav>
+<article><h1 id="feyngrav-410-release-notes">FeynGrav 4.1.0 — release notes</h1>
+<p><strong>Release date: 20 October 2026.</strong> Release tag: <code>v4.1.0</code>.</p>
+<h2 id="versioning-policy">Versioning policy</h2>
+<p>FeynGrav uses MAJOR.MINOR.PATCH numbering. Incompatible public interface changes increment MAJOR, compatible additions MINOR and compatible corrections PATCH. The release notes record mathematical corrections even when the calling interface is unchanged. Published versions identify fixed snapshots.</p>
+<h2 id="new-functionality">New functionality</h2>
+<ul>
+<li>CalcFormConverter provides supported FeynCalc/FORM translation, execution and
+  reconstruction, including Lorentz, epsilon, ordinary Dirac and fundamental
+  SU(N) colour processing. Propagator grouping, guarded numerator cancellation,
+  coefficient simplification and incremental import reduce intermediate work.
+  See the <a href="Services/Calculation/Guide.html">converter guide</a> for exact exclusions.</li>
+<li>Four standalone native FeynArts models: <code>GR</code>,
+  <code>Single-Scalar-Tensor-Minimal-Coupling</code>, <code>John</code> and
+  <code>Einstein-scalar-Gauss-Bonnet</code>. They retain vertices through κ² per vertex;
+  products of vertices can contribute at higher total order. See the
+  <a href="Models/FeynArts.html">model index</a>.</li>
+<li>D-dimensional polarisation helpers, a FORM-based library generator,
+  reproducible benchmark tools and expanded numbered examples.</li>
+<li><code>FeynGravConventions[]</code>, <code>FeynGravLibraryInformation[]</code> and
+  <code>FeynGravHowToCite[]</code> provide conventions, import provenance and citation guidance.</li>
+<li>The installer checks dependencies, verifies a staged package in a fresh kernel
+  and retains a backup when replacing an existing installation.</li>
+</ul>
+<p><a name="Migration and incompatible changes"></a></p>
+<h2 id="migration-and-incompatible-changes">Migration and incompatible changes</h2>
+<p>The table records the 4.1 interface. For the v5 spelling of each entry, see <a href="Compatibility.html#names-and-paths-changed-in-41">Compatibility and migration</a>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Previous interface or layout</th>
+<th>Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import…</code> commands</td>
+<td><code>FeynGravImport…</code>, retaining each suffix and positional arguments</td>
+</tr>
+<tr>
+<td><code>printOutput</code> option, including its private form</td>
+<td><code>Verbose -&gt; False</code> by default; <code>True</code> enables diagnostics</td>
+</tr>
+<tr>
+<td><code>PureGR</code></td>
+<td><code>GR</code></td>
+</tr>
+<tr>
+<td><code>GRScalar</code> or <code>GRScalarPotential</code></td>
+<td><code>Single-Scalar-Tensor-Minimal-Coupling</code></td>
+</tr>
+<tr>
+<td><code>GRJohn</code></td>
+<td><code>John</code></td>
+</tr>
+<tr>
+<td><code>GREsGB</code></td>
+<td><code>Einstein-scalar-Gauss-Bonnet</code></td>
+</tr>
+<tr>
+<td><code>Libs/FeynGravLibrariesGenerator.wl</code></td>
+<td><code>Libs/Generator.wl</code></td>
+</tr>
+<tr>
+<td>Unnumbered example filenames</td>
+<td>Numbered files listed in the <a href="Examples/index.html">example index</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Old importer/option and model names are not compatibility aliases. For the
+unified scalar model, set both potential couplings to zero after conversion to
+recover the minimal-only theory. Use the same quoted name for <code>Model</code> and
+<code>GenericModel</code>. The former local <code>Calc</code> implementation is removed; use supported
+FeynCalc operations or <code>CalcFormCalculate</code> as appropriate to the expression.
+Restart the kernel and update notebook setup cells after upgrading. Previously
+computed expressions do not change when new libraries are installed.</p>
+<h2 id="scientific-corrections">Scientific corrections</h2>
+<ul>
+<li>The ordinary gravitational ghost propagator is
+  <code>-I MTD[mu,nu] FAD[p]</code>, with the existing cubic ghost interaction and native
+  Grassmann signs. See the <a href="ScientificScope.html#General%20relativity">Scientific scope</a>.</li>
+<li>Restore missing graviton differentiation multiplicities in scalar kinetic/mass
+  and potential sources and affected vector, Yang–Mills, G2 and axion-vector
+  routines. Terms already constructed through explicit permutations are not
+  multiplied again. Affected shipped libraries were regenerated. In particular,
+  the former minimal two-scalar/two-graviton vertex was half its correct value,
+  matching the discrepancy reported in
+  <a href="https://github.com/BorisNLatosh/FeynGrav/issues/2">GitHub issue #2</a>.</li>
+<li>Correct the order-two Gauss–Bonnet source against an independent linearised
+  curvature derivation. Rebuild the scalar models with the corrected sources.</li>
+<li>Axion regeneration also replaces legacy epsilon text with explicit
+  D-dimensional momentum/index slots. This is a notation migration with a
+  remaining action-convention limitation, not a claim of full axion validation.</li>
+</ul>
+<p>These corrections can change amplitudes obtained with older versions. Rerun
+relevant calculations rather than comparing only textual forms. See the
+<a href="ScientificScope.html#Scalar%20models">Scientific scope</a>,
+<a href="ScientificScope.html#Scalar%20models">Scientific scope</a> and
+<a href="ScientificScope.html#Scalar%20models">Scientific scope</a>.</p>
+<h2 id="verification-and-known-limitations">Verification and known limitations</h2>
+<p>The selected native scalar–scalar to graviton–graviton trees pass both outgoing
+Ward identities with symbolic D, mass and couplings. John cubic/quartic tensors
+also have full independent off-shell action comparisons. This evidence does not
+establish every amplitude or loop calculation. Loop validation is deferred.</p>
+<p><strong>Higher-order EsGB is not certified:</strong> the shipped <code>ScalarGaussBonnet_3</code> and
+legacy higher-order source branch require a separate mathematical audit. The
+native EsGB model uses the verified order-two source only. Do not rely on the
+higher-order library for physical predictions without independent validation.
+No automatic rejection of that legacy library has been introduced in this release.</p>
+<p><strong>Axion convention remains unresolved:</strong> factorial and explicit-slot comparisons
+do not establish the epsilon-density/action convention. The broader multiplicity
+checks are regressions, not independent derivations of every affected action.</p>
+<p>High-valence FeynArts model loading and amplitude construction can be expensive.
+Incremental FORM import reduces temporary storage but the final expression and
+individual coefficients must still fit in memory. GR plus Yang–Mills and
+quadratic-gravity native FeynArts bundles are not supplied in this release.</p>
+<h2 id="dependencies-and-release-checks">Dependencies and release checks</h2>
+<p>FeynCalc 10.2.1 or newer and Wolfram Language 12.2 or newer are required, also
+subject to FeynCalc's own requirements. Compatibility checks used Wolfram 15.0.1
+and FeynCalc 10.2.1; the full older-version range is not tested. FORM is optional
+for package loading and required for FORM calculations and library generation.
+Native diagram workflows require FeynCalc-patched FeynArts.</p>
+<p>The <a href="ScientificScope.html#Installation%20and%20compatibility">scientific scope</a> identifies the installation checks and mathematical comparisons. Coverage excludes a full run of the benchmark and algebra suites.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#versioning-policy">Versioning policy</a></li>
+<li><a href="#new-functionality">New functionality</a></li>
+<li><a href="#migration-and-incompatible-changes">Migration and incompatible changes</a></li>
+<li><a href="#scientific-corrections">Scientific corrections</a></li>
+<li><a href="#verification-and-known-limitations">Verification and known limitations</a></li>
+<li><a href="#dependencies-and-release-checks">Dependencies and release checks</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

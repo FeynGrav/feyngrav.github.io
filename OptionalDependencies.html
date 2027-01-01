@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Optional dependencies · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Optional dependencies · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="assets/manual.css" rel="stylesheet"/>
+<script defer="" src="assets/manual.js"></script>
+</head>
+<body class="" data-home="index.html" data-index="assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="GettingStarted.html">Getting started</a></li>
+<li><a href="UserGuide.html">User guide</a></li>
+<li><a href="Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="Topics.html">Commands by subject</a></li>
+<li><a href="Symbols.html">Alphabetical index</a></li>
+<li><a href="Models.html">Physical models</a></li>
+<li><a href="Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="Examples/index.html">Worked examples</a></li>
+<li><a href="Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="ScientificScope.html">Scientific scope</a></li>
+<li><a href="ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="UserGuide.html">User guide</a></nav>
+<article><h1 id="optional-dependencies">Optional dependencies</h1>
+<p class="source-links"><a href="index.html">Documentation index</a> · <a href="UserGuide.html#Requirements">Installation guide</a> · <a href="Examples/index.html">Example notebooks</a></p>
+<p>FeynGrav extends FeynCalc. The <a href="UserGuide.html#Requirements">two core requirements</a> are FeynCalc and the Wolfram Language. The additional tools below are needed only for the workflows listed. Installing FeynGrav does not install FORM or FeynHelpers. Follow the upstream installation instructions for your operating system, then restart the Mathematica kernel. The checks below are small setup checks, not verification of a complete example or physical result.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>Additional tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retrieve stored vertices and propagators</td>
+<td>None beyond the two core requirements</td>
+</tr>
+<tr>
+<td>Full <code>FeynGravSimplify</code> pipeline or library generation</td>
+<td>FORM; TFORM for multiple workers</td>
+</tr>
+<tr>
+<td>Generate diagrams with the shipped models (examples 04, 08–14, 17 and 18)</td>
+<td>FeynCalc-patched FeynArts; no Python or SymPy needed</td>
+</tr>
+<tr>
+<td>Enforce a FORM memory limit</td>
+<td>Python 3.9+, Linux cgroup v2 and a systemd 254+ user manager. The default <code>FORMMemoryLimit -&gt; Infinity</code> runs FORM directly, without Python. See <a href="Services/Options/FORMMemoryLimit.html">FORMMemoryLimit</a>.</td>
+</tr>
+<tr>
+<td>Regenerate model files from source</td>
+<td>The quadratic-gravity builder uses Python 3; the density-vierbein builder also imports SymPy. A separate Python 3 tool regenerates the five-graviton GR template. These are maintenance tools; the model files are already included.</td>
+</tr>
+<tr>
+<td>Analytic integral and pole evaluation in example 08</td>
+<td>FeynHelpers, including its Package-X component</td>
+</tr>
+</tbody>
+</table></div>
+<p>The native <code>FeynGravSimplify[..., EvaluateIntegrals -&gt; True]</code> feature does not
+use or require Package-X/FeynHelpers. The dependency below belongs to the
+preserved explicit calls in the older example, not to native evaluation.</p>
+<p>Example 08 combines FeynArts, FORM and FeynHelpers. Other notebooks' requirements are listed in the <a href="Examples/index.html">notebook catalogue</a>. Use a fresh kernel for each independent setup below.</p>
+<p><a name="FORM and TFORM"></a></p>
+<h2 id="form-and-tform">FORM and TFORM</h2>
+<p>Obtain FORM/TFORM from the <a href="https://github.com/form-dev/form">official FORM project</a> or your operating system's packages. The FeynGrav converter has been checked with version 4.3. Its explicit <a href="Services/Calculation/FeynGravFORMInstall.html">installation helper</a> supports Debian/Ubuntu; other systems need their own installation procedure. Serial FORM is sufficient to start.</p>
+<p>After loading FeynGrav, check the serial executable:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`
+status = FeynGravFORMCheck[FORMThreads -&gt; 1];
+AssociationQ[status] &amp;&amp; TrueQ[status["Available"]]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The last line should return <code>True</code>. Otherwise inspect <code>status</code>. If the executable works in a terminal but is not found here, supply its absolute path with <code>FORMExecutable</code> in both the check and subsequent calculation calls. A path supplied to one call does not change later defaults. For example, use <code>FORMExecutable -&gt; "/absolute/path/to/form"</code> with <code>FORMThreads -&gt; 1</code>.</p>
+<p>To check TFORM, use <code>FeynGravFORMCheck[FORMThreads -&gt; 2]</code>; an explicit path must point to <code>tform</code>. More than one worker requires TFORM. Automatic selection and fallback rules depend on the method; see <a href="Services/Calculation/Methods.html">executable policies</a>.</p>
+<p><a name="FeynArts"></a></p>
+<h2 id="feynarts">FeynArts</h2>
+<p>Use the version patched for FeynCalc. FeynCalc's installer offers to download and patch FeynArts; an existing installation can also be updated using the <a href="https://feyncalc.github.io/FeynCalcBook/Extra/FeynArts.html">official FeynArts integration instructions</a>. Patching prevents name clashes between the two packages. Do not load an unpatched FeynArts installation into the same kernel.</p>
+<p>After installation, start a fresh kernel and request the add-on before loading FeynGrav:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">$LoadAddOns = {"FeynArts"};
+&lt;&lt; FeynGrav`
+FeynArts`InitializeModel["GR", FeynArts`GenericModel -&gt; "GR"];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>FeynArts should load and initialise the supplied GR model without missing-package, missing-model or symbol-shadowing errors. This is a loading check, not an amplitude calculation. If the model cannot be found, follow the <a href="Models/FeynArts.html#Common%20loading%20workflow">model-path registration instructions</a>. If FeynCalc was already loaded before setting <code>$LoadAddOns</code>, restart the kernel and repeat the loading sequence.</p>
+<p><a name="FeynHelpers and Package-X"></a></p>
+<h2 id="feynhelpers-and-package-x">FeynHelpers and Package-X</h2>
+<p>Follow the <a href="https://feyncalc.github.io/FeynHelpersBookDev/Extra/Install.html">official FeynHelpers installation guide</a>. The stable installation uses:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Import["https://raw.githubusercontent.com/FeynCalc/feynhelpers/master/install.m"];
+InstallFeynHelpers[]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>For a development FeynCalc installation, follow that guide's development-version instructions instead. FeynHelpers supplies the Package-X <code>OneLoop.m</code> component used by its analytic one-loop interface; <strong>no separate Package-X installation is needed for that interface</strong>. Installing FeynHelpers does not require installing all of its other external tools.</p>
+<p>Restart the kernel. For example 08, request both add-ons before FeynGrav:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">$LoadAddOns = {"FeynArts", "FeynHelpers"};
+&lt;&lt; FeynGrav`</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>To check the Package-X interface separately, with unassigned <code>q</code> and <code>m</code>, evaluate a simple massive tadpole:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">probe = PaXEvaluate[FAD[{q, m}], q];
+probe</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>A working interface produces an analytic expression rather than leaving <code>PaXEvaluate</code> unevaluated or reporting a missing tool. This uses the interface's default integral normalisation; see the <a href="https://feyncalc.github.io/FeynHelpersBookDev/PaXEvaluate.html">upstream PaXEvaluate examples</a> for explicit prefactors. For the separate check of example 08’s UV and long-distance results, see its <a href="Examples/index.html#Verification%20and%20saved-output%20status">recorded verification</a>.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#form-and-tform">FORM and TFORM</a></li>
+<li><a href="#feynarts">FeynArts</a></li>
+<li><a href="#feynhelpers-and-package-x">FeynHelpers and Package-X</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

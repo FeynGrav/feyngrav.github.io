@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Library imports and provenance · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Library imports and provenance · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="library-imports-and-provenance">Library imports and provenance</h1>
+<p class="source-links"><a href="../../index.html">Documentation index</a> · <a href="../../Symbols.html">Complete symbol index</a></p>
+<p>For a lookup by the exact pre-4.1 spelling, use the <a href="../../Compatibility.html#names-and-paths-changed-in-41">compatibility index</a>.</p>
+<p><strong>Importer naming update:</strong> the former <code>import…</code> commands are now <code>FeynGravImport…</code>, retaining their suffixes and argument signatures. Replace <code>printOutput</code> (including its old private form) with <code>Verbose</code>. Old names are not compatibility aliases. Restart the kernel after updating to avoid retaining previous definitions. Imports are silent by default; use, for example, <a href="FeynGravImportScalars.html"><code>FeynGravImportScalars[2, Verbose -&gt; True]</code></a> to print diagnostics. <a href="FeynGravLibraryInformation.html"><code>FeynGravLibraryInformation</code></a> accepts the renamed symbols and reports their fully qualified names. Historical reports and saved notebook outputs retain their original spelling.</p>
+<p>Imports read local extensionless files; they neither download nor generate them. Successful calls normally return <code>Null</code> after installing definitions. They use <code>Verbose -&gt; False</code> by default. Set <code>Verbose -&gt; True</code> to print inventory and progress messages. Unknown options and non-Boolean values return <code>Failure</code>.</p>
+<p>For order-limited importers, omitted <code>n</code> defaults to 2. The axion importer accepts zero for the flat vertex. Gauss–Bonnet starts at two. Other order-limited importers require a positive integer. An explicit import caps the requested maximum at the available orders. Missing intermediate files cause failure. Package initialisation requires both orders 1 and 2 of every default family, including scalar potential and vector ghost files. A failed required import leaves <code>FeynGravInitialized</code> false. Failed reads or invalid orders preserve previously installed definitions. A successful lower-order reimport replaces the family's definitions through the selected order; it does not retain previously loaded higher orders.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Files and order convention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="FeynGravImportGravitons.html"><code>FeynGravImportGravitons[n : 2, opts]</code></a></td>
+<td><code>GravitonVertex_j</code>, <code>1 &lt;= j &lt;= n</code>; <code>j + 2</code> graviton legs. Loaded initially with 2.</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportScalars.html"><code>FeynGravImportScalars[n : 2, opts]</code></a></td>
+<td>Scalar kinetic and potential files for 1 through <code>n</code> graviton pairs. Loaded initially with 2.</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportFermions.html"><code>FeynGravImportFermions[n : 2, opts]</code></a></td>
+<td>Fermion files for 1 through <code>n</code> graviton triples. Loaded initially with 2.</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportRaritaSchwinger.html"><code>FeynGravImportRaritaSchwinger[n : 2, opts]</code></a></td>
+<td>Classical spin-3/2, gamma-trace multiplier and crossed-ghost files for orders 1 through <code>n</code>; optional explicit import, shipped through 2.</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportVectors.html"><code>FeynGravImportVectors[n : 2, opts]</code></a></td>
+<td>Massive vector, massless vector and vector ghost files through <code>n</code>. Loaded initially with 2.</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportSUNYM.html"><code>FeynGravImportSUNYM[n : 2, opts]</code></a></td>
+<td>Six Yang–Mills file families: two-, three- and four-gluon, quark–gluon, ghost and gluon–ghost.</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportAxionVectorVertex.html"><code>FeynGravImportAxionVectorVertex[n : 2, opts]</code></a></td>
+<td>Flat axion–photon rule and direct contacts through <code>n</code> graviton pairs.</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportQuadraticGravity.html"><code>FeynGravImportQuadraticGravity[n : 2, opts]</code></a></td>
+<td><code>QuadraticGravityVertex_j</code>, where <code>j + 2</code> is the number of graviton legs.</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportScalarGaussBonnet.html"><code>FeynGravImportScalarGaussBonnet[n : 2, opts]</code></a></td>
+<td>Files for 2 through <code>n</code> graviton triples; requires <code>n &gt;= 2</code>.</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportHorndeskiG2.html"><code>FeynGravImportHorndeskiG2[opts]</code></a></td>
+<td>All available G2 files; no order argument.</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportHorndeskiG3.html"><code>FeynGravImportHorndeskiG3[opts]</code></a></td>
+<td>All available G3 files; no order argument.</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportHorndeskiG4.html"><code>FeynGravImportHorndeskiG4[opts]</code></a></td>
+<td>All available G4 files; no order argument.</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportHorndeskiG5.html"><code>FeynGravImportHorndeskiG5[opts]</code></a></td>
+<td>All available G5 files; no order argument.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>n : 2</code> above describes the default; actual calls use <a href="FeynGravImportScalars.html"><code>FeynGravImportScalars[]</code></a> or <a href="FeynGravImportScalars.html"><code>FeynGravImportScalars[2]</code></a>. Horndeski filenames have the form <code>HorndeskiG2_a_b_n</code>, and the installed files determine the accepted vertex signatures. Use <code>Verbose -&gt; True</code> to inspect that selection. Avoid assuming every requested model/order is distributed.</p>
+<h2 id="argument-errors">Argument errors</h2>
+<p>The nine order-limited importers accept one optional integer before the
+options. The four Horndeski importers accept options only. For example,
+<code>FeynGravImportScalars[2, Verbose -&gt; True]</code> loads through order two,
+and <code>FeynGravImportHorndeskiG2[Verbose -&gt; True]</code> loads every available
+G2 file. Both print progress.</p>
+<p>All thirteen importers return a <code>Failure</code> for an invalid call. The first
+argument of the <code>Failure</code> identifies the problem. The previous vertex
+definitions and <a href="FeynGravLibraryInformation.html">import record</a> stay intact.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Failure tag</th>
+<th>Example</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InvalidImportArguments</code></td>
+<td><code>FeynGravImportScalars[1, 2]</code></td>
+<td>Supply just the maximum order, as in <code>FeynGravImportScalars[2]</code>.</td>
+</tr>
+<tr>
+<td><code>InvalidImportArguments</code></td>
+<td><code>FeynGravImportHorndeskiG2[2]</code></td>
+<td>Omit the order and use <code>FeynGravImportHorndeskiG2[]</code>.</td>
+</tr>
+<tr>
+<td><code>InvalidImportOrder</code></td>
+<td><code>FeynGravImportScalarGaussBonnet[1]</code></td>
+<td>Use an integer in the family’s range. This family starts at two.</td>
+</tr>
+<tr>
+<td><code>InvalidImportOption</code></td>
+<td><code>FeynGravImportVectors[printOutput -&gt; True]</code></td>
+<td>Use <code>Verbose -&gt; True</code>.</td>
+</tr>
+<tr>
+<td><code>InvalidVerbose</code></td>
+<td><code>FeynGravImportVectors[Verbose -&gt; 1]</code></td>
+<td>Supply <code>True</code> or <code>False</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="file-integrity">File integrity</h2>
+<p>The package ships a SHA-256 catalogue in <code>Libs/LibraryChecksums.json</code>.
+Before evaluating a library, the importer checks its exact bytes against
+that catalogue. A file written by the current generator has an individual
+checksum in <code>Libs/LibraryChecksums/&lt;filename&gt;.sha256</code>. If present, this
+checksum takes precedence. It must match both the canonical filename and
+the bytes. A new order outside the catalogue requires its own checksum.</p>
+<p>The importer checks the bytes again after reading. It also checks the
+evaluated tensor against the expected external indices and family.
+An empty file, a comment, <code>Null</code> and a scalar unrelated to the vertex all
+fail this check. The digest catches truncation even when a complete first
+term remains. Positive-order axion–photon contacts must be zero.
+For other positive graviton orders, a zero result is accepted when the
+gravitational coupling is set to zero. An unexpected scalar zero fails
+even if the file has a matching checksum.</p>
+<p><code>ContaminatedLibrarySlots</code> means that an assignment or a scalar product
+on the package's private placeholders could change a library during loading.
+Use a fresh kernel and set kinematics on your own symbols. Ordinary momenta
+such as <code>Global`p1</code> do not conflict with <code>FeynGrav`Private`p1</code>.</p>
+<p>On failure or abort, the affected importer leaves its previous definitions
+and <a href="FeynGravLibraryInformation.html">import record</a> intact. Resolve a
+<code>LibraryChecksumMismatch</code> by restoring a clean shipped file together with
+the release catalogue and removing any obsolete override for that file,
+or by <a href="../LibraryGeneration/Guide.html#Using%20generated%20libraries">regenerating the library and its checksum</a>.
+Restore the release catalogue if <code>InvalidLibraryManifest</code> appears. Regenerate
+older custom libraries before adopting them. Do not create a checksum from
+an unverified file merely to make a failed import succeed.</p>
+<p>Library files contain executable Wolfram expressions. Use trusted sources
+for both files and checksums. A checksum can detect accidental changes.
+It cannot authenticate the source or certify the physics.</p>
+<h2 id="individual-pages">Individual pages</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Kind</th>
+<th>Audience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="FeynGravImportAxionVectorVertex.html"><code>FeynGrav`FeynGravImportAxionVectorVertex</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportFermions.html"><code>FeynGrav`FeynGravImportFermions</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportGravitons.html"><code>FeynGrav`FeynGravImportGravitons</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportHorndeskiG2.html"><code>FeynGrav`FeynGravImportHorndeskiG2</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportHorndeskiG3.html"><code>FeynGrav`FeynGravImportHorndeskiG3</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportHorndeskiG4.html"><code>FeynGrav`FeynGravImportHorndeskiG4</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportHorndeskiG5.html"><code>FeynGrav`FeynGravImportHorndeskiG5</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportQuadraticGravity.html"><code>FeynGrav`FeynGravImportQuadraticGravity</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportRaritaSchwinger.html"><code>FeynGrav`FeynGravImportRaritaSchwinger</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportSUNYM.html"><code>FeynGrav`FeynGravImportSUNYM</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportScalarGaussBonnet.html"><code>FeynGrav`FeynGravImportScalarGaussBonnet</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportScalars.html"><code>FeynGrav`FeynGravImportScalars</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="FeynGravImportVectors.html"><code>FeynGrav`FeynGravImportVectors</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="FeynGravLibraryInformation.html"><code>FeynGrav`FeynGravLibraryInformation</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+</tbody>
+</table></div></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#argument-errors">Argument errors</a></li>
+<li><a href="#file-integrity">File integrity</a></li>
+<li><a href="#individual-pages">Individual pages</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

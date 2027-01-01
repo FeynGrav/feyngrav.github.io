@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Supplied FeynArts models · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Supplied FeynArts models · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../assets/manual.js"></script>
+</head>
+<body class="" data-home="../index.html" data-index="../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../index.html">Overview</a></li>
+<li><a href="../GettingStarted.html">Getting started</a></li>
+<li><a href="../UserGuide.html">User guide</a></li>
+<li><a href="../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../Topics.html">Commands by subject</a></li>
+<li><a href="../Symbols.html">Alphabetical index</a></li>
+<li><a href="../Models.html">Physical models</a></li>
+<li><a href="../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../Examples/index.html">Worked examples</a></li>
+<li><a href="../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../Models.html">Physical models</a></nav>
+<article><h1 id="supplied-feynarts-models">Supplied FeynArts models</h1>
+<p class="source-links"><a href="../index.html">Documentation home</a> · <a href="../Models.html">All FeynGrav model sectors</a></p>
+<p>The supplied models are in these directories.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-text">FeynArts/Models/
+├── GR/
+├── Single-Scalar-Tensor-Minimal-Coupling/
+├── John/
+├── Einstein-scalar-Gauss-Bonnet/
+├── GR-SU-N-Yang-Mills/
+├── QuadraticGravity/
+└── DVV/</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Contents and vertex cutoff</th>
+<th>Guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GR</code></td>
+<td>Conventional GR and its gravitational ghosts</td>
+<td><a href="GeneralRelativity/NativeModel.html">GR</a></td>
+</tr>
+<tr>
+<td><code>Single-Scalar-Tensor-Minimal-Coupling</code></td>
+<td>Massive scalar with independent positive cubic and quartic potential couplings; includes five- and six-leg contacts</td>
+<td><a href="Scalar/NativeModel.html">Single-Scalar-Tensor-Minimal-Coupling</a></td>
+</tr>
+<tr>
+<td><code>John</code></td>
+<td>Massive scalar with the John derivative interaction</td>
+<td><a href="Horndeski/John/NativeModel.html">John</a></td>
+</tr>
+<tr>
+<td><code>Einstein-scalar-Gauss-Bonnet</code></td>
+<td>Massive scalar with independent linear and quadratic scalar–Gauss–Bonnet couplings</td>
+<td><a href="ScalarGaussBonnet/NativeModel.html">Einstein-scalar-Gauss-Bonnet</a></td>
+</tr>
+<tr>
+<td><code>GR-SU-N-Yang-Mills</code></td>
+<td>SU(N) gauge field, one massive Dirac quark flavour and both ghost species; includes five/six-leg mixed contacts</td>
+<td><a href="YangMills/NativeModel.html">GR-SU-N-Yang-Mills</a></td>
+</tr>
+<tr>
+<td><code>QuadraticGravity</code></td>
+<td>Full quadratic-gravity tensor propagator, cubic and quartic graviton contacts, conventional FP ghosts</td>
+<td><a href="QuadraticGravity/NativeModel.html">QuadraticGravity</a></td>
+</tr>
+<tr>
+<td><code>DVV</code></td>
+<td>Complete constrained Hilbert sector and all ghost/multiplier fields; massive-scalar vertices through six Theta legs, symbolic D</td>
+<td><a href="GeneralRelativity/DensityVierbeinFeynArts.html">DVV</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>In each directory, <code>&lt;Model&gt;.gen</code> defines the kinematic structures and propagators, <code>&lt;Model&gt;.mod</code> defines the fields and coupling coefficients, and <code>manifest.json</code> records provenance and hashes. The guides in the table give loading instructions and verification limits. The directory name and the <code>.gen</code>/<code>.mod</code> basenames must agree.</p>
+<p><a name="Common loading workflow"></a></p>
+<h2 id="common-loading-workflow">Common loading workflow</h2>
+<p>Start a fresh kernel with FeynCalc-patched FeynArts available:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-wl">$LoadAddOns = {"FeynArts"};
+&lt;&lt; FeynGrav`;
+FeynArts`InitializeModel["GR", FeynArts`GenericModel -&gt; "GR"];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Use the chosen name from the table in both positions to load that model instead, starting a fresh kernel when switching models. Switching after a conversion in the same kernel produced FeynArts warnings in the checked environment; that workflow is not verified. FeynGrav registers the immediate model folders containing matching <code>.gen</code> and <code>.mod</code> files in <code>FeynArts`$ModelPath</code> when FeynArts is already loaded. Registration neither loads FeynArts nor initialises a model and does not add duplicate paths.</p>
+<p>To use the files without loading FeynGrav, or when FeynArts was loaded later, prepend the selected model folder explicitly:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-wl">$LoadAddOns = {"FeynArts"};
+Needs["FeynCalc`"];
+root = DirectoryName[FindFile["FeynGrav`"]];
+modelName = "Single-Scalar-Tensor-Minimal-Coupling"; (* or "GR" *)
+modelDirectory = FileNameJoin[{root, "FeynArts", "Models", modelName}];
+FeynArts`$ModelPath = Prepend[
+  DeleteCases[FeynArts`$ModelPath, modelDirectory], modelDirectory];
+FeynArts`InitializeModel[modelName, FeynArts`GenericModel -&gt; modelName];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The shipped GR and minimal scalar manifests record source libraries relative to the FeynGrav package root (for example, <code>Libs/GravitonVertex_1</code>). FeynArts loads the supplied <code>.gen</code> and <code>.mod</code> files without reading those source libraries. Supply <code>GenericModel</code> explicitly. Construct diagrams through native FeynArts as shown in each guide; the optional integration companion remains a pure-GR interface.</p>
+<h2 id="model-name-changes">Model name changes</h2>
+<p>These names changed in 4.1.0. For other old names and options, see <a href="../Compatibility.html#names-and-paths-changed-in-41">Compatibility and migration</a>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Former name</th>
+<th>Current name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PureGR</code></td>
+<td><code>GR</code></td>
+</tr>
+<tr>
+<td><code>GREsGB</code></td>
+<td><code>Einstein-scalar-Gauss-Bonnet</code></td>
+</tr>
+<tr>
+<td><code>GRJohn</code></td>
+<td><code>John</code></td>
+</tr>
+<tr>
+<td><code>GRScalar</code> and <code>GRScalarPotential</code></td>
+<td><code>Single-Scalar-Tensor-Minimal-Coupling</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the exact quoted string for both <code>Model</code> and <code>GenericModel</code>. Folder names and <code>.gen</code>/<code>.mod</code> basenames match these strings. Update manually configured paths and restart the kernel; no old-name aliases or duplicate bundles remain. The unified scalar bundle retains the potential model's arbitrary mass and independent cubic/quartic couplings. Setting both couplings to zero recovers the minimal-only theory.</p>
+<p>Older notebooks can display the former model names. The three scalar bundles also correct the minimal two-graviton scalar contact. Recompute any result that used the older contact. See the scope for <a href="../ScientificScope.html#General%20relativity">GR</a> and the <a href="../ScientificScope.html#Scalar%20models">scalar models</a>.</p>
+<h2 id="scalar-extension-verification">Scalar extension verification</h2>
+<p>All three scalar bundles include the minimal TTSS contact independently checked against the canonical action. Both outgoing graviton Ward identities pass for their selected scalar–scalar to graviton–graviton trees with symbolic D, mass and couplings, on-shell states and momentum conservation. The scalar potential contacts have independent action comparisons; John has full independent off-shell cubic/quartic comparisons, and EsGB has an independent order-two curvature derivation. See <a href="../ScientificScope.html#Scalar%20models">scalar-model scope</a> and <a href="Horndeski/John/NativeModel.html#Verification">John verification</a>. The separate <a href="ScalarGaussBonnet/Derivation.html">EsGB curvature derivation</a> covers the source through four gravitons. <a href="../Examples/index.html">Example 08</a> checks the five-diagram one-loop scalar–graviton vertex in the minimal model. The conventional pure-GR bridge retains its independent ghost-completeness gate.</p>
+<h2 id="yangmills-model-verification">Yang–Mills model verification</h2>
+<p>The <a href="YangMills/NativeModel.html">GR + SU(N) guide</a> describes the 21 supplied interaction families through κ², including one massive fundamental quark flavour and two ghost species. Independent action and native-contact comparisons, selected massive-quark trees and direct bosonic Ward checks establish the stated <a href="../ScientificScope.html#Yang%E2%80%93Mills%20and%20fermions">scientific scope</a>, with symbolic D and N. Native loops remain unvalidated; the optional bridge remains restricted to GR.</p>
+<p><strong>Upgrading an older model:</strong> In this bundle <code>F[1]</code> denotes the quark, <code>S[1]</code> the vector gravitational ghost and <code>U[1]</code> the Yang–Mills ghost. <a href="../Compatibility.html#field-selections-in-42">Field selection in 4.2</a>. Update old explicit ghost selections and restart the kernel.</p>
+<h2 id="density-vierbein-model">Density-vierbein model</h2>
+<p>The <a href="GeneralRelativity/DensityVierbeinFeynArts.html">DVV guide</a> specifies its nonsymmetric Theta, unrestricted B, complete mixed propagators and distinct Grassmann ranks. All native local rules are compared with the canonical interface; complete gravity/scalar trees and ghost bubble/triangle integrands have the stated independent checks. Its finite scalar valence is distinct from the other bundles’ coupling-order cutoffs.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#common-loading-workflow">Common loading workflow</a></li>
+<li><a href="#model-name-changes">Model name changes</a></li>
+<li><a href="#scalar-extension-verification">Scalar extension verification</a></li>
+<li><a href="#yangmills-model-verification">Yang–Mills model verification</a></li>
+<li><a href="#density-vierbein-model">Density-vierbein model</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

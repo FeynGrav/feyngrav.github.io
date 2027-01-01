@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Interaction rules, validation and failures · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Interaction rules, validation and failures · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="interaction-rules-validation-and-failures">Interaction rules, validation and failures</h1>
+<p>The main-package propagators also live in <code>Rules/</code>, one implementation include
+per command (for example, <code>GravitonPropagator.wl</code>). These files keep their public
+symbols in the FeynGrav context; load them through <code>FeynGrav.wl</code>, not as independent
+rule-generation packages. The main interface supplies dependencies and gauge
+settings. Missing or failed includes prevent successful package initialization;
+after repairing the installation, explicitly reload <code>FeynGrav.wl</code>.</p>
+<p><a href="../../index.html">Documentation home</a></p>
+<h2 id="which-interface-to-use">Which interface to use</h2>
+<p>Ordinary calculations use the library-backed commands in the <a href="../../Reference.html">main-package reference</a>. This directory implements rule construction for the <a href="../LibraryGeneration/Guide.html">library generator</a>, plus the Nieuwenhuizen helpers automatically loaded by FeynGrav. Use a separate fresh kernel for rule construction; identical short function names in different package contexts are not interchangeable.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Rule families</th>
+<th>Interaction constructed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scalar, fermion and vector packages</td>
+<td>Minimal matter couplings and the corresponding vector ghosts</td>
+</tr>
+<tr>
+<td>GravitonVertex / QuadraticGravityVertex</td>
+<td>Gravitational self-interactions in the selected theory</td>
+</tr>
+<tr>
+<td>GravitonSUNYM</td>
+<td>Quark–gluon, multi-gluon and Yang–Mills ghost interactions</td>
+</tr>
+<tr>
+<td>HorndeskiG2–G5</td>
+<td>Scalar–tensor monomial interactions with explicit scalar momentum lists</td>
+</tr>
+<tr>
+<td>ScalarGaussBonnet / GravitonAxionVectorVertex</td>
+<td>Curvature-squared scalar coupling / axion–vector coupling</td>
+</tr>
+<tr>
+<td>Nieuwenhuizen</td>
+<td>Gauge tensors, operator combinations, inverse and verified decomposition</td>
+</tr>
+<tr>
+<td>Rarita–Schwinger, multiplier and spinor ghosts</td>
+<td>Shared massive/massless classical RS coefficients and the fixed-background massless BRST sectors; see <a href="RaritaSchwinger.html">construction guide</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>An <code>Uncontracted</code> routine constructs an expression for subsequent contraction by the generator/converter. A contracted routine also performs the algebra implemented in that rule file. Neither name implies loop integration. Available pairs, signatures and algebra backends differ by family: follow the contracts below rather than mechanically appending <code>Uncontracted</code> to a command. Symbolic masses, couplings and composite momenta remain supported where their FeynCalc structures permit them.</p>
+<p>The <code>Rules</code> packages generate tensors and vertices. Their mathematical definitions and successful return formats are unchanged by structural validation. Load a package by its file path; local dependencies load without changing <code>Directory[]</code> or <code>$Path</code>.</p>
+<p>The Yang–Mills rule constructors use symbolic <code>D</code> and <code>SMP["g_s"]</code> even if
+you changed the corresponding FeynCalc defaults. The three-gluon constructor
+uses internal scalar products for metric dressing even when you normally request
+external notation from <code>ExpandScalarProduct</code>. The ghost vertex uses the
+incoming antighost momentum. The three- and four-gluon rules attach the
+metric factors before identifying repeated Lorentz labels or applying a
+local <code>D = 4</code>. This retains both indices of each graviton in the contracted
+and uncontracted vertices. A single zero momentum in a three-gluon vertex
+is allowed. The raw scalar kinetic term, Einstein vertices
+and the quark–gluon, three-gluon, four-gluon and gluon–ghost densities use
+fresh internal summation labels on repeated calls. Compare the tensors
+after contraction or consistent dummy-index renaming. If you reuse a stored
+expression in a product, rename its dummy indices before multiplying.</p>
+<h2 id="using-results">Using results</h2>
+<p>Check <code>FailureQ[result]</code> before combining a returned expression with other calculations. A failure is a value, not a printed warning. For example:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">result = indexArraySymmetrization[{mu, nu, extra}];
+If[FailureQ[result], result, (* use the valid result *) result]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>New diagnostics identify the fully qualified function, argument position or calculation stage, and relevant bounds. They avoid storing entire large inputs. Dependency failures, including FORM diagnostics and Nieuwenhuizen verification failures, are returned unchanged.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InvalidArgumentCount</code></td>
+<td>No signature accepts this number of arguments.</td>
+</tr>
+<tr>
+<td><code>InvalidArgumentType</code></td>
+<td>A list or symbolic-expression slot has the wrong structural type.</td>
+</tr>
+<tr>
+<td><code>InvalidIndexArrayLength</code></td>
+<td>A list contains an incomplete block or violates a length bound.</td>
+</tr>
+<tr>
+<td><code>InvalidParameterValue</code></td>
+<td>An order, count or slice parameter is not an explicit integer in range.</td>
+</tr>
+<tr>
+<td><code>UnsupportedConfiguration</code></td>
+<td>The requested combination has no implemented branch or exceeds a supported range.</td>
+</tr>
+<tr>
+<td><code>RuleEvaluationFailed</code></td>
+<td>An evaluated dependency returned <code>$Failed</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Symbolic masses, couplings, indices and composite momenta remain accepted. Structural array slots require concrete lists; symbolic orders are not deferred calculations. Singularity detection, invertibility, physical kinematics and mathematical correctness are not established by these checks. Existing successful empty-list and zero-result cases are preserved. For example, symmetrising <code>{}</code> gives <code>{{}}</code>, and an empty product of metrics gives <code>1</code>.</p>
+<h2 id="evaluation-and-caching">Evaluation and caching</h2>
+<p>Use the standard FeynCalc session for generation. Rule construction uses
+internal conversion settings for <code>Contract</code>, <code>MomentumCombine</code>, <code>ExpandScalarProduct</code>,
+<code>DotSimplify</code>, <code>ChangeDimension</code>, <code>FeynCalcInternal</code> and <code>FeynCalcExternal</code>.
+Symbolic <code>D</code> propagators and projector expansions keep their dimension
+even if session defaults for <code>FAD</code> or <code>FeynAmpDenominatorExplicit</code> select
+four dimensions. A value assigned only to <code>SP[p,p]</code> leaves <code>SPD[p,p]</code> independent.
+For a composite momentum such as <code>p + q</code> with nonzero square,
+<code>NieuwenhuizenOperatorExpansion</code> extracts candidate coefficients from
+one component and then checks the full routed tensor. The product
+<code>FCI[MTD[a,b] MTD[c,d]]</code> has coefficients <code>{0,0,3,1,1}</code> for that route.
+The expansion checks symbolic identities independently of <code>$Assumptions</code>.
+Both <code>GravitonPropagator</code> and <code>GravitonPropagatorCR</code> likewise keep the
+metric, momentum and scalar coefficients in the same symbolic dimension,
+even with a custom <code>Assumptions</code> default on <code>Simplify</code>.
+For example, a session assumption <code>D == 4</code> cannot remove a term proportional
+to <code>D - 4</code>. Apply any desired specialisation to the returned coefficients.
+A custom <code>Factoring</code> function on <code>Contract</code> likewise cannot specialise
+a cached vertex. For example, setting <code>FCI -&gt; True</code> on <code>Contract</code> or
+providing global <code>FinalSubstitutions</code> cannot turn an uncontracted shorthand
+expression or a specialised coupling into a generic cached rule. Apply
+model-specific replacements to the returned expression instead. The quark
+vertex contains an open Dirac line even when the session default for
+<code>DiracSimplify</code> is <code>InsideDiracTrace -&gt; True</code>. Propagator combination and
+the FeynArts tree conversion likewise preserve the requested momenta and
+couplings under global <code>FinalSubstitutions</code>. In particular, an external
+conversion rule that renames a Lorentz index cannot merge two open indices
+of a tree or massive spin-3/2 projector during construction.</p>
+<p>Successful results may be memoised. A rule computed with an assigned
+<code>Global`\[Kappa]</code>, a local value of <code>D</code> or assigned FeynCalc scalar products
+does not populate the generic cache. The constant term of a vertex remains
+well-defined at zero gravitational coupling. Failed, invalid and aborted calls are not cached. User aborts propagate normally. When a parallel construction fails, the first failure in input order is returned before results are combined. Loading rule packages does not launch workers.</p>
+<p>Construct each uncontracted vertex with a separate call when taking
+products. Repeated calls allocate fresh internal indices, including calls
+that use cached tensor templates. Subrules do not permanently cache the
+fresh labels generated within such calls. A reusable template can share
+intermediate tensor coefficients during construction. Their local cache is
+released when construction ends, even when the next call uses different
+external momenta. Reusing a previously stored expression
+twice also reuses its summation labels. Rename them before forming such
+a product.</p>
+<h2 id="function-contracts">Function contracts</h2>
+<p>Positions refer to each displayed signature. <code>Infinity</code> means no upper bound. Every listed signature rejects other argument counts; overloads are listed separately. Individual command pages describe the supported public construction interface.</p>
+<h3 id="public-functions">Public functions</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Function and signature</th>
+<th>Structural requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GravitonVectorVertex`GravitonMassiveVectorVertexUncontracted</code> — <code>GravitonMassiveVectorVertexUncontracted[indexArray, \[Lambda]1, p1, \[Lambda]2, p2, m]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonVectorVertex`GravitonMassiveVectorVertex</code> — <code>GravitonMassiveVectorVertex[indexArray, \[Lambda]1, p1, \[Lambda]2, p2, m]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonVectorVertex`GravitonVectorVertex</code> — <code>GravitonVectorVertex[indexArray, \[Lambda]1, p1, \[Lambda]2, p2, \[CurlyEpsilon]]</code></td>
+<td>argument 1: flat list, block size 3, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonVectorVertex`GravitonVectorVertexUncontracted</code> — <code>GravitonVectorVertexUncontracted[indexArray, \[Lambda]1, p1, \[Lambda]2, p2, \[CurlyEpsilon]]</code></td>
+<td>argument 1: flat list, block size 3, length 3 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonVectorVertex`GravitonVectorGhostVertex</code> — <code>GravitonVectorGhostVertex[indexArray, p1, p2]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonVectorVertex`GravitonVectorGhostVertexUncontracted</code> — <code>GravitonVectorGhostVertexUncontracted[indexArray, p1, p2]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>indexArraySymmetrization`indexArraySymmetrization</code> — <code>indexArraySymmetrization[indexArray]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity</td>
+</tr>
+<tr>
+<td><code>indexArraySymmetrization`indexArraySymmetrization3</code> — <code>indexArraySymmetrization3[indexArray]</code></td>
+<td>argument 1: flat list, block size 3, length 0 to Infinity</td>
+</tr>
+<tr>
+<td><code>GravitonAxionVectorVertex`GravitonAxionVectorVertex</code> — <code>GravitonAxionVectorVertex[indexArray, \[Lambda]1, q1, \[Lambda]2, q2, \[Theta]]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonAxionVectorVertex`GravitonAxionVectorVertexUncontracted</code> — <code>GravitonAxionVectorVertexUncontracted[indexArray, \[Lambda]1, q1, \[Lambda]2, q2, \[Theta]]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>MTDWrapper`MTDWrapper</code> — <code>MTDWrapper[indexArray]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity</td>
+</tr>
+<tr>
+<td><code>GravitonScalarVertex`GravitonScalarVertexUncontracted</code> — <code>GravitonScalarVertexUncontracted[indexArray, p1, p2, m]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonScalarVertex`GravitonScalarVertex</code> — <code>GravitonScalarVertex[indexArray, p1, p2, m]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonScalarVertex`GravitonScalarPotentialVertexUncontracted</code> — <code>GravitonScalarPotentialVertexUncontracted[indexArray, \[Lambda]]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonScalarVertex`GravitonScalarPotentialVertex</code> — <code>GravitonScalarPotentialVertex[indexArray, \[Lambda]]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>ITensor`ITensorPlain</code> — <code>ITensorPlain[indexArray]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity</td>
+</tr>
+<tr>
+<td><code>ITensor`ITensor</code> — <code>ITensor[indexArray]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity</td>
+</tr>
+<tr>
+<td><code>DummyArray`DummyArray</code> — <code>DummyArray[n]</code></td>
+<td>argument 1: explicit integer &gt;= 0</td>
+</tr>
+<tr>
+<td><code>DummyArray`DummyArrayK</code> — <code>DummyArrayK[n]</code></td>
+<td>argument 1: explicit integer &gt;= 0</td>
+</tr>
+<tr>
+<td><code>HorndeskiG3`HorndeskiG3</code> — <code>HorndeskiG3[gravitonParameters, scalarMomenta, b]</code></td>
+<td>argument 1: flat list, block size 3, length 3 to Infinity; argument 3: explicit integer &gt;= 0; argument 2: flat list, block size 1, length 2 b + 1 to Infinity</td>
+</tr>
+<tr>
+<td><code>HorndeskiG3`HorndeskiG3Uncontracted</code> — <code>HorndeskiG3Uncontracted[gravitonParameters, scalarMomenta, b]</code></td>
+<td>argument 1: flat list, block size 3, length 3 to Infinity; argument 3: explicit integer &gt;= 0; argument 2: flat list, block size 1, length 2 b + 1 to Infinity</td>
+</tr>
+<tr>
+<td><code>QuadraticGravityVertex`VertexRicciSquare</code> — <code>VertexRicciSquare[gravitonParameters]</code></td>
+<td>argument 1: flat list, block size 3, length 0 to Infinity</td>
+</tr>
+<tr>
+<td><code>QuadraticGravityVertex`QuadraticGravityVertex</code> — <code>QuadraticGravityVertex[gravitonParameters, m0, m2]</code></td>
+<td>argument 1: flat list, block size 3, length 6 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonSUNYM`GravitonQuarkGluonVertex</code> — <code>GravitonQuarkGluonVertex[indexArray1, indexArray2]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: flat list, block size 1, length 2 to 2</td>
+</tr>
+<tr>
+<td><code>GravitonSUNYM`GravitonThreeGluonVertex</code> — <code>GravitonThreeGluonVertex[indexArray, p1, \[Lambda]1, a1, p2, \[Lambda]2, a2, p3, \[Lambda]3, a3]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association); argument 7: symbolic expression (not a list or association); argument 8: symbolic expression (not a list or association); argument 9: symbolic expression (not a list or association); argument 10: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonSUNYM`GravitonFourGluonVertex</code> — <code>GravitonFourGluonVertex[indexArray, p1, \[Lambda]1, a1, p2, \[Lambda]2, a2, p3, \[Lambda]3, a3, p4, \[Lambda]4, a4]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association); argument 7: symbolic expression (not a list or association); argument 8: symbolic expression (not a list or association); argument 9: symbolic expression (not a list or association); argument 10: symbolic expression (not a list or association); argument 11: symbolic expression (not a list or association); argument 12: symbolic expression (not a list or association); argument 13: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonSUNYM`GravitonGluonVertex</code> — <code>GravitonGluonVertex[indexArray, p1, \[Lambda]1, a1, p2, \[Lambda]2, a2, \[CurlyEpsilon]]</code></td>
+<td>argument 1: flat list, block size 3, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association); argument 7: symbolic expression (not a list or association); argument 8: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonSUNYM`GravitonYMGhostVertex</code> — <code>GravitonYMGhostVertex[indexArray, p1, a, p2, b]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonSUNYM`GravitonGluonGhostVertex</code> — <code>GravitonGluonGhostVertex[indexArray, array1, array2, array3]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: flat list, block size 1, length 3 to 3; argument 3: flat list, block size 1, length 3 to 3; argument 4: flat list, block size 1, length 3 to 3</td>
+</tr>
+<tr>
+<td><code>GravitonSUNYM`GravitonQuarkGluonVertexUncontracted</code> — <code>GravitonQuarkGluonVertexUncontracted[indexArray1, indexArray2]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: flat list, block size 1, length 2 to 2</td>
+</tr>
+<tr>
+<td><code>GravitonSUNYM`GravitonGluonVertexUncontracted</code> — <code>GravitonGluonVertexUncontracted[indexArray, p1, \[Lambda]1, a1, p2, \[Lambda]2, a2, \[CurlyEpsilon]]</code></td>
+<td>argument 1: flat list, block size 3, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association); argument 7: symbolic expression (not a list or association); argument 8: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonSUNYM`GravitonThreeGluonVertexUncontracted</code> — <code>GravitonThreeGluonVertexUncontracted[indexArray, p1, \[Lambda]1, a1, p2, \[Lambda]2, a2, p3, \[Lambda]3, a3]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association); argument 7: symbolic expression (not a list or association); argument 8: symbolic expression (not a list or association); argument 9: symbolic expression (not a list or association); argument 10: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonSUNYM`GravitonFourGluonVertexUncontracted</code> — <code>GravitonFourGluonVertexUncontracted[indexArray, p1, \[Lambda]1, a1, p2, \[Lambda]2, a2, p3, \[Lambda]3, a3, p4, \[Lambda]4, a4]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association); argument 7: symbolic expression (not a list or association); argument 8: symbolic expression (not a list or association); argument 9: symbolic expression (not a list or association); argument 10: symbolic expression (not a list or association); argument 11: symbolic expression (not a list or association); argument 12: symbolic expression (not a list or association); argument 13: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonSUNYM`GravitonYMGhostVertexUncontracted</code> — <code>GravitonYMGhostVertexUncontracted[indexArray, p1, a, p2, b]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonSUNYM`GravitonGluonGhostVertexUncontracted</code> — <code>GravitonGluonGhostVertexUncontracted[indexArray, array1, array2, array3]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: flat list, block size 1, length 3 to 3; argument 3: flat list, block size 1, length 3 to 3; argument 4: flat list, block size 1, length 3 to 3</td>
+</tr>
+<tr>
+<td><code>CTensorGeneral`CTensorPlainGeneral</code> — <code>CTensorPlainGeneral[indexArrayExternal, indexArrayInternal]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: flat list, block size 2, length 0 to Infinity; At most seven external index pairs are implemented. Condition: Length[indexArrayExternal] &lt;= 14.</td>
+</tr>
+<tr>
+<td><code>CTensorGeneral`CTensorGeneral</code> — <code>CTensorGeneral[indexArrayExternal, indexArrayInternal]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 2: flat list, block size 2, length 0 to Infinity; At most seven external index pairs are implemented. Condition: Length[indexArrayExternal] &lt;= 14.</td>
+</tr>
+<tr>
+<td><code>CETensor`CETensorPlain</code> — <code>CETensorPlain[external1, ..., externalR, indexArrayInternal]</code></td>
+<td>At least two arguments; each of the first R arguments: flat list of length 2; final argument: flat list of even length, including 0. Existing R=1,2 calls are unchanged.</td>
+</tr>
+<tr>
+<td><code>CETensor`CETensor</code> — <code>CETensor[external1, ..., externalR, indexArrayInternal]</code></td>
+<td>At least two arguments; each of the first R arguments: flat list of length 2; final argument: flat list of even length, including 0. Existing R=1,2 calls are unchanged.</td>
+</tr>
+<tr>
+<td><code>Nieuwenhuizen`GaugeProjector</code> — <code>GaugeProjector[m, n, p]</code></td>
+<td>argument 1: symbolic expression (not a list or association); argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>Nieuwenhuizen`GaugeProjectorBar</code> — <code>GaugeProjectorBar[m, n, p]</code></td>
+<td>argument 1: symbolic expression (not a list or association); argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>Nieuwenhuizen`NieuwenhuizenOperator1</code> — <code>NieuwenhuizenOperator1[\[Mu], \[Nu], \[Alpha], \[Beta], k]</code></td>
+<td>argument 1: symbolic expression (not a list or association); argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>Nieuwenhuizen`NieuwenhuizenOperator2</code> — <code>NieuwenhuizenOperator2[\[Mu], \[Nu], \[Alpha], \[Beta], k]</code></td>
+<td>argument 1: symbolic expression (not a list or association); argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>Nieuwenhuizen`NieuwenhuizenOperator0</code> — <code>NieuwenhuizenOperator0[\[Mu], \[Nu], \[Alpha], \[Beta], k]</code></td>
+<td>argument 1: symbolic expression (not a list or association); argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>Nieuwenhuizen`NieuwenhuizenOperator0Bar</code> — <code>NieuwenhuizenOperator0Bar[\[Mu], \[Nu], \[Alpha], \[Beta], k]</code></td>
+<td>argument 1: symbolic expression (not a list or association); argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>Nieuwenhuizen`NieuwenhuizenOperator0BarBar</code> — <code>NieuwenhuizenOperator0BarBar[\[Mu], \[Nu], \[Alpha], \[Beta], k]</code></td>
+<td>argument 1: symbolic expression (not a list or association); argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>Nieuwenhuizen`NieuwenhuizenOperator</code> — <code>NieuwenhuizenOperator[z1, z2, z0, z0b, z0bb, \[Mu], \[Nu], \[Alpha], \[Beta], k]</code></td>
+<td>argument 1: symbolic expression (not a list or association); argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association); argument 7: symbolic expression (not a list or association); argument 8: symbolic expression (not a list or association); argument 9: symbolic expression (not a list or association); argument 10: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>Nieuwenhuizen`NieuwenhuizenOperatorInverse</code> — <code>NieuwenhuizenOperatorInverse[z1, z2, z0, z0b, z0bb, \[Mu], \[Nu], \[Alpha], \[Beta], k]</code></td>
+<td>argument 1: symbolic expression (not a list or association); argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association); argument 7: symbolic expression (not a list or association); argument 8: symbolic expression (not a list or association); argument 9: symbolic expression (not a list or association); argument 10: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>Nieuwenhuizen`NieuwenhuizenOperatorExpansion</code> — <code>NieuwenhuizenOperatorExpansion[T, m, n, a, b, p]</code></td>
+<td>argument 1: symbolic expression (not a list or association); argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>HorndeskiG2`HorndeskiG2</code> — <code>HorndeskiG2[gravitonParameters, scalarMomenta, b]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 3: explicit integer &gt;= 0; argument 2: flat list, block size 1, length 2 b to Infinity</td>
+</tr>
+<tr>
+<td><code>HorndeskiG2`HorndeskiG2Uncontracted</code> — <code>HorndeskiG2Uncontracted[gravitonParameters, scalarMomenta, b]</code></td>
+<td>argument 1: flat list, block size 2, length 0 to Infinity; argument 3: explicit integer &gt;= 0; argument 2: flat list, block size 1, length 2 b to Infinity</td>
+</tr>
+<tr>
+<td><code>ETensor`ETensorPlain</code> — <code>ETensorPlain[indexArrayExternal, indexArrayInternal]</code></td>
+<td>argument 1: flat list, block size 1, length 2 to 2; argument 2: flat list, block size 2, length 0 to Infinity</td>
+</tr>
+<tr>
+<td><code>ETensor`ETensor</code> — <code>ETensor[indexArrayExternal, indexArrayInternal]</code></td>
+<td>argument 1: flat list, block size 1, length 2 to 2; argument 2: flat list, block size 2, length 0 to Infinity</td>
+</tr>
+<tr>
+<td><code>GammaTensor`GammaTensor</code> — <code>GammaTensor[m, a, b, l, r, s]</code></td>
+<td>argument 1: symbolic expression (not a list or association); argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association); argument 5: symbolic expression (not a list or association); argument 6: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>HorndeskiG5`HorndeskiG5</code> — <code>HorndeskiG5[gravitonParameters, scalarMomenta, b]</code></td>
+<td>argument 1: flat list, block size 3, length 3 to Infinity; argument 3: explicit integer &gt;= 0; argument 2: flat list, block size 1, length 2 b + 1 to Infinity; All graviton orders use the complete connection expansion; b &lt;= 4 at n = 1, b &lt;= 3 at n = 2, and b &lt;= 2 at n &gt;= 3 (seven inverse-metric pairs).</td>
+</tr>
+<tr>
+<td><code>HorndeskiG5`HorndeskiG5Uncontracted</code> — <code>HorndeskiG5Uncontracted[gravitonParameters, scalarMomenta, b]</code></td>
+<td>argument 1: flat list, block size 3, length 3 to Infinity; argument 3: explicit integer &gt;= 0; argument 2: flat list, block size 1, length 2 b + 1 to Infinity; All graviton orders use the complete connection expansion; b &lt;= 4 at n = 1, b &lt;= 3 at n = 2, and b &lt;= 2 at n &gt;= 3 (seven inverse-metric pairs).</td>
+</tr>
+<tr>
+<td><code>ScalarGaussBonnet`ScalarGaussBonnet</code> — <code>ScalarGaussBonnet[gravitonParameters]</code></td>
+<td>argument 1: flat list, block size 3, length 6 to Infinity</td>
+</tr>
+<tr>
+<td><code>GravitonFermionVertex`GravitonFermionVertexUncontracted</code> — <code>GravitonFermionVertexUncontracted[indexArray, p1, p2, mass]</code></td>
+<td>argument 1: flat list, block size 3, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>GravitonFermionVertex`GravitonFermionVertex</code> — <code>GravitonFermionVertex[indexArray, p1, p2, mass]</code></td>
+<td>argument 1: flat list, block size 3, length 0 to Infinity; argument 2: symbolic expression (not a list or association); argument 3: symbolic expression (not a list or association); argument 4: symbolic expression (not a list or association)</td>
+</tr>
+<tr>
+<td><code>HorndeskiG4`HorndeskiG4</code> — <code>HorndeskiG4[gravitonParameters, scalarMomenta, b]</code></td>
+<td>argument 1: flat list of n triples, n &gt;= 1; argument 3: explicit integer b &gt;= 0; argument 2: flat scalar list of length a + 2 b, a &gt;= 0; b &lt;= 5 for n = 1, b &lt;= 4 otherwise. Corrected action and bounded verification are documented below.</td>
+</tr>
+<tr>
+<td><code>HorndeskiG4`HorndeskiG4Uncontracted</code> — <code>HorndeskiG4Uncontracted[gravitonParameters, scalarMomenta, b]</code></td>
+<td>argument 1: flat list of n triples, n &gt;= 1; argument 3: explicit integer b &gt;= 0; argument 2: flat scalar list of length a + 2 b, a &gt;= 0; b &lt;= 5 for n = 1, b &lt;= 4 otherwise. Corrected action and bounded verification are documented below.</td>
+</tr>
+<tr>
+<td><code>GravitonVertex`GravitonVertex</code> — <code>GravitonVertex[indexArray]</code></td>
+<td>argument 1: flat list, block size 3, length 6 to Infinity</td>
+</tr>
+<tr>
+<td><code>GravitonVertex`GravitonVertexUncontracted</code> — <code>GravitonVertexUncontracted[indexArray]</code></td>
+<td>argument 1: flat list, block size 3, length 6 to Infinity</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="known-limitations-exposed-by-validation">Known limitations exposed by validation</h2>
+<ul>
+<li><code>CTensorGeneral</code> and <code>CTensorPlainGeneral</code> support zero through seven external index pairs.</li>
+<li>G4 uses the corrected <span class="arithmatex">\(X^b R - 2 b X^{b-1} H_2\)</span> action, labelled permutations and the <span class="arithmatex">\(b=0\)</span> scalar factorial. Its public domain is <span class="arithmatex">\(n\geq1\)</span>, <span class="arithmatex">\(a\geq0\)</span>, <span class="arithmatex">\(0\leq b\leq5\)</span> at <span class="arithmatex">\(n=1\)</span> and <span class="arithmatex">\(0\leq b\leq4\)</span> at <span class="arithmatex">\(n\geq2\)</span>.</li>
+<li>G5 direct constructors require <span class="arithmatex">\(n\geq1\)</span>, <span class="arithmatex">\(a\geq0\)</span> and <span class="arithmatex">\(b\geq0\)</span>, with <span class="arithmatex">\(b\leq4\)</span> at <span class="arithmatex">\(n=1\)</span>, <span class="arithmatex">\(b\leq3\)</span> at <span class="arithmatex">\(n=2\)</span> and <span class="arithmatex">\(b\leq2\)</span> at <span class="arithmatex">\(n\geq3\)</span>. The <span class="arithmatex">\(b=0\)</span> route remains separate.</li>
+<li>These limits reflect the seven inverse-metric pairs available to the construction helpers. They do not guarantee affordable evaluation at arbitrary graviton order or independent verification of every generated vertex.</li>
+<li>Validation covers construction. The <a href="../LibraryGeneration/Guide.html#Failures%20and%20safe%20replacement">generator</a> separately handles publication and batch failures.</li>
+</ul>
+<p>See <a href="../../ScientificScope.html#Horndeski">scientific scope</a> for the checked selections and stored-library corrections.</p>
+<h2 id="dimensional-quark-and-axion-conventions">Dimensional quark and axion conventions</h2>
+<p><code>GravitonQuarkGluonVertexUncontracted</code> retains the D-dimensional gamma matrices
+returned by <code>QuarkGluonVertex[..., Explicit -&gt; True]</code> and the named coupling
+<code>SMP["g_s"]</code>. There is no four-dimensional gamma substitution for FORM transport.</p>
+<p>Both quark–gluon source variants include κⁿn! for n graviton pairs: the CE
+tensor contains geometric Taylor coefficients only. The order-one/two stored
+libraries were regenerated after correcting the missing κⁿ. See the
+independent normalisation and public-import checks (<a href="../../ScientificScope.html#Yang%E2%80%93Mills%20and%20fermions">scientific scope</a>).</p>
+<p>At flat order the uncontracted axion–photon rule uses the internal tensor</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Eps[LorentzIndex[tau1, D], LorentzIndex[lambda1, D],
+    LorentzIndex[tau2, D], LorentzIndex[lambda2, D]]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>with D-dimensional momentum components. It has four slots, including for symbolic
+D, and follows FeynCalc's <code>$LeviCivitaSign</code> convention. The interaction's physical
+<code>-I</code> prefactor is retained. CalcFormConverter handles the translation convention;
+the library generator adds no compensating factor of <code>I</code>. Both constructors return exact zero for any valid nonempty list of graviton pairs by the <a href="../../Models/AxionVector/index.html">four-dimensional axion action</a>.</p>
+<p><code>ScalarGaussBonnet</code> requires at least two graviton triples because the
+Gauss–Bonnet combination is quadratic in curvature: around a flat background
+each curvature starts at first order, so the one-graviton contribution vanishes.
+This is not an unimplemented interaction. The current rule validates the
+six-entry minimum rather than returning that zero for a one-graviton call.</p>
+<p><code>GenerateScalarGaussBonnet[n]</code> generates orders <code>2</code> through <code>n</code>. For <code>n = 1</code>,
+the batch returns <code>Null</code> without constructing rules or producing files.
+<code>GenerateScalarGaussBonnetSpecific[n]</code> generates a single order with <code>n &gt;= 2</code>;
+its one-graviton call still fails the rule's structural validation.</p>
+<h3 id="gaussbonnet-construction-limits">Gauss–Bonnet construction limits</h3>
+<p>The order-three construction has been compared with direct FeynCalc contraction, but that comparison does not independently validate the action. The corrected order-two source and higher-order limitations are distinguished below. The four-and-higher-graviton branch has unresolved formula and indexing problems; successful lower-order generation does not validate that branch.</p>
+<h2 id="scalar-potential-differentiation-normalisation">Scalar-potential differentiation normalisation</h2>
+<p>The contracted and uncontracted scalar-potential routines include the n-graviton differentiation factor n! multiplying the averaged expansion tensor. This is independent of scalar multiplicity: a potential lambda phi^s/s! has no remaining scalar factorial in its vertex. The correction affects the order-two potential library. The kinetic libraries retain their original values. See verification (<a href="../../ScientificScope.html#Scalar%20models">scientific scope</a>).</p>
+<h2 id="gaussbonnet-order-two-correction">Gauss–Bonnet order-two correction</h2>
+<p>The two-graviton <code>ScalarGaussBonnet</code> rule now contracts complete linearised Riemann, Ricci and scalar curvatures. The previous <code>TensorT</code> contraction omitted curvature subtraction terms and was not repairable by an overall factor. Only <code>Libs/ScalarGaussBonnet_2</code> was regenerated. Higher-order branches and libraries retain their historical implementation and require a separate mathematical audit. See verification (<a href="../../ScientificScope.html#Scalar%20models">scientific scope</a>). Restart or reimport after replacing an already loaded old library.</p>
+<h2 id="graviton-differentiation-multiplicities">Graviton differentiation multiplicities</h2>
+<p>C/CE helpers are averaged Taylor coefficients. Direct interaction terms restore
+<code>n!</code> for <code>n</code> gravitons; terms summing all graviton permutations must not receive
+another factorial. See the correction and verification record (<a href="../../ScientificScope.html#Scalar%20models">scientific scope</a>) for affected families and regeneration commands.</p>
+<h2 id="release-410-verification-limits">Release 4.1.0 verification limits</h2>
+<p>The corrected two-graviton EsGB source is independently verified. Higher-order
+legacy contractions and the shipped <code>ScalarGaussBonnet_3</code> require a separate
+mathematical audit; the native EsGB model uses only the verified order-two
+source. Release 4.1.0 also left the axion action unresolved. The <a href="../../Models/AxionVector/index.html">5.0.0 axion guide</a> gives the correction.
+The recent multiplicity checks do not certify every underlying action or higher
+order. See the <a href="../../ReleaseNotes-4.1.0.html">release notes</a> and
+scalar correction record (<a href="../../ScientificScope.html#Scalar%20models">scientific scope</a>).</p>
+<h2 id="dirac-labelled-leg-construction">Dirac labelled-leg construction</h2>
+<p>The Dirac constructors use weighted subsets for the spin-connection term and
+<code>n!</code> times the symmetric kinetic/mass coefficient. Leg positions remain distinct
+even when complete triples have equal values. Earlier direct calls with identical
+triples lost their multiplicities; supported corrected results acquire the product
+of factorials of those triple multiplicities. Distinct-leg results and public
+signatures are preserved. See the <a href="GravitonFermionVertex/GravitonFermionVertex.html#labelled-symmetrisation-and-coincident-legs">Dirac reference</a>
+for normalisation, repeated-index semantics, verification limits and recomputation.
+This correction does not change the other interaction generators.</p>
+<h2 id="massless-vector-labelled-leg-construction">Massless-vector labelled-leg construction</h2>
+<p>The massless-vector gauge-fixing connection terms use distinguished graviton
+positions with exact factorial weights for the remaining symmetric legs.
+Repeated complete triples now retain their occurrence multiplicities in
+these connection terms. The direct field-strength and gauge-fixing terms
+already have their <span class="arithmatex">\(n!\)</span> factors and are unchanged; multiplying the entire
+vertex by a duplicate factor would be incorrect. Both two-gluon wrappers
+inherit the correction with their colour delta intact. See the
+<a href="GravitonVectorVertex/GravitonVectorVertex.html#labelled-connection-sums-and-coincident-legs">vector reference</a>
+for normalisation, repeated-index semantics and finite verification scope.</p>
+<h2 id="g2-scalar-pairing-construction">G2 scalar-pairing construction</h2>
+<p>G2 sums each partial pairing of scalar occurrence labels once, weighted by
+<span class="arithmatex">\(a!2^b b!\)</span>. The separate <span class="arithmatex">\(n!\)</span> graviton factor, both public interfaces and the
+seven-inverse-metric limit are unchanged. No coefficient correction is
+introduced: the previous labelled permutation sum already retained repeated
+values. Uncontracted output is equivalent under dummy-index renaming and
+tensor contraction, although its unsimplified form can change. See the
+<a href="HorndeskiG2/HorndeskiG2.html#weighted-scalar-pairings">G2 construction reference</a>.</p>
+<h2 id="g3-hessian-and-scalar-pairing-construction">G3 Hessian and scalar-pairing construction</h2>
+<p>G3 chooses the Hessian scalar by occurrence label, then sums partial
+pairings of the remaining scalar labels with weight <span class="arithmatex">\(a!2^b b!\)</span>. It uses
+<span class="arithmatex">\(n!\)</span> for the symmetric direct term and <span class="arithmatex">\((n-1)!\)</span> for each distinguished
+connection graviton. Both public interfaces, <span class="arithmatex">\(n\geq1\)</span> and <span class="arithmatex">\(b\leq5\)</span> are
+unchanged. Repeated momenta and indices keep their full multiplicities;
+there is no coefficient correction. Raw expressions can differ in their
+organisation and dummy names while representing the same tensor. See the
+<a href="HorndeskiG3/HorndeskiG3.html#weighted-hessian-and-scalar-pairings">G3 construction reference</a>.</p>
+<h2 id="g4-and-g5-weighted-construction">G4 and G5 weighted construction</h2>
+<p>Both families choose Hessian slots in order and sum unordered kinetic
+pairs with weight <span class="arithmatex">\(a!2^q q!\)</span>. A geometric term with <span class="arithmatex">\(r\)</span> distinguished metric
+insertions uses ordered graviton choices weighted by <span class="arithmatex">\((n-r)!\)</span>. The existing
+connection-placement coefficients are retained. This preserves exact
+coefficients and repeated-leg multiplicities; no result correction is
+introduced. Raw tensor organisation can change under legal dummy renaming.
+Public bounds and caching/contraction contracts are unchanged, including
+fresh, uncached G4 raw output. See the
+<a href="HorndeskiG4/HorndeskiG4.html#weighted-scalar-and-graviton-roles">G4</a> and
+<a href="HorndeskiG5/HorndeskiG5.html#weighted-scalar-and-graviton-roles">G5</a> references.</p>
+<h2 id="horndeski-rule-corrections">Horndeski rule corrections</h2>
+<p>G2/G3/G5 preserve labelled external-leg multiplicities for coincident values and localise temporary indices. The shared symmetrisation retains <span class="arithmatex">\(2^n n!\)</span> arrangements, including duplicates required by its averaged-coefficient normalisation. G5 uses the corrected <span class="arithmatex">\(+b/3\)</span> cubic-Hessian term and symmetric connection placements. Public signatures are unchanged.</p>
+<p>The G5 source includes the higher graviton orders within the bounds above. Exact checks include the complete <span class="arithmatex">\(n=4,a=0,b=1\)</span> vertex and selected sectors at <span class="arithmatex">\(n=4,b=2\)</span> and <span class="arithmatex">\(n=5,b=1\)</span>. Full five-graviton vertices and loop amplitudes are not certified. No higher-order stored library or native-model order is implied. G4 source and shipped-library checks are separate from the G2/G3/G5 checks; see <a href="../../ScientificScope.html#Horndeski">Horndeski scope and corrections</a>.</p>
+<!-- Compatibility anchors for former guide sections. -->
+<h2 id="einstein-and-curvature-square-construction-in-500">Einstein and curvature-square construction in 5.0.0</h2>
+<p>Einstein–Hilbert and quadratic-gravity rules select labelled graviton occurrences
+for their two, three or four distinguished roles. Only the permutations of the
+symmetric spectator coefficient are replaced by (n-r)!. Distinguished roles
+remain ordered. Public interfaces, symbolic D, couplings, phases and the ordered
+<code>VertexRicciSquare</code> helper retain their meanings.</p>
+<p>The former value-based graviton permutations lost multiplicities for identical
+complete index–index–momentum triples. Einstein and quadratic-gravity direct
+calls now retain those occurrences. Repeating individual indices or momenta
+alone does not cause the same correction. Generic distinct-leg coefficients and
+stored Einstein/quadratic-gravity libraries are unchanged.</p>
+<p>The Gauss–Bonnet source now uses complete lowered-curvature LL, 2LQ and QQ
+sectors with four, five and six inverse metrics. Independent action comparisons
+cover two through four gravitons, with pair symmetries, repeated-leg and
+symbolic-D trace checks. Its two-graviton branch is unchanged. The old cubic
+source disagreed with the action, and the four-and-higher branch contained
+malformed connection calls. <code>ScalarGaussBonnet_3</code> is corrected and regenerated;
+reimport and recompute affected results. See the
+<a href="../../Models/ScalarGaussBonnet/Derivation.html">curvature derivation</a>.</p>
+<p>Earlier construction and release-4.1.0 notes above record their historical scope;
+they do not describe the corrected higher-order source. The native EsGB model
+still uses two-graviton Gauss–Bonnet contacts. These finite checks establish
+neither arbitrary-order execution nor new complete-amplitude or loop results.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#which-interface-to-use">Which interface to use</a></li>
+<li><a href="#using-results">Using results</a></li>
+<li><a href="#evaluation-and-caching">Evaluation and caching</a></li>
+<li><a href="#function-contracts">Function contracts</a></li>
+<li><a href="#known-limitations-exposed-by-validation">Known limitations exposed by validation</a></li>
+<li><a href="#dimensional-quark-and-axion-conventions">Dimensional quark and axion conventions</a></li>
+<li><a href="#scalar-potential-differentiation-normalisation">Scalar-potential differentiation normalisation</a></li>
+<li><a href="#gaussbonnet-order-two-correction">Gauss–Bonnet order-two correction</a></li>
+<li><a href="#graviton-differentiation-multiplicities">Graviton differentiation multiplicities</a></li>
+<li><a href="#release-410-verification-limits">Release 4.1.0 verification limits</a></li>
+<li><a href="#dirac-labelled-leg-construction">Dirac labelled-leg construction</a></li>
+<li><a href="#massless-vector-labelled-leg-construction">Massless-vector labelled-leg construction</a></li>
+<li><a href="#g2-scalar-pairing-construction">G2 scalar-pairing construction</a></li>
+<li><a href="#g3-hessian-and-scalar-pairing-construction">G3 Hessian and scalar-pairing construction</a></li>
+<li><a href="#g4-and-g5-weighted-construction">G4 and G5 weighted construction</a></li>
+<li><a href="#horndeski-rule-corrections">Horndeski rule corrections</a></li>
+<li><a href="#einstein-and-curvature-square-construction-in-500">Einstein and curvature-square construction in 5.0.0</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

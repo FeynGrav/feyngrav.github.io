@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Spin-3/2 interaction libraries · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Spin-3/2 interaction libraries · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../Models.html">Physical models</a></nav>
+<article><h1 id="spin-32-interaction-libraries">Spin-3/2 interaction libraries</h1>
+<p class="source-links"><a href="../../Models.html">Models</a> · <a href="Propagators.html">Propagators</a> · <a href="../../Services/RuleConstruction/RaritaSchwinger.html">Action and source constructors</a></p>
+<p>The stored libraries contain the torsion-free Dirac Rarita–Schwinger action
+coefficients with one and two graviton insertions. The classical coefficient
+retains the mass as an argument; setting it to zero gives the massless
+classical coefficient. The strict gamma-trace multiplier and crossed-ghost
+coefficients are separate vertices.</p>
+<p>Load this optional family explicitly:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`
+FeynGravImportRaritaSchwinger[2];
+FeynGravLibraryInformation[FeynGravImportRaritaSchwinger]
+
+GravitonRaritaSchwingerVertex[{rho, sigma, k}, mu, p1, nu, p2, m]
+GravitonRaritaSchwingerVertex[{rho, sigma, k}, mu, p1, nu, p2, 0]
+GravitonRaritaSchwingerGaugeFixingVertex[{rho, sigma, k}, mu]
+GravitonRaritaSchwingerGhostVertex[{rho, sigma, k}, p1, p2]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<h2 id="arguments-and-field-ordering">Arguments and field ordering</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Ordered coefficient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GravitonRaritaSchwingerVertex[legs, mu, p1, nu, p2, mass]</code></td>
+<td><code>barpsi_nu(p2) ... psi_mu(p1) h^n</code></td>
+</tr>
+<tr>
+<td><code>GravitonRaritaSchwingerGaugeFixingVertex[legs, mu]</code></td>
+<td>Either <code>barB ... psi_mu h^n</code> or <code>barpsi_mu ... B h^n</code>, individually</td>
+</tr>
+<tr>
+<td><code>GravitonRaritaSchwingerGhostVertex[legs, p1, p2]</code></td>
+<td>Either <code>barchi(p2) ... c(p1) h^n</code> or <code>barc(p2) ... chi(p1) h^n</code>, individually</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>legs</code> is the flat list <code>{rho1,sigma1,k1,...,rhon,sigman,kn}</code>. Every momentum
+is incoming and the Fourier phase is <code>Exp[I p.x]</code>. Both the factor <code>I</code> and
+<code>FeynGrav</code>'s coupling <code>kappa^n</code> are already included. Matrix products run from
+the barred to the unbarred field; the field is an independent coordinate
+covector. No momentum conservation, field equation, transversality or
+gamma-trace constraint is imposed on these off-shell coefficients.</p>
+<p>The multiplier coefficient is independent of the momentum slots. The ghost
+coefficient is independent of <code>p2</code> because the derivative acts on the unbarred
+field. Each is the coefficient of one oriented sector; retain both sectors
+without multiplying a vertex by two. The spinor ghosts commute. These commands
+do not insert diagram symmetry factors or closed-loop signs. There are no
+diagonal <code>barc c</code> or <code>barchi chi</code> vertices in this representation.</p>
+<p>Only imported positive graviton orders evaluate. As with other library-backed
+vertices, an unmatched call remains unevaluated; it is not a zero vertex or a
+request to construct a missing order. The separate source constructors in
+<code>Rules/</code> accept an empty leg list to return quadratic kernels. Their signatures
+share these short names but belong to different contexts: use a separate fresh
+kernel for source construction or library generation.</p>
+<h2 id="scope-and-dimensions">Scope and dimensions</h2>
+<p>The massive model is a minimal EFT about Minkowski space. The massless BRST
+interpretation is restricted to a fixed Ricci-flat background; metric-insertion
+coefficients alone do not define unrestricted coupling to dynamical gravity.
+Setting <code>mass = 0</code> adds neither the multiplier nor the two ghost sectors and
+does not choose a propagator. Use the <a href="Propagators.html">massless propagator system</a>
+and the complete set of sectors when working in that gauge.</p>
+<p>The coefficients retain symbolic-<code>D</code> FeynCalc tensors and ordered gamma
+matrices. The physical target is four-dimensional. To work entirely in four
+dimensions, apply <code>ChangeDimension[expression, 4] /. D -&gt; 4</code> consistently to
+vertices and propagators. There is no Majorana factor or four-dimensional
+gamma duality hidden in the libraries.</p>
+<h2 id="files-generation-and-verification">Files, generation and verification</h2>
+<p>At each shipped order <code>n = 1, 2</code>, the three extensionless files are
+<code>GravitonRaritaSchwingerVertex_n</code>,
+<code>GravitonRaritaSchwingerGaugeFixingVertex_n</code> and
+<code>GravitonRaritaSchwingerGhostVertex_n</code>. The first file serves both masses.
+<a href="../../Services/LibraryManagement/FeynGravImportRaritaSchwinger.html">The importer</a>
+loads all three families together and records paths, hashes and actual orders.</p>
+<p>In a separate fresh generator kernel:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Get["/path/to/FeynGrav/Libs/Generator.wl"];
+output = CreateDirectory[];
+GenerateGravitonRaritaSchwingerSpecific[1,
+    OutputDirectory -&gt; output, FORMThreads -&gt; 1];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>GenerateGravitonRaritaSchwinger[n]</code> generates all orders <code>1..n</code>;
+<code>CheckGravitonRaritaSchwinger</code> lists canonical files beside the generator.
+Use the <a href="../../Services/LibraryGeneration/Guide.html">generation and adoption workflow</a>
+before replacing installed libraries. Generation writes files and does not
+import them into an existing calculation session.</p>
+<p>Checks compare the public library expressions to the source constructors with
+symbolic dimension and unrestricted momenta through two gravitons. They also
+cover massless specialization, coupling powers, exchange symmetries, coinciding
+labels, phases, independent exact four-dimensional covariant-action projections,
+and import rollback/recovery. The independent projections retain distinct
+occurrences when momenta and polarizations coincide. These checks certify the
+stated action coefficients and software path. The separate complete-amplitude
+Compton checks are described below. Other amplitudes, public helicity-wavefunction
+commands, higher orders, loops and native FeynArts support remain separate work.</p>
+<p>Massive <a href="ExternalStates.html">spin sums and the on-shell spin projector</a> are
+available independently of these libraries. Their free-state identities do not
+replace complete-amplitude checks.</p>
+<p>The <a href="Compton.html">massive Compton example</a> includes the s/u matter exchanges,
+t-channel graviton exchange and the contact, with exact complete-amplitude
+Ward checks in independent energy and angle variables. Independent finite-point
+checks additionally verify the routed inverses, action phases, explicit spin
+states, pole numerators and boosted-frame result.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#arguments-and-field-ordering">Arguments and field ordering</a></li>
+<li><a href="#scope-and-dimensions">Scope and dimensions</a></li>
+<li><a href="#files-generation-and-verification">Files, generation and verification</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

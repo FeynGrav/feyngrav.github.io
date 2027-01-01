@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="GravitonYMGhostVertexUncontracted · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>GravitonYMGhostVertexUncontracted · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../../index.html" data-index="../../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../../index.html">Overview</a></li>
+<li><a href="../../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../../UserGuide.html">User guide</a></li>
+<li><a href="../../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../../Topics.html">Commands by subject</a></li>
+<li><a href="../../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../../Models.html">Physical models</a></li>
+<li><a href="../../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../index.html">Service functions</a></nav>
+<article><h1 id="gravitonymghostvertexuncontracted">GravitonYMGhostVertexUncontracted</h1>
+<p class="source-links"><a href="index.html">Group overview</a> · <a href="../../../index.html">Documentation index</a></p>
+<p><strong>Symbol:</strong> <code>GravitonSUNYM`GravitonYMGhostVertexUncontracted</code>. <strong>Baseline:</strong> 5.0.0.</p>
+<p>Constructs the Yang–Mills ghost coupling to gravity; each ghost is specified by incoming momentum and adjoint colour.</p>
+<p><strong>Use:</strong> constructing additional interaction rules. Use a separate fresh kernel to avoid collisions with library-backed main-package names. Load the rule file (<code>Rules/GravitonSUNYM.wl</code>) by its absolute path; dependencies resolve relative to that file without changing <code>Directory[]</code> or <code>$Path</code>.</p>
+<h2 id="syntax">Syntax</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">GravitonYMGhostVertexUncontracted[indexArray, p1, a, p2, b]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<h2 id="argument-contract">Argument contract</h2>
+<ul>
+<li>argument 1: flat list, block size 2, length 0 to Infinity.</li>
+<li>argument 2: symbolic expression (not a list or association).</li>
+<li>argument 3: symbolic expression (not a list or association).</li>
+<li>argument 4: symbolic expression (not a list or association).</li>
+<li>argument 5: symbolic expression (not a list or association).</li>
+</ul>
+<p>A block size of two means index pairs; three means index–index–momentum triples. Arrays are flat, not lists of nested legs. External index lists are kept distinct from perturbation lists. Non-negative orders/counts must be explicit integers where required. Symbolic masses, couplings and supported composite momenta remain allowed in expression slots.</p>
+<h2 id="result-normalisation-and-failures">Result, normalisation and failures</h2>
+<p>Returns the constructed symbolic tensor/vertex expression. This variant leaves contraction/algebra for the generator or converter. This constructor accepts no options.</p>
+<p>Structural errors return <code>Failure</code>; dependency failures propagate before further algebra. Structural validation does not establish physical kinematics, invertibility, absence of singular limits or mathematical correctness.</p>
+<p>The C/CE helpers return averaged coefficients. Functional differentiation multiplicities belong to the assembled rule; do not multiply an already summed permutation factor twice. See <a href="../../../ScientificScope.html#Vertex%20multiplicities">Scientific scope</a>.</p>
+<p>For already generated libraries, use the distinct <a href="../../../Models/YangMills/GravitonYMGhostVertex.html">main-package command</a>.</p>
+<h2 id="sources-and-workflow">Sources and workflow</h2>
+<ul>
+<li><a href="index.html">Group overview</a></li>
+<li>Source (<code>Rules/GravitonSUNYM.wl</code>)</li>
+<li><a href="../../LibraryGeneration/Guide.html">Generator workflow</a></li>
+<li><a href="../Contracts.html">Rule contracts</a></li>
+</ul></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#syntax">Syntax</a></li>
+<li><a href="#argument-contract">Argument contract</a></li>
+<li><a href="#result-normalisation-and-failures">Result, normalisation and failures</a></li>
+<li><a href="#sources-and-workflow">Sources and workflow</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

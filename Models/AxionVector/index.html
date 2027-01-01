@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Axion–photon interaction · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Axion–photon interaction · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../Models.html">Physical models</a></nav>
+<article><h1 id="axionphoton-interaction">Axion–photon interaction</h1>
+<p class="source-links"><a href="../../Models.html">Model index</a> · <a href="../../Conventions.html">Common conventions</a> · <a href="GravitonAxionVectorVertex.html">Command reference</a></p>
+<h2 id="action-and-conventions">Action and conventions</h2>
+<p>The optional interaction couples one pseudoscalar <span class="arithmatex">\(a(x)\)</span> to two Abelian photons. In four spacetime dimensions use signature <span class="arithmatex">\((+---)\)</span>, the upper alternating symbol <span class="arithmatex">\(\mathfrak e^{0123}=+1\)</span> and <span class="arithmatex">\(J=\sqrt{-\det g}\)</span>. For a gauge potential with lower components <span class="arithmatex">\(A_\mu\)</span>, define</p>
+<div class="arithmatex">\[
+F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu,\qquad
+\varepsilon^{\mu\nu\rho\sigma}(g)=J^{-1}\mathfrak e^{\mu\nu\rho\sigma},\qquad
+\widetilde F^{\mu\nu}=\tfrac12\varepsilon^{\mu\nu\rho\sigma}(g)F_{\rho\sigma}.
+\]</div>
+<p>The input <code>theta</code> is the coupling <span class="arithmatex">\(\theta\)</span> in</p>
+<div class="arithmatex">\[
+S_{a\gamma\gamma}
+=+\frac{\theta}{4}\int d^4x\,J\,a F_{\mu\nu}\widetilde F^{\mu\nu}
+=+\frac{\theta}{8}\int d^4x\,a\,\mathfrak e^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}.
+\]</div>
+<p>The volume factor and the inverse volume in the upper Levi-Civita tensor cancel pointwise, including for a spacetime-dependent axion. With <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(A_\mu\)</span> fixed, every metric derivative of this interaction vanishes. Hence its direct one-graviton, two-graviton and higher contacts are all zero. Gravitons can still couple to the photon or axion through the metric dependence of its kinetic action. The field strengths make this interaction Abelian gauge invariant. It adds no gauge-fixing or ghost vertex.</p>
+<h2 id="flat-vertex-and-normalisation">Flat vertex and normalisation</h2>
+<p>For photons with incoming momenta <span class="arithmatex">\(q_1,q_2\)</span> and indices <span class="arithmatex">\(\lambda_1,\lambda_2\)</span>, the rule is</p>
+<div class="arithmatex">\[
+V_0^{\lambda_1\lambda_2}
+=-i\theta\,\mathfrak e^{\alpha\lambda_1\beta\lambda_2}
+  q_{1\alpha}q_{2\beta}.
+\]</div>
+<p>Each antisymmetric field strength contributes two equal terms, and differentiating with respect to the identical photons contributes two assignments. With <span class="arithmatex">\(e^{+iqx}\)</span> for each photon and <span class="arithmatex">\(iS\)</span> for the vertex insertion, the eight terms give the displayed phase and coefficient. Moving the second momentum into the second epsilon slot changes the sign, so the FeynCalc expression is <code>I theta Eps[Momentum[q1,D], Momentum[q2,D], LorentzIndex[lambda1,D], LorentzIndex[lambda2,D]]</code>.</p>
+<p>In <em>FeynGrav 3.0</em>, Eq. (69) writes <span class="arithmatex">\(\lambda a^\ell/\ell!\)</span> multiplying <span class="arithmatex">\(\mathfrak e F F/4\)</span> after cancellation of the volume factors. For one axion, use <span class="arithmatex">\(\theta=2\lambda\)</span> to reproduce that action after both photon derivatives. The half in the dual of Eq. (63) is absent in Eq. (68). Equations (70)–(71) expand the volume factor while keeping epsilon fixed. The action above states the conventions used by this implementation. An independent curved-space example displays the same inverse volume in the dual with its own coupling sign. <a href="https://arxiv.org/html/2406.14872#S5">Latosh, section 5, arXiv v2</a> · <a href="https://arxiv.org/pdf/1710.09198#page=2">Yoshida and Soda, Eqs. (2)–(4)</a></p>
+<h2 id="loading-and-use">Loading and use</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`
+FeynGravImportAxionVectorVertex[];
+flat = GravitonAxionVectorVertex[{}, la, q1, lb, q2, theta];
+GravitonAxionVectorVertex[{mu, nu}, la, q1, lb, q2, theta] === 0
+GravitonAxionVectorVertex[{mu, nu, rho, sigma}, la, q1, lb, q2, theta] === 0</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Both comparisons give <code>True</code> with generic momenta. The three shipped orders are zero, one and two. Import order <code>0</code> for the flat vertex alone. The constructor accepts any valid number of graviton pairs. Public retrieval uses the loaded range. The axion has no separate momentum argument. Other action terms and external states must be supplied for a process. This family has no native FeynArts bundle. <a href="GravitonAxionVectorVertex.html">Public vertex</a> · <a href="../../Services/LibraryManagement/FeynGravImportAxionVectorVertex.html">Importer</a> · <a href="../../Services/RuleConstruction/GravitonAxionVectorVertex/index.html">Construction</a></p>
+<h2 id="verification-and-migration-from-420">Verification and migration from 4.2.0</h2>
+<p>Independent differentiation of two photon waves fixes the flat coefficient. Varying the determinant and the upper epsilon independently gives zero for one and two labelled metric variations, including perturbations with trace and off-diagonal components. The flat rule is Bose symmetric and obeys both photon Ward identities. Those identities alone also hold for the former determinant-weighted vertices.</p>
+<p>Let <span class="arithmatex">\(V_0\)</span> be the flat rule above. For graviton index pairs <span class="arithmatex">\((\rho,\sigma)\)</span> and <span class="arithmatex">\((\xi,\zeta)\)</span> the comparison is</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Gravitons</th>
+<th>4.2.0</th>
+<th>Covariant 5.0.0 rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>The constructor gave <span class="arithmatex">\(V_0\)</span>. The importer had no flat library.</td>
+<td><span class="arithmatex">\(V_0\)</span> through either interface</td>
+</tr>
+<tr>
+<td>1</td>
+<td><span class="arithmatex">\(\frac{\kappa}{2}\eta^{\rho\sigma}V_0\)</span></td>
+<td><span class="arithmatex">\(0\)</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td><span class="arithmatex">\(\frac{\kappa^2}{4}(\eta^{\rho\sigma}\eta^{\xi\zeta}-\eta^{\rho\xi}\eta^{\sigma\zeta}-\eta^{\rho\zeta}\eta^{\sigma\xi})V_0\)</span></td>
+<td><span class="arithmatex">\(0\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Reimport the updated shipped libraries or regenerate private axion libraries before using them with 5.0.0. Recompute predictions that used a direct contact with one or more gravitons, including cancellations involving those diagrams. Calculations using only the flat vertex keep their value at the same numerical <code>theta</code>. When matching an input taken from the paper, use the coupling conversion above.</p>
+<p>The action and alternating symbol are four-dimensional. The algebra retains FeynCalc’s four epsilon slots with <code>D</code>-labelled momenta and indices. A dimensionally regulated loop with this interaction requires its own epsilon prescription. <a href="../../ScientificScope.html#Other%20interactions">Scientific scope</a></p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#action-and-conventions">Action and conventions</a></li>
+<li><a href="#flat-vertex-and-normalisation">Flat vertex and normalisation</a></li>
+<li><a href="#loading-and-use">Loading and use</a></li>
+<li><a href="#verification-and-migration-from-420">Verification and migration from 4.2.0</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Compatibility and migration · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Compatibility and migration · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="assets/manual.css" rel="stylesheet"/>
+<script defer="" src="assets/manual.js"></script>
+</head>
+<body class="" data-home="index.html" data-index="assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="GettingStarted.html">Getting started</a></li>
+<li><a href="UserGuide.html">User guide</a></li>
+<li><a href="Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="Topics.html">Commands by subject</a></li>
+<li><a href="Symbols.html">Alphabetical index</a></li>
+<li><a href="Models.html">Physical models</a></li>
+<li><a href="Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="Examples/index.html">Worked examples</a></li>
+<li><a href="Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a aria-current="page" href="Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="ScientificScope.html">Scientific scope</a></li>
+<li><a href="ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="Compatibility.html">Compatibility and migration</a></nav>
+<article><h1 id="compatibility-and-migration">Compatibility and migration</h1>
+<p>Use <a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify</code></a> for a complete calculation in v5. If you are opening an older notebook, look up the spelling from its input cell below. The last column links to the command, model or release that explains the change.</p>
+<h2 id="still-supported">Still supported</h2>
+<p>The following four commands still work in v5. The preferred spellings were introduced in <a href="ReleaseNotes-4.2.0.html#new-calculation-interface">4.2.0</a>. Export, check and install each keep their own option defaults under each spelling. If an old setup cell uses <code>SetOptions</code>, transfer the settings you want to the command you will call. Import accepts two filenames and has no options. Both naming families belong to the <code>CalcFormConverter`</code> context.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Older command</th>
+<th>Status in v5</th>
+<th>Use today</th>
+<th>Detailed instructions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="old-calcformcheck"></a><code>CalcFormCheck</code></td>
+<td>Still supported</td>
+<td><a href="Services/Calculation/FeynGravFORMCheck.html"><code>FeynGravFORMCheck</code></a> to probe availability</td>
+<td><a href="Services/Calculation/CalcFormCheck.html">Existing check calls</a></td>
+</tr>
+<tr>
+<td><a id="old-calcformexport"></a><code>CalcFormExport</code></td>
+<td>Still supported</td>
+<td><a href="Services/Calculation/FeynGravFORMExport.html"><code>FeynGravFORMExport</code></a> to write a program and mapping</td>
+<td><a href="Services/Calculation/CalcFormExport.html">Existing export calls</a></td>
+</tr>
+<tr>
+<td><a id="old-calcformimport"></a><code>CalcFormImport</code></td>
+<td>Still supported</td>
+<td><a href="Services/Calculation/FeynGravFORMImport.html"><code>FeynGravFORMImport</code></a> to read a result and its original mapping</td>
+<td><a href="Services/Calculation/CalcFormImport.html">Existing import calls</a></td>
+</tr>
+<tr>
+<td><a id="old-calcforminstall"></a><code>CalcFormInstall</code></td>
+<td>Still supported</td>
+<td><a href="Services/Calculation/FeynGravFORMInstall.html"><code>FeynGravFORMInstall</code></a> to request installation explicitly</td>
+<td><a href="Services/Calculation/CalcFormInstall.html">Existing installation calls</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="deprecated-generator-settings">Deprecated generator settings</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Older setting</th>
+<th>Status in v5</th>
+<th>Use today</th>
+<th>Detailed instructions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="old-feyngravformexecutable"></a><code>$FeynGravFORMExecutable</code></td>
+<td>Deprecated</td>
+<td>Set <a href="Services/Options/FORMExecutable.html"><code>FORMExecutable</code></a> on the generator command you call. The old value can still supply a fallback.</td>
+<td><a href="Services/LibraryGeneration/Legacy/%24FeynGravFORMExecutable.html">Executable precedence</a></td>
+</tr>
+<tr>
+<td><a id="old-feyngravlibrariesgeneratorformcheck"></a><code>$FeynGravLibrariesGeneratorFORMCheck</code></td>
+<td>Deprecated</td>
+<td>Call <a href="Services/LibraryGeneration/FeynGravLibrariesGeneratorFORMInformation.html"><code>FeynGravLibrariesGeneratorFORMInformation[]</code></a> for a probe. The old flag is ignored.</td>
+<td><a href="Services/LibraryGeneration/Legacy/%24FeynGravLibrariesGeneratorFORMCheck.html">Startup-check setting</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="moving-a-calculation-to-50">Moving a calculation to 5.0</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Older spelling or path</th>
+<th>Status in v5</th>
+<th>Use today</th>
+<th>Detailed instructions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a data-context="CalcFormConverter`" id="old-calcformcalculate"></a><code>CalcFormCalculate</code></td>
+<td>Removed in 5.0.0</td>
+<td><a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify</code></a> with <code>Method -&gt; "FORM"</code>. Add <code>PaVeToABCD -&gt; False</code> for the former raw PaVe output.</td>
+<td><a href="Services/Calculation/CalcFormCalculate.html">Migrate the calculation</a></td>
+</tr>
+<tr>
+<td><a id="old-setoptions-calcformcalculate"></a><code>SetOptions[CalcFormCalculate, …]</code></td>
+<td>Changed in 5.0.0</td>
+<td>Put the desired defaults on <a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify</code></a> and restart the kernel after upgrading.</td>
+<td><a href="Services/Calculation/CalcFormCalculate.html">Defaults and representation</a></td>
+</tr>
+<tr>
+<td><a id="old-calcformcalculate-files"></a><code>CalcFormCalculate::files</code></td>
+<td>Renamed in 5.0.0</td>
+<td>Select <a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify::files</code></a> in <code>Quiet</code> and other retained-file message handlers.</td>
+<td><a href="Services/Calculation/CalcFormCalculate.html">Message selectors</a></td>
+</tr>
+<tr>
+<td><a id="old-calcformconverter-calcformconverter-wl"></a><code>CalcFormConverter/CalcFormConverter.wl</code></td>
+<td>Moved in 5.0.0</td>
+<td>Load <a href="Services/Calculation/Guide.html#Manual%20workflow"><code>FeynGravSimplify/FeynGravSimplify.wl</code></a> in a standalone <code>Get</code> call. Loading the main package also provides the commands.</td>
+<td><a href="ReleaseNotes-5.0.0.html#compatibility-and-migration">Path change and existing mappings</a></td>
+</tr>
+<tr>
+<td><a id="old-packagex"></a><code>"PackageX"</code></td>
+<td>Retired in 5.0.0</td>
+<td>Use <a href="Services/Options/IntegralEvaluationMethod.html"><code>IntegralEvaluationMethod -&gt; Automatic</code> or <code>"Native"</code></a> for supported analytic domains. With evaluation enabled the old selector returns <code>IntegralBackendCapability</code> before FORM runs.</td>
+<td><a href="Services/Options/EvaluateIntegrals.html">Analytic coverage</a></td>
+</tr>
+<tr>
+<td><a id="old-restricted-external-backend-from-4-2-0"></a>Restricted external backend from 4.2.0</td>
+<td>Removed in 5.0.0</td>
+<td>Select <a href="Services/Calculation/Methods.html"><code>Method -&gt; Automatic</code> or <code>Method -&gt; "FORM"</code></a> and remove options for the former executable. Configure <code>FORMExecutable</code> or <code>FORMThreads</code> as needed.</td>
+<td><a href="ReleaseNotes-5.0.0.html#compatibility-and-migration">Backend migration</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>CalcFormCalculate</code> was a valid public command in 4.2.0. In v5 there is no alias. The default <code>PaVeToABCD -&gt; True</code> in <code>FeynGravSimplify</code> returns named integrals where supported. For the domains and options of the separate <code>"FORMBenchmark"</code> method, see <a href="Services/Calculation/RestrictedFORM.html">restricted FORM calculations</a>.</p>
+<h3 id="updating-pre-release-integral-calls">Updating pre-release integral calls</h3>
+<p>Some pre-release v5 notebooks used <code>IntegralEvaluationMethod -&gt; "Numerical"</code>.
+FeynGrav now restricts integral evaluation to native analytic formulas.
+Remove the old selector and the Wolfram Language options <code>WorkingPrecision</code>,
+<code>AccuracyGoal</code> and <code>PrecisionGoal</code> from <code>FeynGravSimplify</code> calls and saved
+<code>SetOptions</code> settings. Restart the kernel after updating the setup cells.
+A call with any of the three removed option names returns
+<code>Failure["InvalidOption", ...]</code>. With valid option names, the old selector
+returns <code>Failure["IntegralBackendCapability", ...]</code> before FORM starts.
+This also applies with <code>EvaluateIntegrals -&gt; False</code>, including in UV and IR
+calculations. FeynGrav does not silently switch methods.</p>
+<p>For a supported integral, omit <a href="Services/Options/IntegralEvaluationMethod.html">IntegralEvaluationMethod</a>
+or set it to <code>"Native"</code>. To approximate the finite coefficient of a tadpole
+at squared mass <code>3</code>, start with unassigned <code>a</code> and <code>eps</code> and use the
+default unit scale.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">series = FeynGravSimplify[A0[a],
+  EvaluateIntegrals -&gt; {eps, 0, 0}, Assumptions -&gt; a &gt; 0];
+If[FailureQ[series], series, N[SeriesCoefficient[series, 0] /. a -&gt; 3, 20]]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>This gives a decimal approximation to <code>3 (1 - EulerGamma - Log[3 Pi])</code>.
+The original series still contains the pole <code>a/eps</code>. The Wolfram Language
+function <code>N</code> acts only on the extracted coefficient. It cannot supply a
+missing <a href="Services/Options/EvaluateIntegrals.html#native-laurent-coverage">analytic formula or regulator order</a>.
+In particular, a <a href="Services/Options/EvaluateIntegrals.html#already-represented-scalar-pentagons">represented scalar pentagon</a>
+requires ten zero invariants and five equal positive squared masses.</p>
+<h2 id="field-selections-in-42">Field selections in 4.2</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Older selection</th>
+<th>Status in v5</th>
+<th>Use today</th>
+<th>Detailed instructions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="old-f-1-for-the-gravitational-ghost-in-gr-su-n-yang-mills"></a><code>F[1]</code> for the gravitational ghost in <code>GR-SU-N-Yang-Mills</code></td>
+<td>Reassigned in 4.2.0</td>
+<td>Select <a href="Models/FeynArts.html#yangmills-model-verification"><code>S[1]</code> for the gravitational vector ghost</a>. In this bundle <code>F[1]</code> selects the quark and <code>U[1]</code> the Yang–Mills ghost.</td>
+<td><a href="ReleaseNotes-4.2.0.html#native-quark-extension">Field change and restart instructions</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="names-and-paths-changed-in-41">Names and paths changed in 4.1</h2>
+<p>The importer renames preserve the positional arguments. Use <code>Verbose -&gt; True</code> to print progress. Restart the kernel after upgrading so that definitions left over from an older session cannot mask a removed spelling.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Older name or path</th>
+<th>Status in v5</th>
+<th>Use today</th>
+<th>Detailed instructions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a data-context="FeynGrav`" id="old-importaxionvectorvertex"></a><code>importAxionVectorVertex</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Services/LibraryManagement/FeynGravImportAxionVectorVertex.html"><code>FeynGravImportAxionVectorVertex</code></a></td>
+<td><a href="Reference.html#library-importers">Importer arguments and options</a></td>
+</tr>
+<tr>
+<td><a data-context="FeynGrav`" id="old-importfermions"></a><code>importFermions</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Services/LibraryManagement/FeynGravImportFermions.html"><code>FeynGravImportFermions</code></a></td>
+<td><a href="Reference.html#library-importers">Importer arguments and options</a></td>
+</tr>
+<tr>
+<td><a data-context="FeynGrav`" id="old-importgravitons"></a><code>importGravitons</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Services/LibraryManagement/FeynGravImportGravitons.html"><code>FeynGravImportGravitons</code></a></td>
+<td><a href="Reference.html#library-importers">Importer arguments and options</a></td>
+</tr>
+<tr>
+<td><a data-context="FeynGrav`" id="old-importhorndeskig2"></a><code>importHorndeskiG2</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG2.html"><code>FeynGravImportHorndeskiG2</code></a></td>
+<td><a href="Reference.html#library-importers">Importer arguments and options</a></td>
+</tr>
+<tr>
+<td><a data-context="FeynGrav`" id="old-importhorndeskig3"></a><code>importHorndeskiG3</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG3.html"><code>FeynGravImportHorndeskiG3</code></a></td>
+<td><a href="Reference.html#library-importers">Importer arguments and options</a></td>
+</tr>
+<tr>
+<td><a data-context="FeynGrav`" id="old-importhorndeskig4"></a><code>importHorndeskiG4</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG4.html"><code>FeynGravImportHorndeskiG4</code></a></td>
+<td><a href="Reference.html#library-importers">Importer arguments and options</a></td>
+</tr>
+<tr>
+<td><a data-context="FeynGrav`" id="old-importhorndeskig5"></a><code>importHorndeskiG5</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG5.html"><code>FeynGravImportHorndeskiG5</code></a></td>
+<td><a href="Reference.html#library-importers">Importer arguments and options</a></td>
+</tr>
+<tr>
+<td><a data-context="FeynGrav`" id="old-importquadraticgravity"></a><code>importQuadraticGravity</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Services/LibraryManagement/FeynGravImportQuadraticGravity.html"><code>FeynGravImportQuadraticGravity</code></a></td>
+<td><a href="Reference.html#library-importers">Importer arguments and options</a></td>
+</tr>
+<tr>
+<td><a data-context="FeynGrav`" id="old-importscalargaussbonnet"></a><code>importScalarGaussBonnet</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Services/LibraryManagement/FeynGravImportScalarGaussBonnet.html"><code>FeynGravImportScalarGaussBonnet</code></a></td>
+<td><a href="Reference.html#library-importers">Importer arguments and options</a></td>
+</tr>
+<tr>
+<td><a data-context="FeynGrav`" id="old-importscalars"></a><code>importScalars</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Services/LibraryManagement/FeynGravImportScalars.html"><code>FeynGravImportScalars</code></a></td>
+<td><a href="Reference.html#library-importers">Importer arguments and options</a></td>
+</tr>
+<tr>
+<td><a data-context="FeynGrav`" id="old-importsunym"></a><code>importSUNYM</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Services/LibraryManagement/FeynGravImportSUNYM.html"><code>FeynGravImportSUNYM</code></a></td>
+<td><a href="Reference.html#library-importers">Importer arguments and options</a></td>
+</tr>
+<tr>
+<td><a data-context="FeynGrav`" id="old-importvectors"></a><code>importVectors</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Services/LibraryManagement/FeynGravImportVectors.html"><code>FeynGravImportVectors</code></a></td>
+<td><a href="Reference.html#library-importers">Importer arguments and options</a></td>
+</tr>
+<tr>
+<td><a id="old-printoutput"></a><code>printOutput</code></td>
+<td>Renamed in 4.1.0</td>
+<td>Use <a href="Services/Options/Verbose.html"><code>Verbose -&gt; True</code></a> for diagnostics. The default is <code>False</code>. Update the old private spelling too.</td>
+<td><a href="Reference.html#library-importers">Importer migration</a></td>
+</tr>
+<tr>
+<td><a id="old-private-printoutput"></a><code>FeynGrav`Private`printOutput</code></td>
+<td>Renamed in 4.1.0</td>
+<td>Use the public <a href="Services/Options/Verbose.html"><code>Verbose</code></a> option.</td>
+<td><a href="Reference.html#library-importers">Importer migration</a></td>
+</tr>
+<tr>
+<td><a id="old-puregr"></a><code>PureGR</code></td>
+<td>Renamed in 4.1.0</td>
+<td>Use <a href="Models/GeneralRelativity/NativeModel.html"><code>GR</code></a> for both <code>Model</code> and <code>GenericModel</code>.</td>
+<td><a href="Models/FeynArts.html#model-name-changes">FeynArts model names</a></td>
+</tr>
+<tr>
+<td><a id="old-grscalar"></a><code>GRScalar</code></td>
+<td>Renamed in 4.1.0</td>
+<td>Use <a href="Models/Scalar/NativeModel.html"><code>Single-Scalar-Tensor-Minimal-Coupling</code></a> for both model names. Set both <code>ScalarLambda3</code> and <code>ScalarLambda4</code> to zero after conversion to recover the minimal model.</td>
+<td><a href="Models/FeynArts.html#model-name-changes">Scalar model migration</a></td>
+</tr>
+<tr>
+<td><a id="old-grscalarpotential"></a><code>GRScalarPotential</code></td>
+<td>Renamed in 4.1.0</td>
+<td>Use <a href="Models/Scalar/NativeModel.html"><code>Single-Scalar-Tensor-Minimal-Coupling</code></a> for both model names. The cubic and quartic couplings are independent.</td>
+<td><a href="Models/FeynArts.html#model-name-changes">Scalar model migration</a></td>
+</tr>
+<tr>
+<td><a id="old-grjohn"></a><code>GRJohn</code></td>
+<td>Renamed in 4.1.0</td>
+<td>Use <a href="Models/Horndeski/John/NativeModel.html"><code>John</code></a> for both model names.</td>
+<td><a href="Models/FeynArts.html#model-name-changes">FeynArts model names</a></td>
+</tr>
+<tr>
+<td><a id="old-gresgb"></a><code>GREsGB</code></td>
+<td>Renamed in 4.1.0</td>
+<td>Use <a href="Models/ScalarGaussBonnet/NativeModel.html"><code>Einstein-scalar-Gauss-Bonnet</code></a> for both model names.</td>
+<td><a href="Models/FeynArts.html#model-name-changes">FeynArts model names</a></td>
+</tr>
+<tr>
+<td><a id="old-libs-feyngravlibrariesgenerator-wl"></a><code>Libs/FeynGravLibrariesGenerator.wl</code></td>
+<td>Moved in 4.1.0</td>
+<td>Load <a href="Services/LibraryGeneration/Guide.html#loading-and-first-calculation"><code>Libs/Generator.wl</code></a> in a fresh generator kernel.</td>
+<td><a href="ReleaseNotes-4.1.0.html#Migration%20and%20incompatible%20changes">Loader migration</a></td>
+</tr>
+<tr>
+<td><a id="old-unnumbered-example-filenames"></a>Unnumbered example filenames</td>
+<td>Changed in 4.1.0</td>
+<td>Find the notebook by subject in the <a href="Examples/index.html#numbered-examples-and-suggested-reading-order">numbered example index</a> and update saved paths.</td>
+<td><a href="Examples/index.html#rerunning-the-loop-and-scattering-examples">Rerunning the examples</a></td>
+</tr>
+<tr>
+<td><a id="old-calc"></a><code>Calc</code></td>
+<td>Removed in 4.1.0</td>
+<td>Replace the former local helper with <a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify</code></a> for supported FORM calculations, or the FeynCalc operations appropriate to the expression.</td>
+<td><a href="ReleaseNotes-4.1.0.html#Migration%20and%20incompatible%20changes">Historical local workflow</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="numbered-example-notebooks">Numbered example notebooks</h2>
+<p>Update file paths in <code>NotebookOpen</code> calls and other saved links. The example guide lists the dependencies and verification status of each current notebook.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Older filename</th>
+<th>Status in v5</th>
+<th>Use today in <code>Examples/</code></th>
+<th>Detailed instructions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="old-nieuwenhuizen-operators-nb"></a><code>Nieuwenhuizen_Operators.nb</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Examples/index.html#numbered-examples-and-suggested-reading-order"><code>01. Nieuwenhuizen_Operators.nb</code></a></td>
+<td><a href="Examples/index.html#Verification%20and%20saved-output%20status">Example 01 and saved outputs</a></td>
+</tr>
+<tr>
+<td><a id="old-scalars-gravitational-scattering-tree-level-nb"></a><code>Scalars_Gravitational_Scattering_Tree_Level.nb</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Examples/index.html#numbered-examples-and-suggested-reading-order"><code>02. Scalars_Gravitational_Scattering_Tree_Level.nb</code></a></td>
+<td><a href="Examples/index.html#Verification%20and%20saved-output%20status">Example 02 and saved outputs</a></td>
+</tr>
+<tr>
+<td><a id="old-graviton-scattering-tree-level-nb"></a><code>Graviton_Scattering_Tree_Level.nb</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Examples/index.html#numbered-examples-and-suggested-reading-order"><code>03. Graviton_Scattering_Tree_Level.nb</code></a></td>
+<td><a href="Examples/index.html#Verification%20and%20saved-output%20status">Example 03 and saved outputs</a></td>
+</tr>
+<tr>
+<td><a id="old-graviton-scattering-tree-level-feynart-nb"></a><code>Graviton_Scattering_Tree_Level_FeynArt.nb</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Examples/index.html#numbered-examples-and-suggested-reading-order"><code>04. Graviton_Scattering_Tree_Level_FeynArts.nb</code></a></td>
+<td><a href="Examples/index.html#Verification%20and%20saved-output%20status">Example 04 and saved outputs</a></td>
+</tr>
+<tr>
+<td><a id="old-graviton-self-energy-nb"></a><code>Graviton_Self_Energy.nb</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Examples/index.html#numbered-examples-and-suggested-reading-order"><code>05. Graviton_Self_Energy.nb</code></a></td>
+<td><a href="Examples/index.html#Verification%20and%20saved-output%20status">Example 05 and saved outputs</a></td>
+</tr>
+<tr>
+<td><a id="old-matter-self-energy-graviton-contribution-nb"></a><code>Matter_Self_Energy_Graviton_Contribution.nb</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Examples/index.html#numbered-examples-and-suggested-reading-order"><code>06. Matter_Self_Energy_Graviton_Contribution.nb</code></a></td>
+<td><a href="Examples/index.html#Verification%20and%20saved-output%20status">Example 06 and saved outputs</a></td>
+</tr>
+<tr>
+<td><a id="old-graviton-self-energy-matter-contribution-nb"></a><code>Graviton_Self_Energy_Matter_Contribution.nb</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Examples/index.html#numbered-examples-and-suggested-reading-order"><code>07. Graviton_Self_Energy_Matter_Contribution.nb</code></a></td>
+<td><a href="Examples/index.html#Verification%20and%20saved-output%20status">Example 07 and saved outputs</a></td>
+</tr>
+<tr>
+<td><a id="old-graviton-scalar-vertex-at-first-loop-nb"></a><code>Graviton_Scalar_Vertex_at_First_Loop.nb</code></td>
+<td>Renamed in 4.1.0</td>
+<td><a href="Examples/index.html#numbered-examples-and-suggested-reading-order"><code>08. Graviton_Scalar_Vertex_One_Loop.nb</code></a></td>
+<td><a href="Examples/index.html#Verification%20and%20saved-output%20status">Example 08 and saved outputs</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="when-to-recompute-a-result">When to recompute a result</h2>
+<p>Installing a new version leaves saved notebook outputs in place. Restart the kernel, reload the model or library and recompute calculations that used a corrected rule.</p>
+<ul>
+<li><strong>4.1.0.</strong> See the <a href="ReleaseNotes-4.1.0.html#scientific-corrections">affected ghost, matter, scalar-contact and Gauss–Bonnet rules</a> and the <a href="ScientificScope.html">model-specific verification limits</a>.</li>
+<li><strong>4.2.0.</strong> Consult the <a href="ReleaseNotes-4.2.0.html#Horndeski%20scientific%20corrections">G4/G5 recomputation guidance</a>, <a href="ReleaseNotes-4.2.0.html#native-gr-sun-yangmills">mixed gluon rules</a>, <a href="ReleaseNotes-4.2.0.html#quarkgluon-rule-correction">quark–gluon correction</a> and <a href="ReleaseNotes-4.2.0.html#examples-and-scientific-scope">affected examples</a>.</li>
+<li><strong>5.0.0.</strong> Check the <a href="Models/AxionVector/index.html">axion–photon contacts</a>, <a href="ReleaseNotes-5.0.0.html#compatibility-and-migration">rule-construction corrections</a>, <a href="ReleaseNotes-5.0.0.html#einstein-and-curvature-square-rule-construction">Einstein and curvature-square rules</a> and <a href="Examples/index.html#Verification%20and%20saved-output%20status">saved-example status</a> before reusing previous amplitudes.</li>
+</ul></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#still-supported">Still supported</a></li>
+<li><a href="#deprecated-generator-settings">Deprecated generator settings</a></li>
+<li><a href="#moving-a-calculation-to-50">Moving a calculation to 5.0</a></li>
+<li><a href="#field-selections-in-42">Field selections in 4.2</a></li>
+<li><a href="#names-and-paths-changed-in-41">Names and paths changed in 4.1</a></li>
+<li><a href="#numbered-example-notebooks">Numbered example notebooks</a></li>
+<li><a href="#when-to-recompute-a-result">When to recompute a result</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

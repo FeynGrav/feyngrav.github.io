@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Massive spin-3/2 spin sums and projector · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Massive spin-3/2 spin sums and projector · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../Models.html">Physical models</a></nav>
+<article><h1 id="massive-spin-32-spin-sums-and-projector">Massive spin-3/2 spin sums and projector</h1>
+<p class="source-links"><a href="Propagators.html">Propagators</a> · <a href="Vertices.html">Vertices</a> · <a href="../../Reference.html#Polarisation%20objects">Function reference</a></p>
+<p>Loading the main package exposes the commands in <code>FeynGrav`</code>. The standalone module <code>Rules/RaritaSchwingerStates.wl</code> supplies the corresponding <code>RaritaSchwingerStates`</code> definitions for use in a separate kernel.</p>
+<p>These commands describe free asymptotic <strong>massive Dirac</strong> vector-spinors in
+Minkowski space, with signature <code>(+---)</code>. They require no vertex libraries.
+They return ordinary FeynCalc matrices and Lorentz tensors, with ordered <code>Dot</code>
+products. No new spinor head or automatic spinor-chain rewriting is introduced.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`
+RaritaSchwingerProjector[mu, nu, p, m]
+RaritaSchwingerSpinSum[mu, nu, p, m]       (* particle, same as "u" *)
+RaritaSchwingerSpinSum[mu, nu, p, m, "v"] (* antiparticle *)</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Here <code>p</code> is the future-directed physical momentum, <code>p^2 = m^2</code>, and <code>m &gt; 0</code>.
+The formulas assume these conditions without assigning scalar products or
+testing the time component of a symbolic momentum. They must not be used to
+constrain internal lines. There are no options, caches, factors of <code>I</code>, pole
+denominators or spin averages. In four dimensions an unpolarized average over
+one incoming massive spin-3/2 particle has a separate factor <code>1/4</code>.</p>
+<p>Invalid arities, lists or associations in expression slots, unsupported species,
+and explicitly nonpositive, complex or nonfinite numerical masses return
+<code>Failure</code>. Symbolic mass expressions are assumed positive. The formal Clifford
+coefficient requires <code>D != 1</code>; this is not an arbitrary-dimension particle model.</p>
+<h2 id="spin-projector">Spin projector</h2>
+<p>Define</p>
+<div class="arithmatex">\[
+\theta_{\mu\nu}=\eta_{\mu\nu}-\frac{p_\mu p_\nu}{m^2},
+\qquad
+\gamma^\perp_\mu=\gamma_\mu-\frac{p_\mu\widehat p}{m^2}.
+\]</div>
+<p><code>RaritaSchwingerProjector[mu,nu,p,m]</code> returns</p>
+<div class="arithmatex">\[
+P^{3/2}_{\mu\nu}=\theta_{\mu\nu}
+-\frac{\gamma^\perp_\mu\gamma^\perp_\nu}{D-1}.
+\]</div>
+<p>On shell, this is transverse and gamma-traceless on both sides, and
+<span class="arithmatex">\(P_{\mu\alpha}\eta^{\alpha\beta}P_{\beta\nu}=P_{\mu\nu}\)</span>.
+Raising the second vector index gives an idempotent map of rank eight in four
+dimensions. It retains both energy sectors: four particle and four antiparticle
+spin states. It is not an individual helicity projector and does not include
+the Dirac energy projector. The displayed continuation away from <code>p^2=m^2</code>
+is not idempotent; use the separate off-shell propagator for internal lines.</p>
+<h2 id="completeness-and-normalization">Completeness and normalization</h2>
+<p>For <code>species = "u"</code> and <code>"v"</code>, respectively, the command returns</p>
+<div class="arithmatex">\[
+U_{\mu\nu}(p)=\sum_{s=1}^{4}u_\mu(p,s)\bar u_\nu(p,s)
+=-(\widehat p+m)P^{3/2}_{\mu\nu},
+\]</div>
+<div class="arithmatex">\[
+V_{\mu\nu}(p)=\sum_{s=1}^{4}v_\mu(p,s)\bar v_\nu(p,s)
+=-(\widehat p-m)P^{3/2}_{\mu\nu}.
+\]</div>
+<p>Each state satisfies momentum transversality and the gamma-trace constraint.
+The Dirac equations are <code>(slash(p)-m) u = 0</code> and <code>(slash(p)+m) v = 0</code>.
+The vector-spinor norms are
+<span class="arithmatex">\(\bar u_\mu(p,s)u^\mu(p,t)=-2m\delta_{st}\)</span> and
+<span class="arithmatex">\(\bar v_\mu(p,s)v^\mu(p,t)=+2m\delta_{st}\)</span>.
+The vector polarization norm supplies the extra minus sign relative to
+ordinary Dirac spinors. The latter use FeynCalc's
+<a href="https://feyncalc.github.io/FeynCalcBookDev/Spinor.html">relativistic normalization</a>.</p>
+<p>For a projector onto one Dirac energy sector, use <code>-U/(2 m)</code> or <code>V/(2 m)</code>.
+These maps are orthogonal, each has rank four in four dimensions, and their
+sum is <code>P</code>. The unnormalized spin sums themselves are not idempotent.</p>
+<p>The standard construction couples a massive vector polarization to a Dirac
+spinor with the <code>1 tensor 1/2 -&gt; 3/2</code> Clebsch-Gordan coefficients; see Fu, Sun
+and Dong, <em>Phys. Rev. D</em> <strong>106</strong>, 116012 (2022),
+<a href="https://journals.aps.org/prd/pdf/10.1103/PhysRevD.106.116012">Appendix A, Eqs. (A1)–(A4)</a>.
+Their positive-energy spinor obeys <code>(slash(p)-M) u = 0</code>. Our reference check
+uses Cartesian rest-frame states and Lorentz boosts, rather than their
+light-front basis. The formulas above retain the package's <code>(+---)</code> metric
+and Fourier convention explicitly.</p>
+<h2 id="relation-to-the-propagator">Relation to the propagator</h2>
+<p>The package expands the field with <code>Exp[+I k.x]</code>. A positive-frequency particle
+mode <code>u(p) Exp[-I p.x]</code> therefore has Fourier label <code>k=-p</code>; the antiparticle
+mode <code>v(p) Exp[+I p.x]</code> has label <code>k=p</code>. This distinction explains the
+<code>slash(k)-m</code> numerator in the <a href="Propagators.html#massive-inverse-and-sign">massive propagator</a>.</p>
+<p>Let <code>N(k)</code> denote its numerator after stripping <code>I/(k^2-m^2+i0)</code>.
+The exact on-shell relations are</p>
+<div class="arithmatex">\[
+U(p)=N(-p)\big|_{p^2=m^2},\qquad
+V(p)=-N(p)\big|_{p^2=m^2}.
+\]</div>
+<p>Simply removing the denominator at an unchanged momentum label is therefore
+not a valid particle spin sum. These relations concern the residue at the pole,
+not the full off-shell inverse or a residue with respect to the energy variable.</p>
+<h2 id="symbolic-dimension-and-use">Symbolic dimension and use</h2>
+<p>The commands retain <code>GAD</code>, <code>GSD</code>, <code>MTD</code> and <code>FVD</code> internally, and the coefficient
+<code>1/(D-1)</code>, to keep the formal Clifford identities consistent. The physical
+state count, normalization checks using explicit spinors, and interpretation
+are four-dimensional. Convert both tensors and scalar coefficients together:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">sumD = RaritaSchwingerSpinSum[mu, nu, p, m, "u"];
+sum4 = ChangeDimension[sumD, 4] /. D -&gt; 4;</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Do not assign <code>D = 4</code> globally or replace only scalar occurrences of <code>D</code>.
+On-shell simplification can be local to an expression, for example</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">projector = RaritaSchwingerProjector[mu, nu, p, m];
+check = DiracSimplify[Contract[GAD[mu] . projector]];
+Simplify[check /. Pair[Momentum[p, D], Momentum[p, D]] -&gt; m^2]
+(* 0 *)</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Insert the returned completeness matrices into ordered chains when forming
+squared amplitudes. FeynCalc's <a href="https://feyncalc.github.io/FeynCalcBookDev/FermionSpinSum.html">FermionSpinSum</a>
+works with its own spinor chains; these commands do not teach it a new
+vector-spinor wavefunction type. Explicit helicity wavefunctions, automatic
+amplitude sewing and massless external-state commands are not supplied.</p>
+<p>Verification covers symbolic-D projector and Dirac identities, both pole-residue
+relations, normalization and negative controls. Independent exact 4D sums over
+explicit states check the rest frame and two boosted momenta, both species,
+orthogonality and the ranks of the projectors. These free-state checks do not
+establish complete gravitational-amplitude Ward identities or loop consistency.</p>
+<p>The <a href="Compton.html">massive gravitational Compton notebook</a> uses these spin sums
+to test all external matter-spin transitions in a complete tree amplitude.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#spin-projector">Spin projector</a></li>
+<li><a href="#completeness-and-normalization">Completeness and normalization</a></li>
+<li><a href="#relation-to-the-propagator">Relation to the propagator</a></li>
+<li><a href="#symbolic-dimension-and-use">Symbolic dimension and use</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

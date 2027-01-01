@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Restricted FORM method for benchmarking · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Restricted FORM method for benchmarking · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="restricted-form-method-for-benchmarking">Restricted FORM method for benchmarking</h1>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[expr, Method -&gt; "FORMBenchmark", FORMThreads -&gt; 1]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Use <code>FORMThreads -&gt; 1</code> for serial FORM or <code>FORMThreads -&gt; 8</code> for eight TFORM workers. <code>Automatic</code> selects up to eight according to the kernel processor count. The full simplifier is available through <code>Method -&gt; Automatic</code> or <code>"FORM"</code>.</p>
+<h2 id="shared-algebraic-scope">Shared algebraic scope</h2>
+<p>The restricted adapter uses an input validator, an expression tree and a per-call
+symbol map. The FORM method translates that tree to a single factored <code>Local</code>
+expression with native metric/vector objects and a final sort. Its operations are
+polynomial expansion, Lorentz contraction and coefficient collection. No staged
+<code>Multiply</code> sequence, factor-order planner, rational-function facility, momentum
+expansion, propagator cancellation, Dirac/colour/epsilon processing or integral
+reduction is added. No private CalcFormConverter helper is called.</p>
+<p>Positive int32 integer powers remain visible for expansion.
+Other scalar powers are opaque, including their bases. Scalar functions and
+propagator denominators retain the same opacity. Composite momentum expressions
+remain distinct mapped vectors, so FORM does not distribute <code>Momentum[p-q,D]</code>.
+The adapter rejects polarisation momentum sources. FORM performs the contractions and uses arbitrary-precision integer coefficients. Wolfram reconstructs the resulting expression from the validated tensor and scalar mappings.</p>
+<h2 id="execution-and-output">Execution and output</h2>
+<p><code>FORMExecutable -&gt; Automatic</code> searches PATH for <code>form</code> with one worker and <code>tform</code>
+with multiple workers. An explicit executable is used as supplied; there is no
+fallback. <code>FORMThreads -&gt; Automatic</code> selects <code>Min[8,$ProcessorCount]</code>, with one
+worker if a valid kernel count is unavailable. A requested parallel configuration
+is checked in the generated program against TFORM's actual worker count. The
+reused option symbols retain the public facade defaults; the selected method
+determines their supported meaning.</p>
+<p>A fresh directly launched process receives <code>input.frm</code> as an argument. It writes
+<code>result.txt</code>, delimited by required start/end markers. A dedicated arithmetic
+parser accepts only generated identifiers, native metrics/vectors, exact numbers
+and permitted operators; the common decoder validates the reconstructed tree.
+No returned text is evaluated with <code>ToExpression</code>. Missing, malformed or unknown
+output produces <code>Failure</code> even after a zero exit status.
+The parser must consume the entire expression between the markers. A literal
+<code>END</code> cannot terminate the expression. Undefined powers such as <code>0^0</code> and
+<code>0^(-1)</code> return <code>Failure["InvalidOutput", ...]</code>, including when the base becomes
+zero during reconstruction.</p>
+<p><code>ShowProgress</code>, <code>ShowTiming</code>, <code>TimeConstraint</code> and <code>KeepFiles</code> also apply to FORM.
+Progress messages name FORM; they report elapsed time approximately every ten
+seconds while running. The timeout concerns execution, not encoding or decoding.
+The process runner closes stdin after launch and collects diagnostics while FORM reads its input file.</p>
+<p>Retained FORM jobs contain <code>input.json</code>, <code>input.frm</code>, <code>mapping.json</code>,
+<code>opaque-trees.json</code>, <code>stdout.log</code>, <code>stderr.log</code>, <code>result.txt</code> when produced, and
+<code>process.json</code>. The latter records the selected method, command, executable hash,
+status and elapsed time. Failed jobs are retained; successful jobs are deleted
+unless <code>KeepFiles -&gt; True</code>. Executable discovery happens when a calculation requests FORM.</p>
+<h2 id="benchmark-interpretation">Benchmark interpretation</h2>
+<p>Use identical factored inputs, explicit equal worker counts, warmups and
+alternating repetitions. Keep correctness checks outside timing. Measure complete
+calls with <code>AbsoluteTiming</code>, or distinguish them from the process time printed by
+<code>ShowTiming</code>; frontend conversion and result parsing still differ between methods.</p>
+<p>Use the <a href="../../Benchmarks/index.html">benchmark guide</a> for the separate full-pipeline timing suite. Its results do not measure this restricted FORM method.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#shared-algebraic-scope">Shared algebraic scope</a></li>
+<li><a href="#execution-and-output">Execution and output</a></li>
+<li><a href="#benchmark-interpretation">Benchmark interpretation</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

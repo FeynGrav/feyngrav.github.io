@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="FeynGrav 4.2.0 — release notes · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>FeynGrav 4.2.0 — release notes · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="assets/manual.css" rel="stylesheet"/>
+<script defer="" src="assets/manual.js"></script>
+</head>
+<body class="" data-home="index.html" data-index="assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="GettingStarted.html">Getting started</a></li>
+<li><a href="UserGuide.html">User guide</a></li>
+<li><a href="Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="Topics.html">Commands by subject</a></li>
+<li><a href="Symbols.html">Alphabetical index</a></li>
+<li><a href="Models.html">Physical models</a></li>
+<li><a href="Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="Examples/index.html">Worked examples</a></li>
+<li><a href="Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="ScientificScope.html">Scientific scope</a></li>
+<li><a href="ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="ReleaseNotes-5.0.0.html">Release notes</a></nav>
+<article><h1 id="feyngrav-420-release-notes">FeynGrav 4.2.0 — release notes</h1>
+<p>This excerpt records changes since <a href="ReleaseNotes-4.1.0.html">FeynGrav 4.1.0</a>. The <a href="https://github.com/BorisNLatosh/FeynGrav/blob/v4.2.0/Documentation/ReleaseNotes-4.2.0.md">original 4.2.0 release notes</a> preserve the complete historical interface.</p>
+<h2 id="version-and-compatibility">Version and compatibility</h2>
+<p>This is a minor-version update: it adds public calculation commands and
+capabilities while retaining the existing <code>CalcForm*</code> entry points. A 4.1.1
+patch would describe compatible corrections alone. No intermediate 4.1.1 release
+is required.</p>
+<p>When upgrading, restart the kernel and recompute saved amplitudes that used
+the corrected Horndeski or quark–gluon rules. Existing notebook outputs
+retain the values computed by the previous version.</p>
+<h2 id="new-calculation-interface">New calculation interface</h2>
+<p>The command availability below describes 4.2.0. See <a href="Compatibility.html">Compatibility and migration</a> for the status of each spelling in v5.</p>
+<ul>
+<li><code>FeynGravSimplify[expr, opts]</code> selects the full FORM pipeline by default.
+  <code>Method -&gt; Automatic</code> and <code>Method -&gt; "FORM"</code> use the converter. The release also introduced the restricted <code>"FORMBenchmark"</code> method.
+  Unsupported settings fail rather than silently selecting another backend.</li>
+<li><code>FeynGravSimplify</code> now defaults to <code>PaVeToABCD -&gt; True</code>, converting supported
+  final coefficients to named integral functions. <code>False</code> preserves the existing
+  output. Raw converter/import/export behaviour is unchanged; unsupported
+  coefficients remain. See the <a href="ScientificScope.html#Calculation%20and%20performance">Scientific scope</a>.</li>
+<li><code>FeynGravFORMExport</code>, <code>FeynGravFORMImport</code>, <code>FeynGravFORMCheck</code> and
+  <code>FeynGravFORMInstall</code> wrap the existing converter commands with independent
+  option stores. <code>CalcFormCalculate</code> and the other <code>CalcForm*</code> names remain
+  available; existing code need not be renamed to use this version.</li>
+<li>Loading recovery, option preservation, abort/failure reporting and the
+  separation of mapping, export, import and runtime responsibilities have
+  received focused maintenance and verification. The installer recognises the
+  companion modules and retains its staged verification and backup policy.</li>
+</ul>
+<p>See the <a href="Services/Calculation/FeynGravSimplify.html">Calculation interface</a>,
+<a href="Reference.html#simplified-calculation-front-end">function reference</a>
+and <a href="Services/Calculation/Guide.html">converter guide</a>.</p>
+<h2 id="one-loop-reduction-and-coefficient-handling">One-loop reduction and coefficient handling</h2>
+<p>Declaring one loop momentum enables tensor-integral decomposition into
+coefficient functions. The default <code>ReduceToScalarMasters -&gt; True</code> reduces
+supported families through boxes to scalar PaVe masters, with repeated-power
+reduction where needed. <code>TensorDecomposition -&gt; False</code> retains integrand algebra;
+<code>ReduceToScalarMasters -&gt; False</code> stops at coefficient functions. Previously
+computed coefficients can be reduced without declaring a new loop momentum.</p>
+<p>Export planning avoids redundant registration and unused denominator families.
+Shared, factored output and incremental import reduce temporary representation
+cost. Eligible final master coefficients receive exact rational cancellation in
+FORM. Polynomial polarisation structures can be grouped and simplified within
+private work limits, with complete-original restoration when the allowance is
+exhausted. This preserves a valid result without claiming maximal simplification.
+No transversality, on-shell condition, helicity relation or Wolfram <code>$Assumptions</code>
+is introduced by that grouping.</p>
+<p>Eligible coefficients are simplified before and after reduction. Symbolic
+comparisons cover selected three-box, QED and scalar/gravitation examples;
+see <a href="ScientificScope.html#Calculation%20and%20performance">Scientific scope</a>.
+These cases do not guarantee a speedup or completion for every larger integral.</p>
+<p>Symbolic <code>D</code>, incoming-momentum conventions and the documented FeynCalc
+<code>I Pi^2</code> conversion normalisation are retained. <code>DropScaleless -&gt; False</code> preserves
+formal scaleless terms. Singular or unsupported families may remain unreduced
+with a partial-reduction notice. This is not master-integral evaluation,
+a Laurent expansion, renormalisation or general multiloop integration.</p>
+<p><a name="Horndeski scientific corrections"></a></p>
+<h2 id="horndeski-scientific-corrections">Horndeski scientific corrections</h2>
+<p>The documented (+---), X-without-a-half action requires -2 G4,X H2 and
++G5,X H3/3. Independent G2/G3/G5 checks repair labelled-leg multiplicities and
+temporary-index collisions. G5 also receives corrected cubic-Hessian
+normalisation, symmetric connection placements and its third connection index.
+In the G5 family, <code>HorndeskiG5_0_1_1</code>, <code>_0_1_2</code>, <code>_1_1_1</code> and <code>_1_1_2</code> change; G2/G3 libraries
+and the six G5 b = 0 libraries remain unchanged. Public signatures are unchanged.</p>
+<p>Restart the kernel and recompute results using the corrected b = 1 G5 vertices;
+no single global factor converts old amplitudes. Direct calculations with
+coincident momenta or colliding temporary indices also need recomputation.
+The John model's b = 0 vertices and all model/notebook files are unchanged.
+<a href="ScientificScope.html#Horndeski">Scientific scope</a>
+states the finite coverage. Both G4 source variants now use one corrected analytic construction, including
+the -2b Hessian coefficient, Fourier phase, b=0 scalar factorial, labelled
+permutations and fresh internal indices. The contracted multi-graviton b&gt;=2
+branch is implemented within its documented dependency bounds.</p>
+<p><strong>G4 library migration is complete.</strong> All 14 shipped files have been regenerated
+and independently checked; ordinary four-argument G4 calls now use the corrected
+rules. Eight files receive the relative Hessian correction. Six b=0 files gain
+the missing a! factors (2, 6 and 24). Public signatures and monomial coupling
+normalisations are unchanged. See <a href="ScientificScope.html#Horndeski">Scientific scope</a> for the checked cases, and <code>FeynGravLibraryInformation</code> for the file identities in your installation.</p>
+<p>Restart the kernel and recompute results using old G4 libraries. An isolated
+b=0 vertex changes by the stated factorial; b&gt;0 changes relative action blocks
+and cannot be repaired by a global factor. Source/library updates do not modify
+saved notebook outputs. No general Horndeski, arbitrary-order runtime or
+loop-amplitude certification is implied.</p>
+<p>The direct G5 source now supports cubic-Hessian contributions beyond three
+gravitons, with the existing inverse-metric bounds: b&lt;=4 at n=1, b&lt;=3 at n=2,
+b&lt;=2 at n&gt;=3. <a href="ScientificScope.html#Horndeski">Scientific scope</a>
+includes the full four-graviton a=0,b=1 action comparison at symbolic D and generic
+off-shell momenta, selected higher connection sectors and lower-order regressions.
+No additional stored library or native FeynArts model order is introduced.</p>
+<h2 id="five-graviton-vertex-and-scattering">Five-graviton vertex and scattering</h2>
+<p>The unchanged stored κ³ Einstein–Hilbert vertex now has an independent complete
+off-shell comparison with symbolic D, pair/leg symmetries and trace controls.
+An opt-in order-three FeynArts model uses a compact symmetric quintic coupling.
+Its complete five-graviton tree has exact physical Ward and leading soft checks in
+four dimensions. The default model supplies vertices through order two.
+<a href="Models/GeneralRelativity/HigherOrders.html">Scope and construction</a></p>
+<h2 id="examples-and-scientific-scope">Examples and scientific scope</h2>
+<p>The numbered examples use <code>FeynGravSimplify</code>. Example 07 presents the
+tadpole-dependent two-point Ward identities. Example 08 uses native FeynArts
+scalar-model diagrams with potential couplings set to zero, the corrected
+identical-graviton bubble weight, and an explanation of the omitted scaleless
+higher-order contact.</p>
+<p>Input repairs in examples 07, 09 and 11 correct B0 collection patterns,
+the gravity-only contribution and relation checks that previously assigned
+definitions to <code>Contract</code>. Saved outputs were preserved and must not be treated
+as newly recomputed results.</p>
+<p>Restart the kernel after updating. In particular, restart if the old assignment
+cell in 11 was evaluated, and recompute affected presentation/check cells. Example
+08's downstream reduction, UV poles and infrared analysis still require
+recomputation with its corrected bubble weight. See the
+<a href="Examples/index.html#rerunning-the-loop-and-scattering-examples">examples guide</a>.</p>
+<h2 id="native-quadratic-gravity">Native quadratic gravity</h2>
+<p>The <code>QuadraticGravity</code> FeynArts model provides the full three-pole tensor propagator, cubic and quartic graviton vertices and conventional vector ghosts. The generated local rules agree with the action-based FeynGrav comparisons at symbolic D and generic off-shell momenta. The complete massless four-graviton tree passes selected four-dimensional Ward and Einstein-limit checks. See the <a href="Models/QuadraticGravity/NativeModel.html">native model guide</a> for the mass conventions and checked scope.</p>
+<p></p>
+<h2 id="native-gr-sun-yangmills">Native GR + SU(N) Yang–Mills</h2>
+<p>The new <code>GR-SU-N-Yang-Mills</code> bundle contains all 21 interaction families through
+κ² per vertex for an SU(N) gauge field and one Dirac quark flavour coupled to GR, including covariant
+YM gauge fixing, two ghost sectors and five/six-leg contacts. D and N remain
+symbolic, with unassigned <code>YangMillsCoupling</code> and <code>QuarkMass</code>. The five new
+quark families include the five-leg hh qbar q A contact. <code>F[1]</code> now denotes
+the quark and <code>S[1]</code> the gravitational vector ghost; update old explicit ghost
+selections and restart the kernel. The bundle name is unchanged.</p>
+<p>The audit found a missing κ^n factor in both contracted and uncontracted cubic/
+quartic gluon source routines. These four routines are corrected, and the four
+order-one/two gluon libraries were regenerated and independently checked. This
+changes affected mixed gluon rules; restart the kernel and recompute previous
+results that used them. Existing GR and scalar model bundles are unchanged.
+The four corrected stored libraries are tracked repository files. The new
+model is self-contained and does not read them at runtime.</p>
+<p>Independent off-shell action comparisons, all native contacts and selected
+AA → AA, AA → Ah and AA → hh Ward checks passed; see the <a href="ScientificScope.html#Yang%E2%80%93Mills%20and%20fermions">Scientific scope</a>. Native loop validation remains deferred.</p>
+<h2 id="native-quark-extension">Native quark extension</h2>
+<p>Independent Dirac-action comparisons establish the kinetic, mass and spin terms
+through κ². The native adapter reverses every source momentum to match FeynArts
+spinor/Fourier conventions, including graviton momenta. All five new contacts
+and selected massive quark trees pass. See <a href="ScientificScope.html#Yang%E2%80%93Mills%20and%20fermions">Scientific scope</a> for the action and selected tree checks.
+Example 13 (<code>Examples/13. Quark_Graviton_Emission_Tree_Level_FeynArts.nb</code>)
+computes quark annihilation with graviton emission using <code>FeynGravSimplify</code>.
+Existing notebooks and the four other model bundles are preserved.</p>
+<h2 id="quarkgluon-rule-correction">Quark–gluon rule correction</h2>
+<p>The same missing κⁿ factor was confirmed and corrected in both quark–gluon
+source variants. The two stored libraries with one/two gravitons were regenerated
+and checked exactly against an independent determinant–inverse-vierbein
+expansion with symbolic D. The change preserves their colour, gamma and tensor coefficients and the flat vertex. Restart the kernel, reload with <code>FeynGravImportSUNYM[2]</code>, and recompute affected results. The native quark model uses the corrected libraries. See the
+<a href="ScientificScope.html#Yang%E2%80%93Mills%20and%20fermions">Scientific scope</a>.</p>
+<h2 id="verification-and-performance">Verification and performance</h2>
+<p>Read <a href="ScientificScope.html">Scientific scope</a> for the independently checked
+interaction orders and selected calculation examples. Native loop validation,
+higher-order EsGB and the axion convention remain outside that scope. Larger
+QED full-tadpole and 1,490-term symbolic comparisons remain unverified.
+Supported reduction does not promise maximal compactness or fixed runtimes.
+Use the <a href="Benchmarks/index.html">benchmarks</a> to measure your own workload.</p>
+<p>Compatibility across all older supported dependency versions and operating
+systems has not been established.</p>
+<h2 id="installation-and-publication">Installation and publication</h2>
+<p>The installer defaults to GitHub <code>main</code>. Select <code>FeynGravReference -&gt; "v4.2.0"</code> to install this release. <a href="UserGuide.html#Installation%20and%20help">Installation guide</a></p>
+<p>Restart the kernel after upgrading and recompute affected expressions.
+Previously saved notebook results do not change when package files are updated.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#version-and-compatibility">Version and compatibility</a></li>
+<li><a href="#new-calculation-interface">New calculation interface</a></li>
+<li><a href="#one-loop-reduction-and-coefficient-handling">One-loop reduction and coefficient handling</a></li>
+<li><a href="#horndeski-scientific-corrections">Horndeski scientific corrections</a></li>
+<li><a href="#five-graviton-vertex-and-scattering">Five-graviton vertex and scattering</a></li>
+<li><a href="#examples-and-scientific-scope">Examples and scientific scope</a></li>
+<li><a href="#native-quadratic-gravity">Native quadratic gravity</a></li>
+<li><a href="#native-gr-sun-yangmills">Native GR + SU(N) Yang–Mills</a></li>
+<li><a href="#native-quark-extension">Native quark extension</a></li>
+<li><a href="#quarkgluon-rule-correction">Quark–gluon rule correction</a></li>
+<li><a href="#verification-and-performance">Verification and performance</a></li>
+<li><a href="#installation-and-publication">Installation and publication</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

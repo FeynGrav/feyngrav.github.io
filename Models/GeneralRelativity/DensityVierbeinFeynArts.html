@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Native density-vierbein model · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Native density-vierbein model · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../Models.html">Physical models</a></nav>
+<article><h1 id="native-density-vierbein-model">Native density-vierbein model</h1>
+<p class="source-links"><a href="DensityVierbein.html">DVV action and rules</a> · <a href="../FeynArts.html">Native models</a> · <a href="DensityVierbeinLoops.html">Loop construction</a></p>
+<p><code>Model -&gt; "DVV"</code> and <code>GenericModel -&gt; "DVV"</code> select the standalone density-vierbein model. It contains the full constrained Hilbert sector, both gauge-ghost sectors, the determinant pair and a minimally coupled massive real scalar. The packaged scalar vertices contain one through six Theta legs. Lorentz dimension remains symbolic.</p>
+<h2 id="worked-notebooks">Worked notebooks</h2>
+<p>The self-contained examples are <a download="" href="../../downloads/16.%20Density_Vierbein_Introduction.nb">16: DVV fields and rules</a>, <a download="" href="../../downloads/17.%20Density_Vierbein_Scalar_Annihilation.nb">17: scalar annihilation</a> and <a download="" href="../../downloads/18.%20Density_Vierbein_Graviton_Scattering.nb">18: four-graviton scattering</a>. The first retains symbolic D. The two native scattering examples set D = 4 and obtain exact energy and angular dependence, also retaining the scalar speed. All four scalar and sixteen graviton helicity amplitudes agree with separate metric-GR trees.</p>
+<p>Each scattering notebook leaves one Theta leg arbitrary while checking a complete basis of four diffeomorphism and six Lorentz variations; the other helicity signs remain symbolic. It also checks cancellation of the Lorentz-gauge contact coefficient. The p3 leg is tested in scalar annihilation and p1 in graviton scattering. The full auxiliary exchange matrix is retained. The <a href="../../Examples/index.html#examples-16-18-density-vierbein-gravity">example guide</a> explains dependencies, normalization and verification scope.</p>
+<h2 id="action-and-field-basis">Action and field basis</h2>
+<p>The model implements the canonical action, nonlinear auxiliary constraint, gauge fixing and ghost terms specified in <a href="DensityVierbein.html#action-and-path-integral">the DVV action</a>, with Hilbert coefficient <span class="arithmatex">\(-2/\kappa^2\)</span>. It retains unrestricted B and the shifted symmetric multiplier <span class="arithmatex">\(\widehat\Lambda\)</span>. The Lorentz ghost is the shifted antisymmetric field defined there. Background index slots use <span class="arithmatex">\(\eta_{ab}\)</span>, with signature <span class="arithmatex">\(+---\)</span>; neither Theta nor B is symmetric.</p>
+<p>The scalar action is</p>
+<div class="arithmatex">\[
+ S_\phi=\frac12\int d^D x\,
+ \left[\eta^{ab}E^\mu{}_a E^\nu{}_b\,
+ \partial_\mu\phi\partial_\nu\phi
+ -m^2(\det E)^{2/(D-2)}\phi^2\right],
+ \qquad E^\mu{}_a=\delta^\mu_a+\kappa\theta^\mu{}_a.
+\]</div>
+<p>The native bundle supplies bare-action vertices; it does not supply counterterm vertices.
+There is no scalar self-potential or direct scalar coupling to B, the multiplier or ghosts. The positive, invertible frame branch and the regulated measure are specified in the <a href="DensityVierbeinLoops.html">loop guide</a>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Native class</th>
+<th style="text-align: right;">Lorentz slots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scalar</td>
+<td><code>S[1]</code></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Theta</td>
+<td><code>T[1]</code></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>B</td>
+<td><code>DVVModel`B[1]</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Shifted multiplier</td>
+<td><code>DVVModel`L[1]</code></td>
+<td style="text-align: right;">3, symmetric first pair</td>
+</tr>
+<tr>
+<td>Xi / XiBar</td>
+<td><code>DVVModel`X[1]</code> / <code>-DVVModel`X[1]</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Diffeomorphism ghost / antighost</td>
+<td><code>U[1]</code> / <code>-U[1]</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Lorentz ghost / antighost</td>
+<td><code>DVVModel`Y[1]</code> / <code>-DVVModel`Y[1]</code></td>
+<td style="text-align: right;">2, antisymmetric</td>
+</tr>
+<tr>
+<td>Diffeomorphism gauge multiplier</td>
+<td><code>V[1]</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Lorentz gauge multiplier</td>
+<td><code>DVVModel`N[1]</code></td>
+<td style="text-align: right;">2, antisymmetric</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three mixed classes are <code>Mix[DVVModel`B,DVVModel`L][1]</code>, <code>Mix[T,V][1]</code> and <code>Mix[T,DVVModel`N][1]</code>. FeynArts generates their <code>Rev</code> orientations. The complete BB, B–Lambda, Lambda–B and Lambda–Lambda matrix is essential. Gauge multipliers have zero self-contractions and nonzero mixed Theta contractions; they introduce no interaction vertices. Auxiliary fields and ghosts are formal internal fields or Green-function sources, not physical external particles.</p>
+<p>The model uses three independent parameter symbols:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FeynGrav`\[Kappa]</code></td>
+<td>Canonical gravitational coupling</td>
+</tr>
+<tr>
+<td><code>DVVModel`ScalarMass</code></td>
+<td>Scalar mass, left symbolic</td>
+</tr>
+<tr>
+<td><code>DVVModel`Rho</code></td>
+<td>Lorentz-gauge contact coefficient, left symbolic</td>
+</tr>
+</tbody>
+</table></div>
+<p>Choose <span class="arithmatex">\(\rho=1/M_{\rm L}^2\)</span> with positive gauge scale, or take the zero-contact limit after constructing the amplitude. Changing <code>SetOptions[DVVVertex,...]</code> or <code>SetOptions[DVVPropagator,...]</code> does not change native model coefficients. Set native parameters by substitution in the generated expression. In particular, the native scalar mass is symbolic although the direct command's default is zero.</p>
+<h2 id="loading-and-generating-amplitudes">Loading and generating amplitudes</h2>
+<p>Start a fresh kernel with FeynCalc-patched FeynArts:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-wl">$LoadAddOns = {"FeynArts"};
+&lt;&lt; FeynGrav`;
+FeynArts`InitializeModel["DVV", FeynArts`GenericModel -&gt; "DVV"];
+
+topologies = FeynArts`CreateTopologies[0, 2 -&gt; 2,
+  FeynArts`Adjacencies -&gt; {3, 4}];
+insertions = FeynArts`InsertFields[topologies,
+  {FeynArts`S[1], FeynArts`S[1]} -&gt; {FeynArts`T[1], FeynArts`T[1]},
+  FeynArts`Model -&gt; "DVV", FeynArts`GenericModel -&gt; "DVV",
+  FeynArts`InsertionLevel -&gt; {FeynArts`Classes}];
+amplitude = FeynArts`CreateFeynAmp[insertions,
+  FeynArts`Truncated -&gt; True, FeynArts`PreFactor -&gt; 1];
+converted = FCFAConvert[amplitude,
+  IncomingMomenta -&gt; {p1, p2}, OutgoingMomenta -&gt; {p3, p4},
+  ChangeDimension -&gt; D, List -&gt; False, SMP -&gt; False, Contract -&gt; False];
+converted /. {DVVModel`ScalarMass -&gt; m, DVVModel`Rho -&gt; rho}</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>PreFactor -&gt; 1</code> retains the product of the vertex and propagator factors of <span class="arithmatex">\(i\)</span>. FeynArts' default adds its own overall prefactor. <code>Truncated -&gt; True</code> removes external wavefunctions; supply the external tensors and on-shell conditions appropriate to the calculation. Vertex momenta are all incoming, while FeynArts distinguishes incoming and outgoing process momenta.</p>
+<p>For a transverse, traceless physical metric polarization <span class="arithmatex">\(h_{\mu\nu}\)</span>, use <span class="arithmatex">\(\theta_{\mu\nu}=-h_{\mu\nu}/2\)</span>. For general polarizations use <code>DVVMetricMap</code> and the <a href="DensityVierbein.html#tensor-helpers">linear field relation</a>. Do not impose symmetry on unrestricted Theta slots during an intermediate gauge check.</p>
+<p>Replacing the scalar pair by <code>T[1]</code> generates sixteen four-graviton diagrams: one contact and three channels with Theta, BB, Lambda–Lambda and both mixed B–Lambda exchanges. Scalar annihilation has four diagrams: the contact, two scalar exchanges and Theta exchange.</p>
+<p>The files can also be loaded without FeynGrav, using the <a href="../FeynArts.html#common-loading-workflow">explicit model-folder workflow</a>. They do not load source libraries or execute their builder. The verified dependency is FeynCalc-patched FeynArts 3.12. Use a fresh kernel when switching models. The shipped <code>FeynArts/Models/DVV/manifest.json</code> records the source and model-file hashes.</p>
+<p><a name="Scalar vertex orders"></a></p>
+<h2 id="scalar-vertex-orders">Scalar vertex orders</h2>
+<p>The pure Hilbert, gauge and determinant interactions have at most four legs. The scalar kinetic term has at most two Theta legs. The mass term, proportional to <code>(det E)^(2/(D-2))</code>, generally has higher powers. The shipped scalar vertices contain one through six Theta legs: in four dimensions the mass term ends at four, and in three dimensions it ends at six.</p>
+<p>This cutoff applies to each vertex. It does not bound the total order of a diagram built from several vertices. At generic symbolic dimension it does not set the omitted higher scalar contacts to zero. The direct <code>DVVVertex</code> command can supply any finite scalar order. For instructions on rebuilding the native model with a different cutoff, open <a href="../../PackageNotes/DVVVertexOrders.html"><code>FeynArts/Models/DVV/HigherOrderVertices.md</code></a> in the complete package.</p>
+<h2 id="native-conventions-that-matter">Native conventions that matter</h2>
+<p>DVV needs additional generic tensor types because the independent Grassmann and bosonic fields have different ranks. The <code>.gen</code> file registers these types in the loaded FeynArts session, including cached generic-field patterns. It does not edit the FeynArts installation. Repeating registration is idempotent.</p>
+<p>FeynArts' generic <code>Rev</code> rule transposes slots at fixed momentum. The Theta–diffeomorphism-multiplier propagator is odd in momentum, so the model supplies its signed reverse explicitly. The other mixed propagators are even. The denominator powers are emitted directly in FeynArts notation.</p>
+<p>The U and Y fields share one Grassmann chain because mixed ghost vertices connect them. The two charged U–Y–Theta vertices share a complete generic tensor basis. Xi forms a separate determinant chain. FeynArts supplies the closed-loop minus sign and the external Grassmann permutation sign; do not insert either a second time. With an all-incoming antighost-before-ghost external list, the open-chain sign is minus relative to the ordered local tensor.</p>
+<h2 id="vertex-coverage-and-verification">Vertex coverage and verification</h2>
+<p>All thirteen elementary Hilbert/gauge/determinant interaction classes are present. There are six additional scalar classes <span class="arithmatex">\(\phi^2\theta^n\)</span>, <span class="arithmatex">\(1\leq n\leq6\)</span>, with maximum valence eight. The mixed ghost classes share one generic field point, so nineteen classes couplings use eighteen generic structures.</p>
+<p>Native contacts agree exactly with the direct canonical rules at symbolic D, including their phases, slot order and multiplicities. Selected bosonic, auxiliary, ghost and highest-valence scalar contacts also agree after <code>FCFAConvert</code>. Every nonzero propagator block, its mixed reverse and the two zero gauge-multiplier blocks are compared directly.</p>
+<p>Complete native four-graviton and scalar-annihilation sums are evaluated with exact rational arithmetic and compared with independent metric-GR references. The physical polarization bases, selected complete gauge replacements and Lorentz-contact dependence are checked at the declared four-dimensional points. The four-graviton point has energy 5/4 and outgoing spatial components (1,0,3/4); the scalar point has mass 5/6, energy 25/18 and incoming spatial momentum 10/9. Both use the scattering-angle parameter t=1/2. Gauge replacements cover four diffeomorphism and six Lorentz directions on the first Theta leg, with the remaining physical legs in the plus state. Each comparison uses rho=0 and rho=2/3. These native assembly checks supplement the broader <a href="DensityVierbein.html#verification-and-limits">source tree and five-point checks</a>.</p>
+<p>Five ghost bubble and eighteen ghost triangle integrands are checked diagram by diagram against an independent expansion of the augmented action, including mixed ghost chains and Xi loops. They test routing, symmetry factors, contractions and the single closed-loop minus sign at off-shell rational points. They are unintegrated checks; the renormalized scalar observable has the separate scope given in the <a href="DensityVierbeinLoops.html">loop guide</a>.</p>
+<p>General pure-graviton loop scattering, general higher-multiplicity momentum dependence, curved-background rules and performance comparisons are not established. See <a href="#Scalar%20vertex%20orders">scalar vertex orders</a> for the native cutoff and how it differs from the order of a complete diagram.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#worked-notebooks">Worked notebooks</a></li>
+<li><a href="#action-and-field-basis">Action and field basis</a></li>
+<li><a href="#loading-and-generating-amplitudes">Loading and generating amplitudes</a></li>
+<li><a href="#scalar-vertex-orders">Scalar vertex orders</a></li>
+<li><a href="#native-conventions-that-matter">Native conventions that matter</a></li>
+<li><a href="#vertex-coverage-and-verification">Vertex coverage and verification</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

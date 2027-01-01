@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Calculation methods and restricted backends · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Calculation methods and restricted backends · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="calculation-methods-and-restricted-backends">Calculation methods and restricted backends</h1>
+<p><code>CalcFormConverter`FeynGravSimplify[expr]</code> is the unified front end of this
+directory, introduced in <a href="../../ReleaseNotes-4.2.0.html">FeynGrav 4.2.0</a>. <code>Method -&gt; Automatic</code> (the default) and
+<code>Method -&gt; "FORM"</code> resolve the call through the full <code>CalcFormConverter</code>
+pipeline with the private export–execute–import runtime followed by opted-in integral evaluation and optional final PaVe
+conversion: resolved converter options are
+forwarded as ordinary rules and no <code>Method</code> option reaches the pipeline.
+<code>Method -&gt; "FORMBenchmark"</code> selects the <a href="RestrictedFORM.html">restricted FORM method</a> for commuting scalar and Lorentz contractions.</p>
+<p>The full pipeline also accepts <a href="../Options/EvaluateIntegrals.html">EvaluateIntegrals</a>,
+which defaults to False. Enabling it adds a separately bounded analytic-evaluation
+stage; restricted methods reject it. The external-algebra statements below
+refer to the restricted adapters and the default full-pipeline path.</p>
+<p>The full pipeline defaults to <code>PaVeToABCD -&gt; True</code>, returning supported named
+integral functions. <code>False</code> preserves the existing pipeline output. Both settings
+are no-ops for restricted methods. See the <a href="Guide.html#Final%20PaVe%20conversion%20%28%60FeynGravSimplify%60%20only%29">conversion contract and timing/failure
+behaviour</a>
+and bounded verification (<a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a>).</p>
+<p>For one-loop pole calculations, <code>ResultPart -&gt; "UV"</code> selects <a href="../Options/ResultPart.html">UV residue assembly and its fallback</a>. <code>ResultPart -&gt; "IR"</code> selects <a href="InfraredPoles.html">soft and collinear poles</a>, including the double-pole coefficients and their scale conventions.</p>
+<p>The following sections describe the restricted FORM adapter.</p>
+<p>All explicit contraction, expansion and coefficient collection take place in
+the selected external backend. The adapter performs structural translation, validation and process
+I/O only. Mathematica still evaluates the input normally before the call and
+canonicalises reconstructed <code>Plus</code>, <code>Times</code>, numbers and FeynCalc objects when
+they return; it performs no additional simplification pass.</p>
+<h2 id="option-stores">Option stores</h2>
+<p>The public <code>Options[...]</code> stores are independent and can be changed with <code>SetOptions</code>. Unknown option names are rejected. Use the individual <a href="index.html">command pages</a> for signatures and defaults.</p>
+<p>For executable setup, see <a href="../../OptionalDependencies.html#FORM%20and%20TFORM">FORM and TFORM</a>.</p>
+<h2 id="input-domain">Input domain</h2>
+<p>Supported input consists of exact integers, rationals and complex numbers,
+symbolic scalar coefficients, <code>Plus</code>, <code>Times</code>, scalar powers, and Lorentz
+<code>Pair</code> objects. <code>MT</code>, <code>MTD</code>, <code>FV</code>, <code>FVD</code>, <code>SP</code> and <code>SPD</code> shorthand is translated
+structurally. Positive int32 integer powers of tensor expressions are supported;
+their expansion is performed by FORM. Momentum sources can contain commuting
+arithmetic in symbols and exact numbers and are preserved without expansion.
+Polarization-vector momentum sources such as <code>Momentum[Polarization[p,I,...],D]</code>
+are not supported yet. In particular, <code>PolarizationTensorD</code> produces these
+objects and is rejected before FORM starts; the failure includes the
+held offending momentum source.
+Index labels must be symbols. Use uniform four-dimensional or symbolic <code>D</code>
+objects. Mixed dimensions and evanescent dimensions are rejected.</p>
+<p>Ordinary <code>FAD[p]</code>, <code>FAD[{p,m}]</code> and multi-propagator equivalents are supported,
+as are internal <code>FeynAmpDenominator[PropagatorDenominator[...], ...]</code> products.
+They are carried as scalar atoms, with no propagator cancellation. Shorthand
+routing such as <code>p-q</code> is retained inside <code>Momentum[p-q,D]</code>; it is not expanded
+into separate Momentum objects. FAD options and three-element FAD specifications
+are not supported in this first adapter.</p>
+<p>The opaque scalar-function whitelist is <code>Sin</code>, <code>Cos</code>, <code>Tan</code>, <code>Exp</code>, <code>Log</code>,
+<code>Abs</code>, <code>Conjugate</code>, <code>A0</code>, <code>A00</code>, <code>B0</code>, <code>B1</code>, <code>B00</code>, <code>B11</code>, <code>C0</code>, and <code>D0</code>.
+Their arguments must themselves be supported scalars. Unknown function heads,
+Dirac and colour objects, epsilon tensors, noncommutative chains, tensor-valued
+function arguments, equations, containers and approximate numbers are rejected.
+An unevaluated unsupported tensor is never silently treated as a scalar.</p>
+<p>Composite momenta remain opaque to the restricted adapter.</p>
+<p><a href="../../Compatibility.html#moving-a-calculation-to-50">Migration from the 4.2 restricted external backend</a></p>
+<h2 id="options">Options</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EvaluateIntegrals</code></td>
+<td><code>False</code></td>
+<td>Opted-in scalar-master Laurent or exact-D evaluation on the full pipeline only; see its separate domain and order contract.</td>
+</tr>
+<tr>
+<td><code>IntegralScale</code>, <code>Assumptions</code></td>
+<td><code>1</code>, <code>True</code></td>
+<td>Used for explicit integral evaluation and for <code>ResultPart -&gt; "IR"</code>. In IR mode they set the scale and establish the kinematic domain.</td>
+</tr>
+<tr>
+<td><code>IntegralEvaluationMethod</code></td>
+<td><code>Automatic</code></td>
+<td><code>Automatic</code> and <code>"Native"</code> use the same analytic formulas. FeynGrav checks the <a href="../Options/IntegralEvaluationMethod.html">method</a> even when evaluation is disabled, including during pole extraction.</td>
+</tr>
+<tr>
+<td><code>PaVeToABCD</code></td>
+<td><code>True</code></td>
+<td>Final conversion of supported PaVe functions on the full pipeline; False preserves prior output. Boolean no-op on restricted methods.</td>
+</tr>
+<tr>
+<td><code>Method</code></td>
+<td><code>Automatic</code></td>
+<td>Full-pipeline dispatch through <code>CalcFormConverter</code> (<code>Automatic</code> or <code>"FORM"</code>); <code>"FORMBenchmark"</code> selects the restricted adapter. No fallback.</td>
+</tr>
+<tr>
+<td><code>FORMExecutable</code></td>
+<td><code>Automatic</code></td>
+<td>Full-pipeline and restricted-FORM methods: discover <code>form</code> for one worker or <code>tform</code> for multiple workers on PATH; explicit paths/names never fall back.</td>
+</tr>
+<tr>
+<td><code>FORMThreads</code></td>
+<td><code>Automatic</code></td>
+<td>Full-pipeline default. Restricted <code>FORMBenchmark</code> worker count: <code>1</code> selects serial FORM; larger values require TFORM; <code>Automatic</code> selects up to eight according to the kernel processor count (one if unavailable). No silent serial fallback.</td>
+</tr>
+<tr>
+<td><code>FORMMemoryLimit</code></td>
+<td><code>Infinity</code></td>
+<td>Optional hard FORM process-tree cap on the full pipeline; <code>Automatic</code> or positive bytes. Restricted methods reject non-default values. Export/import remain outside this cap. See the <a href="../Options/FORMMemoryLimit.html">resource policy</a>.</td>
+</tr>
+<tr>
+<td><code>TimeConstraint</code></td>
+<td><code>Infinity</code></td>
+<td>The restricted method limits process execution and communication. The full pipeline also times enabled integral evaluation or UV/IR preparation and projection separately. See <a href="../Options/TimeConstraint.html">which stages are timed</a>.</td>
+</tr>
+<tr>
+<td><code>ShowProgress</code></td>
+<td><code>False</code></td>
+<td>Print adapter stages, elapsed execution time approximately every ten seconds while waiting, and completion/failure status; no percentage estimate.</td>
+</tr>
+<tr>
+<td><code>ShowTiming</code></td>
+<td><code>False</code></td>
+<td>Print export, backend execution, import and total wall times, with additional performed full-pipeline postprocessing stages. Restricted export includes executable preparation; backend timing includes launch/communication/cleanup. Skipped stages are omitted and early validation can be quiet. Input evaluation before entry is excluded. See <a href="../Options/ShowTiming.html">timing scopes</a>.</td>
+</tr>
+<tr>
+<td><code>KeepFiles</code></td>
+<td><code>False</code></td>
+<td>Retain successful jobs when true; failures retain their diagnostics regardless. Final full-pipeline PaVe conversion follows raw-job cleanup; see the migration guide for that limitation.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This table covers selected settings. See <a href="FeynGravSimplify.html#options">all <code>FeynGravSimplify</code> options</a>
+for the complete list. Every method checks both supplied and stored option names.
+Unknown names return <code>Failure["InvalidOption", ...]</code>. The restricted FORM method
+also checks the <a href="Guide.html#simplified-front-end">required values of full-pipeline settings</a>.
+Immediate rules use ordinary Wolfram evaluation.
+<code>Method</code>, <code>FORMExecutable</code>, <code>FORMThreads</code>, <code>KeepFiles</code>, <code>ShowProgress</code>,
+<code>ShowTiming</code>, <code>TimeConstraint</code>, <code>Dimension</code>, <code>LoopMomenta</code>,
+<code>DropScaleless</code>, <code>DiracAlgebra</code>, <code>ColourAlgebra</code>, <code>TensorDecomposition</code>,
+<code>ReduceLoopCoefficients</code>, <code>ReduceToScalarMasters</code> and <code>WorkingDirectory</code> use
+the public option symbols in the <code>CalcFormConverter`</code>, <code>FeynCalc`</code> and
+<code>System`</code> contexts.</p>
+<h3 id="full-versus-restricted-executable-policy">Full versus restricted executable policy</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Executable selection</th>
+<th>Worker/thread choice</th>
+<th>Fallback and inactive settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full pipeline (<code>Method -&gt; Automatic</code> or <code>"FORM"</code>)</td>
+<td><code>FORMExecutable -&gt; Automatic</code> searches for <code>form</code> or <code>tform</code>; an explicit name/path is used as selected</td>
+<td><code>FORMThreads -&gt; Automatic</code> prefers TFORM with up to eight workers when it is available; serial <code>form</code> is the fallback only when automatic TFORM discovery fails. Explicit worker counts above one require TFORM. An explicit executable with automatic threads runs one worker.</td>
+<td>No fallback to another method.</td>
+</tr>
+<tr>
+<td>Restricted <code>"FORMBenchmark"</code></td>
+<td>Searches for <code>form</code> for one worker or <code>tform</code> above one; an explicit name/path is used as selected</td>
+<td><code>FORMThreads -&gt; Automatic</code> selects up to eight workers from the kernel processor count. One worker runs serial <code>form</code>; larger counts require <code>tform</code>; the generated program checks the requested count.</td>
+<td>No serial fallback when automatic <code>tform</code> discovery fails. No fallback to the full pipeline.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The selection and worker policies differ by method. In particular, an explicit executable with <code>FORMThreads -&gt; Automatic</code> means one
+worker on the full pipeline but keeps the automatic processor-count choice on
+<code>"FORMBenchmark"</code>; the restricted generated program then checks that count, so a
+serial executable cannot silently impersonate multiple workers.</p>
+<p>Elapsed progress time starts after the FORM process launches. <code>ShowTiming</code> controls the independent timing lines.</p>
+<p>Each job has a unique temporary directory. A retained job contains the request,
+separate result and stderr files and process diagnostics. Failures identify the
+stage and available executable, exit status and retained paths. Returned failures
+emit one native summary, without a duplicate retained-file notice. Actual user
+aborts propagate after process cleanup and keep the retained-file notice because
+no failure returns through that path. Successful calls return only the expression.
+Native suppression controls messages; progress/timing flags do not silence errors.
+See <a href="Guide.html#error-messages-and-returned-failures">error handling</a>.
+No executable is probed, built, installed or launched when FeynGrav loads.</p>
+<h2 id="native-process-io-limitation">Native process I/O limitation</h2>
+<p>Restricted FORM reads <code>input.frm</code> and writes a framed <code>result.txt</code>. The Wolfram process runner closes the child’s standard input, drains standard output and error, records the exit status and cleans up its owned process after cancellation.</p>
+<h2 id="example">Example</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`
+FeynGravSimplify[MTD[mu,nu] FVD[p,mu] FVD[q,nu],
+    Method -&gt; "FORMBenchmark", ShowProgress -&gt; True, ShowTiming -&gt; True, TimeConstraint -&gt; 30]
+(* Pair[Momentum[p,D], Momentum[q,D]] *)</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Use <code>KeepFiles -&gt; True</code> when diagnosing a calculation. The command prints the
+retained directory. These files contain the symbolic calculation supplied by
+the caller and should be retained or shared deliberately.</p>
+<h2 id="compatibility">Compatibility</h2>
+<p>For reproducible comparisons, select the FORM executable explicitly. A retained <code>process.json</code> records its SHA-256 hash. See <a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a> for the coverage of these calculations.</p>
+<p><a id="module-map-and-option-stores"></a></p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#option-stores">Option stores</a></li>
+<li><a href="#input-domain">Input domain</a></li>
+<li><a href="#options">Options</a></li>
+<li><a href="#native-process-io-limitation">Native process I/O limitation</a></li>
+<li><a href="#example">Example</a></li>
+<li><a href="#compatibility">Compatibility</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="FeynGravLibraryInformation · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>FeynGravLibraryInformation · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="feyngravlibraryinformation">FeynGravLibraryInformation</h1>
+<p class="source-links"><a href="index.html">Group overview</a> · <a href="../../index.html">Documentation index</a></p>
+<p><strong>Symbol:</strong> <code>FeynGrav`FeynGravLibraryInformation</code>. <strong>Baseline:</strong> 5.0.0.</p>
+<h2 id="syntax">Syntax</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravLibraryInformation[]
+FeynGravLibraryInformation[importerSymbol]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>FeynGravLibraryInformation[]</code> returns an association keyed by fully qualified importer names. <code>FeynGravLibraryInformation[FeynGravImportVectors]</code> selects the last successful vector import; pass the importer symbol without <code>[]</code>. Unknown importers or malformed query arguments return <code>Failure</code>. Families with no recorded import return <code>Missing["NotRecorded"]</code>.</p>
+<p>Every successful import, including initialisation, publishes its record together with the new vertex definitions. A failed or aborted import preserves both. Reimporting replaces the record for that importer, so it describes the currently installed import rather than accumulating a history. Package reloads preserve records for optional families that are not reimported.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Importer</code>, <code>Targets</code></td>
+<td>Fully qualified importer and vertex-function names.</td>
+</tr>
+<tr>
+<td><code>Orders</code></td>
+<td>Actual orders loaded, grouped by library filename family; these may be fewer than requested.</td>
+</tr>
+<tr>
+<td><code>Files</code></td>
+<td>Absolute path, SHA-256 hash, filename family, order and complete filename indices for each loaded file. Horndeski indices retain <code>{a,b,n}</code>.</td>
+</tr>
+<tr>
+<td><code>ImportedAt</code></td>
+<td>UTC <code>DateObject</code> recorded on successful import.</td>
+</tr>
+<tr>
+<td><code>Settings</code></td>
+<td>Held snapshots of the relevant settings when importing.</td>
+</tr>
+<tr>
+<td><code>CurrentSettings</code></td>
+<td>Corresponding settings when the query runs.</td>
+</tr>
+<tr>
+<td><code>ChangedSettings</code></td>
+<td>Names of settings whose current values differ from their import snapshots.</td>
+</tr>
+<tr>
+<td><code>GenerationSettings</code></td>
+<td><code>Missing["NotRecorded"]</code>: historical library-generation settings cannot be recovered from these files.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Snapshots cover <code>FeynGrav</code>'s gravitational coupling and <code>D</code> for every importer, the vector/Yang–Mills gauge parameter for its corresponding importer, and <code>$LeviCivitaSign</code> for axion–vector imports. They describe the import environment, not necessarily a nontrivial dependence of every individual vertex. Propagator-only gauge parameters do not enter these records. Arbitrary user-defined FeynCalc scalar products and transformation rules are not captured.</p>
+<p>Each import reads the relevant setting values once in the caller's context.
+It uses those values for every library file in the transaction and for
+<code>Settings</code>. For instance, a delayed gauge definition has the same value
+throughout one import. A later query reads the settings again to compute
+<code>CurrentSettings</code> and <code>ChangedSettings</code>. If capture or validation fails,
+the previous definitions and record remain in place.</p>
+<p>Values are wrapped in <code>HoldComplete</code> to prevent an unassigned symbol in an old record from acquiring a later assignment. Do not release that hold to reconstruct past settings: it allows evaluation in the current session.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">information = FeynGravLibraryInformation[FeynGravImportVectors];
+information["Settings"]
+information["ChangedSettings"]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>For example, if vectors were imported with <code>GaugeFixingEpsilonVector = -1</code>, then changing it to <code>-2</code> makes <code>ChangedSettings</code> identify that parameter. Reimport the required vector order to update the loaded definitions and record together. A change indicates a difference in settings, not a proof that a particular expression has changed.</p>
+<p>The query reads only in-memory records and settings: it does not reopen files, recalculate hashes, import libraries or launch FORM. Hashes identify the files as read, not their contents at query time. Before evaluating a file, the importer verifies its SHA-256 hash against the <a href="index.html#file-integrity">release catalogue or a matching generated checksum</a>. It checks the hash again after reading and rejects a detected change. The record stores the hash of the file itself. It remains valid as a record of that import if the file is subsequently replaced. Import records do not track manual vertex redefinitions or expressions computed earlier by the user. Successful queries return associations; they do not print a conventions report. See the <a href="index.html">Library imports</a> for the tested scope.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#syntax">Syntax</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

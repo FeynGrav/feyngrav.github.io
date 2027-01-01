@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Infrared pole extraction · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Infrared pole extraction · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="infrared-pole-extraction">Infrared pole extraction</h1>
+<p class="source-links"><a href="FeynGravSimplify.html">FeynGravSimplify</a> · <a href="../Options/ResultPart.html">ResultPart</a></p>
+<p>Use <code>FeynGravSimplify[expression, ResultPart -&gt; "IR", options]</code> to obtain only
+the classified one-loop infrared pole terms in the domains below. A successful
+zero means that the supported expression has no IR poles; it does not establish
+that its finite part or UV part vanishes.</p>
+<h2 id="regulator-measure-and-scale">Regulator, measure and scale</h2>
+<p>The output uses the FeynCalc symbol <code>EpsilonIR</code> with</p>
+<div class="arithmatex">\[
+ \delta=\mathrm{EpsilonIR}=D-4=-2\epsilon_{\mathrm{IR}}.
+\]</div>
+<p>It contains negative powers of this regulator, including logarithms multiplying
+poles. Finite logarithms, finite constants and UV-only terms are excluded.
+Raw integrands receive the existing factor <code>I Pi^2</code> once. Saved PaVe or named
+coefficients receive no extra measure. There is no implicit subtraction or
+renormalisation prescription.</p>
+<p><code>IntegralScale -&gt; mu</code> multiplies each integral by <span class="arithmatex">\(\mu^{4-D}\)</span>, provided its
+positivity follows from explicit <code>Assumptions</code>. The default is <code>1</code>. This scale
+does not multiply integral-free counterterms. If the unscaled poles are
+<span class="arithmatex">\(r_2/\delta^2+r_1/\delta\)</span>, the scale changes the single-pole coefficient to
+<span class="arithmatex">\(r_1-r_2\log\mu\)</span>. Use <code>2 Pi mu</code> explicitly when that is the desired measure.
+UV mode retains its own inactive-scale policy.</p>
+<h2 id="supported-domain">Supported domain</h2>
+<p>Inputs may contain one declared raw loop momentum and a supported polynomial
+Lorentz/Dirac numerator, or linear combinations of represented <code>PaVe</code>, named
+A/B/C/D and validated <code>LoopTensorCoefficient</code> objects. Do not mix raw and
+already integrated representations. Propagators independent of the declared
+loop are ordinary scalar multipliers.</p>
+<p>The following classifications require real invariants, squared masses proved
+zero or positive, and <strong>unit propagator powers</strong>:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>IR treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tadpoles and nonscaleless bubbles</td>
+<td>IR finite. A massless bubble's invariant must be proved zero or nonzero.</td>
+</tr>
+<tr>
+<td>Retained massless zero-invariant bubble</td>
+<td>Keeps its separate logarithmic IR pole, <code>2/EpsilonIR</code>; pure chord moments are supported.</td>
+</tr>
+<tr>
+<td>Massless triangle with two zero invariants</td>
+<td>Exact single/double poles for a nonzero spacelike or timelike remaining invariant, with the Feynman boundary value.</td>
+</tr>
+<tr>
+<td>Triangle with two collinear massless lines</td>
+<td>Single-pole parameter moments when both remaining endpoint denominators are nonzero with the same proved sign. The third line may be massive.</td>
+</tr>
+<tr>
+<td>Soft triangle with one massless line and two massive on-shell partners</td>
+<td>Single pole for positive squared masses and spacelike transfer, or the verified zero-transfer limit with decided equal/unequal masses.</td>
+</tr>
+<tr>
+<td>Massless on-shell box</td>
+<td>Pure chord poles for <code>s&lt;0 &amp;&amp; t&lt;0</code>, <code>s&gt;0 &amp;&amp; t&lt;0 &amp;&amp; s+t&gt;0</code>, or the exchanged physical channel.</td>
+</tr>
+<tr>
+<td>Certified IR-finite families through four denominators</td>
+<td>Zero when all internal masses are positive, or the explicit no-soft/no-collinear conditions are proved. This classifies IR poles, not possible threshold behaviour of the finite integral.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For these triangle and box families, metric-pair coefficients are IR finite;
+they can still carry UV poles. Pure chord tensor moments are implemented through
+the private rank allowance of 24. Independent focused moment checks cover low
+ranks, including rank-four triangle moments and contracted rank-three boxes;
+this is not an exhaustive numerical campaign at every rank. Planning also has
+a bounded rule allowance. Unsupported powers, unproved relations and uncovered
+singular limits are not extrapolated from a generic formula.</p>
+<p>Use explicit <code>Assumptions</code> to establish the intended domain. Global
+<code>$Assumptions</code> is ignored. No automatic on-shell, momentum-conservation,
+transversality or helicity substitutions are made. Timelike logarithms use
+<span class="arithmatex">\(\log(-s-i0)=\log s-i\pi\)</span> for <span class="arithmatex">\(s&gt;0\)</span>; no <code>PowerExpand</code> or unproved logarithm
+identities are applied.</p>
+<h2 id="complete-coefficients-and-provenance">Complete coefficients and provenance</h2>
+<p>For a regular complete multiplier <span class="arithmatex">\(a=a_0+a_1\delta+O(\delta^2)\)</span>,</p>
+<div class="arithmatex">\[
+ \operatorname{Pole}_{\rm IR}(aI)=
+ \frac{a_0r_2}{\delta^2}+\frac{a_0r_1+a_1r_2}{\delta}.
+\]</div>
+<p>Thus replacing every scalar occurrence of <code>D</code> by <code>4</code> would be incorrect for a
+double pole. The first derivative of its multiplier is retained, including
+mutable trace/colour normalisations when supported. Dimension labels on tensor
+objects remain symbolic. Equivalent coefficients and cancellations are combined
+before the final pole projection, preserving matrix order and free indices.
+With <code>DiracAlgebra -&gt; False</code>, a repeated slashed momentum in a held
+trace or open chain stays an ordered matrix product. Its pole coefficient
+can be passed back to <code>FeynGravSimplify</code> for Dirac algebra.</p>
+<p>Genuinely singular multipliers may need finite or higher integral terms with
+known provenance. They return <code>InsufficientIRDepth</code> rather than an incomplete
+pole answer, even if the integral itself is IR finite. Explicit integral-free
+<code>EpsilonIR</code> counterterms are supported; UV-only counterterms contribute zero.
+Unlabelled <code>1/(D-4)</code>, coupled UV/IR labels, pre-truncated series and nonlinear
+products of integrals are refused. No origin is assigned merely from a pole's
+power or from <code>expression - PaVeUVPart[expression]</code>.</p>
+<p>The <a href="../Options/ColourAlgebra.html">colour identities</a> also enter the
+test for singular multipliers. With colour algebra enabled,
+<code>A0[1]/(D-4+SUNN-CA)</code> needs a separate analysis of the pole origin.
+The vanishing IR residue of the tadpole alone cannot justify returning
+zero. For a fixed colour rank, see the <a href="../Options/Assumptions.html">domain example</a>.</p>
+<p>A scaleless bubble has the bookkeeping
+<span class="arithmatex">\(-2/\mathrm{EpsilonUV}+2/\mathrm{EpsilonIR}\)</span>. Both sectors would cancel upon
+identifying their regulators, but their separate projections are nonzero.
+An explicit <code>ResultPart -&gt; "IR"</code> keeps the separate IR pole for either Boolean
+value of <code>DropScaleless</code>, including when the calculation uses the fallback.
+<code>ShowProgress -&gt; True</code> explains this precedence when <code>DropScaleless -&gt; True</code>.
+If an earlier evaluation has already replaced the integral by zero, its pole
+information has been lost.
+Construct and consume a saved scaleless PaVe inside a local
+<code>Block[{$KeepLogDivergentScalelessIntegrals=True}, ...]</code> when needed.</p>
+<h2 id="calculation-and-failures">Calculation and failures</h2>
+<p>IR extraction requires <code>Method -&gt; Automatic</code> or <code>"FORM"</code> and
+<code>EvaluateIntegrals -&gt; False</code>. Both Boolean scalar/IBP-reduction options are
+validated but select no extra reduction; <code>PaVeToABCD</code> has nothing to convert in
+successful pole output. FeynGrav still checks <a href="../Options/IntegralEvaluationMethod.html">IntegralEvaluationMethod</a>,
+although the method does not affect the IR poles. For an equation, supply
+<code>lhs-rhs</code> and compare its IR part with zero. The ordinary <code>ResultPart -&gt; All</code>
+calculation is unchanged.</p>
+<p>Certified soft/collinear moments replace integral coefficients inside FORM.
+After the D-dimensional contractions, FORM collects the complete double- and
+single-pole coefficients for eligible regular scalar multipliers. Its first-order
+expansion retains the derivative of the double-pole multiplier. The two
+coefficients are read separately, preserving tensor dimension labels and
+the logarithms from the selected kinematic branch. For these jobs the backend
+execution timing includes the pole algebra. The stage reported after import
+applies the measure and restores the logarithms. The post-import projection
+handles compound denominators that need complete rational cancellation and
+held traces whose normalisation is reconstructed during import. Distinct denominator families
+are planned separately. This is an IR-specific construction, not the UV
+power-counting criterion. Unsupported early work uses the verified coefficient
+classifier or returns <code>Failure</code>; unknown contributions are never discarded.</p>
+<p>Early classification is not a universal speed optimisation. Small tensor jobs
+can spend more time preparing their certified moment rules than they save in
+import and projection; smaller output alone does not establish a faster call.</p>
+<p>The private job records its regulator, measure, domain, scale and logarithm
+identities. Ordinary standalone import rejects these partial artifacts. The
+runtime retains job files until final IR projection succeeds; failures retain
+the imported expression and available process diagnostics. <code>KeepFiles -&gt; True</code>
+also retains successful jobs. <code>TimeConstraint</code> applies to preparation, FORM
+execution and projection separately, not to the complete call. No actual
+failure, timeout or abort triggers a silent retry. Progress reports completion
+only after pole projection.</p>
+<h2 id="worked-checks">Worked checks</h2>
+<p>After loading FeynGrav in a fresh kernel:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">ir = FeynGravSimplify[C0[0, 0, -3, 0, 0, 0], ResultPart -&gt; "IR"];
+Together[ir + 4/(3 EpsilonIR^2) +
+  2 (EulerGamma + Log[3] + Log[Pi])/(3 EpsilonIR)] === 0</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>This checks the bare spacelike massless triangle and returns <code>True</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[(D - 4) C0[0, 0, -3, 0, 0, 0],
+  ResultPart -&gt; "IR"] === -4/(3 EpsilonIR)
+
+FeynGravSimplify[(D - 4)^2 C0[0, 0, -3, 0, 0, 0],
+  ResultPart -&gt; "IR"] === 0</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>These checks distinguish a surviving single pole from a finite evanescent term.
+Both return <code>True</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[D0[0, 0, 0, 0, 5, -2, 2, 2, 2, 2],
+  ResultPart -&gt; "IR"] === 0</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The positive internal masses exclude an IR singularity in this box. This check
+also returns <code>True</code>; the finite box value has not been evaluated.</p>
+<h2 id="references-and-limits">References and limits</h2>
+<p>The triangle moments follow from Feynman-parameter endpoint integrals. The
+selected box uses the soft/collinear subtraction and overlap prescription of
+<a href="https://arxiv.org/abs/hep-ph/0308246">Dittmaier</a>, equations (2.5)–(2.8) and
+(3.12)–(3.14). Its scalar poles agree with
+<a href="https://arxiv.org/abs/0712.1851">Ellis–Zanderighi</a>, equation (4.18), after
+conversion of the regulator and loop normalisation. Selected independent
+Package-X comparisons additionally check triangle moments, soft poles and
+boundary signs; Package-X is not a production dependency or automatically loaded.</p>
+<p>Repeated powers, general mixed-mass singular boxes, generic higher-point or
+multiloop IR classification, arbitrary physical continuations and the complete
+UV/IR/finite split are outside this delivery. A numerical threshold problem
+does not become a supported IR family solely because an epsilon pole appears.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#regulator-measure-and-scale">Regulator, measure and scale</a></li>
+<li><a href="#supported-domain">Supported domain</a></li>
+<li><a href="#complete-coefficients-and-provenance">Complete coefficients and provenance</a></li>
+<li><a href="#calculation-and-failures">Calculation and failures</a></li>
+<li><a href="#worked-checks">Worked checks</a></li>
+<li><a href="#references-and-limits">References and limits</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

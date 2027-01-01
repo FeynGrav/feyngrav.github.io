@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="General relativity · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>General relativity · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../Models.html">Physical models</a></nav>
+<article><h1 id="general-relativity">General relativity</h1>
+<p class="source-links"><a href="../../Models.html">Model index</a> · <a href="../../Conventions.html">Common conventions</a> · <a href="../../GettingStarted.html">Getting started</a></p>
+<p><strong>Applies to FeynGrav 5.0.0.</strong> FeynGrav supplies conventional
+pure-GR propagators and vertices about flat spacetime, together with the
+gravitational Faddeev–Popov ghosts. The supplied native FeynArts model is named
+<code>GR</code> and contains vertices through κ² per vertex.</p>
+<p>This page describes the conventional metric formulation in full and separately
+lists the available <a href="#Cheung%E2%80%93Remmen%20interface">Cheung–Remmen interface</a>.
+The two interfaces do not share a field-variable selection option. GR coupled
+to matter is covered by the other entries in the <a href="../../Models.html">model index</a>.</p>
+<p><a name="Contents"></a></p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#Action%20and%20field%20content">Action and field content</a></li>
+<li><a href="#Gauge%20fixing%20and%20ghosts">Gauge fixing and ghosts</a></li>
+<li><a href="#Propagators">Propagators</a></li>
+<li><a href="#Interactions%20and%20available%20orders">Interactions and available orders</a></li>
+<li><a href="#Commands%20and%20first%20calculations">Commands and first calculations</a></li>
+<li><a href="#Native%20FeynArts%20model">Native FeynArts model</a></li>
+<li><a href="#Examples%20and%20physical%20amplitudes">Examples and physical amplitudes</a></li>
+<li><a href="#Cheung%E2%80%93Remmen%20interface">Cheung–Remmen interface</a></li>
+<li><a href="#Verification%20and%20limitations">Verification and limitations</a></li>
+<li><a href="#Sources%20and%20further%20development">Sources and further development</a></li>
+</ul>
+<p><a name="Action and field content"></a></p>
+<h2 id="action-and-field-content">Action and field content</h2>
+<p>With the signature and curvature definition in
+<a href="../../Conventions.html#Curvature">Common conventions</a>, the Einstein–Hilbert action is</p>
+<div class="arithmatex">\[
+S_{\mathrm{EH}}=-\frac{2}{\kappa^2}\int d^D x\,\sqrt{-g}\,R[g].
+\]</div>
+<p>There is no cosmological constant or matter term in this pure-GR sector. The
+physical four-dimensional action is continued to symbolic D for tensor
+algebra and dimensional regularisation. The
+<a href="../../Conventions.html#Metric%20expansion%20and%20gravitational%20coupling">coupling normalisation</a>
+is retained; no renormalisation-scale factor is inserted automatically.</p>
+<p>The expansion variable is the symmetric metric perturbation:</p>
+<div class="arithmatex">\[
+g_{\mu\nu}=\eta_{\mu\nu}+\kappa h_{\mu\nu},
+\qquad h_{\mu\nu}=h_{\nu\mu},
+\qquad h=\eta^{\mu\nu}h_{\mu\nu}.
+\]</div>
+<p>Perturbative indices are raised with the background metric. Bulk vertices
+are obtained after discarding total derivatives. Boundary observables and
+boundary-action completion are outside this flat-space rule interface.</p>
+<p>The gauge-fixed action used for these rules is</p>
+<div class="arithmatex">\[
+S=S_{\mathrm{EH}}+S_{\mathrm{gf}}+S_{\mathrm{gh}},
+\]</div>
+<p>with the terms below. The action sign and background-gauge construction follow
+<a href="https://doi.org/10.1016/j.cpc.2026.110199">FeynGrav 4.0</a>, <a href="https://arxiv.org/html/2510.17320v1#S2">Eqs. (3), (26) and (30)</a>.
+Here the gauge and ghost terms are written directly on the flat background.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+<th>Native <code>GR</code> label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(h_{\mu\nu}\)</span></td>
+<td>Symmetric massless graviton</td>
+<td><code>T[1]</code>, self-conjugate, two Lorentz indices</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(c^\mu\)</span></td>
+<td>Grassmann-odd vector ghost</td>
+<td><code>U[1]</code>, one Lorentz index</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\bar c_\mu\)</span></td>
+<td>Independent Grassmann-odd antighost</td>
+<td><code>-U[1]</code>, one Lorentz index</td>
+</tr>
+</tbody>
+</table></div>
+<p>The auxiliary gauge-fixing field has been integrated out and is not a field
+in the native <code>GR</code> model. Ghosts are not physical external graviton states.</p>
+<p><a name="Gauge fixing and ghosts"></a></p>
+<h2 id="gauge-fixing-and-ghosts">Gauge fixing and ghosts</h2>
+<p>Define the linear background de Donder function</p>
+<div class="arithmatex">\[
+F_\mu=\partial^\nu h_{\mu\nu}-\frac12\partial_\mu h.
+\]</div>
+<p>In the package's gauge-parameter convention,</p>
+<div class="arithmatex">\[
+S_{\mathrm{gf}}=\frac{2}{\varepsilon}
+\int d^D x\,F_\mu F^\mu,
+\qquad \varepsilon=\texttt{GaugeFixingEpsilon}.
+\]</div>
+<p>The default is <span class="arithmatex">\(\varepsilon=2\)</span>, so <span class="arithmatex">\(S_{\mathrm{gf}}=\int d^D x\,F_\mu F^\mu\)</span>.
+The coefficient follows from the two background C tensors in
+<a href="https://arxiv.org/html/2510.17320v1#S2.E26">Eq. (26)</a>, each of which contracts
+with a derivative of h to give <span class="arithmatex">\(2F_\mu\)</span>. Thus the parameter is in the
+denominator of the gauge-fixing action. This is a background quadratic term,
+with no <span class="arithmatex">\(\sqrt{-g}\)</span> multiplying it.</p>
+<p>For an explicit ghost action, define the background tensor</p>
+<div class="arithmatex">\[
+C^{\mu\nu\alpha\beta}
+=\eta^{\mu\alpha}\eta^{\nu\beta}
++\eta^{\mu\beta}\eta^{\nu\alpha}
+-\eta^{\mu\nu}\eta^{\alpha\beta}.
+\]</div>
+<p>The ghost terms, with a derivative moved onto the antighost, are</p>
+<div class="arithmatex">\[
+\begin{aligned}
+S_{\mathrm{gh}}=\int d^D x\,\Big[&amp;
+\bar c_\mu\Box c^\mu
+-\frac{\kappa}{2}(\partial_\nu\bar c_\mu)C^{\mu\nu\alpha\beta}\\
+&amp;\times\big(
+h_{\alpha\rho}\partial_\beta c^\rho
++h_{\beta\rho}\partial_\alpha c^\rho
++(\partial_\rho h_{\alpha\beta})c^\rho
+\big)\Big],
+\end{aligned}
+\]</div>
+<p>where <span class="arithmatex">\(\Box=\eta^{\mu\nu}\partial_\mu\partial_\nu\)</span> in this section. This is the
+flat-background form of <a href="https://arxiv.org/html/2510.17320v1#S2.E30">Eq. (30)</a>.</p>
+<p>The gauge term affects only the graviton propagator. The ghost action contains
+a free term and one cubic <span class="arithmatex">\(h\bar c c\)</span> coupling; there is no <span class="arithmatex">\(hh\bar c c\)</span>
+contact in this gauge. These statements apply to this choice of gauge fixing,
+not to every gauge used in gravitational perturbation theory.</p>
+<p><code>GravitonGhostVertex</code> takes the ghost before the antighost. Preserve this
+ordering and the derivative momentum when assembling Grassmann lines. The
+source and model conventions are documented in the
+<a href="../../Services/FeynArtsIntegration/Guide.html#Finite%20source-to-model%20contract">source-to-model contract</a>.</p>
+<p><a name="Propagators"></a></p>
+<h2 id="propagators">Propagators</h2>
+<p>At <code>GaugeFixingEpsilon = 2</code>, the algebraic graviton propagator is</p>
+<div class="arithmatex">\[
+\Delta_{\mu\nu,\alpha\beta}(p)
+=\frac{i}{p^2}\left[
+\frac12\left(\eta_{\mu\alpha}\eta_{\nu\beta}
++\eta_{\mu\beta}\eta_{\nu\alpha}\right)
+-\frac{1}{D-2}\eta_{\mu\nu}\eta_{\alpha\beta}
+\right].
+\]</div>
+<p>This is returned in FeynCalc notation with <code>FAD[p]</code>; the displayed fraction
+suppresses prescription notation. See the
+<a href="../../Conventions.html#Diagrams%20and%20loop%20integrals">denominator convention</a>.
+The <span class="arithmatex">\(D=2\)</span> singularity is not resolved by substituting into this expression.
+For other gauge values the command returns the corresponding longitudinal
+terms in addition to the physical tensor structures.</p>
+<p>The ordered ghost–antighost propagator is</p>
+<div class="arithmatex">\[
+\Delta^{\mathrm{gh}}_{\mu\nu}(p)
+=-\frac{i\eta_{\mu\nu}}{p^2}.
+\]</div>
+<p>In particular, <span class="arithmatex">\(+\bar c\Box c\)</span> gives a momentum-space kinetic operator
+<span class="arithmatex">\(-p^2\eta_{\mu\nu}\)</span>. The <strong>negative</strong> ghost propagator is the current
+implemented and tested convention, including in <code>GR.gen</code>; do not copy the
+historical positive line. See the
+<a href="../../ScientificScope.html#General%20relativity">Scientific scope</a>.</p>
+<p><code>GaugeFixingEpsilon</code> is initialised to 2 when the package loads and is read by
+<code>GravitonPropagator</code> when called. Changing it does not rebuild the stored
+FeynArts model, whose gauge is fixed to 2. The conventional pure-graviton
+vertices do not depend on this parameter.</p>
+<p><a name="Interactions and available orders"></a></p>
+<h2 id="interactions-and-available-orders">Interactions and available orders</h2>
+<p>A pure-graviton vertex with r legs carries <span class="arithmatex">\(\kappa^{r-2}\)</span>, so the library order
+is <span class="arithmatex">\(n=r-2\)</span>. Every such Einstein–Hilbert interaction has two derivatives.
+The supplied interaction libraries cover the following orders.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Coupling order</th>
+<th>Main-package availability</th>
+<th>Shipped native <code>GR</code> model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Graviton and ghost propagators</td>
+<td>Quadratic action</td>
+<td>Direct commands</td>
+<td>Included</td>
+</tr>
+<tr>
+<td>Three-graviton vertex</td>
+<td>κ</td>
+<td><code>Libs/GravitonVertex_1</code>, loaded by default</td>
+<td><code>TTT</code></td>
+</tr>
+<tr>
+<td>Four-graviton vertex</td>
+<td>κ²</td>
+<td><code>Libs/GravitonVertex_2</code>, loaded by default</td>
+<td><code>TTTT</code></td>
+</tr>
+<tr>
+<td>Graviton–ghost–antighost vertex</td>
+<td>κ</td>
+<td>Direct <code>GravitonGhostVertex</code> definition</td>
+<td><code>TUU</code></td>
+</tr>
+<tr>
+<td>Five-graviton vertex</td>
+<td>κ³</td>
+<td><code>Libs/GravitonVertex_3</code>, explicit import required</td>
+<td>Not included; <a href="../../ScientificScope.html#General%20relativity">Scientific scope</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The default import is <code>FeynGravImportGravitons[2]</code>. To request the currently
+stored order-three library, use <code>FeynGravImportGravitons[3]</code>; this loads an
+existing expression and does not independently validate it. Inspect
+<code>FeynGravLibraryInformation[FeynGravImportGravitons]</code> for the orders actually
+imported. Import requests are capped at available orders; missing intermediate
+files cause failure. The importer neither downloads nor generates new rules.</p>
+<p>The source generator is a separate interface documented in
+<a href="../../Services/RuleConstruction/Contracts.html">rule contracts</a>. Its ability to construct an order
+does not establish that the corresponding stored rule or amplitude is verified.</p>
+<p>A κ² <strong>vertex</strong> cutoff still permits trees with higher total powers of κ.
+For a complete five-graviton tree, the κ³ contact must be present alongside
+the exchange diagrams. A four-graviton model cannot supply that complete
+process merely because FeynArts can draw some of its topologies.</p>
+<p><a name="Commands and first calculations"></a></p>
+<h2 id="commands-and-first-calculations">Commands and first calculations</h2>
+<p>Start in a fresh kernel with D and κ unassigned:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The conventional public interface is:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments and result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="GravitonPropagator.html"><code>GravitonPropagator[mu, nu, alpha, beta, p]</code></a></td>
+<td>Two Lorentz-index pairs and line momentum; includes <code>I</code> and the massless denominator</td>
+</tr>
+<tr>
+<td><a href="GhostVectorPropagator.html"><code>GhostVectorPropagator[mu, nu, p]</code></a></td>
+<td>Ordered vector-ghost propagator, including <code>-I</code></td>
+</tr>
+<tr>
+<td><a href="GravitonVertex.html"><code>GravitonVertex[mu1, nu1, p1, ..., mur, nur, pr]</code></a></td>
+<td>Separate index–index–momentum triples for every graviton; all momenta incoming; no enclosing list</td>
+</tr>
+<tr>
+<td><a href="GravitonGhostVertex.html"><code>GravitonGhostVertex[rho, sigma, k, mu, pGhost, nu, pAntiGhost]</code></a></td>
+<td>Graviton triple, ghost index/momentum, antighost index/momentum; all incoming</td>
+</tr>
+<tr>
+<td><code>FeynGravImportGravitons[n, Verbose -&gt; False]</code></td>
+<td>Import installed vertices through order n; n defaults to 2, diagnostics are opt-in</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, obtain a cubic interaction without imposing on-shell kinematics:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">v3 = GravitonVertex[
+  \[Mu]1, \[Nu]1, p1,
+  \[Mu]2, \[Nu]2, p2,
+  \[Mu]3, \[Nu]3, p3];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Retrieve a propagator in another cell:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">propagator = GravitonPropagator[\[Mu], \[Nu], \[Alpha], \[Beta], p];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The semicolons suppress potentially long output. These commands do not require
+FORM. The standard rules include their Feynman-rule factors of <code>I</code> and κ;
+do not insert them a second time. An unmatched vertex call is not a zero
+vertex. Arguments and restrictions are also in the
+<a href="../../Reference.html#Graviton%20self-interactions%20and%20gravitational%20ghosts">command reference</a>.</p>
+<p>To simplify a supported expression stored in <code>amplitude</code>, with FORM installed:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">simplifiedAmplitude = FeynGravSimplify[amplitude];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>For a tree expression leave <code>LoopMomenta</code> empty. The simplifier does not build
+the diagrams, select external polarisations or impose kinematics for you. See
+the <a href="../../Services/Calculation/Guide.html#simplified-front-end">calculation guide</a>.</p>
+<p><a name="Native FeynArts model"></a></p>
+<h2 id="native-feynarts-model">Native FeynArts model</h2>
+<p>In a fresh kernel with FeynCalc-patched FeynArts installed, load:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">$LoadAddOns = {"FeynArts"};
+&lt;&lt; FeynGrav`;
+InitializeModel["GR", GenericModel -&gt; "GR"];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The quoted model name must be <code>GR</code> in both positions. The bundle contains
+<code>GR.gen</code>, <code>GR.mod</code> and a provenance manifest (<code>FeynArts/Models/GR/manifest.json</code>).
+It loads its stored rules without generating source libraries or running FORM.</p>
+<p>For the four-graviton tree, generate and insert the external fields:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">topologies = CreateTopologies[0, 2 -&gt; 2, Adjacencies -&gt; {3, 4}];
+insertions = InsertFields[topologies,
+  {T[1], T[1]} -&gt; {T[1], T[1]},
+  Model -&gt; "GR", GenericModel -&gt; "GR", InsertionLevel -&gt; {Classes}];
+Paint[insertions];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The complete tree consists of the four-graviton contact and three exchange
+channels. Continue with the
+<a href="NativeModel.html#Construct%20and%20convert%20a%20four-graviton%20tree">native amplitude-conversion recipe</a>
+or example 04 below. That recipe fixes prefactors, truncation, routing and the
+two Lorentz indices on each external graviton. FeynArts supplies diagram and
+statistics factors; those factors must not be applied again after conversion.</p>
+<p>The optional <code>FeynArtsIntegration</code> companion is a narrower pure-GR bridge,
+not a prerequisite for these native calls. Its corrected-model loop guard
+still rejects loop construction. Native FeynArts does not apply that guard;
+native loop generation therefore is not evidence of validated loop support.
+Use a fresh kernel when switching models.</p>
+<p><a name="Examples and physical amplitudes"></a></p>
+<h2 id="examples-and-physical-amplitudes">Examples and physical amplitudes</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Purpose and scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 — Nieuwenhuizen operators (<code>Examples/01. Nieuwenhuizen_Operators.nb</code>)</td>
+<td>Projectors and the operator language used in gravitational propagators</td>
+</tr>
+<tr>
+<td>03 — Graviton scattering (<code>Examples/03. Graviton_Scattering_Tree_Level.nb</code>)</td>
+<td>Direct rule assembly, contact/exchange contributions and external helicities</td>
+</tr>
+<tr>
+<td>04 — Graviton scattering with FeynArts (<code>Examples/04. Graviton_Scattering_Tree_Level_FeynArts.nb</code>)</td>
+<td>Native 2 → 2 tree construction and amplitude workflow</td>
+</tr>
+<tr>
+<td>05 — Graviton self-energy (<code>Examples/05. Graviton_Self_Energy.nb</code>)</td>
+<td>Manually assembled graviton/ghost loop workflow; not a validation of native-model loops</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="../../Examples/index.html">example index</a> records requirements and saved-output
+limitations. On-shell and helicity specialisations are separate from off-shell
+vertex retrieval. Outgoing physical gravitons use conjugate polarisations;
+keep the free polarisation dependence when testing a Ward identity before
+specialising to a helicity basis. The
+<a href="../../Conventions.html">common polarisation and loop conventions</a> explain these
+distinctions and the factors required when manually assembling diagrams.</p>
+<p><a name="Cheung–Remmen interface"></a></p>
+<h2 id="cheungremmen-interface">Cheung–Remmen interface</h2>
+<p>See the <a href="CheungRemmen/index.html">Cheung–Remmen overview and command pages</a>.</p>
+<p>FeynGrav also exposes a separate GR parametrisation using a densitised inverse
+metric and an auxiliary field. The original action and field redefinitions
+are given in <a href="https://doi.org/10.1016/j.cpc.2026.110199">FeynGrav 4.0</a>, <a href="https://arxiv.org/html/2510.17320v3#S3">Section 3</a>.
+The current public commands are:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Object</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="CheungRemmen/GravitonPropagatorCR.html"><code>GravitonPropagatorCR</code></a></td>
+<td>Propagating CR graviton</td>
+</tr>
+<tr>
+<td><a href="CheungRemmen/GravitonPropagatorAuxiliaryCR.html"><code>GravitonPropagatorAuxiliaryCR</code></a></td>
+<td>Algebraic auxiliary-field propagator, six index arguments and no momentum</td>
+</tr>
+<tr>
+<td><a href="CheungRemmen/GravitonVertexCRhhh.html"><code>GravitonVertexCRhhh</code></a></td>
+<td>Three CR gravitons</td>
+</tr>
+<tr>
+<td><a href="CheungRemmen/GravitonVertexCRBhh.html"><code>GravitonVertexCRBhh</code></a></td>
+<td>One auxiliary field and two CR gravitons</td>
+</tr>
+<tr>
+<td><a href="CheungRemmen/GravitonVertexCRBBh.html"><code>GravitonVertexCRBBh</code></a></td>
+<td>Two auxiliary fields and one CR graviton</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are direct definitions, not imported conventional vertex libraries.
+<code>GaugeFixingEpsilonCR</code> defaults to <code>-1/2</code>. Full argument orders are in the
+<a href="../../Reference.html#Propagators">propagator reference</a> and
+<a href="../../Reference.html#Cheung%E2%80%93Remmen%20vertices">CR vertex reference</a>.
+The <a href="CheungRemmen/index.html#Cubic%20rules">cubic Feynman rules</a>
+include their coupling powers and the factor <span class="arithmatex">\(i\)</span> multiplying the action derivative.
+<a href="../../ReleaseNotes-5.0.0.html#Cheung%E2%80%93Remmen%20cubic%20vertices">Recompute CR diagrams made with 4.2.0</a>.</p>
+<p>There is no supplied CR FeynArts model and no dedicated public CR ghost-vertex
+command in the current interface. In particular, the conventional
+<code>GravitonGhostVertex</code> is not documented as a substitute for the CR ghost
+interaction. The cubic bosonic commands alone do not establish a complete
+gauge-fixed CR calculation. The standard <code>GR</code> model's source comparisons and
+ghost checks do not validate CR normalisations or a mixed-parametrisation
+amplitude. Use the conventional formulation for the verified native workflow
+described above.</p>
+<h2 id="density-vierbein-interface">Density vierbein interface</h2>
+<p>The <a href="DensityVierbein.html">density-vierbein guide</a> gives the pure Hilbert
+propagators and cubic/quartic vertices with the original B field, its
+constraint multiplier, determinant pair and both gauge-ghost sectors.
+It also supplies a minimally coupled real scalar with optional mass, including
+the dimension-dependent mass vertices. It uses a separate nonsymmetric field
+API and requires no library import.
+The <a href="DensityVierbeinLoops.html">DVV loop guide</a> gives the regulated measure,
+auxiliary determinant cancellation and renormalized massive-scalar
+graviton two-point function.
+The <a href="DensityVierbeinFeynArts.html">native DVV model</a> additionally supplies
+standalone FeynArts generation, the full mixed field system and scalar
+contacts through six Theta legs.</p>
+<p><a name="Verification and limitations"></a></p>
+<h2 id="verification-and-limitations">Verification and limitations</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Established evidence</th>
+<th>Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cubic/quartic native contacts and trees</td>
+<td><a href="../../ScientificScope.html#General%20relativity">Scientific scope</a>: source factors, permutations, routing and the complete contact plus s/t/u inventory</td>
+<td>Source-to-model fidelity and the selected checks; not a new independent proof of every physical amplitude</td>
+</tr>
+<tr>
+<td>Ghost convention</td>
+<td>The same report records negative-propagator, arrow-orientation and wrong-sign controls</td>
+<td>Correct ordering and native statistics must be retained; native loops were deferred</td>
+</tr>
+<tr>
+<td>Missing contact</td>
+<td>A deliberately excluded quartic coupling was rejected by the bridge completeness check</td>
+<td>Native FeynArts can omit unsupported topologies without this extra guard</td>
+</tr>
+<tr>
+<td>Five-graviton source</td>
+<td><a href="../../ScientificScope.html#General%20relativity">Scientific scope</a>: full off-shell tensor, all pair/leg symmetries, symbolic-D traces and negative controls</td>
+<td>Stored κ³ contact, with five independent off-shell momenta</td>
+</tr>
+<tr>
+<td>Five-graviton native tree</td>
+<td><a href="HigherOrders.html">Opt-in order-three model</a> with all 26 diagrams, physical Ward checks and leading soft factorisation</td>
+<td>Exact four-dimensional fixtures; the shipped bundle is order two</td>
+</tr>
+<tr>
+<td>CR commands</td>
+<td>Auxiliary inverse and three off-shell cubic tensors checked against the action</td>
+<td><a href="CheungRemmen/index.html#Verification%20boundary">Local bosonic rules</a> only</td>
+</tr>
+</tbody>
+</table></div>
+<p>The former model name <code>PureGR</code> was replaced by <code>GR</code>; see the <a href="../../ReleaseNotes-4.1.0.html#Migration%20and%20incompatible%20changes">4.1.0 migration instructions</a>. Use the matching shipped model and generic files. The model manifest identifies their snapshot.</p>
+<p>The independent quintic comparison verifies the five-graviton vertex directly against the action. Higher orders and loop amplitudes require separate checks.</p>
+<p><a name="Sources and further development"></a></p>
+<h2 id="sources-and-further-development">Sources and further development</h2>
+<ul>
+<li>Main-package definitions (<code>FeynGrav.wl</code>): public propagators, ghost vertex, importers and CR definitions.</li>
+<li>Graviton rule generator (<code>Rules/GravitonVertex.wl</code>): conventional self-interactions and generator-specific interface.</li>
+<li><a href="../../Conventions.html">Common conventions</a>: curvature, Fourier phase, dimensions and overall normalisation.</li>
+<li><a href="NativeModel.html">Native operational guide</a>: complete loading/conversion workflow and model provenance.</li>
+<li><a href="HigherOrders.html">Adding higher-order vertices</a>: independent source checks, candidate construction, channel completeness and resource limitations.</li>
+<li><a href="../../Services/LibraryGeneration/Guide.html">Library-generation guide</a>: separate generation environment and installation of validated libraries.</li>
+</ul>
+<p>Increasing an import order does not modify the stored native model. To extend
+that model, verify the source rule and rebuild the matching generic/classes
+files and manifest together, following the higher-order guide.</p>
+<p>For the supplied FeynArts bundle, see the <a href="NativeModel.html">native model guide</a> and <a href="HigherOrders.html">order limits</a>.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#contents">Contents</a></li>
+<li><a href="#action-and-field-content">Action and field content</a></li>
+<li><a href="#gauge-fixing-and-ghosts">Gauge fixing and ghosts</a></li>
+<li><a href="#propagators">Propagators</a></li>
+<li><a href="#interactions-and-available-orders">Interactions and available orders</a></li>
+<li><a href="#commands-and-first-calculations">Commands and first calculations</a></li>
+<li><a href="#native-feynarts-model">Native FeynArts model</a></li>
+<li><a href="#examples-and-physical-amplitudes">Examples and physical amplitudes</a></li>
+<li><a href="#cheungremmen-interface">Cheung–Remmen interface</a></li>
+<li><a href="#density-vierbein-interface">Density vierbein interface</a></li>
+<li><a href="#verification-and-limitations">Verification and limitations</a></li>
+<li><a href="#sources-and-further-development">Sources and further development</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

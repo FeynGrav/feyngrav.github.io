@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Massive spin-3/2 gravitational Compton scattering · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Massive spin-3/2 gravitational Compton scattering · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../Models.html">Physical models</a></nav>
+<article><h1 id="massive-spin-32-gravitational-compton-scattering">Massive spin-3/2 gravitational Compton scattering</h1>
+<p class="source-links"><a href="ExternalStates.html">External states</a> · <a href="Vertices.html">Vertices</a> · <a href="../../Examples/index.html">Examples</a></p>
+<p>Open <code>Examples/15. Massive_Spin_Three_Halves_Compton.nb</code> in a fresh Mathematica
+kernel. Keep its <code>Examples/Support/RaritaSchwingerCompton.wl</code> companion with it.
+The example needs FeynGrav and FeynCalc; it does not require FORM, Python or
+FeynArts. The companion is example code, not a new main-package API.</p>
+<p>The process is a massive Dirac Rarita–Schwinger particle and a graviton
+scattering into the same species, <code>psi(p) + h(k) -&gt; psi(q) + h(l)</code>. It uses the
+minimal torsion-free action about Minkowski space, signature <code>(+---)</code> and
+four-dimensional physical external states. This is an EFT calculation; the
+Ward checks do not establish ultraviolet consistency or loop unitarity.</p>
+<h2 id="four-diagrams-and-conventions">Four diagrams and conventions</h2>
+<p>The ordered matrix is the sum of:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Contribution</th>
+<th>Internal momentum / rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>s</code></td>
+<td>Massive matter exchange, physical momentum <code>p+k</code>.</td>
+</tr>
+<tr>
+<td><code>u</code></td>
+<td>Massive matter exchange, physical momentum <code>p-l</code>.</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>Graviton exchange, with the Einstein–Hilbert cubic vertex.</td>
+</tr>
+<tr>
+<td><code>contact</code></td>
+<td>The two-graviton Rarita–Schwinger vertex.</td>
+</tr>
+</tbody>
+</table></div>
+<p>All vertices come from the public library-backed commands. Matter propagators
+and spin sums also come from the public commands. The internal graviton is the
+four-dimensional de Donder propagator (<code>GaugeFixingEpsilon=2</code>); its component
+formula is checked against the public propagator. No global gauge or scalar
+products are assigned. All factors of <code>I</code> and the ordered matrix products are
+retained. There are no extra symmetry factors. The massive tree has no ghost
+or massless multiplier contributions.</p>
+<p>With the package Fourier phase <code>exp(+i k.x)</code>, the incoming physical particle
+has field label <code>-p</code>, the outgoing barred particle has label <code>q</code>, the incoming
+graviton has label <code>-k</code>, and the outgoing graviton has label <code>l</code>. The internal
+matter propagators therefore carry <code>-(p+k)</code> and <code>-(p-l)</code>. At the matter end of
+graviton exchange the graviton label is <code>l-k</code>; at the cubic vertex it is <code>k-l</code>.
+Momentum is conserved separately at every vertex. In the table below the
+matter slots are ordered as <code>(psi label, barpsi label)</code>; matrix multiplication
+still runs from the outgoing barred state on the left to the incoming state
+on the right. Write <code>s=p+k</code>, <code>u=p-l</code>, <code>t=l-k</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Vertex</th>
+<th>Graviton label(s)</th>
+<th>Matter labels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s-channel, right</td>
+<td><code>-k</code></td>
+<td><code>(-p,s)</code></td>
+</tr>
+<tr>
+<td>s-channel, left</td>
+<td><code>l</code></td>
+<td><code>(-s,q)</code></td>
+</tr>
+<tr>
+<td>u-channel, right</td>
+<td><code>l</code></td>
+<td><code>(-p,u)</code></td>
+</tr>
+<tr>
+<td>u-channel, left</td>
+<td><code>-k</code></td>
+<td><code>(-u,q)</code></td>
+</tr>
+<tr>
+<td>t-channel, matter end</td>
+<td><code>t</code></td>
+<td><code>(-p,q)</code></td>
+</tr>
+<tr>
+<td>t-channel, cubic gravity end</td>
+<td><code>(-k,l,-t)</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Contact</td>
+<td><code>(-k,l)</code></td>
+<td><code>(-p,q)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The outgoing graviton polarization is explicitly conjugated. Each vertex
+already contains its factor of <code>I</code>, and each internal propagator is <code>I</code> times
+the inverse kinetic operator. No additional overall <code>I</code> is inserted when
+assembling exchange diagrams. Ward cancellation tests relative coefficients;
+it cannot fix a common overall phase or normalization by itself.</p>
+<p><code>ComptonDiagrams</code> returns the coefficient of <code>i M/kappa^2</code>, before external
+spinors. Its 16 by 16 matrices group a vector index and a Dirac index on each
+side. <code>PhysicalComptonMatrix</code> sandwiches this matrix between the two external
+particle spin sums. Zero then means zero for <strong>every physical matter-spin
+transition</strong>, not just one chosen spin state. Its individual entries are not
+normalized helicity amplitudes.</p>
+<p>The basis-vector contractions used by the companion give a kernel <code>A</code> with
+<strong>lower vector slots</strong>. The propagators and completeness matrices used in
+ordinary block-matrix products have both vector slots <strong>upper</strong>; this accounts
+for the two vector-metric factors in their conversion. The external momentum
+in each particle spin sum is the future-directed physical <code>p</code> or <code>q</code>, not the
+negative Fourier label used by the internal propagator. Internal lines retain
+the full off-shell inverse; no external-state spin sum or on-shell constraint
+is substituted for it.</p>
+<p>For a matrix <code>U(p)</code> whose columns are the four contravariant physical states,
+define <code>G = IdentityMatrix[4] ⊗ gamma^0</code> and <code>S(p)=U(p) U(p)† G</code>. Then</p>
+<div class="arithmatex">\[
+T=U(q)^\dagger G A U(p),\qquad
+\frac14\sum_{r,s}|T_{rs}|^2
+=\frac14\operatorname{Tr}\!\left[S(q)A S(p)G A^\dagger G\right].
+\]</div>
+<p>There is no additional vector metric or minus sign in this trace. The vector
+metric instead enters the invariant state normalization
+<code>U(p)† (eta ⊗ gamma^0) U(p) = -2 m IdentityMatrix[4]</code>. The completeness matrices
+have rank four; they are not idempotent projectors. Thus <code>S(q) A S(p)=0</code> is
+equivalent to <code>T=0</code>. Independent explicit-state checks guard against a wrong
+spin-sum sign, index conversion or a spuriously vanishing projection.</p>
+<h2 id="physical-example">Physical example</h2>
+<p>The target-rest-frame parametrization uses <code>w=omega/m</code> and
+<code>z=tan(theta/2)</code>, with</p>
+<div class="arithmatex">\[
+\cos\theta=\frac{1-z^2}{1+z^2},\qquad
+\sin\theta=\frac{2z}{1+z^2},\qquad
+\omega'=\frac{m w}{1+w(1-\cos\theta)}.
+\]</div>
+<p>The notebook evaluates <code>m=1, w=1/2, z=1/2</code>, displaying
+<code>61201/86400</code> for the squared amplitude divided by <code>kappa^4</code>, with its chosen
+fixed graviton helicities. The result is summed over final and averaged over
+the four initial matter spins. Multiply by <code>kappa^4</code> to restore the coupling.
+The displayed circular polarization vectors are divided by <code>Sqrt[2]</code> before
+forming the physical tensors. The Ward checks can use unnormalized vectors,
+because only vanishing is tested.</p>
+<h2 id="complete-amplitude-ward-checks">Complete-amplitude Ward checks</h2>
+<p>For either graviton, replace its symmetric tensor by
+<code>k_mu xi_nu + xi_mu k_nu</code> (or the corresponding outgoing momentum), while the
+other graviton remains physical. No transversality constraint is placed on
+<code>xi</code>. <code>ComptonWardDiagrams</code> evaluates both tensor terms explicitly instead
+of doubling one term by assumed pair symmetry. The notebook tests an arbitrary
+four-component <code>xi</code> at its physical point, for both legs and both remaining
+helicities, and reproduces one selectable generic symbolic case.</p>
+<p>The Ward check covers 16 generic cases: two replaced legs, two helicities for the remaining graviton and four independent
+basis directions for <code>xi</code>. The <strong>incident energy and scattering angle remain
+independent symbols</strong> throughout. Every entry of each projected 16 by 16
+matrix vanishes as an exact rational function. Linearity supplies an arbitrary
+gauge vector. The two helicities span the remaining physical graviton space.</p>
+<p>Setting <code>m=1</code> in these generic checks is a choice of units. The stripped
+four-diagram matrix is homogeneous of degree one under scaling all momenta
+and the mass; the two external spin sums each have degree one. Consequently,
+the projected matrix scales as <code>m^3</code>. The independent comparison at regular kinematics retains a symbolic mass scale. For general kinematics,
+the scaling follows directly from the momentum/mass degrees: each matter
+vertex has degree one, the matter propagator degree minus one, the cubic
+graviton vertex degree two, and the graviton propagator degree minus two.
+The identities cover positive mass and generic physical <code>w&gt;0</code>, <code>z&gt;0</code>, away
+from propagator poles. Covariance relates the target rest frame to other
+frames. Forward singularities are not assigned values by these checks.</p>
+<p>Omitting any one diagram at the specified negative-control point leaves a
+nonzero Ward residual; changing the contact coefficient also fails. No
+isolated contact or exchange diagram is asserted to satisfy a Ward identity.</p>
+<h2 id="independent-checks-beyond-ward-cancellation">Independent checks beyond Ward cancellation</h2>
+<p>A separate component audit checks two exact regular kinematic points,
+<code>(w,z,m)=(1/2,1/2,1)</code> and <code>(2/3,3/4,2)</code>. It uses direct kinetic-matrix inversion
+at the routed off-shell momenta and four explicit Clebsch–Gordan vector-spinors,
+boosted from rest. It checks the spin constraints, normalization, completeness,
+and the signed mass-shell numerator
+<code>[(r^2-m^2) S_F(-r)]_(r^2=m^2) = I S(r)</code> for future-directed <code>r</code>.
+This is the coefficient of the invariant pole <code>1/(r^2-m^2)</code>, not the residue
+with respect to the energy variable; the latter has its own Jacobian.</p>
+<p>All four diagrams are reassembled with these independent matter inverses and
+an explicit four-index de Donder contraction. Direct covariant metric/vierbein
+expansions anchor the one- and two-graviton matter-vertex phase and coefficients.
+Every explicit physical-spin Ward transition vanishes. Omissions, wrong
+propagator routing or phase, wrong spin-sum/vector-metric conventions and a
+wrong contact coefficient have nonzero negative controls.</p>
+<p>The explicit sum over physical spin transitions reproduces the notebook's
+trace result. Reversing the scattering process with the required complex
+conjugations checks the adjoint relation diagram by diagram; a Lorentz-boosted
+calculation checks the invariance of the spin-averaged squared amplitude.
+These are independent exact checks at the stated points. The generic energy
+and angle Ward identities remain the separate sixteen-case symbolic check.</p>
+<h2 id="reproduction-and-limits">Reproduction and limits</h2>
+<p>Open example 15 with its companion in a fresh kernel to reproduce the physical amplitude and the displayed Ward contractions. These checks used exact kernel arithmetic. Interactive front-end behaviour can vary.</p>
+<p>The calculation verifies these complete tree Ward identities for the selected
+minimal action. It does not implement native FeynArts support, a massless
+Compton theory, supersymmetry, additional nonminimal operators, or loop
+amplitudes. No high-energy completion is inferred from gauge invariance.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#four-diagrams-and-conventions">Four diagrams and conventions</a></li>
+<li><a href="#physical-example">Physical example</a></li>
+<li><a href="#complete-amplitude-ward-checks">Complete-amplitude Ward checks</a></li>
+<li><a href="#independent-checks-beyond-ward-cancellation">Independent checks beyond Ward cancellation</a></li>
+<li><a href="#reproduction-and-limits">Reproduction and limits</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

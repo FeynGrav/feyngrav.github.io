@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="FORMMemoryLimit · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>FORMMemoryLimit · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="formmemorylimit">FORMMemoryLimit</h1>
+<p class="source-links"><a href="index.html">Options</a> · <a href="../../index.html">Documentation index</a></p>
+<p><strong>Symbol:</strong> <code>CalcFormConverter`FORMMemoryLimit</code>. <strong>Default:</strong> <code>Infinity</code>.</p>
+<p>This option places a hard aggregate RAM limit on each FORM/TFORM process tree,
+including its workers and small resource guard. It applies to the full FORM
+method and its availability probe. <strong>Mathematica export, import, integral
+postprocessing and the calling kernel are outside this limit.</strong> It is not a
+whole-call memory guarantee or a setting for FORM's individual sorting buffers.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-wl">FeynGravSimplify[expression, LoopMomenta -&gt; {l},
+  FORMMemoryLimit -&gt; Automatic, ShowProgress -&gt; True]
+
+(* An explicit ceiling of two GiB. *)
+FeynGravSimplify[expression, FORMMemoryLimit -&gt; 2 1024^3]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<h2 id="values-and-resource-policy">Values and resource policy</h2>
+<ul>
+<li><code>Infinity</code>: preserve ordinary execution, with no new memory probe or cap.</li>
+<li><code>Automatic</code>: inspect usable physical RAM and currently available memory. Clip
+  both to applicable caller/slice memory ceilings and remaining headroom. Select
+  the minimum of 50% of usable capacity, 70% of available memory, and available
+  memory minus a 2 GiB reserve; round down to a 256 MiB multiple. Refuse if the
+  automatic allowance is below 1 GiB. Swap is never counted as RAM.</li>
+<li>A positive integer: an upper bound in bytes, further limited by the same
+  automatic allowance. An explicit ceiling may be below 1 GiB; it does not bypass
+  the automatic policy's host-headroom requirement. No rounding raises this limit.</li>
+</ul>
+<p>The availability probe and the calculation run sequentially. The probe's resolved
+cap becomes the calculation's upper bound; a fresh check may reduce it, never
+increase it. A guard verifies the actual cap, zero swap and process-tree cleanup
+policy before launching FORM. The 2 GiB reserve is a launch-time check, not a
+reservation against other applications. Concurrent calls have separate scopes;
+this option does not implement a system-wide memory scheduler.</p>
+<h2 id="platform-and-failure-handling">Platform and failure handling</h2>
+<p>The initial implementation requires Linux cgroup v2, a reachable user systemd
+manager controlling the caller's slice, with scope OOM control and disabled
+argument expansion (systemd 254 or
+newer), and Python 3.9 or newer. It uses only Python's standard library. These
+programs must already be available; the option never installs software, requests
+privileges, changes the calling kernel's resource group or reconfigures the
+user's parallel pool. Scope execution inherits the FORM environment and CPU
+affinity. <code>FORMThreads</code> remains an independent setting; the cap is shared by all
+workers, not multiplied by their number.</p>
+<p>An unavailable or unenforceable requested cap fails before its FORM process
+starts. A memory-limit event, timeout or process error returns a structured
+failure and retains available job files; no uncapped retry occurs. Cancellation
+stops the owned scope. The guard also observes caller termination. The original
+mathematical expressions and scalar-product assignments are not transferred to
+another Mathematica kernel.</p>
+<p><code>ShowProgress -&gt; True</code> reports the resolved cap and its boundary. With
+<code>KeepFiles -&gt; True</code>, <code>resource-plan.json</code>, <code>resource-guard.json</code>,
+<code>resource-finished.json</code> and <code>resource-result.json</code> record the policy, enforced
+scope, available peak/event observations and cleanup. A forcibly terminated guard
+may not write its final record; this is never accepted as a completed result.</p>
+<p>The option is supported by <code>FeynGravSimplify</code> with <code>Method -&gt; Automatic</code> or
+<code>"FORM"</code>, <code>CalcFormCheck</code> and <code>FeynGravFORMCheck</code>. It is independent of
+<code>ResultPart</code>, so the full, UV and IR paths share the same FORM execution control.
+The restricted <code>"FORMBenchmark"</code> method accepts only the default
+<code>Infinity</code>; other values return <code>MethodCapability</code>.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#values-and-resource-policy">Values and resource policy</a></li>
+<li><a href="#platform-and-failure-handling">Platform and failure handling</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

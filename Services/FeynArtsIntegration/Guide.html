@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Optional pure-GR FeynArts bridge · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Optional pure-GR FeynArts bridge · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="optional-pure-gr-feynarts-bridge">Optional pure-GR FeynArts bridge</h1>
+<p><a href="../../index.html">Documentation home</a></p>
+<p>The supplied <code>GR</code> model is ready for native three-/four-graviton trees. Ordinary FeynGrav loading does not load this optional companion or initialise a model. Use the <a href="../../Models/GeneralRelativity/NativeModel.html">native model guide</a> to construct and convert diagrams without rebuilding anything.</p>
+<h2 id="separate-single-scalar-tensor-minimal-coupling-native-model">Separate Single-Scalar-Tensor-Minimal-Coupling native model</h2>
+<p>For GR plus one minimally coupled real scalar of arbitrary mass and independent positive cubic/quartic potential couplings, use <a href="../../Models/Scalar/NativeModel.html">Single-Scalar-Tensor-Minimal-Coupling</a>. It includes five- and six-leg potential contacts through kappa squared; set both potential couplings to zero for the minimal-only theory. The scalar extension report (<a href="../../ScientificScope.html#Scalar%20models">scientific scope</a>) records its verification. This companion's process allowlist remains GR-only; use native FeynArts for scalar models.</p>
+<h2 id="tree-level-ghost-sector">Tree-level ghost sector</h2>
+<p>The supplied <code>GR</code> model uses the ordinary ghost propagator <code>-I MTD[mu,nu] FAD[p]</code>, the cubic ghost vertex and native Grassmann signs. The <a href="../../ScientificScope.html#General%20relativity">scientific scope</a> lists the ghost and tree source factors checked.</p>
+<p>The model supports the specified trees. For this model fingerprint the bridge returns <code>GhostCompletenessGate</code> before loop construction. Native FeynArts calls bypass this check, so acceptance by FeynArts alone does not verify a loop calculation with these rules.</p>
+<p>Use a fresh kernel after changing model files.</p>
+<p><a name="Optional model building"></a></p>
+<h2 id="optional-model-building">Optional model building</h2>
+<p>The <code>LibrarySources</code> entries in the GR and scalar model manifests use paths relative to the FeynGrav package directory, such as <code>Libs/GravitonVertex_1</code>. Resolve these paths from the package directory when checking a model after moving it. The SHA-256 values identify the libraries used at build time. A later library can have the same name and a different hash.</p>
+<p><code>FeynGravBuildModel[absoluteNewDirectory]</code> snapshots current conventional-metric rules at gauge epsilon 2 with symbolic D and κ. <code>GravitonOrder -&gt; 2</code> includes the cubic/quartic graviton vertices and existing ghost sector. Rebuilding is unnecessary for the supplied model. Existing destinations are refused; failed validation retains its staging directory.</p>
+<p><code>GravitonOrder -&gt; 3</code> requires <code>Libs/GravitonVertex_3</code>. In a fresh kernel the verified quintic is represented by one symmetric coupling component. FeynArts expands the contact from whole-leg permutations when actual diagram momenta are supplied. The isolated native contact has an exact generic off-shell comparison with the stored <a href="../../ScientificScope.html#General%20relativity">Einstein–Hilbert source</a>. See <a href="../../Models/GeneralRelativity/HigherOrders.html">native-model order limits</a> for measured costs and the scope of the four- and five-point checks. Missing requested libraries fail instead of reducing the order silently. The optional amplitude bridge continues to admit its documented three- and four-graviton processes.</p>
+<p><a name="Finite source-to-model contract"></a></p>
+<h2 id="finite-source-to-model-contract">Finite source-to-model contract</h2>
+<p>The contract below specifies the finite model inventory. Source translation does not by itself establish independent physical normalisation or correctness of arbitrary amplitudes.</p>
+<p><strong>Scope.</strong> Conventional pure GR, <span class="arithmatex">\(g_{\mu\nu}=\eta_{\mu\nu}+\kappa h_{\mu\nu}\)</span>, through coupling order <span class="arithmatex">\(\kappa^2\)</span>: imported graviton library orders <code>{1,2}</code>, fixed <code>GaugeFixingEpsilon = 2</code> (initialised in <code>FeynGrav.wl</code>), symbolic <code>D</code> and symbolic unassigned κ. For a pure-graviton Einstein–Hilbert vertex with <span class="arithmatex">\(r\)</span> legs the coupling power is <span class="arithmatex">\(\kappa^{r-2}\)</span>: the action supplies <span class="arithmatex">\(\kappa^{-2}\)</span> and each metric perturbation one <span class="arithmatex">\(\kappa\)</span>, so library order <span class="arithmatex">\(n\)</span> corresponds to <span class="arithmatex">\(n+2\)</span> graviton legs. Orders <code>{1,2}</code> are therefore the three- and four-graviton vertices. Order and leg count are related, not identical, and a per-vertex cutoff does not by itself bound the total amplitude order.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Source signature and location</th>
+<th>Slots and index spaces</th>
+<th>Momenta</th>
+<th>Coupling</th>
+<th>Model representation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Graviton propagator</td>
+<td><code>GravitonPropagator[mu,nu,alpha,beta,p]</code>, <code>FeynGrav.wl</code></td>
+<td>Two Lorentz indices per leg; massless quadratic part</td>
+<td>Line momentum <code>p</code></td>
+<td>— (quadratic)</td>
+<td><code>AnalyticalPropagator[Internal][s1 T[j1,mom,{li1,li2}-&gt;{li3,li4}]]</code> in <code>GR.gen</code>; full tensor numerator with factor <code>I</code>, <code>FAD[p]</code> pole and the current gauge value 2</td>
+</tr>
+<tr>
+<td>FP vector-ghost propagator</td>
+<td><code>GhostVectorPropagator[mu,nu,p]</code>, <code>FeynGrav.wl</code></td>
+<td>One Lorentz index per leg; oriented</td>
+<td>Line momentum <code>p</code></td>
+<td>— (quadratic)</td>
+<td>Internal <code>U</code> propagator <code>(-I)*FAMetricTensor[li1,li2]*FAPropagatorDenominator[mom,0]</code> in <code>GR.gen</code></td>
+</tr>
+<tr>
+<td>Three-graviton vertex</td>
+<td><code>GravitonVertex[mu1,nu1,p1,mu2,nu2,p2,mu3,nu3,p3]</code>, <code>Libs/GravitonVertex_1</code> via <code>FeynGravImportGravitons[1]</code></td>
+<td>Three ordered graviton triples (index pair, momentum)</td>
+<td>All incoming</td>
+<td><span class="arithmatex">\(\kappa\)</span></td>
+<td>Generic <code>AnalyticalCoupling</code> with three <code>T</code> legs (231-term kinematic vector); classes <code>C[T[1],T[1],T[1]]</code> scalar coefficients (<span class="arithmatex">\(\pm I/4\,\kappa\)</span>, …)</td>
+</tr>
+<tr>
+<td>Four-graviton vertex</td>
+<td><code>GravitonVertex[...]</code> with four triples, <code>Libs/GravitonVertex_2</code> via <code>FeynGravImportGravitons[2]</code></td>
+<td>Four ordered graviton triples</td>
+<td>All incoming</td>
+<td><span class="arithmatex">\(\kappa^2\)</span></td>
+<td>Generic <code>AnalyticalCoupling</code> with four <code>T</code> legs (4,158-term kinematic vector); classes <code>C[T[1],T[1],T[1],T[1]]</code></td>
+</tr>
+<tr>
+<td>Graviton–ghost–antighost vertex</td>
+<td><code>GravitonGhostVertex[rho,sigma,k,mu,pGhost,nu,pAntiGhost]</code>, <code>FeynGrav.wl</code></td>
+<td>Graviton triple first, then ghost <span class="arithmatex">\((\mu,p_{\rm ghost})\)</span>, then antighost <span class="arithmatex">\((\nu,p_{\rm anti})\)</span>; the derivative acts on the antighost (<code>FVD[pAntiGhost,...]</code>)</td>
+<td>All incoming</td>
+<td><span class="arithmatex">\(\kappa\)</span> (prefactor <span class="arithmatex">\(I\kappa/2\)</span>)</td>
+<td>Classes row <code>C[T[1],-U[1],U[1]]</code>: antighost <code>-U[1]</code> in slot 2, ghost <code>U[1]</code> in slot 3; the builder evaluates the source with ghost first and maps it onto the model slot order (<code>ModelBuilder.wl</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fields and conjugation.</strong> <code>T[1]</code> is the self-conjugate massless graviton (<code>SelfConjugate-&gt;True</code>, two transported Lorentz indices via <code>KinematicIndices[T]={Lorentz,Lorentz}</code>). <code>U[1]</code> is the oriented, non-self-conjugate Faddeev–Popov vector ghost (<code>SelfConjugate-&gt;False</code>, <code>PropagatorArrow-&gt;Forward</code>, one Lorentz index via <code>KinematicIndices[U]={Lorentz}</code>); <code>-U[1]</code> is its antighost, and FeynArts treats them as distinct Grassmann lines with the ghost number flowing from the <code>-U[1]</code> slot to the <code>U[1]</code> slot at the <code>TUU</code> coupling. Both external graviton Lorentz indices are transported through the model into the converted amplitude; nothing in the generic file contracts or drops one index of the pair.</p>
+<p><strong>Momenta.</strong> Every source vertex takes <em>all</em> momenta incoming. A scattering process instead has physically incoming and outgoing legs; the conversion passes the user's distinct incoming/outgoing momentum lists to <code>FCFAConvert</code>, which performs the required sign handling, with <code>MomentumConservation -&gt; True</code> supplying local per-vertex routing only (it does not eliminate an external momentum or impose mass shells).</p>
+<p><strong>Generic versus classes files.</strong> The <code>.gen</code> file supplies the kinematic machinery: index declarations, propagator definitions and the kinematic tensor vector of each coupling. The <code>.mod</code> file supplies the particle classes and the matching scalar coupling-coefficient vectors (couplings, factors of <code>I</code>, signs). Kinematic tensors do not belong in the classes coefficients; the two vectors must stay aligned under FeynArts' closure (<code>CloseKinematicVector</code>/<code>CloseCouplingVector</code>), which the shipped snapshot applies to both.</p>
+<p><strong>Amputation and external states.</strong> External graviton legs carry the <code>FAPolarizationTensor</code> marker (<code>AnalyticalPropagator[External]</code>); <code>M$TruncationRules={_FAPolarizationTensor-&gt;1}</code> together with <code>Truncated -&gt; True</code> removes that marker, yielding amputated open-index tensors. External propagators are never attached; polarisation attachment is a separate explicit step, not part of the default amplitude.</p>
+<p><strong>Prefactors.</strong> FeynArts' native <code>CreateFeynAmp</code> default is <code>PreFactor -&gt; -I (2 Pi)^(-4 LoopNumber)</code> (installed <code>FeynArts/Analytic.m</code>), which would <em>not</em> reproduce the source normalisation; the bridge therefore sets <code>PreFactor -&gt; 1</code> explicitly. FeynCalc's <code>FCFAConvert</code> defaults <code>Prefactor -&gt; 1</code> and the bridge passes it explicitly as well. Vertex phases (factors of <code>I</code> and κ) live in the classes coefficients exactly as in the source rules; graph/statistics factors (including one closed-ghost-loop minus) are applied once by FeynArts. Because each factor now has one traced home, the bridge must not add an unexplained overall phase, symmetry factor or integration measure: any unresolved residual must be investigated and reported, never compensated with an unexplained extra sign. An unresolved comparison alone does not demonstrate a mathematical defect.</p>
+<p><strong>Ghost-sector boundary.</strong> The documented conclusion that the selected fixed-gauge FP operator is linear in <span class="arithmatex">\(h\)</span>, so no two-graviton ghost contact is required <em>in this gauge</em>, is preserved from the dated verification record. The source/native ghost checks are now accepted within the scope described in the verification summary; the original inventory did not itself re-derive this statement.</p>
+<h2 id="start-with-the-standard-feynarts-model">Start with the standard FeynArts model</h2>
+<p>Use ordinary <code>InitializeModel</code>, <code>CreateTopologies</code>, <code>InsertFields</code>, <code>CreateFeynAmp</code> and <code>FCFAConvert</code> with the <a href="../../Models/GeneralRelativity/NativeModel.html">supplied model and native recipe</a>. The current tree checks cover contacts, whole-leg permutations, renamed/composite inputs and every s/t/u exchange factor. They establish source-translation fidelity, not general physical-amplitude correctness. The optional convenience interface below adds complete-insertion and result-integrity checks.</p>
+<p><a name="Small explicit tree workflow"></a></p>
+<h2 id="small-explicit-tree-workflow">Small explicit tree workflow</h2>
+<p>Use a fresh kernel with the installed <strong>FeynCalc-patched FeynArts 3.12</strong> and existing converter (no installation or automatic dependency changes). The example uses the supplied model, with no build. Load the companion before model initialisation:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-wl">$LoadFeynArts = True;
+root = DirectoryName[FindFile["FeynGrav`"]];
+&lt;&lt; FeynGrav`;
+Get[FileNameJoin[{root, "FeynArtsIntegration", "FeynArtsIntegration.wl"}]];
+modelDirectory = FileNameJoin[{root, "FeynArts", "Models", "GR"}];
+model = &lt;|"Directory" -&gt; modelDirectory, "ModelName" -&gt; "GR",
+  "Manifest" -&gt; FileNameJoin[{modelDirectory, "manifest.json"}]|&gt;;
+process = &lt;|"Model" -&gt; "GR", "Incoming" -&gt; {FeynArts`T[1], FeynArts`T[1]},
+  "Outgoing" -&gt; {FeynArts`T[1], FeynArts`T[1]}, "LoopOrder" -&gt; 0|&gt;;
+tree = FeynGrav`FeynArtsIntegration`FeynGravCreateAmplitude[
+  model, process, {p1, p2}, {q1, q2}];
+(* Optional drawing, no algebra or FORM: FeynArts`Paint[tree["Insertions"]] *)
+(* Optional FORM algebra; 20 s bounds each FORM execution, not total runtime: *)
+FeynGrav`FeynArtsIntegration`FeynGravCalculateAmplitude[
+  tree, FeynCalc`Dimension -&gt; D, System`TimeConstraint -&gt; 20,
+  CalcFormConverter`FORMThreads -&gt; 1]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The last step uses the FORM converter loaded with FeynGrav. For standalone use, follow the <a href="../Calculation/Guide.html#Manual%20workflow">calculation guide</a>. A three-point example uses one incoming and two outgoing <code>T[1]</code> fields with matching distinct momentum lists. Consult <code>?FeynGrav`FeynArtsIntegration`FeynGravValidateProcess</code> for the exact whitelist. Pass only explicitly supported, fully qualified converter options. The constructor records per-diagram SHA-256 integrity values; a changed expression, graph ID or denominator count is rejected before <strong>real</strong> FORM algebra (an accidental-mutation guard, not a secret authentication scheme). If one diagram fails, <code>"Status"</code> is <code>"Incomplete"</code>, its failure and ID remain in <code>"Diagrams"</code>, and <code>"Total"</code> is <code>Missing</code> rather than a partial answer. FORM files are retained when <code>CalcFormConverter`KeepFiles -&gt; True</code> is explicitly requested. A custom <code>CalculationFunction</code> is a <strong>test seam only</strong>, never physical evidence.</p>
+<p>The result contains all individual <code>"Diagrams"</code> (open-index FeynCalc expressions and FeynArts graph IDs), <code>"RawAmplitude"</code> and <code>"Insertions"</code> for FeynArts drawing. External tensor markers are truncated, external propagators are <strong>not</strong> added, and the FeynArts graph/statistics factor is applied <strong>once</strong>; no hidden spin sum, external on-shell condition, momentum integration measure, counterterm or master-integral reduction is inserted. The four-point tree has exactly one contact and all three single-propagator exchange diagrams. These are off-shell integrand expressions, not squared amplitudes or cross sections.</p>
+<p><a id="one-loop-route--deferred-for-this-release"></a></p>
+<h2 id="one-loop-route-deferred-for-this-release">One-loop route — deferred for this release</h2>
+<p>The five-argument <code>FeynGravCreateAmplitude</code> checks the conventional <code>GR</code> model fingerprint. The shipped model contains corrected ghost rules and differs from the independently checked snapshot. A valid one-loop 1PI two-point request returns <code>Failure["GhostCompletenessGate", …]</code> before model initialisation, topology generation, field insertion or amplitude construction. The supported tree interface remains available.</p>
+<p>Opening the loop bridge for this snapshot requires independent graviton tadpole, graviton bubble and oriented Faddeev–Popov ghost bubble comparisons, including signs and symmetry factors, and the corresponding Ward/Slavnov–Taylor identity. Example 08 calls FeynArts directly with <code>Single-Scalar-Tensor-Minimal-Coupling</code>. Its scalar–graviton vertex checks cover a different process and model. <a href="../../Examples/index.html#Verification%20and%20saved-output%20status">Example 08 verification</a></p>
+<h2 id="validation-boundary">Validation boundary</h2>
+<p>Selected native contact and exchange comparisons establish source-translation fidelity. Start a fresh kernel when changing models and load the companion before native initialisation. See <a href="../../ScientificScope.html#General%20relativity">scientific scope</a>.</p>
+<p>For this optional pure-GR bridge, physical on-shell amplitudes, helicity/Ward tests and corrected-model loop compatibility remain unverified. The selected scalar and Yang–Mills model checks described elsewhere do not extend this bridge’s verification scope. The current release exposes complete open-index tree diagrams, not automatically normalised cross sections. The existing calculation helper uses CalcFormConverter explicitly; this release did not rerun FORM algebra or establish new performance guarantees.</p>
+<p>External ghosts are for diagnostics, not supported asymptotic processes. Matter, other gravity models, five- or higher-graviton vertices, counterterms, higher-multiplicity trees, one-loop four-point, multiloops, automatic higher-order model extension, loop integration, implicit measures, on-shell conditions, polarisation sums and library regeneration are outside scope. Requests beyond the allowlist fail <strong>before</strong> FeynArts topology/model generation. No library or dependency should be edited to overcome a failed gate.</p>
+<h2 id="native-scalar-extensions">Native scalar extensions</h2>
+<p><code>Single-Scalar-Tensor-Minimal-Coupling</code>, <code>John</code> and <code>Einstein-scalar-Gauss-Bonnet</code> are supplied alongside <code>GR</code>, with matching generic/classes files in individual model folders. Use a fresh kernel and the same name for <code>Model</code> and <code>GenericModel</code>. The optional pure-GR bridge remains restricted to its existing processes. See <a href="../../Models/FeynArts.html">model index</a> for actions, native examples and verification limits. The EsGB source is checked against an independent curvature expansion through four gravitons; the corrected three-graviton library is included. The native bundle still uses only its unchanged two-graviton Gauss–Bonnet contacts. The shipped scalar models stop at order κ² per vertex; potential contacts can still require six legs.</p>
+<p><a href="../../Examples/index.html#Verification%20and%20saved-output%20status">Example 08</a> checks one loop calculation with the minimal scalar model: the five diagrams of the scalar–graviton vertex with both scalar-potential couplings set to zero. The checks cover the off-shell UV coefficients and selected on-shell long-distance terms. They do not establish other scalar loops, loops in the John or Einstein–scalar–Gauss–Bonnet models, or one-loop support in the separate pure-GR bridge.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#separate-single-scalar-tensor-minimal-coupling-native-model">Separate Single-Scalar-Tensor-Minimal-Coupling native model</a></li>
+<li><a href="#tree-level-ghost-sector">Tree-level ghost sector</a></li>
+<li><a href="#optional-model-building">Optional model building</a></li>
+<li><a href="#finite-source-to-model-contract">Finite source-to-model contract</a></li>
+<li><a href="#start-with-the-standard-feynarts-model">Start with the standard FeynArts model</a></li>
+<li><a href="#small-explicit-tree-workflow">Small explicit tree workflow</a></li>
+<li><a href="#one-loop-route-deferred-for-this-release">One-loop route — deferred for this release</a></li>
+<li><a href="#validation-boundary">Validation boundary</a></li>
+<li><a href="#native-scalar-extensions">Native scalar extensions</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

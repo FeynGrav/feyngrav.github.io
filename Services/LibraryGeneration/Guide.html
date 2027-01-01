@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Generating FeynGrav libraries · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Generating FeynGrav libraries · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="generating-feyngrav-libraries">Generating FeynGrav libraries</h1>
+<p>The generator constructs interaction rules, calculates them with
+<code>FeynGravSimplify</code>, and writes extensionless Wolfram-expression files for
+FeynGrav's existing import commands. FORM performs the configured Lorentz,
+Dirac and fundamental SU(N) colour algebra. No integration or extra symmetry
+factor is introduced by the generator.</p>
+<h2 id="loading-and-first-calculation">Loading and first calculation</h2>
+<p>The generator entry point has been <code>Libs/Generator.wl</code> since 4.1.0. <a href="../../Compatibility.html#names-and-paths-changed-in-41">Older loader paths</a>.</p>
+<p>Use a separate fresh kernel with FeynCalc installed. Do not load the main FeynGrav interface in that kernel: generator rule packages export some of the same short names and can produce shadowing warnings. Load the generator by its filename:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Get["/path/to/FeynGrav/Libs/Generator.wl"];
+CheckGravitonScalars</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Loading starts no external processes, installs nothing and preserves
+<code>Directory[]</code>. The <code>Check*</code> commands list canonical library filenames beside
+the generator; staging files, backups, directories and FORM job files are excluded. Names must
+use canonical integers without leading zeroes: one positive order for ordinary
+families, a non-negative order for the axion family, or two non-negative counts and one positive order for Horndeski.</p>
+<p>An explicit availability check is optional:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravFORMCheck[]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Generate into an existing separate directory first:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">output = CreateDirectory[];
+GenerateGravitonScalarsSpecific[1,
+    OutputDirectory -&gt; output,
+    FORMThreads -&gt; 1,
+    ShowTiming -&gt; True];
+FileNames["GravitonScalar*", output]
+FileNames["*.sha256", FileNameJoin[{output, "LibraryChecksums"}]]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>This writes both the kinetic and potential scalar libraries and their
+SHA-256 files. For example, <code>GravitonScalarVertex_1</code> pairs with
+<code>LibraryChecksums/GravitonScalarVertex_1.sha256</code>. No existing
+package library is modified in this example. Omit <code>OutputDirectory</code> to replace
+libraries in the generator's own <code>Libs</code> directory after successful calculation
+and validation.</p>
+<p><a name="Using generated libraries"></a></p>
+<h2 id="using-generated-libraries">Using generated libraries</h2>
+<p>Successful generation <strong>writes files; it does not load them into the main package</strong>. An explicit <code>OutputDirectory</code> does not redirect <code>FeynGravImport*</code>: those commands read the <code>Libs</code> directory of the package copy loaded in the calculation kernel. The generator's <code>Check*</code> commands likewise inspect its own <code>Libs</code>, not a separate output directory.</p>
+<p>To use a separately generated library set:</p>
+<ol>
+<li>Check the generated rules against the intended action, conventions and supported scope before adopting them. Follow the <a href="../../UserGuide.html#Interaction%20libraries">library adoption guidance</a>. Successful generation and read-back establish file consistency, not independent physical correctness.</li>
+<li>Place each selected extensionless file in <code>Libs</code> inside a <strong>separate complete FeynGrav package copy</strong>. Copy its matching <code>.sha256</code> file into <code>Libs/LibraryChecksums/</code>, creating that directory if needed. Preserve the original names and keep the release catalogue <code>Libs/LibraryChecksums.json</code> unchanged. Include every family and intermediate order needed for the import, including both kinetic and potential scalar files. Keep the originals in your ordinary installation.</li>
+<li>Start a <strong>fresh calculation kernel</strong>, separate from the generator session, and load the test copy by its absolute path. Import the required family and inspect the recorded file paths, hashes, orders and settings before using its vertices.</li>
+</ol>
+<p>For scalar libraries, this example loads through two attached gravitons. Replace the path with your test copy's location and choose the maximum order needed for your calculation:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Get["/absolute/path/to/FeynGrav-test/FeynGrav.wl"];
+FeynGravImportScalars[2, Verbose -&gt; True];
+FeynGravLibraryInformation[FeynGravImportScalars]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Each generated checksum identifies the library by its SHA-256 digest and canonical filename. The importer gives this file precedence over the shipped digest. If the check fails, restore both files from the trusted generated set. To revert to the shipped formula, restore the original library and remove its specific generated checksum. Use the current generator for older custom libraries without checksums. See <a href="../LibraryManagement/index.html#file-integrity">file integrity</a>.</p>
+<p>The final call returns the import record. Check that <code>Files</code> points into the test copy's <code>Libs</code> and that <code>Orders</code> contains the required orders. Import requests are capped at available orders; missing intermediate files cause failure. A successful lower-order reimport removes previously loaded higher orders. If the import fails, stop and resolve it: the previous definitions and record can remain in place. Set any import-dependent gauge parameters before reimporting the corresponding family. See <a href="../LibraryManagement/index.html">library import commands</a> and <a href="../LibraryManagement/FeynGravLibraryInformation.html">import records</a>.</p>
+<p>After a successful import, retrieve vertices with the main-package commands and recompute dependent expressions. Files written into the generator's default <code>Libs</code> also need a fresh calculation session or an explicit reimport before existing sessions can use them. Previously stored amplitudes and saved notebook outputs are not updated. Generated interaction libraries do not rebuild native FeynArts <code>.gen</code>/<code>.mod</code> bundles.</p>
+<h2 id="commands-and-arguments">Commands and arguments</h2>
+<p>The existing command names and positional arguments are retained:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Batch</th>
+<th>Specific order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scalars</td>
+<td><code>GenerateGravitonScalars[n]</code></td>
+<td><code>GenerateGravitonScalarsSpecific[n]</code></td>
+</tr>
+<tr>
+<td>Fermions</td>
+<td><code>GenerateGravitonFermions[n]</code></td>
+<td><code>GenerateGravitonFermionsSpecific[n]</code></td>
+</tr>
+<tr>
+<td>Spin-3/2, multiplier and ghosts</td>
+<td><a href="GenerateGravitonRaritaSchwinger.html"><code>GenerateGravitonRaritaSchwinger[n]</code></a></td>
+<td><a href="GenerateGravitonRaritaSchwingerSpecific.html"><code>GenerateGravitonRaritaSchwingerSpecific[n]</code></a></td>
+</tr>
+<tr>
+<td>Vectors and vector ghosts</td>
+<td><code>GenerateGravitonVectors[n]</code></td>
+<td><code>GenerateGravitonVectorsSpecific[n]</code></td>
+</tr>
+<tr>
+<td>Pure gravity</td>
+<td><code>GenerateGravitonVertex[n]</code></td>
+<td><code>GenerateGravitonVertexSpecific[n]</code></td>
+</tr>
+<tr>
+<td>Yang–Mills and ghosts</td>
+<td><code>GenerateGravitonSUNYM[n]</code></td>
+<td><code>GenerateGravitonSUNYMSpecific[n]</code></td>
+</tr>
+<tr>
+<td>Horndeski G2–G5</td>
+<td><code>GenerateHorndeskiG2[numberOfScalars, n]</code>, etc.</td>
+<td><code>GenerateHorndeskiG2Specific[a, b, n]</code>, etc.</td>
+</tr>
+<tr>
+<td>Scalar–Gauss–Bonnet</td>
+<td><code>GenerateScalarGaussBonnet[n]</code></td>
+<td><code>GenerateScalarGaussBonnetSpecific[n]</code></td>
+</tr>
+<tr>
+<td>Axion–vector</td>
+<td><code>GenerateGravitonAxionVector[n]</code></td>
+<td><code>GenerateGravitonAxionVectorSpecific[n]</code></td>
+</tr>
+<tr>
+<td>Quadratic gravity</td>
+<td><code>GenerateQuadraticGravityVertex[n]</code></td>
+<td><code>GenerateQuadraticGravityVertexSpecific[n]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Supply explicit integer counts. The axion family accepts non-negative <code>n</code> and generates orders 0 through <code>n</code>. Other families require positive <code>n</code>. Their batches start at 1, except Gauss–Bonnet which starts at 2. Pure and quadratic gravity use <code>n + 2</code> external gravitons. Other ordinary families use <code>n</code> graviton legs.</p>
+<p>Horndeski batches enumerate <code>a = 0..S</code>, with <code>S = numberOfScalars</code>, and every graviton order <code>1..n</code>. The scalar filters are:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Enumerated <code>b</code></th>
+<th>Retained scalar count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G2</td>
+<td><code>1..Ceiling[S/2]</code></td>
+<td><code>3 &lt;= a + 2 b &lt;= S</code></td>
+</tr>
+<tr>
+<td>G3</td>
+<td><code>0..Ceiling[S/2]</code></td>
+<td><code>3 &lt;= a + 2 b + 1 &lt;= S</code></td>
+</tr>
+<tr>
+<td>G4</td>
+<td><code>0..Ceiling[S/2]</code></td>
+<td><code>2 &lt;= a + 2 b &lt;= S</code></td>
+</tr>
+<tr>
+<td>G5</td>
+<td><code>0..Ceiling[S/2]</code></td>
+<td><code>3 &lt;= a + 2 b + 1 &lt;= S</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>An empty selection returns <code>Null</code> without calculations or files. Specific Horndeski commands accept one non-negative <code>a,b</code> pair and positive <code>n</code> without the batch scalar-count filters; underlying rule constraints still apply.</p>
+<h3 id="files-produced-at-each-selected-order">Files produced at each selected order</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Extensionless filename stems (append <code>_n</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scalars</td>
+<td><code>GravitonScalarVertex</code>, <code>GravitonScalarPotentialVertex</code></td>
+</tr>
+<tr>
+<td>Fermions</td>
+<td><code>GravitonFermionVertex</code></td>
+</tr>
+<tr>
+<td>Spin-3/2</td>
+<td><code>GravitonRaritaSchwingerVertex</code>, <code>GravitonRaritaSchwingerGaugeFixingVertex</code>, <code>GravitonRaritaSchwingerGhostVertex</code></td>
+</tr>
+<tr>
+<td>Vectors</td>
+<td><code>GravitonMassiveVectorVertex</code>, <code>GravitonVectorVertex</code>, <code>GravitonVectorGhostVertex</code></td>
+</tr>
+<tr>
+<td>Yang–Mills</td>
+<td><code>GravitonQuarkGluonVertex</code>, <code>GravitonGluonVertex</code>, <code>GravitonThreeGluonVertex</code>, <code>GravitonFourGluonVertex</code>, <code>GravitonYMGhostVertex</code>, <code>GravitonGluonGhostVertex</code></td>
+</tr>
+<tr>
+<td>Pure / quadratic gravity</td>
+<td><code>GravitonVertex</code> / <code>QuadraticGravityVertex</code></td>
+</tr>
+<tr>
+<td>Axion / Gauss–Bonnet</td>
+<td><code>GravitonAxionVectorVertex</code> / <code>ScalarGaussBonnet</code></td>
+</tr>
+<tr>
+<td>Horndeski</td>
+<td><code>HorndeskiG2_a_b_n</code> through <code>HorndeskiG5_a_b_n</code> (already complete patterns)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The spin-3/2 classical library retains mass and serves the massless case at
+zero mass. Each multiplier or ghost file gives one oriented coefficient; both
+orientations must be included separately. Orders one and two are supplied and
+checked. The massless BRST interpretation remains restricted to fixed Ricci-flat
+backgrounds; see the <a href="../../Models/RaritaSchwinger/Vertices.html">vertex guide</a>.</p>
+<p><strong>Gauss–Bonnet starts at two gravitons:</strong> around a flat background each curvature
+is at least first order in the graviton perturbation. The curvature-squared
+combination therefore starts at second order, and its one-graviton contribution
+vanishes. There is no missing one-graviton interaction to derive.</p>
+<p><code>GenerateScalarGaussBonnet[n]</code> generates orders <code>2</code> through <code>n</code>. For <code>n = 1</code>,
+it returns <code>Null</code> without constructing rules, launching FORM or writing files.
+Use <code>GenerateScalarGaussBonnetSpecific[n]</code> to generate one order with <code>n &gt;= 2</code>.
+The specific-generation and rule interfaces still require two or more gravitons;
+they do not create a one-graviton zero library.</p>
+<p>Success returns <code>Null</code>, accompanied by completion messages. Inspect <code>FailureQ</code>
+before assuming files were produced. A batch runs sequentially and stops at
+its first failed library; its failure lists the already completed files.</p>
+<h2 id="options">Options</h2>
+<p>Every batch and specific command accepts the same options:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OutputDirectory</code></td>
+<td><code>Automatic</code></td>
+<td>Existing destination directory; automatic means the generator's <code>Libs</code>.</td>
+</tr>
+<tr>
+<td><code>FORMExecutable</code></td>
+<td><code>Automatic</code></td>
+<td>Use converter discovery, or supply a name/path.</td>
+</tr>
+<tr>
+<td><code>FORMThreads</code></td>
+<td><code>Automatic</code></td>
+<td>Prefer TFORM with up to eight workers; use serial FORM if TFORM is missing.</td>
+</tr>
+<tr>
+<td><code>TimeConstraint</code></td>
+<td><code>Infinity</code></td>
+<td>Limit FORM execution, not rule construction or the complete generation call.</td>
+</tr>
+<tr>
+<td><code>WorkingDirectory</code></td>
+<td><code>Automatic</code></td>
+<td>Parent of unique temporary converter jobs.</td>
+</tr>
+<tr>
+<td><code>KeepFiles</code></td>
+<td><code>False</code></td>
+<td>Retain successful converter jobs when true; failed jobs retain diagnostics.</td>
+</tr>
+<tr>
+<td><code>ShowTiming</code></td>
+<td><code>False</code></td>
+<td>Show converter export/execution/import and performed postprocessing timings, plus its total and separate generator construction/public-command wall times.</td>
+</tr>
+<tr>
+<td><code>ShowProgress</code></td>
+<td><code>False</code></td>
+<td>Accepted for compatibility; all generation commands always report progress, even when this is <code>False</code>.</td>
+</tr>
+<tr>
+<td><code>DiracAlgebra</code></td>
+<td><code>Automatic</code></td>
+<td>Enable supported Dirac processing; <code>False</code> preserves chains/traces.</td>
+</tr>
+<tr>
+<td><code>ColourAlgebra</code></td>
+<td><code>True</code></td>
+<td>Enable SU(N) processing; <code>Automatic</code> is equivalent, <code>False</code> preserves colour structures.</td>
+</tr>
+</tbody>
+</table></div>
+<p>With <code>ColourAlgebra -&gt; False</code>, a generated four-gluon vertex can contain
+a summed adjoint colour index. When using the imported rule, each call gets
+its own dummy label. Keep the four external colours explicit when comparing
+such vertices. The shipped trace-basis libraries require no relabelling.</p>
+<p>Explicit worker counts retain converter semantics: one selects FORM, larger
+counts require TFORM. A discovered but unusable TFORM does not trigger silent
+fallback. An explicit executable with automatic threads uses one worker.
+No generator call installs FORM automatically.</p>
+<p><code>SetOptions</code> changes to the invoked command are honoured. Options may be given
+as individual rules, lists or nested lists; the first explicit occurrence wins.
+A batch uses its own defaults for all its members, independently of defaults
+set on a specific-generation command.</p>
+<p>Executable precedence is: an explicit option (including <code>Automatic</code>), then a
+non-automatic default set on the invoked command, then the deprecated legacy
+setting, then automatic converter discovery. A qualified legacy setting
+<code>FeynGravLibrariesGenerator`$FeynGravFORMExecutable</code> takes precedence over the
+old <code>Global</code> spelling. The generator reads only the selected setting, even
+when a lower-priority setting has a delayed value. Loading creates no
+duplicate executable or startup-setting symbols.
+Use normal options in new code.</p>
+<p><code>FeynGravLibrariesGeneratorFORMInformation[]</code> and
+<code>FeynGravLibrariesGeneratorPrintFORMStatus[]</code> delegate to <code>CalcFormCheck</code>.
+The former also accepts an executable string. The old
+<code>$FeynGravLibrariesGeneratorFORMCheck</code> startup switch no longer launches a check.
+<code>$FeynGravLibrariesGeneratorStartupMessage = False</code> suppresses the introduction.</p>
+<h2 id="generation-progress">Generation progress</h2>
+<p>Every <code>Generate*</code> and <code>Generate*Specific</code> command always prints progress,
+including when called with <code>ShowProgress -&gt; False</code>. <code>ShowTiming -&gt; True</code> adds a
+detailed timing breakdown; it is not required to see which calculation is running.
+Standalone converter commands retain their own reporting options.</p>
+<p>The overview gives the requested orders or parameters, destination, number of
+existing targets and total number of selected libraries. Each library is labelled
+with its position, filename and interaction family before rule construction begins.
+Horndeski labels include <code>a</code>, <code>b</code>, <code>n</code> and the scalar momentum count. Pure and
+quadratic gravity labels distinguish library order <code>n</code> from <code>n + 2</code> graviton legs.
+An empty batch explicitly reports that no rules will be constructed and FORM
+will not be launched.</p>
+<p>Messages identify validation, construction, the FORM availability check and
+selected executable/worker count, export, execution, import, file verification
+and publication.
+The selected-engine message includes serial fallback when TFORM is missing.</p>
+<p>During FORM execution, elapsed-time messages use the converter's existing
+approximately ten-second interval and include the current library label.
+Construction and import have start messages but no periodic heartbeat or
+estimated completion percentage. A completed-file count is not an estimate of
+the fraction of total calculation time: later orders can cost much more.</p>
+<p>For example, <code>GenerateGravitonScalars[5]</code> announces ten libraries, with labels
+such as <code>[5/10] GravitonScalarVertex_3</code>. Each successful publication reports its
+elapsed wall time; the final summary gives the saved count, total time and
+destination. With <code>ShowTiming -&gt; True</code>, each library also reports construction,
+<code>FeynGravSimplify</code>, writing/verification and publication times. The nested
+<code>FeynGravSimplify</code> reports break down that public-call interval; do not add them
+again to the generator total.</p>
+<p>Failures report the current stage, diagnostic tags, available job/log/recovery
+paths and completed files. A publication followed by failed backup cleanup is
+reported as a saved library with a cleanup failure. No batch-success message is
+printed after failure. Propagating aborts print the current stage and completed
+count; converter-caught aborts remain failure diagnostics with retained job paths.</p>
+<p>Progress uses ordinary <code>Print</code> messages without dynamic notebook controls. Converter settings are restored when the call exits, including failure or abort. File verification and publication follow FORM calculation, so completion of FORM alone is not the final generation-success message.</p>
+<h2 id="mathematical-and-library-conventions">Mathematical and library conventions</h2>
+<ul>
+<li>Rule formulas supply normalisation, momentum routing and physical factors of
+  <code>I</code>. The generator adds no compensating phase.</li>
+<li>The uncontracted quark–gluon rule retains the D-dimensional gamma matrix from
+  <code>QuarkGluonVertex[..., Explicit -&gt; True]</code> and <code>SMP["g_s"]</code>.</li>
+<li>The flat axion–photon rule uses a four-slot <code>Eps</code> with D-labelled Lorentz indices and momenta. Its direct positive-order graviton contacts vanish by the <a href="../../Models/AxionVector/index.html">covariant action</a>.
+  FeynCalc's <code>$LeviCivitaSign</code> convention is captured and checked by the converter.</li>
+<li>Colour reduction may replace products of structure constants with an equivalent
+  trace basis. Longer irreducible traces are valid output. Dirac and colour
+  processing are independently selectable.</li>
+<li>Only declared formal placeholders and the gravitational coupling are mapped
+  into the contexts expected by the existing FeynGrav importer. FeynCalc heads,
+  matrix order, named couplings and distinct index spaces are preserved.</li>
+<li>Library files contain one Wolfram expression in compact input form, without line wrapping. The writer retains context qualifiers where needed to distinguish symbols. Read back each file and compare it with the intended rule before distribution. The public <code>FeynGravImport*</code> commands read these extensionless files.</li>
+</ul>
+<p>The generator uses a dedicated parameter context. Before construction it checks
+the declared source and destination placeholders without evaluating their values.
+Leave <code>D</code> unassigned during generation so that the saved vertices retain their
+symbolic dimension. A fixed dimension causes <code>AssignedLibrarySymbol</code>.
+Own-values, down-values, up-values, sub-values or FeynCalc scalar products on
+formal source or destination momenta cause <code>AssignedLibrarySymbol</code> before
+calculation or file replacement. User definitions are left untouched. Use
+unassigned placeholders or a fresh kernel. The generator localises the rule's
+<code>Global</code> gravitational coupling and the public gauge parameters as needed.</p>
+<h3 id="upgrading-horndeski-libraries">Upgrading Horndeski libraries</h3>
+<p>The 14 shipped G4 files were regenerated with <code>GenerateHorndeskiG4Specific</code> and independently checked. Eight files correct Hessian blocks and six with <code>b = 0</code> correct the scalar factorials. Four G5 files with <code>b = 1</code> also required corrections. The 36 G2/G3 files and six G5 files with <code>b = 0</code> are byte-identical to their earlier versions. The coupling convention is the same and the importer applies no compensating rescaling. <a href="../../ScientificScope.html#Horndeski">Horndeski verification</a>
+Restart the kernel and recompute affected historical results after updating.
+The exact shipped selection is distinct from the source's higher-order domain.</p>
+<p><a name="Failures and safe replacement"></a></p>
+<h2 id="failures-and-safe-replacement">Failures and safe replacement</h2>
+<p>Construction, calculation, serialisation and publication are separate stages.
+A <code>LibraryGenerationFailed</code> diagnostic identifies the family, order, stage,
+destination and nested cause. Converter failures retain their job directory,
+exit status and log paths inside that cause. Invalid input is rejected before
+construction.</p>
+<p>The generator writes a unique staging file beside the destination, reads it back
+under FeynGrav's importer context, and requires exact agreement with the
+calculated expression. Only then does an abort-protected replacement begin.
+The generator stages the matching checksum under <code>LibraryChecksums/</code> and
+backs up the previous file and checksum. It installs the new checksum
+before publishing the corresponding library. On a failed replacement the
+generator restores both original files. If recovery fails, <code>RecoveryFiles</code>
+lists the backups that remain.
+Backup-cleanup failure explicitly reports <code>Published -&gt; True</code> at the outer
+failure level and includes the installed destination in <code>CompletedFiles</code>. Staging cleanup affects only files created by the current call.</p>
+<p>A user abort propagates after cleanup. Completed earlier batch members remain
+installed; batches do not promise an all-or-nothing transaction across families.
+Use <code>OutputDirectory</code> to generate a separate library set before adopting it.</p>
+<h2 id="benchmarking-generation">Benchmarking generation</h2>
+<p>Use <code>Benchmark/06_Library_Generation.nb</code> in a fresh kernel to measure public commands and isolated construction, export, FORM execution, import, writing and publication. All output goes to owned temporary directories; shipped libraries are not replaced. See the <a href="../../Benchmarks/index.html#Library%20generation%20%28notebook%2006%29">benchmark guide</a> for profiles, caching and validation boundaries.</p>
+<h3 id="higher-order-g5-source">Higher-order G5 source</h3>
+<p>The higher-order G5 source used by
+<code>GenerateHorndeskiG5Specific[a, b, n]</code> supports the bounds below. The allowed inverse-metric counts give
+b &lt;= 4 at n=1, b &lt;= 3 at n=2 and b &lt;= 2 at n&gt;=3. All labels remain explicit;
+the existing source normalisation and generator signatures are unchanged.
+Higher-order generation can be expensive and still needs a bounded run and
+independent output/import comparison before a new library is installed. This
+extension generates no new library and preserves all 60 shipped files.
+See the construction and finite checks (<a href="../../ScientificScope.html#Horndeski">scientific scope</a>).</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#loading-and-first-calculation">Loading and first calculation</a></li>
+<li><a href="#using-generated-libraries">Using generated libraries</a></li>
+<li><a href="#commands-and-arguments">Commands and arguments</a></li>
+<li><a href="#options">Options</a></li>
+<li><a href="#generation-progress">Generation progress</a></li>
+<li><a href="#mathematical-and-library-conventions">Mathematical and library conventions</a></li>
+<li><a href="#failures-and-safe-replacement">Failures and safe replacement</a></li>
+<li><a href="#benchmarking-generation">Benchmarking generation</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

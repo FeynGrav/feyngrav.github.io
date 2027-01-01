@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Models and interaction sectors · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Models and interaction sectors · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="assets/manual.css" rel="stylesheet"/>
+<script defer="" src="assets/manual.js"></script>
+<script defer="" src="assets/math-config.js"></script>
+<script defer="" src="assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="index.html" data-index="assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="GettingStarted.html">Getting started</a></li>
+<li><a href="UserGuide.html">User guide</a></li>
+<li><a href="Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="Topics.html">Commands by subject</a></li>
+<li><a href="Symbols.html">Alphabetical index</a></li>
+<li><a aria-current="page" href="Models.html">Physical models</a></li>
+<li><a href="Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="Examples/index.html">Worked examples</a></li>
+<li><a href="Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="ScientificScope.html">Scientific scope</a></li>
+<li><a href="ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="Models.html">Physical models</a></nav>
+<article><h1 id="models-and-interaction-sectors">Models and interaction sectors</h1>
+<p class="source-links"><a href="GettingStarted.html">Getting started</a> · <a href="Conventions.html">Common conventions</a> · <a href="index.html">Documentation index</a></p>
+<p><strong>Models supplied with FeynGrav 5.0.0.</strong> Each model page gives its conventions, available interactions and verification limits.
+Use this page to find the physics description, commands and available FeynArts
+bundle for a model. Each sector below has a model overview and links to its individual command pages.
+The detailed native-model guides retain their existing locations.</p>
+<h2 id="reading-the-inventory">Reading the inventory</h2>
+<p>FeynGrav supplies both main-package rules and rule-generation routines. Most
+main-package vertices read stored libraries; their availability is limited to
+the files installed and the orders imported into the current kernel. The
+generators have separate interfaces and restrictions. A supplied FeynArts
+bundle is a finite collection of translated rules with its own field content
+and cutoff.</p>
+<p>These are distinct statements: a generator exists, a rule has been generated,
+a rule is loaded, and a rule has passed an independent mathematical check.
+The entries below identify implementation scope, not a blanket certification
+of every interaction or amplitude. Read the <a href="Conventions.html">common conventions</a>
+before comparing actions or combining sectors.</p>
+<h2 id="gravity">Gravity</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Model or formulation</th>
+<th>Documentation and commands</th>
+<th>Native FeynArts support and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General relativity in conventional metric variables</td>
+<td><a href="Models/GeneralRelativity/index.html">GR model page</a>: action, gauge fixing, ghosts, propagators, vertices and examples</td>
+<td><code>GR</code>: cubic/quartic graviton vertices and the cubic ghost coupling, through κ² per vertex. The separate stored five-graviton rule is <a href="ScientificScope.html#General%20relativity">Scientific scope</a>, but is not included in the shipped native model.</td>
+</tr>
+<tr>
+<td>General relativity in density-vierbein variables</td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">DVV action and commands</a>, including scalar matter and the regulated loop construction</td>
+<td><a href="Models/GeneralRelativity/DensityVierbeinFeynArts.html">DVV</a>: complete constrained Hilbert sector, all mixed and ghost fields, scalar vertices through six Theta legs at symbolic D.</td>
+</tr>
+<tr>
+<td>General relativity in Cheung–Remmen variables</td>
+<td><a href="Models/GeneralRelativity/index.html#Cheung%E2%80%93Remmen%20interface">CR interface and scope</a>: graviton and auxiliary-field propagators, three cubic bosonic vertex commands</td>
+<td>No CR bundle. This is a different parametrisation of GR, not an additional physical model; conventional-model verification does not validate it.</td>
+</tr>
+<tr>
+<td>Quadratic gravity</td>
+<td><a href="Models/QuadraticGravity/index.html">Quadratic-gravity overview and commands</a>; conventional and higher-derivative gauge-fixing interfaces</td>
+<td><a href="Models/QuadraticGravity/NativeModel.html">QuadraticGravity</a>, conventional gauge through κ² per vertex.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>GravitonPropagatorMassive</code> additionally supplies a massive spin-2 propagator.
+It is a <a href="Models/MassiveSpin2/index.html">propagator utility</a>, not a complete
+interacting massive-gravity model.</p>
+<h2 id="matter-coupled-to-gravity">Matter coupled to gravity</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Sector</th>
+<th>Documentation and commands</th>
+<th>Native FeynArts support and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimally coupled scalar with mass and potential</td>
+<td><a href="Models/Scalar/index.html">Scalar overview and commands</a>; <a href="Models/Scalar/NativeModel.html">scalar model action and guide</a></td>
+<td><code>Single-Scalar-Tensor-Minimal-Coupling</code>: one real scalar, arbitrary mass, independent cubic and quartic potential couplings, through κ² per vertex. The general potential-rule interface is not restricted to those two monomials.</td>
+</tr>
+<tr>
+<td>Minimally coupled Dirac fermion</td>
+<td><a href="Models/Fermion/index.html">Fermion overview and command</a></td>
+<td>No separate fermion bundle. A massive fundamental Dirac flavour is included in the Yang–Mills bundle below.</td>
+</tr>
+<tr>
+<td>Minimally coupled massive vector (Proca)</td>
+<td><a href="Models/Vector/index.html">Vector overview and commands</a> and <a href="Models/Vector/ProcaPropagator.html">Proca propagator</a></td>
+<td>No separate bundle. The Proca propagator's massless limit requires separate treatment.</td>
+</tr>
+<tr>
+<td>Massless Abelian vector, with its gauge-fixing and ghost sector</td>
+<td><a href="Models/Vector/index.html">Vector and vector-ghost rules</a></td>
+<td>No separate bundle. This entry does not assert a complete charged-matter QED model.</td>
+</tr>
+<tr>
+<td>SU(N) Yang–Mills, quarks and ghosts coupled to gravity</td>
+<td><a href="Models/YangMills/index.html">Yang–Mills overview and commands</a> and <a href="Models/YangMills/NativeModel.html">native model action and guide</a></td>
+<td><code>GR-SU-N-Yang-Mills</code>: symbolic N, one arbitrary-mass fundamental Dirac flavour and both ghost species, through κ² per vertex.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="spin-32-fields">Spin-3/2 fields</h2>
+<p>The <a href="Models/RaritaSchwinger/Propagators.html">Rarita–Schwinger propagator commands</a>
+supply the massive Dirac inverse and the complete flat-space massless multiplier
+and ghost propagators. Massive <a href="Models/RaritaSchwinger/ExternalStates.html">spin sums and the physical spin projector</a>
+are also available without importing libraries. <a href="Models/RaritaSchwinger/Vertices.html">Interaction libraries</a>
+supply the classical, multiplier and crossed-ghost coefficients through two
+gravitons after <code>FeynGravImportRaritaSchwinger[2]</code>. Their
+<a href="Services/RuleConstruction/RaritaSchwinger.html">source constructors</a> remain
+available in <code>Rules/</code>. No native FeynArts model is supplied. The massless
+background theory is restricted to fixed
+Ricci-flat geometry and does not define an unrestricted dynamical-gravity model.</p>
+<p>The <a href="Models/RaritaSchwinger/Compton.html">massive gravitational Compton example</a>
+combines the s/u matter exchanges, t-channel graviton exchange and two-graviton
+contact. It provides a spin-averaged physical result, generic complete-amplitude
+Ward checks, and independent checks of routing, signs and spin sums.</p>
+<h2 id="non-minimal-and-scalartensor-interactions">Non-minimal and scalar–tensor interactions</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Sector</th>
+<th>Documentation and commands</th>
+<th>Native FeynArts support and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horndeski G2, G3, G4 and G5 monomial interactions</td>
+<td><a href="Models/Horndeski/index.html">Horndeski model page</a>: corrected action conventions, monomial normalisations, commands, inventory and <a href="ScientificScope.html#Horndeski">scientific scope</a></td>
+<td>No general Horndeski bundle. Installed <code>(a,b,n)</code> combinations are finite. <a href="ScientificScope.html#Horndeski">Scientific scope</a> cover the stated finite selections; <a href="ScientificScope.html#Horndeski">Scientific scope</a> and <a href="ScientificScope.html#Horndeski">Scientific scope</a>; <a href="ScientificScope.html#Horndeski">Scientific scope</a> within the inverse-metric bounds b &lt;= 4 at n = 1, b &lt;= 3 at n = 2 and b &lt;= 2 at n &gt;= 3; b = 0 remains a separate route. Verification includes the complete n = 4, a = 0, b = 1 vertex and selected higher T8 sectors, without full n = 5, arbitrary-order runtime or loop certification. No additional stored library or native-model order is supplied.</td>
+</tr>
+<tr>
+<td>John derivative coupling</td>
+<td><a href="Models/Horndeski/John/index.html">John overview</a>: massive scalar with <span class="arithmatex">\(\beta G^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi\)</span></td>
+<td><code>John</code>, through κ² per vertex. This particular Horndeski interaction has its own verification and is useful as a separate model entry.</td>
+</tr>
+<tr>
+<td>Einstein–scalar–Gauss–Bonnet</td>
+<td><a href="Models/ScalarGaussBonnet/index.html">EsGB overview</a> and <a href="Models/ScalarGaussBonnet/ScalarGaussBonnet.html">scalar–Gauss–Bonnet interface</a></td>
+<td><code>Einstein-scalar-Gauss-Bonnet</code>: massive scalar, independent linear and quadratic scalar–Gauss–Bonnet couplings, through κ² per vertex. Higher-order source validation remains open.</td>
+</tr>
+<tr>
+<td>Axion-like scalar–Abelian-vector interactions coupled to gravity</td>
+<td><a href="Models/AxionVector/index.html">Axion overview and interface</a> and <a href="Services/RuleConstruction/Contracts.html">generator contracts</a></td>
+<td>Flat <span class="arithmatex">\(a\gamma\gamma\)</span> rule and vanishing direct graviton contacts. No native FeynArts bundle.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="using-a-model">Using a model</h2>
+<p>For direct rules, start with the model's commands and required
+<a href="Reference.html#Library%20importers">library imports</a>. Query
+<code>FeynGravLibraryInformation[]</code> for actual imported orders and provenance.
+An unmatched vertex call is not evidence that an interaction vanishes.</p>
+<p>For native diagrams, use the exact name from the
+<a href="Models/FeynArts.html">seven supplied FeynArts bundles</a>, in both
+<code>Model</code> and <code>GenericModel</code>, with a fresh kernel. The cutoff applies to each
+vertex; products of allowed vertices can have higher total powers of κ.
+Selected tree checks do not establish general native loop support.</p>
+<p>Use the model overviews to find actions, fields, parameters, gauge choices,
+available library orders and command pages. Read each model’s verification
+limits before choosing a calculation. Start with
+<a href="Models/GeneralRelativity/index.html">General relativity</a>, or choose a
+<a href="Examples/index.html">worked example</a>.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#reading-the-inventory">Reading the inventory</a></li>
+<li><a href="#gravity">Gravity</a></li>
+<li><a href="#matter-coupled-to-gravity">Matter coupled to gravity</a></li>
+<li><a href="#spin-32-fields">Spin-3/2 fields</a></li>
+<li><a href="#non-minimal-and-scalartensor-interactions">Non-minimal and scalar–tensor interactions</a></li>
+<li><a href="#using-a-model">Using a model</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="EvaluateIntegrals · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>EvaluateIntegrals · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="evaluateintegrals">EvaluateIntegrals</h1>
+<p class="source-links"><a href="index.html">Options</a> · <a href="../Calculation/FeynGravSimplify.html">FeynGravSimplify</a></p>
+<p><strong>Symbol:</strong> <code>CalcFormConverter`EvaluateIntegrals</code>. <strong>Default:</strong> <code>False</code>.
+Available in FeynGrav 5.0.0.</p>
+<p><code>ResultPart -&gt; "UV"</code> or <code>"IR"</code> selects a separate analytic mode and requires this option to
+remain <code>False</code>; see <a href="ResultPart.html">pole extraction</a>. Ordinary Laurent evaluation
+uses its existing regulator and does not itself classify UV and IR poles.</p>
+<h2 id="explicit-laurent-expansion">Explicit Laurent expansion</h2>
+<p>This option evaluates supported scalar one-loop masters after successful FORM
+reduction and reconstruction. It also supports the explicitly declared, selected
+two-loop vacuum family described below. It does not change FORM's reduction identities,
+the raw export/import format, or the default symbolic result.</p>
+<p>With analytic evaluation enabled and no declared loop momentum, already
+represented scalar masters are preserved during FORM algebra. They are not
+reduced a second time into exceptional tensor coefficients. Raw and tensor
+integrals still follow their normal reduction path. The default calculation
+leaves the masters unevaluated.</p>
+<p>With a declared one-loop momentum, standard propagators independent of it
+are scalar multipliers. For example, <code>FAD[p,{q,1}]</code> with <code>LoopMomenta -&gt; {q}</code>
+gives the unit-mass tadpole divided by <code>SPD[p]</code> away from the external pole.
+An unresolved loop propagator still prevents analytic evaluation.</p>
+<p>Analytic master evaluation and tensor reduction are separate operations: a
+reduced A0/B0/C0/D0 or scalar PaVe object is still an unevaluated integral.
+<code>EvaluateIntegrals -&gt; True</code> requests its Laurent expression through the finite
+term, including poles and any imaginary part in the documented domain. This
+finite-order expression is distinct from an exact-D formula. Additional orders
+needed by a singular multiplier must be available; they are not inferred to be
+zero. The supported mass and kinematic domains are specified below; a special
+case does not establish general C0/D0 coverage.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>False</code></td>
+<td>Existing symbolic-D calculation; no integral evaluation.</td>
+</tr>
+<tr>
+<td><code>True</code></td>
+<td>Laurent expansion at <code>D = 4 - 2 Epsilon</code>, through the finite term.</td>
+</tr>
+<tr>
+<td><code>{eps, 0, n}</code></td>
+<td>Expansion at <code>D = 4 - 2 eps</code> through <code>eps^n</code>; <code>n</code> is an integer at least <code>-2</code>, and <code>eps</code> is an unassigned symbol distinct from the dimension.</td>
+</tr>
+<tr>
+<td><code>"ExactD"</code></td>
+<td>A supported native analytic expression retaining meromorphic dependence on the symbolic dimension, with no Laurent truncation.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A successful expansion containing masters includes its <code>O[eps]</code> remainder at
+the requested order. <code>Normal[result]</code> deliberately discards that remainder.
+This is neither exact-D evaluation nor renormalisation. Both UV and IR poles
+are retained in the ordinary regulator; this option does not separate them.
+Use the distinct <code>"ExactD"</code> setting below when no expansion is wanted.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[
+  A0[a],
+  EvaluateIntegrals -&gt; {eps, 0, 0},
+  Assumptions -&gt; a &gt; 0
+]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The result is equivalent to
+<code>a/eps + a (1 - EulerGamma - Log[Pi a]) + O[eps]</code>.
+Without <code>EvaluateIntegrals</code>, the same call returns symbolic <code>A0[a]</code>.</p>
+<h2 id="scaleless-one-loop-terms">Scaleless one-loop terms</h2>
+<p>With the default <code>DropScaleless -&gt; False</code>, symbolic reduction preserves
+scaleless terms as formal coefficients. When you request native analytic
+evaluation with <code>True</code>, <code>{eps, 0, n}</code> or <code>"ExactD"</code>, two one-loop cases
+evaluate to exactly zero in dimensional regularisation.</p>
+<ul>
+<li>A polynomial vacuum integral has no propagators left.</li>
+<li>A massless tadpole has one propagator to the first power. A shift of
+  the loop momentum removes any external momentum from this denominator.</li>
+</ul>
+<p>For example, cancelling the numerator against the first propagator leaves
+only <span class="arithmatex">\(1/(\ell-p)^2\)</span>. The following call returns <code>0</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[SPD[l, l] FAD[l, l - p],
+  Method -&gt; "FORM", LoopMomenta -&gt; {l}, EvaluateIntegrals -&gt; True]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>For a massive line, <span class="arithmatex">\(\ell^2/(\ell^2-m^2)=1+m^2/(\ell^2-m^2)\)</span>.
+Only the integral of <code>1</code> vanishes. The surviving term is
+<span class="arithmatex">\(i\pi^2 m^2 A_0(m^2)\)</span> before expansion. Supply the mass assumption explicitly.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[SPD[l, l] FAD[{l, m}],
+  Method -&gt; "FORM", LoopMomenta -&gt; {l}, EvaluateIntegrals -&gt; True,
+  Assumptions -&gt; m^2 &gt; 0]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>At the default scale the result is equivalent to
+<code>I Pi^2 m^4 (1/Epsilon + 1 - EulerGamma - Log[Pi m^2]) + O[Epsilon]</code>.
+An ordinary constant outside a loop integral stays in the answer.</p>
+<p>The same rule applies to saved <a href="../Calculation/LoopTensorCoefficient.html">formal coefficients</a>
+in the selected symbolic dimension and to a saved scalar <code>PaVe</code> tadpole
+with zero mass. Coefficients must still be scalar and linear in the integrals.
+Products and inverses of integrals remain unsupported. This restriction
+also applies before assigned scalar products turn distinct routed arguments
+into the same integral. For example, assigning <code>SPD[p,p] = A0[1]</code> cannot
+make <code>FVD[p,mu]^2 / A0[1]</code> a valid linear input. The inverse is checked
+before contraction can cancel it.</p>
+<p>A squared massless propagator or a massless bubble at zero invariant can
+have cancelling UV and IR poles. Ordinary analytic evaluation refuses these
+retained logarithmic integrals. Use <a href="ResultPart.html#scaleless-information">ResultPart</a>
+to request the individual poles. This rule leaves <a href="DropScaleless.html">DropScaleless</a>
+and the separate two-loop vacuum family unchanged.</p>
+<h2 id="meaning-of-the-finite-coefficient">Meaning of the finite coefficient</h2>
+<p>The expansion parameter is the dimensional regulator <code>eps</code>, defined by
+<code>D = 4 - 2 eps</code>, about <code>eps = 0</code>. Masses and external invariants are held
+fixed. With pole order r and requested order n, the result has the form</p>
+<div class="arithmatex">\[
+\mathcal M(\epsilon)
+=\sum_{k=-r}^{n}\mathcal M_k\epsilon^k+O(\epsilon^{n+1}).
+\]</div>
+<p>Orders <code>-2</code> and <code>-1</code> exclude finite constants, even if all the integrals vanish.
+Native analytic evaluation treats a squared mass or invariant proved zero
+by the supplied <a href="Assumptions.html"><code>Assumptions</code></a> as a literal zero when
+grouping masters and selecting formulas. A massless unit-power tadpole
+vanishes before the expansion. A retained logarithmically scaleless bubble
+still requires a separate pole prescription. This includes a logarithmic
+bubble whose invariant becomes zero during colour algebra. An expression
+that evaluated to zero before reaching the command cannot be recovered.</p>
+<p>The same domain applies to the multipliers before deciding the required
+Laurent orders. In this example the multiplier is one on the specified
+domain, so the bubble retains its unit pole.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">result = FeynGravSimplify[(D-4) B0[0,x,1]/(D-4+x),
+  EvaluateIntegrals -&gt; {eps,0,-1}, Assumptions -&gt; x == 0];
+Normal[result] === 1/eps</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>For a request through order zero or higher, the finite coefficient is
+<span class="arithmatex">\(\mathcal M_0\)</span>. It includes finite logarithms, rational terms and constants,
+and threshold functions and imaginary parts where the evaluation domain
+supports them. Expanding in <code>D-4</code> instead requires the conversion
+<span class="arithmatex">\(1/\epsilon=-2/(D-4)\)</span>. The separate pole selectors use the FeynCalc
+regulator convention described in <a href="ResultPart.html">ResultPart</a>.</p>
+<p>Expand the complete product, including dimension-dependent multipliers and
+the requested scale factor. For example,</p>
+<div class="arithmatex">\[
+(D-4)\,\frac{c}{\epsilon}=-2c
+\]</div>
+<p>is finite, even though it originates from a pole. A double pole can require
+the multiplier through order <span class="arithmatex">\(\epsilon^2\)</span>; a singular multiplier can require
+positive orders of the master integral. Unavailable orders return <code>Failure</code>.
+Truncating each master or setting scalar dimension factors to four before
+forming the complete product can lose these contributions.</p>
+<p>The finite coefficient is useful for virtual corrections, low-energy matching
+and momentum-dependent form factors. It is not automatically a renormalised
+or IR-safe observable: finite counterterms, IR subtraction and real-emission
+contributions may still be needed. This option performs none of those steps,
+does not separate pole origins, and does not interpret momentum logarithms
+as universal running couplings. A combined UV/IR/finite result is not yet
+implemented; ordinary Laurent evaluation and the separate pole selectors
+retain their documented scopes.</p>
+<p><a id="numerical-laurent-coefficients"></a></p>
+<h2 id="approximating-a-laurent-coefficient">Approximating a Laurent coefficient</h2>
+<p>To obtain a decimal value, first evaluate the master analytically. Extract
+the desired coefficient with <code>SeriesCoefficient</code>, substitute exact values
+consistent with the assumptions and apply the Wolfram Language function <code>N</code>.
+This procedure leaves the original series, including any poles, intact.
+It requires a supported analytic result. See the <a href="../../Compatibility.html#updating-pre-release-integral-calls">worked example and migration
+instructions</a>.</p>
+<h2 id="normalisation-and-scale">Normalisation and scale</h2>
+<p>The bare coefficient convention is</p>
+<div class="arithmatex">\[
+J_N(D)=\frac{1}{i\pi^2}\int d^Dq\,
+\prod_{j=1}^{N}\frac{1}{(q+r_j)^2-m_j^2+i0}.
+\]</div>
+<p>Mass arguments of A0–D0 and PaVe are <strong>squared masses</strong>. Evaluation inserts no
+second <code>I Pi^2</code>: the converter already supplies this factor for newly integrated
+expressions, whereas a saved master coefficient acquires no extra loop factor.
+There is no implicit <code>(2 Pi)^(-D)</code> measure or subtraction.</p>
+<p><a href="IntegralScale.html">IntegralScale</a> defaults to <code>1</code>. Setting it to a positive
+<code>mu</code> multiplies each master by <code>mu^(4-D)</code>, including the finite contributions
+from scale factors multiplying double poles. Use <code>2 Pi mu</code> explicitly for the
+usual <code>(2 Pi mu)^(4-D)</code> convention. Integral-free terms are not rescaled.
+A caller's existing scale factors are not detected or removed.</p>
+<h2 id="exact-dependence-on-d">Exact dependence on D</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[
+  B0[s, a, b],
+  EvaluateIntegrals -&gt; "ExactD",
+  Assumptions -&gt; s &lt; 0 &amp;&amp; a &gt; 0 &amp;&amp; b &gt; 0
+]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>This returns Gamma and hypergeometric functions, retaining <code>D</code>. Equal positive
+masses use a Gauss hypergeometric function; unequal positive masses use Appell's
+<code>AppellF1</code>. These are analytic expressions, not numerical estimates. Coefficients
+and integral-free terms retain their dimension dependence; no regulator is
+introduced. <code>IntegralScale -&gt; mu</code> supplies <code>mu^(4-D)</code> per master.</p>
+<p>Native exact-D coverage is:</p>
+<ul>
+<li><code>A0[a]</code> with positive squared mass.</li>
+<li>Zero-invariant B0 with equal positive or unequal nonnegative squared masses.</li>
+<li>Spacelike B0 with masses proved zero or positive, including one or two zero masses.</li>
+<li>Equal positive-mass C0/D0 and <a href="#already-represented-scalar-pentagons">represented scalar pentagons</a> with all external invariants zero.</li>
+<li>The massless <code>C0[0,0,s,0,0,0]</code> family for real nonzero <code>s</code> with known sign, including invariant permutations.</li>
+<li>Massless timelike B0; equal-positive-mass B0 below and at its positive threshold.</li>
+</ul>
+<p>The result is a meromorphic continuation in <code>D</code>. At a removable singularity
+of its displayed Gamma/hypergeometric representation, use a limit rather than
+substituting into separately singular factors. This does not remove genuine
+UV or IR poles, supply renormalisation, or distinguish their origin automatically.
+For example, expanding <code>(D-4) A0[a]</code> after exact evaluation still recovers the
+finite evanescent contribution.</p>
+<p><code>Automatic</code> and <code>"Native"</code> use these exact formulas. The retired <code>"PackageX"</code>
+selector is rejected before FORM starts for every enabled evaluation request.
+A triangle or box supported only through its finite term is refused for
+<code>"ExactD"</code>; it is never returned as though its higher orders vanished.</p>
+<p>For the bubble, the independent parameter representation is</p>
+<div class="arithmatex">\[
+B_0(s;a,b)=\pi^{D/2-2}\Gamma(2-D/2)
+\int_0^1 [b+(a-b-s)x+s x^2-i0]^{D/2-2}\,dx.
+\]</div>
+<p>The polynomial is positive on the open integration interval in the stated
+Euclidean and massive subthreshold domains. Euler's hypergeometric integral fixes the branches; the
+equal- and zero-mass cases use their direct limits. Exact-D support does not
+extend the existing Laurent backend's available order automatically: requesting
+positive epsilon coefficients from a finite-only Laurent formula still fails.</p>
+<h2 id="native-laurent-coverage">Native Laurent coverage</h2>
+<p>This table describes Laurent requests (<code>True</code> or <code>{eps,0,n}</code>).</p>
+<p>In the following table, <code>a</code>, <code>b</code> are squared masses and the inequalities must
+follow from the explicit <a href="Assumptions.html">Assumptions</a>, not <code>$Assumptions</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Master/domain</th>
+<th>Available regulator depth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A0[a]</code>, <code>a &gt; 0</code></td>
+<td>Gamma representation; requested Laurent orders</td>
+</tr>
+<tr>
+<td><code>B0[0,a,a]</code>, <code>a &gt; 0</code></td>
+<td>Gamma representation; requested Laurent orders</td>
+</tr>
+<tr>
+<td><code>B0[0,a,b]</code>, nonnegative unequal <code>a,b</code></td>
+<td>Divided difference of tadpoles; requested Laurent orders</td>
+</tr>
+<tr>
+<td><code>B0[s,0,0]</code>, real <code>s != 0</code> with known sign</td>
+<td>Gamma representation; requested Laurent orders</td>
+</tr>
+<tr>
+<td><code>B0[s,a,b]</code>, <code>s &lt; 0</code>, nonnegative masses, at least one positive</td>
+<td>Through the finite term</td>
+</tr>
+<tr>
+<td><code>B0[s,a,a]</code>, <code>a &gt; 0</code>, known positive subthreshold/above-threshold <code>s</code></td>
+<td>Through the finite term</td>
+</tr>
+<tr>
+<td><code>B0[4 a,a,a]</code>, <code>a &gt; 0</code></td>
+<td>Gamma representation; requested Laurent orders</td>
+</tr>
+<tr>
+<td><code>B0[s,a,b]</code>, <code>s &gt; 0</code>, each squared mass proved positive or zero and a proved threshold regime</td>
+<td>Through the finite term, including unequal masses and one massless line</td>
+</tr>
+<tr>
+<td>Equal positive masses, all invariants zero, scalar C0, D0 or <a href="#already-represented-scalar-pentagons">represented scalar pentagon</a></td>
+<td>Gamma representation; requested Laurent orders</td>
+</tr>
+<tr>
+<td>C0/D0 with all invariants zero, nonnegative masses, at most one massless line and proved distinct mass groups</td>
+<td>Finite logarithmic divided differences; repeated positive masses have direct derivative limits</td>
+</tr>
+<tr>
+<td><code>C0[0,0,s,0,0,0]</code>, real nonzero <code>s</code> with known sign, including permutations of the invariants</td>
+<td>Gamma representation with an IR double pole; requested Laurent orders</td>
+</tr>
+<tr>
+<td><code>C0[0,s,t,0,0,0]</code>, nonzero real s,t with known signs and proved equality/inequality, including permutations</td>
+<td>Single IR pole and finite term; direct equal-invariant limit</td>
+</tr>
+<tr>
+<td><code>C0[0,s,t,0,0,M]</code>, <code>M &gt; 0</code>, real s,t with proved sides/equalities relative to M and each other, including direct soft endpoints</td>
+<td>Single/double IR poles and finite term, with causal above-threshold imaginary parts</td>
+</tr>
+<tr>
+<td><code>C0[a,s,b,0,a,b]</code>, <code>a,b &gt; 0</code>, <code>s &lt; 0</code> or its proved zero limit</td>
+<td>Single IR pole and finite term</td>
+</tr>
+<tr>
+<td>Massless C0 with three negative invariants and a proved negative, zero or positive Källén discriminant</td>
+<td>Finite logarithm/dilogarithm representation, including the zero-discriminant limit</td>
+</tr>
+<tr>
+<td>Massless C0 with three real nonzero invariants of proved signs</td>
+<td>Finite causal continuation for mixed signs; same-sign branches require a proved discriminant sign or zero</td>
+</tr>
+<tr>
+<td>C0 with three negative invariants, nonnegative squared masses and negative Källén discriminant</td>
+<td>Finite logarithm/dilogarithm representation, with the boundary conditions below; through the finite term</td>
+</tr>
+<tr>
+<td>C0 with three negative invariants, nonnegative squared masses and at least one positive mass, with a proved projective chart</td>
+<td>Finite dilogarithm representation, also covering positive Källén discriminants</td>
+</tr>
+<tr>
+<td>C0 with positive squared masses, at least one positive invariant, proved threshold sides, a nonpositive opposing pair and a resolved positive-discriminant chart</td>
+<td>Finite causal result with up to two normal cuts; coincident boundary roots and unresolved charts excluded</td>
+</tr>
+<tr>
+<td>C0 with three positive squared masses and three positive real invariants, positive Gram determinant, nonzero stationary value T and resolved branches</td>
+<td>Finite causal boundary formula; T=0, zero Gram and unresolved branch conditions excluded</td>
+</tr>
+<tr>
+<td><code>C0[0,0,s,a,a,a]</code>, real nonzero <code>s</code>, <code>a &gt; 0</code>, known threshold regime, including permutations</td>
+<td>Through the finite term</td>
+</tr>
+<tr>
+<td><code>C0[0,s,s,M,M,M]</code>, <code>M &gt; 0</code>, known <code>s &lt; 0</code>, <code>0 &lt; s &lt; 4 M</code> or <code>s &gt; 4 M</code>, including permutations</td>
+<td>Finite direct formula; coincident threshold <code>s=4M</code> excluded</td>
+</tr>
+<tr>
+<td><code>D0[0,0,0,0,s,t,0,0,0,0]</code>, both channels negative, or a proved physical region <code>s &gt; 0</code>, <code>t &lt; 0</code>, <code>s+t &gt; 0</code> and its channel exchange</td>
+<td>Through the finite term</td>
+</tr>
+<tr>
+<td>Massless-internal D0 with one, two or three non-null external legs, all pair invariants nonpositive and a supported ordering with two negative channels</td>
+<td>Poles and finite term; nonzero denominator conditions below</td>
+</tr>
+<tr>
+<td>Massless-internal D0 with zero to three non-null external legs, known real signs and resolved causal product winding</td>
+<td>Poles and finite term with nonzero channels and exceptional denominator; see the continuation contract below</td>
+</tr>
+<tr>
+<td>Massless-internal D0 with all six pair invariants real nonzero of known signs, nonzero Cayley determinant and resolved branches</td>
+<td>Finite causal four-leg formula; both real and complex auxiliary-root cases</td>
+</tr>
+<tr>
+<td>Massless-internal D0 with all six pair invariants negative and proved cross-ratio discriminant</td>
+<td>Finite four-leg box, including its zero-discriminant limit</td>
+</tr>
+<tr>
+<td>Massless-internal D0 with nonnegative pair invariants whose negation is in a supported spacelike box domain</td>
+<td>Full Laurent continuation through the finite term by a common causal phase; inherited exceptional guards remain</td>
+</tr>
+<tr>
+<td>D0 with one or two positive squared masses and other lines massless, six real nonzero pair invariants, nonzero Cayley determinant and a resolved chart</td>
+<td>Finite causal formula, including mixed invariant signs; null distances and unresolved chart factors excluded</td>
+</tr>
+<tr>
+<td>One-mass D0 soft/collinear endpoints listed below, with negative channels</td>
+<td>Single/double IR poles and finite term; direct on-shell formulas</td>
+</tr>
+<tr>
+<td><code>D0[0,q2,q3,q4,s,t,0,0,0,M]</code>, <code>M &gt; 0</code>, all five nonzero invariants negative and <code>s (t-M)-q2 (q4-M) != 0</code></td>
+<td>Single collinear IR pole and finite term</td>
+</tr>
+<tr>
+<td>Adjacent two-mass D0 infrared families listed below, with negative channels and nonpositive massive-pair invariant</td>
+<td>Single/double poles and finite term; direct zero-invariant limits</td>
+</tr>
+<tr>
+<td>Opposite-mass and three-mass soft D0 families listed below, with strictly negative channels</td>
+<td>Single IR pole and finite term</td>
+</tr>
+<tr>
+<td>D0 with six zero invariants and masses <code>{0,0,A,B}</code> or <code>{0,0,0,A}</code>, positive A,B with proved equality/inequality</td>
+<td>Single IR pole and finite term; all-zero box excluded</td>
+</tr>
+<tr>
+<td><code>D0[0,0,0,0,s,t,M,M,M,M]</code>, <code>M &gt; 0</code>, <code>s &gt; 0</code>, <code>t &lt; 0</code>, <code>s+t &gt; 0</code>, proved threshold regime, including channel exchange</td>
+<td>Finite causal result below, at and above <code>s=4M</code></td>
+</tr>
+<tr>
+<td>C0/D0 with strictly positive squared masses, nonpositive pair invariants and a proved projective chart or listed direct limit</td>
+<td>Finite real result; zero-invariant radial cases retain their own formulas</td>
+</tr>
+<tr>
+<td>D0 with positive squared masses, at least one positive invariant, proved threshold sides, two nonpositive opposing pairs, nonzero Cayley determinant and resolved root branches</td>
+<td>Finite causal result with several cuts; real-root causal residues or complex-root generalized dilogarithms</td>
+</tr>
+<tr>
+<td>D0 with six negative invariants, nonnegative squared masses and at least one positive mass, with a proved projective chart</td>
+<td>Finite dilogarithm representation</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table and the family-specific conditions below define the supported
+analytic contract. A finite-only formula supplies the coefficient through
+<code>eps^0</code>, not additional positive orders. The complete multiplier determines
+the depth needed from a master; a singular multiplier can therefore make an
+otherwise supported finite formula insufficient.</p>
+<p>Verification uses several independent methods:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Families or contract</th>
+<th>Evidence and its limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A0/B0 and zero-invariant formulas</td>
+<td>Gamma/Beta and divided-difference identities, independent parameter or radial integrals, threshold and mass-interchange checks</td>
+</tr>
+<tr>
+<td>Massless and selected infrared C0/D0 families</td>
+<td>Independent parameter moments, subtractions or dimension recurrences; separate pole and finite coefficients, causal phases and altered-reference controls</td>
+</tr>
+<tr>
+<td>Finite massive and causal C0/D0 charts</td>
+<td>Independent simplex or boundary-log integration and cut residues; mass/momentum permutations, scale checks and explicit unsupported-chart tests</td>
+</tr>
+<tr>
+<td>Mixed-sign massless and one/two-positive-mass boxes</td>
+<td>Independently normalised high-precision reference tables, exact branch identities and permutation/scale checks; no external library is a runtime dependency</td>
+</tr>
+<tr>
+<td>Complete-expression assembly and public calls</td>
+<td>Complete-multiplier depth, evanescent terms, PaVe/named-master parity, actual serial FORM/two-worker TFORM comparisons, default/option/reload/failure contracts</td>
+</tr>
+</tbody>
+</table></div>
+<p>High-precision agreement at selected points is numerical evidence, supplemented
+by the stated exact identities. It is not a symbolic proof for every possible
+mass and momentum. A normal threshold cut is distinct from a UV/IR regulator
+pole; the ordinary Laurent result does not by itself label the origin of poles.</p>
+<p>The listed domains are explicit acceptance boundaries. In particular, additional
+massive configurations without a verified projective
+chart and unresolved projective, causal-branch or
+exceptional determinant limits are not inferred from this table. A kinematic
+point outside every supported family returns <code>Failure</code>; no external package or
+numerical fallback is used to fill the gap.</p>
+<p>Rank-zero PaVe forms are accepted as well. Native analytic evaluation collects
+equivalent named and PaVe forms into one complete multiplier. Invariants and
+squared masses are compared in slot order using bilinearity and proved
+equalities under <a href="Assumptions.html">Assumptions</a>. This comparison is local
+to the calculation. For example, <code>B0[0,x,y]</code> with <code>x == y &amp;&amp; x &gt; 0</code> uses
+the equal-mass Gamma formula in both Laurent and exact-D evaluation.
+Positivity of both masses alone leaves the choice between the equal-mass
+limit and the divided difference unresolved.</p>
+<p>For a spacelike bubble, the Laurent result through the finite term also
+covers a mass that can reach zero, for example <code>B0[-1,x,1]</code> with
+<code>Assumptions -&gt; 0 &lt;= x &lt;= 1</code>. The result uses the continuous endpoint
+value of <span class="arithmatex">\(y\log y\)</span> at <span class="arithmatex">\(y=0\)</span>. An exact-D request still requires the
+mass to be proved zero or strictly positive.</p>
+<h2 id="zero-invariant-unequal-mass-triangles-and-boxes">Zero-invariant unequal-mass triangles and boxes</h2>
+<p>With every external pair invariant zero, C0 and D0 now have finite native
+formulas for nonnegative squared masses with at most one zero mass. Distinct
+mass groups must be proved unequal; repeated positive masses use derivatives of
+the divided difference of <code>-M Log[M]</code>. A single zero node uses its continuous
+value zero. This avoids a momentum-Gram inverse or singular mass substitutions.
+For example, <code>C0[0,0,0,0,M,M] = -1/M + O[eps]</code> and
+<code>D0[0,0,0,0,0,0,0,M,M,M] = 1/(2 M^2) + O[eps]</code> for <code>M &gt; 0</code>.</p>
+<p>The independent reference is the convergent Wick-rotated radial integral
+<code>(-1)^N Integrate[x/Product[x+M_i],{x,0,Infinity}]</code> at D=4, for N=3,4.
+These branches are UV and IR finite in their stated domain. They supply the
+finite coefficient only; unknown mass relations and insufficient regulator
+depth fail explicitly. The existing equal-positive-mass Gamma branch retains
+its additional orders. Two or more massless lines are excluded from this
+finite formula; separately supported infrared formulas remain available.</p>
+<h2 id="zero-invariant-infrared-boxes">Zero-invariant infrared boxes</h2>
+<p>For all six external invariants zero, the patterns <code>{0,0,A,B}</code> and
+<code>{0,0,0,A}</code> with positive squared masses are supported through the finite
+term. A and B must be proved equal or unequal. With <span class="arithmatex">\(c=\gamma_E+\log\pi\)</span>,</p>
+<div class="arithmatex">\[
+D_0(0,0,0,0,0,0;0,0,A,A)
+=\frac{-1/\epsilon+c+\log A-2}{A^2}+O(\epsilon),
+\]</div>
+<div class="arithmatex">\[
+D_0(0,0,0,0,0,0;0,0,0,A)
+=\frac{1/\epsilon+1-c-\log A}{A^2}+O(\epsilon).
+\]</div>
+<p>For unequal A and B the first pattern is the divided difference of
+<span class="arithmatex">\([1/\epsilon+1-c-\log A]/A\)</span>. These endpoint poles are infrared: the complete
+scalar box has zero ultraviolet pole. Intermediate partial fractions must
+not be interpreted as a UV decomposition. Independent radial Beta integrals
+and positive parameter moments check the pole and finite normalization.
+Complete multipliers, including D-4, are expanded before truncation.</p>
+<p>This does not extend the separate IR selector, new exact-D or positive-order
+requests, or the wholly scaleless box. Existing finite zero-invariant and
+triangle infrared formulas retain their contracts.</p>
+<h2 id="selected-timelike-branches">Selected timelike branches</h2>
+<p>Native evaluation includes <code>B0[s,M,M]</code> and <code>C0[0,0,s,M,M,M]</code> for positive
+squared mass <code>M</code> and positive real <code>s</code>. The explicit assumptions must establish
+whether <code>s &lt; 4 M</code>, <code>s == 4 M</code> or <code>s &gt; 4 M</code>. An undecided threshold regime is
+not resolved by a guessed continuation. Permutations of the triangle's three
+invariants are supported.</p>
+<p>Above threshold, define <span class="arithmatex">\(\beta=\sqrt{1-4M/s}\)</span>. The Feynman prescription gives</p>
+<div class="arithmatex">\[
+\operatorname{Im}B_0(s;M,M)=+\pi\beta+O(\epsilon),\qquad
+\operatorname{Im}C_0(0,0,s;M,M,M)
+=-\frac{\pi}{s}\log\frac{1+\beta}{1-\beta}+O(\epsilon).
+\]</div>
+<p>These signs follow from the negative-argument interval of
+<code>Log[M - s x (1-x) - I 0]</code>. The massive bubble's pole near four dimensions is
+UV; the massive triangle is UV and IR finite there, including its value at the
+threshold. A physical branch cut does not by itself mean an IR pole.</p>
+<p>The threshold is handled directly, without substituting into separately singular
+factors. At <code>s == 4 M</code>, the bubble has the exact Gamma representation</p>
+<div class="arithmatex">\[
+B_0(4M;M,M)=\frac{\pi^{D/2-2}\Gamma(2-D/2)M^{D/2-2}}{D-3},
+\]</div>
+<p>while the finite triangle value is <code>-Pi^2/(8 M)</code>. The equal-mass bubble below
+threshold also supports <code>"ExactD"</code> through its hypergeometric representation.
+The above-threshold massive bubble and these nonzero-invariant massive triangles
+are available only through the finite term on the native Laurent path. An
+external regulator pole needing higher coefficients still causes a descriptive
+failure; an exact-D formula is never inferred from a finite expression.</p>
+<p>Massless <code>B0[s,0,0]</code> and <code>C0[0,0,s,0,0,0]</code> also support positive real <code>s</code>,
+using their full Gamma formulas and the explicit boundary value
+<code>(-s - I 0)^alpha = Exp[-I Pi alpha] s^alpha</code>. The phase is retained before
+multiplication and Laurent expansion. The off-shell massless bubble has a UV
+pole, whereas the triangle with two null external legs has an IR double pole.
+No automatic separation of UV and IR pieces is performed.</p>
+<p>More general physical triangles still need verified native formulas.
+Unsupported domains, including complex masses, return <code>Failure</code>.
+See the branch and normalisation conventions in
+<a href="https://arxiv.org/abs/0712.1851">Ellis and Zanderighi, sections 2.2 and 4</a>.</p>
+<h2 id="equal-mass-triangle-with-two-identical-invariants">Equal-mass triangle with two identical invariants</h2>
+<p>The family <code>C0[0,s,s,M,M,M]</code> has a direct finite expression for positive
+squared mass M and proved <code>s &lt; 0</code>, <code>0 &lt; s &lt; 4 M</code>, or <code>s &gt; 4 M</code>.
+Permutations of its three invariants are supported. This direct branch avoids
+an identically degenerate intermediate projective representation.</p>
+<p>The independent parameter representation is</p>
+<div class="arithmatex">\[
+C_0(0,s,s;M,M,M)=-\frac12\int_0^1
+\frac{dx}{M-sx(1-x)-i0}+O(\epsilon).
+\]</div>
+<p>Below the normal threshold the denominator is positive. Above it, with
+<span class="arithmatex">\(\beta=\sqrt{1-4M/s}\)</span>, the principal value and the two causal residues give</p>
+<div class="arithmatex">\[
+C_0(0,s,s;M,M,M)=
+\frac{\log[(1+\beta)/(1-\beta)]-i\pi}{s\beta}+O(\epsilon).
+\]</div>
+<p>The negative imaginary part follows from the Feynman prescription, and is
+not a UV or IR pole. Differentiating <code>s C0[0,0,s,M,M,M]</code> with respect to s
+provides an independent analytic identity for both open threshold regions.
+The exact coincident threshold <code>s=4M</code> is a nonuniform limit and is excluded
+from this branch; no value is inferred by substituting into singular factors.
+The all-zero-invariant case retains its separate Gamma formula. Additional
+regulator orders and unproved or complex-mass domains remain unsupported.</p>
+<h2 id="physical-cut-of-the-one-mass-collinear-triangle">Physical cut of the one-mass collinear triangle</h2>
+<p><code>C0[0,s,t,0,0,M]</code>, with positive squared mass M, supports separately proved
+real s and t below or above M, including equal values away from M. When
+the common invariant may vanish, the finite coefficient uses the continuous
+limit <span class="arithmatex">\(\log(1-s/M)/s\to-1/M\)</span> at zero. The
+single infrared pole and finite coefficient retain their causal imaginary
+parts. For example, <code>C0[0,4,-2,0,0,3]</code> and <code>C0[0,4,5,0,0,3]</code> are supported.</p>
+<p>The formula in <a href="https://arxiv.org/abs/0712.1851">Ellis and Zanderighi, Eqs. (4.8)–(4.9)</a>
+uses the separate boundary values</p>
+<div class="arithmatex">\[
+\ell(s)=\log(1-s/M-i0),\qquad L(s)=\operatorname{Li}_2(s/M+i0).
+\]</div>
+<p>For s&gt;M, the logarithm contains <span class="arithmatex">\(-i\pi\)</span>. Mathematica's real-cut
+<code>PolyLog[2,s/M]</code> is the lower boundary, so L(s) requires the additional
+<span class="arithmatex">\(2i\pi\log(s/M)\)</span>. Replacing separate logarithms with a logarithm of their
+ratio can lose the phase when s and t lie on different sides of M.</p>
+<p>Independent subtracted parameter integrals split the logarithmic moment at
+its zero; its imaginary interval fixes the causal sign. The equal-invariant
+case uses a direct derivative limit. No real-part projection is used.
+The soft endpoints s=M or t=M use direct formulas, including the case where
+the other invariant p is above M. For example, <code>C0[0,3,4,0,0,3]</code> is supported.
+There is then a double pole, and the finite coefficient includes the second
+order of the Gamma and scale factors. In this endpoint formula the argument
+<code>p/(p-M)</code> approaches the dilogarithm cut from below, so the principal real-cut
+<code>PolyLog</code> is retained while its accompanying logarithm contains <span class="arithmatex">\(-i\pi\)</span>.
+Independent endpoint subtraction verifies this distinct continuation. The
+simultaneous endpoint s=t=M keeps its separate direct limit.</p>
+<p>Higher regulator depth, complex masses and unproved relations remain explicit
+unsupported requests. The distinct IR selector retains its own documented scope.</p>
+<h2 id="unequal-mass-timelike-bubbles">Unequal-mass timelike bubbles</h2>
+<p>For <code>B0[s,a,b]</code>, the mass arguments <code>a,b</code> are squared masses. Native Laurent
+evaluation covers real <code>s &gt; 0</code> and positive <code>a,b</code> on both sides of the normal
+threshold <code>(Sqrt[a]+Sqrt[b])^2</code>, at that threshold, and below/at/above the
+pseudothreshold <code>(Sqrt[a]-Sqrt[b])^2</code>. Explicit assumptions must prove the
+relevant discriminant and threshold regime; an undecided symbolic case fails.</p>
+<p>Below the normal threshold the result is real. Above it, the finite imaginary
+part is <code>Pi Sqrt[(s-a-b)^2-4 a b]/s</code>, with the sign fixed by <code>+I 0</code> in the
+propagators. At either threshold a direct limit avoids division by the vanishing
+discriminant. A single massless line is also supported below, at and above its
+threshold. The two mass labels may be exchanged without changing the result.</p>
+<p>These new branches provide the single UV pole and finite coefficient only.
+A multiplier requiring higher master orders is refused. Existing all-massless,
+zero-invariant and equal-mass threshold Gamma branches retain their greater
+available depth; this addition does not change their exact-D contracts.</p>
+<h2 id="equal-mass-physical-scattering-box">Equal-mass physical scattering box</h2>
+<p>The finite scalar box
+<code>D0[0,0,0,0,s,t,M,M,M,M]</code> is supported for positive squared mass M,
+<code>s &gt; 0</code>, <code>t &lt; 0</code>, <code>s+t &gt; 0</code>, and the exchanged channels. Consistent
+propagator permutations are supported. The assumptions must prove whether
+<code>s &lt; 4 M</code>, <code>s == 4 M</code> or <code>s &gt; 4 M</code>.</p>
+<p>Below threshold the result is real. At the normal threshold its finite
+boundary value is used directly. Above threshold the Feynman prescription
+produces a positive imaginary part in this normalization. The implementation
+keeps the upper and lower dilogarithm boundary values distinct; substituting
+negative real roots into principal dilogarithms without that distinction
+would give the wrong cut. No real-part projection or numerical regulator is used.</p>
+<p>The analytic expression specializes the projective formula in
+<a href="https://arxiv.org/abs/1005.2076">Denner and Dittmaier, Eq. (3.61)</a>.
+Independent checks use the positive three-dimensional parameter simplex below
+threshold and, after two direct parameter integrations, the logarithmic integral</p>
+<div class="arithmatex">\[
+D_0=\int_0^1\!dy\,
+\frac{\log[1-t y(1-y)/M]+\log[1-s y(1-y)/M-i0]}
+{st y(1-y)-M(s+t)}.
+\]</div>
+<p>The denominator is negative in the stated domain. Above threshold the
+negative-argument interval of the second logarithm fixes the imaginary part.
+This branch supplies the finite coefficient only. Unequal masses, other
+external virtualities, unknown threshold regimes and extra regulator orders
+are not inferred from it; the other documented families remain available.</p>
+<p>A finite value does not guarantee that an available analytic chart covers
+the point. For example, <code>D0[0,0,0,0,1,-1,1,1,1,1]</code> has <code>s+t=0</code> and lies
+outside the accepted charts; it returns <code>Failure["UnsupportedIntegralDomain", ...]</code>.
+Its parameter integral is finite, but the projective formula degenerates there.
+This exceptional limit is not obtained by substituting into the generic result.</p>
+<h2 id="selected-massive-soft-and-collinear-triangles">Selected massive soft and collinear triangles</h2>
+<p><code>C0[0,s,t,0,0,M]</code> is supported for positive squared mass <code>M</code> and real
+s,t with proved threshold sides and equality or inequality. Direct limits cover equal
+invariants (including both zero), either invariant equal to <code>M</code>, and both
+invariants equal to <code>M</code>. The two-massless-line collinear family has a single
+IR pole below threshold; one endpoint at <code>M</code> has a double pole. The simultaneous
+endpoint limit is evaluated separately. Substitution into a generic truncated
+formula is not used to obtain these limits.</p>
+<p><code>C0[a,s,b,0,a,b]</code> is also supported for positive squared masses <code>a,b</code> and
+spacelike transfer <code>s &lt; 0</code>, or <code>s == 0</code> with proved equal/distinct masses.
+It describes massless soft exchange between two massive on-shell lines.
+Its pole and finite coefficient follow from the parameter quadratic
+<code>Q(u) = a u + b (1-u) - s u (1-u)</code>. In this domain <code>Q</code> is positive;
+the result is real and has a single IR pole.</p>
+<p>Both families support consistent permutations of propagators, their masses
+and their pairwise invariants, and scalar PaVe notation. They provide terms
+through order zero. The one-mass family's above-threshold continuation is
+specified <a href="#physical-cut-of-the-one-mass-collinear-triangle">above</a>. Unknown
+branches, unverified timelike transfer of the two-mass soft family and
+unavailable regulator orders return <code>Failure</code>. No exact-D extension is implied. The separately
+selected <code>ResultPart -&gt; "IR"</code> retains its own coverage: these new ordinary
+Laurent formulas do not extend that selector's threshold domains.</p>
+<p>The one-mass results agree with <a href="https://arxiv.org/abs/0712.1851">Ellis and Zanderighi,
+Eqs. (4.8), (4.11) and (4.12)</a>, after converting
+the measure and Gamma normalization. Independent endpoint-subtracted parameter
+moments and direct Beta/Gamma limits check the poles and finite coefficients.
+The soft result follows by integrating the radial Feynman parameter and then
+the remaining logarithmic moment. All formulas retain the explicit scale
+factor and complete dimension-dependent multiplier before truncation.</p>
+<h2 id="spacelike-massless-boxes">Spacelike massless boxes</h2>
+<p>Write the six invariants as <code>{q1,q2,q3,q4,s,t}</code>, where <code>qj</code> are external
+squared momenta. All four internal masses are zero. Native Laurent evaluation
+supports the following patterns with <code>s,t &lt; 0</code> and each displayed nonzero <code>qj &lt; 0</code>:</p>
+<ul>
+<li>One non-null leg: <code>{0,0,0,q4,s,t}</code>.</li>
+<li>Two opposite non-null legs: <code>{0,q2,0,q4,s,t}</code>.</li>
+<li>Two adjacent non-null legs: <code>{0,0,q3,q4,s,t}</code>.</li>
+<li>Three non-null legs: <code>{0,q2,q3,q4,s,t}</code>.</li>
+<li>Four non-null legs: all six invariants strictly negative.</li>
+</ul>
+<p>Propagator relabelings are supported by permuting all six pair distances
+together. The two-opposite and three-leg formulas require <code>s t - q2 q4 != 0</code>
+to be proved. Their exceptional zero-denominator limits are not inferred.
+The first four branches include their infrared poles and finite coefficients,
+with the full measure and Gamma prefactor expanded before truncation. They
+follow <a href="https://arxiv.org/abs/0712.1851">Ellis and Zanderighi, Eqs. (4.19), (4.20), (4.23), (4.24)</a>.</p>
+<p>The finite four-leg result is <code>Phi[u,v]/(s t)</code>, with
+<code>u=q1 q3/(s t)</code>, <code>v=q2 q4/(s t)</code> and the same real analytic function used by
+the massless off-shell triangle. Negative and positive discriminants use
+separate dilogarithm forms; zero discriminant has a direct logarithmic limit.
+For example, <code>D0[-1,-1,-1,-1,-2,-2,0,0,0,0]</code> is <code>2 Log[2] + O[eps]</code>.
+The parameter-integral normalization is checked independently.</p>
+<p>These are finite-order analytic formulas. Unknown branch conditions, unavailable
+higher regulator orders, unverified timelike continuations and singular
+channel/determinant cases return <code>Failure</code>. They do not extend the separate
+IR selector or supply arbitrary massive boxes.</p>
+<h2 id="relabelling-physical-massless-boxes">Relabelling physical massless boxes</h2>
+<p>The massless-internal box with four null external legs accepts consistent
+propagator relabellings. Relabel the six pair invariants together; the four
+null distances need not remain the first four arguments. This compact physical formula uses one positive channel, one negative channel
+and a negative third scattering invariant. The mixed-sign continuation below
+adds further known-sign regions through a separate dispatch. The two logarithms retain their separate Feynman
+boundary values. Pole and finite coefficients, scale dependence and regulator
+order requirements are unchanged. Other mixed-sign domains are not inferred
+from permutation symmetry.</p>
+<h2 id="massless-boxes-with-nonnegative-pair-invariants">Massless boxes with nonnegative pair invariants</h2>
+<p>A native continuation is available when every pair invariant is proved zero
+or positive, at least one is positive, and the negated invariant list belongs
+to a supported spacelike massless-box domain. This includes the documented
+one-, two-, three- and four-non-null-leg patterns and the all-null-external
+case. The existing denominator and discriminant conditions are retained.
+Consistent propagator relabellings are supported.</p>
+<p>For invariant list q and zero internal masses, the parameter polynomial has
+a single sign in the interior. The Feynman prescription therefore gives</p>
+<div class="arithmatex">\[
+D_0(q;0,0,0,0)=e^{i\pi\epsilon}D_0(-q;0,0,0,0).
+\]</div>
+<p>The phase multiplies the complete Laurent expression before truncation. If
+the spacelike coefficients are <span class="arithmatex">\(c_{-2},c_{-1},c_0\)</span>, the continued coefficients
+are</p>
+<div class="arithmatex">\[
+c_{-2},\qquad c_{-1}+i\pi c_{-2},\qquad
+c_0+i\pi c_{-1}-\frac{\pi^2}{2}c_{-2}.
+\]</div>
+<p>Applying a phase only to the finite coefficient would miss the last two pole
+contributions. A finite four-off-shell massless box is real at order zero in
+this same-sign region. Parameter integrals and independent dimension recurrences
+check the continuation and normalization; additional regulator orders are not
+inferred. For example, <code>D0[1,1,1,1,2,2,0,0,0,0] = 2 Log[2] + O[eps]</code>.</p>
+<p>This statement concerns analytic invariant values. It neither asserts that
+every such list is realized by a particular real scattering configuration,
+nor supplies arbitrary mixed-sign continuation. The separately documented
+physical scattering region and unsupported exceptional cases keep their own
+contracts. No numerical contour integration or optional backend is used.</p>
+<h2 id="mixed-sign-massless-boxes">Mixed-sign massless boxes</h2>
+<p>Massless-internal boxes with zero, one, two or three non-null external legs
+also accept mixed signs of their real invariants. A supported propagator
+ordering must have nonzero channels and a proved nonzero denominator; the
+two-easy- and three-non-null-leg patterns require <span class="arithmatex">\(st-p_2^2p_4^2\ne0\)</span>.
+Signs of every nonzero invariant and the needed product comparisons must be
+proved by the input or <code>Assumptions</code>.</p>
+<p>The channel logarithm is <span class="arithmatex">\(\log(-q-i0)\)</span>. Products inside dilogarithms retain
+the sum of these individual logarithms, including their winding corrections;
+simplifying to the principal logarithm of a product would lose branch terms.
+Positive products above one use an inversion identity before continuation.
+Unknown product comparisons and unit products with nonzero winding are
+refused. See <a href="https://arxiv.org/abs/0712.1851">Ellis and Zanderighi, section2.2</a>.</p>
+<p>The result includes both pole coefficients and the finite term. Evanescent
+multipliers and the scale act on the complete Laurent series. The finite four-non-null-leg formula is described next; exceptional denominator
+limits are not implied by either formula.
+Checks include independent reference coefficient tables, permutations and
+serial/TFORM agreement; no reference library is required at runtime.</p>
+<h2 id="finite-massless-boxes-with-four-off-shell-legs">Finite massless boxes with four off-shell legs</h2>
+<p>When all six pair invariants are real, nonzero and of known signs, a finite
+causal formula is available for a proved nonzero modified Cayley determinant.
+Here <span class="arithmatex">\(Y_{ij}=-p_{ij}^2\)</span> off diagonal and <span class="arithmatex">\(Y_{ii}=0\)</span>. Both signs of <span class="arithmatex">\(\det Y\)</span>
+are supported. The two auxiliary roots satisfy</p>
+<div class="arithmatex">\[
+R(x)=ax^2+bx+c+i0d,\quad
+ a=Y_{13}Y_{23},\quad b=Y_{02}Y_{13}+Y_{01}Y_{23}-Y_{03}Y_{12},\quad
+ c=Y_{01}Y_{02},\quad d=Y_{12}.
+\]</div>
+<p>Their discriminant is <span class="arithmatex">\(\det Y\)</span>. Real roots retain the boundary side fixed
+by <span class="arithmatex">\(i0d\)</span>; nonreal roots use generalized dilogarithms with exact branch
+corrections. Individual invariant logarithms must not be replaced by a
+principal logarithm of their combined ratio. See
+<a href="https://arxiv.org/abs/1005.2076">Denner and Dittmaier, Eqs3.84–3.85</a>.</p>
+<p>The result is finite through order zero in epsilon. It does not supply
+positive orders required by a pole in the multiplying coefficient. Unknown
+branches and zero determinants are refused by this chart; previously supported
+direct spacelike limits retain their separate formulas. Independent reference
+tables, permutations, scale and public FORM checks test both determinant signs.
+No external reference library is required by the evaluator.</p>
+<h2 id="finite-boxes-with-one-or-two-positive-masses">Finite boxes with one or two positive masses</h2>
+<p>A finite native formula also covers one or two positive real squared masses,
+with the remaining internal lines massless. All six pair invariants must be
+real and nonzero with proved signs. The modified Cayley determinant must be
+nonzero, and a propagator ordering must resolve the required nonzero chart
+factors and causal pair/root branches. Both determinant signs are supported.
+Consistent permutations act on the invariant list and masses together.</p>
+<p>After arranging the masses as <span class="arithmatex">\(\{M,0,0,N\}\)</span> with <span class="arithmatex">\(M&gt;0\)</span> and <span class="arithmatex">\(N\ge0\)</span>, the
+formula uses <span class="arithmatex">\(Y_{ij}=m_i^2+m_j^2-p_{ij}^2\)</span> and the auxiliary polynomial</p>
+<div class="arithmatex">\[
+a=Y_{13}Y_{23}-N Y_{12},\quad
+b=Y_{02}Y_{13}+Y_{01}Y_{23}-Y_{03}Y_{12},\quad
+c=Y_{01}Y_{02}-M Y_{12},\qquad R(x)=ax^2+bx+c+i0Y_{12}.
+\]</div>
+<p>Individual causal logarithms fix the phases of Y ratios. The single-mass
+case is the direct <span class="arithmatex">\(N=0\)</span> formula, not substitution into singular logarithms.
+See <a href="https://arxiv.org/abs/1005.2076">Denner and Dittmaier, Eqs3.78–3.83</a>.
+The expression supplies the finite coefficient only. Null-invariant infrared
+endpoints and exceptional charts keep their separately documented formulas
+or return a structured failure. Independent reference tables and public
+FORM checks validate stated fixtures; no reference library is required.</p>
+<h2 id="one-mass-collinear-box">One-mass collinear box</h2>
+<p>The family <code>D0[0,q2,q3,q4,s,t,0,0,0,M]</code> is supported with positive squared
+mass <code>M</code>, strictly negative <code>q2,q3,q4,s,t</code> and proved nonzero
+<code>s (t-M)-q2 (q4-M)</code>. All consistent permutations of masses and pair invariants
+are allowed. The null external leg joins two massless propagators and produces
+a single collinear IR pole. The box is ultraviolet finite; ordinary Laurent
+output still uses the common dimensional regulator.</p>
+<p>Its logarithmic and dilogarithmic finite coefficient follows
+<a href="https://arxiv.org/abs/0712.1851">Ellis and Zanderighi, Eq. (4.30)</a>, with the
+bare measure and Gamma normalization restored before expansion. An independent
+endpoint-subtracted Feynman-parameter integral checks both the single pole and
+finite term. For example:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[D0[0,-2,-3,-4,-5,-6,0,0,0,2],
+  EvaluateIntegrals -&gt; {eps,0,0}]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>This branch supplies terms through order zero. A vanishing displayed
+denominator, undecided signs, additional on-shell/threshold limits, physical
+continuations and unavailable higher master orders are refused. The separate
+IR selector and exact-D setting retain their own coverage.</p>
+<h2 id="one-mass-soft-and-collinear-box-limits">One-mass soft and collinear box limits</h2>
+<p>With squared mass <code>M &gt; 0</code> and channels <code>s,t &lt; 0</code>, direct formulas also cover
+these D0 argument patterns (the internal masses are always <code>{0,0,0,M}</code>):</p>
+<ul>
+<li><code>{0,0,M,M,s,t}</code>.</li>
+<li><code>{0,0,M,q4,s,t}</code>, <code>q4 &lt;= 0</code>, and interchange of the third/fourth invariants.</li>
+<li><code>{0,0,q3,q4,s,t}</code>, <code>q3,q4 &lt;= 0</code>, including four null external legs.</li>
+<li><code>{0,q2,q3,M,s,t}</code>, <code>q2 &lt; 0</code>, <code>q3 &lt;= 0</code>.</li>
+</ul>
+<p>All consistent propagator/mass permutations are allowed. These single/double
+infrared poles and finite coefficients follow <a href="https://arxiv.org/abs/0712.1851">Ellis and Zanderighi,
+Eqs. (4.26)–(4.29)</a>, translated to the bare
+normalization before truncation. They are selected directly: an on-shell limit
+cannot in general be obtained by substitution into a previously truncated
+off-shell formula. The boxes remain ultraviolet finite.</p>
+<p>Independent dimension recurrences use pinched triangles and a finite
+six-dimensional parameter integral to check the Laurent coefficients. Public
+raw-loop normalization and serial/TFORM agreement are checked separately.
+Physical-channel continuations, other undeclared threshold patterns, exact-D
+requests and unavailable higher regulator depth remain unsupported. The
+separate IR selector is unchanged.</p>
+<h2 id="adjacent-two-mass-infrared-boxes">Adjacent two-mass infrared boxes</h2>
+<p>The native Laurent evaluator also covers
+<code>D0[0,q2,q3,q4,s,t,0,0,A,B]</code> with positive squared masses <code>A,B</code>, negative
+channels <code>s,t</code> and <code>q3 &lt;= 0</code>. The supported endpoint patterns are:</p>
+<ul>
+<li><code>q2 == A</code> and <code>q4 == B</code>;</li>
+<li>one of these equalities, with the other endpoint invariant nonpositive;</li>
+<li><code>q2 &lt;= 0</code> and <code>q4 &lt;= 0</code>, provided
+  <code>(A-s)(B-t)-(A-q2)(B-q4) != 0</code> is established.</li>
+</ul>
+<p>All consistent propagator permutations are included. These are the
+below-threshold forms of <a href="https://arxiv.org/abs/0712.1851">Ellis and Zanderighi, Eqs. (4.31)–(4.39)</a>.
+The <code>q3 == 0</code> limits are evaluated before the quadratic roots, including equal
+positive masses; no singular substitution or guessed imaginary part is used.
+The formulas supply single/double infrared poles and the finite term in the
+bare master normalization. Independent dimension recurrences with pinched
+triangle parameter integrals and a finite six-dimensional box moment check
+these coefficients.</p>
+<p>A positive <code>q3</code>, unresolved endpoint/denominator relations, other physical cuts,
+complex masses and unavailable regulator depth remain outside these formulas.
+They do not extend the separate <code>ResultPart -&gt; "IR"</code> selector.</p>
+<h2 id="opposite-mass-and-three-mass-soft-boxes">Opposite-mass and three-mass soft boxes</h2>
+<p>For positive squared masses <code>A,B</code> and negative channels <code>s,t</code>, the native
+Laurent evaluator covers these soft-exchange families and all consistent
+propagator permutations:</p>
+<ul>
+<li><code>D0[A,A,B,B,s,t,0,A,0,B]</code>;</li>
+<li><code>D0[A,q2,q3,B,s,t,0,A,0,B]</code>, with <code>q2,q3 &lt;= 0</code>;</li>
+<li><code>D0[A,q2,q3,B,s,t,0,A,C,B]</code>, with <code>C &gt; 0</code> and <code>q2,q3 &lt;= 0</code>.</li>
+</ul>
+<p>The formulas follow <a href="https://arxiv.org/abs/0712.1851">Ellis and Zanderighi, Eqs. (4.40), (4.43) and (4.47)</a>.
+They contain a single infrared pole and a finite term, even when two separate
+soft regions contribute. The soft root is written as a positive real quantity;
+strictly negative transfer keeps its denominator away from the pseudothreshold.
+Equal masses and the documented regular <code>q2,q3 == 0</code> endpoints are included.
+Independent dimension recurrences with parameter moments check their pole and
+finite normalization.</p>
+<p>Other on-shell limits, pseudothreshold transfer, physical cuts and complex
+masses are not inferred. Higher regulator orders and <code>"ExactD"</code> are not supplied
+by these finite expansions, and the separate infrared selector is unchanged.</p>
+<h2 id="physical-massless-box">Physical massless box</h2>
+<p>The on-shell massless box also supports the real scattering region
+<code>s &gt; 0</code>, <code>t &lt; 0</code>, <code>u = -s-t &lt; 0</code>, and its <code>s</code>/<code>t</code> exchange. For the first
+region its boundary logarithms are</p>
+<div class="arithmatex">\[
+L_s=\log s-i\pi,\qquad L_t=\log(-t).
+\]</div>
+<p>The native expression through the finite term follows</p>
+<div class="arithmatex">\[
+\frac{\pi^{-\epsilon}r_\Gamma}{st}
+\left[\frac{2}{\epsilon^2}\left(e^{-\epsilon L_s}+e^{-\epsilon L_t}\right)
+ -(L_s-L_t)^2-\pi^2\right]+O(\epsilon),
+\qquad r_\Gamma=\frac{\Gamma(1+\epsilon)\Gamma(1-\epsilon)^2}{\Gamma(1-2\epsilon)}.
+\]</div>
+<p>The convention factor must be expanded through the required order before
+collecting the finite coefficient. The poles are infrared: the massless
+on-shell box is ultraviolet finite near four dimensions. The displayed Gamma
+factor does <strong>not</strong> make this an all-orders formula. A multiplier pole requiring
+positive master orders, or an <code>"ExactD"</code> request, is refused.</p>
+<p>Each region must be individually established by explicit assumptions. Zero
+channels, undecided signs, the union of two regions without a selected cut,
+and other physical regions have no native formula here. The principal
+<code>Log[s/t]</code> cannot replace the two boundary logarithms without checking its cut.
+See <a href="https://arxiv.org/abs/0712.1851">Ellis and Zanderighi, §2.2 and Eq. (4.18)</a>.</p>
+<h2 id="massless-triangle-with-one-null-external-invariant">Massless triangle with one null external invariant</h2>
+<p>The family <code>C0[0,s,t,0,0,0]</code> and all invariant permutations are evaluated through
+the finite term when s and t are real and nonzero, their signs are proved, and
+their equality or inequality is established. The equal case has its own limit.
+For example:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[
+  C0[0, s, t, 0, 0, 0],
+  EvaluateIntegrals -&gt; {eps, 0, 0},
+  Assumptions -&gt; s &lt; 0 &amp;&amp; t &lt; 0 &amp;&amp; s != t
+]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>For unit <code>IntegralScale</code>, define <span class="arithmatex">\(L(x)=\log(-x)\)</span> for negative x and
+<span class="arithmatex">\(L(x)=\log x-i\pi\)</span> for positive x, and <span class="arithmatex">\(c=\gamma_E+\log\pi\)</span>. The answer is</p>
+<div class="arithmatex">\[
+\frac{L(t)-L(s)}{\epsilon(s-t)}
++\frac{[L(s)-L(t)][(L(s)+L(t))/2+c]}{s-t}+O(\epsilon).
+\]</div>
+<p>At s=t=u, the direct result is</p>
+<div class="arithmatex">\[
+-\frac{1}{u\epsilon}+\frac{L(u)+c}{u}+O(\epsilon).
+\]</div>
+<p>The pole is infrared; the ordinary Laurent result does not add an IR label.
+For positive u the finite imaginary part is <span class="arithmatex">\(-\pi/u\)</span>. Keep the two causal
+logarithms separate across sign regions. A positive scale Q adds
+<span class="arithmatex">\(2\log Q\)</span> times the pole coefficient to the finite term. An evanescent multiplier
+such as D-4 must be expanded with the master.</p>
+<p>Exactly zero s or t belongs to the existing two-null Gamma formula. Taking
+that limit after truncating the two-scale Laurent series is not valid in
+general. Unknown signs/equality, positive master orders and new exact-D requests
+are refused; a multiplier pole can require those unavailable positive orders.
+See <a href="https://arxiv.org/abs/0712.1851">Ellis and Zanderighi, Eqs. (4.6)-(4.7)</a>.</p>
+<h2 id="complex-mass-boundary">Complex-mass boundary</h2>
+<p>The native formulas require real squared masses. Complex squared masses,
+including causal values with a negative imaginary part, are unsupported.
+Removing the domain checks would not establish correct analytic continuation.</p>
+<p>Complex-mass box formulas exist in
+<a href="https://arxiv.org/abs/1005.2076">Denner and Dittmaier</a>, with real external
+invariants and explicit analytic-continuation prescriptions. Using them would
+require a separately verified mass-conversion and branch implementation.
+No small imaginary regulator is inserted numerically to pretend to provide it.</p>
+<p><a id="massive-triangles-with-one-subthreshold-positive-invariant"></a></p>
+<h2 id="massive-triangles-with-three-positive-invariants">Massive triangles with three positive invariants</h2>
+<p>A separate finite causal formula covers three positive squared masses
+<span class="arithmatex">\(M_1,M_2,M_3\)</span> and three positive real invariants <span class="arithmatex">\(s_1,s_2,s_3\)</span>, when the
+following conditions and all branch signs are proved under explicit assumptions:</p>
+<div class="arithmatex">\[
+G=\begin{pmatrix}
+s_1 &amp; (s_1+s_3-s_2)/2\\
+(s_1+s_3-s_2)/2 &amp; s_3
+\end{pmatrix},\qquad
+b=\begin{pmatrix}M_2-M_1-s_1\\M_3-M_1-s_3\end{pmatrix},
+\]</div>
+<div class="arithmatex">\[
+\det G&gt;0,\qquad T=M_1-\frac14 b^{\mathsf T}G^{-1}b\ne0.
+\]</div>
+<p>The positive Gram determinant corresponds to a negative external Källén
+discriminant. Both the simplex polynomial and its stationary value carry the
+same Feynman prescription. Keeping their separate logarithmic phases preserves
+the continuation when <code>T &lt; 0</code>; a principal logarithm of their ratio would not
+in general preserve that information. Resolved zero boundary fluxes are handled
+directly. Unknown flux or logarithm/dilogarithm branches give an explicit failure.</p>
+<p>The result supplies the finite Laurent coefficient only and is UV and IR finite
+in this massive domain. Zero Gram, <code>T = 0</code>, zero/complex masses and unresolved
+branches are outside this formula. Other already-supported families keep their
+own conditions; no numerical fallback or unqualified limiting substitution is
+used.</p>
+<p>Independent integration of the original simplex checks the complete complex
+value, including the causal imaginary part. Exact boundary identities and
+permutation/scale checks supplement those comparisons. For
+<code>C0[2,3,4,1,1,1]</code>, the independently derived imaginary part is
+<span class="arithmatex">\(-2\pi^2/\sqrt{23}\)</span>; this is also checked against the complete expression.
+These checks establish the declared formula and tested domain, not arbitrary
+massive analytic continuation.</p>
+<p><a id="massive-triangles-with-one-timelike-invariant"></a></p>
+<p><a id="massive-triangles-with-at-most-one-normal-cut"></a></p>
+<h2 id="massive-triangles-with-resolved-normal-cuts">Massive triangles with resolved normal cuts</h2>
+<p>A finite native C0 branch supports positive internal squared masses and at
+least one positive pair invariant. Each threshold side must be proved;
+two normal cuts may be open simultaneously.
+At least one nonpositive opposing pair must supply a positive projective
+parameter. The external Källén discriminant must be strictly positive.
+The normal threshold for lines i and j is</p>
+<div class="arithmatex">\[
+s_{\mathrm{th}}=(\sqrt{M_i}+\sqrt{M_j})^2.
+\]</div>
+<p>The pair-root branches and a projective representation with real, nonzero
+quadratic roots must be established. Known regions below, at and above the
+normal threshold are supported when these chart conditions hold. Unknown or
+degenerate charts produce an explicit failure. Consistent propagator
+permutations move both masses and all three pair invariants together.</p>
+<p>For example, <code>C0[5,-1,2,1,1,1]</code> has one pair above threshold and another
+timelike pair below threshold. The latter's boundary polynomial remains
+positive, so the same single-cut prescription applies.</p>
+<p>One or both of the other pair invariants may be zero, provided every internal
+mass remains positive and a nonsingular chart is resolved. For example,
+<code>C0[3,0,0,1,2,3]</code> is below its normal threshold, while
+<code>C0[10,0,0,1,4,2]</code> is above it. These null-invariant boundaries are evaluated
+directly; no small numerical replacement for zero is introduced. Existing
+equal-mass direct formulas keep their own priority and exceptional limits.</p>
+<p>Below threshold the parameter polynomial is positive and the result is real.
+At threshold this family has a finite boundary value. Above it, the Feynman
+prescription gives an imaginary part; it is retained. For example,
+<code>C0[4,-2,-3,1,1,1]</code> is on the normal threshold, whereas
+<code>C0[5,-2,-3,1,1,1]</code> is above it. These integrals have no ultraviolet or infrared
+regulator pole. A branch cut alone is not a regulator divergence.</p>
+<p>The analytic formula retains the generalized-dilogarithm corrections of
+<a href="https://arxiv.org/abs/1005.2076">Denner and Dittmaier, Eqs. (2.8), (2.9) and (2.14)</a>.
+The two negative pair roots above threshold approach opposite sides of their
+cut. Substituting their real values into principal dilogarithms alone loses
+this information. No small numerical imaginary regulator or real-part
+projection is used.</p>
+<p>An independent simplex derivation integrates one parameter analytically,
+leaving a one-dimensional integral of causal logarithms. A separate delta-
+function residue checks its imaginary part. This verifies equal and unequal
+mass fixtures, threshold values and permutations, in addition to the existing
+positive-simplex checks below threshold.</p>
+<p>For example, <code>C0[5,-2,5,1,1,1]</code> has two open normal cuts. Its complete
+logarithmic numerator still cancels at regular projective denominator roots.
+A root shared with a boundary polynomial requires a separate limiting analysis
+and is refused by this chart. Massless limits, complex masses, unresolved
+charts and additional regulator orders are not inferred. This is a finite-
+coefficient formula, not an exact-D result. A singular multiplier requiring
+positive master orders returns an explicit insufficient-order failure.</p>
+<p><a id="massive-boxes-with-one-subthreshold-positive-invariant"></a></p>
+<p><a id="massive-boxes-with-one-timelike-invariant"></a></p>
+<p><a id="massive-boxes-with-at-most-one-normal-cut"></a></p>
+<h2 id="massive-boxes-with-resolved-normal-cuts">Massive boxes with resolved normal cuts</h2>
+<p>A finite native D0 branch supports positive internal squared masses, at least
+one positive pair invariant and proved threshold sides, including several
+simultaneous cuts. Two nonpositive opposing pairs must supply positive
+projective parameters. Known regions below, at and
+above the normal threshold <code>(Sqrt[Mi]+Sqrt[Mj])^2</code> are supported. The modified
+Cayley determinant must be nonzero and its sign known. For a positive
+determinant the real nonzero roots and their causal sides must be resolved;
+a negative determinant gives nonreal auxiliary roots handled by generalized
+dilogarithms. The internal masses remain real. Consistent propagator
+permutations move both invariants and masses together.</p>
+<p>For example, <code>D0[5,1/4,1/3,1/2,-1,-2,1,1,1,1]</code> has several timelike pair
+invariants but only one above threshold. The remaining boundary polynomials
+stay positive; the single-cut formula and its chart guards still apply.</p>
+<p>Some of the other invariants may be exactly zero, while every internal mass
+remains positive. For example, <code>D0[6,0,-1,0,0,0,1,2,3,4]</code> is supported above
+its unequal-mass normal threshold. The determinant and projective-root guards
+still apply; zeros do not bypass an unresolved chart. The existing compact
+equal-mass physical-scattering formula keeps priority where the domains overlap.</p>
+<p>Examples include <code>D0[4,-1,-1,-1,-1,-1,1,1,1,1]</code> at its normal threshold and
+<code>D0[6,-1,-2,-3,-4,-5,1,2,3,4]</code> above an unequal-mass threshold. Below threshold
+the parameter polynomial is positive and the result is real. The threshold
+has a finite boundary value when the chart conditions hold. Above it the
+causal imaginary part is retained. These positive-mass integrals have no
+ultraviolet or infrared regulator pole.</p>
+<p>The formula uses the generalized dilogarithms in
+<a href="https://arxiv.org/abs/1005.2076">Denner and Dittmaier, Eqs. (3.50) and (3.61)</a>.
+The negative pair roots above threshold retain their distinct boundary
+prescriptions; principal real substitution alone is insufficient. No small
+numerical imaginary regulator or real-part projection is used.</p>
+<p>The independent reference performs two parameter integrations first and
+integrates the remaining four polynomial logarithms from Eq. (3.48).
+Its imaginary part also follows from separate rational integrals over the
+negative-polynomial intervals. Positive-simplex comparisons below threshold fix the
+normalization. Threshold values, an unequal-mass case and all propagator
+permutations have been checked.</p>
+<p>With several cuts, the two denominator roots need their opposite causal
+boundary values; the complete logarithmic numerator can carry a nonzero
+residue. The implementation retains it explicitly. For example,
+<code>D0[5,5,12,5,-1,-2,1,1,1,1]</code> has four open normal cuts. Known nonzero root-side
+coefficient and noncoincident boundaries are required in this extension.
+A negative Cayley determinant is also supported in the same positive-projective
+chart. For example, <code>D0[5,-1,5,-1,-1,-2,1,1,1,1]</code> has two open normal cuts
+and nonreal auxiliary roots. Exact integer branch corrections retain the
+causal sheet without numerically subtracting equal logarithms. Independent
+real-axis parameter integration, a separate rational cut integral and a
+below-threshold simplex check test this continuation, including common
+positive scaling and propagator relabellings.</p>
+<p>Complex masses, unresolved charts, zero Cayley determinants and higher
+regulator orders are not inferred from this branch. Separately documented
+native families retain their own contracts. This finite-coefficient expression
+does not extend the exact-D interface.</p>
+<h2 id="positive-mass-null-invariant-boundaries">Positive-mass null-invariant boundaries</h2>
+<p>The finite Euclidean projective formulas also permit zero pair invariants
+when <strong>every internal squared mass is positive</strong> and the other invariants are
+nonpositive. The parameter polynomial then stays strictly positive. Existing
+projective and coincident-root guards still apply: positivity does not make an
+unresolved representation safe. Entirely zero invariants use the separate
+radial formulas above. Massless lines with null invariants retain their own
+infrared or exceptional-case contracts.</p>
+<p>For equal masses and invariants <code>(0,s,s)</code>, <code>s &lt; 0</code>, the triangle uses the direct
+parameter limit</p>
+<div class="arithmatex">\[
+C_0(0,s,s;M,M,M)
+=-\frac{2\operatorname{artanh}\sqrt{-s/(4M-s)}}{\sqrt{-s(4M-s)}}
++O(\epsilon),\qquad M&gt;0.
+\]</div>
+<p>It follows from <span class="arithmatex">\(-\tfrac12\int_0^1 dx/[M-sx(1-x)]\)</span> and avoids the identically
+degenerate projective representation. These additions supply the finite term;
+they do not extend physical cuts, the raw tensor-reduction exceptional gates,
+or the separately requested exact-D and positive-order contracts.</p>
+<h2 id="epsilon-order-planning">Epsilon-order planning</h2>
+<p>For a result through order <code>n</code>, a multiplier starting at <code>eps^r</code> requires its
+master through order <code>n-r</code>. Multiplier terms are also retained far enough to
+multiply the master's simple or double pole. For example, <code>(D-4) A0[a]</code>
+contributes the finite term <code>-2 a</code>; prematurely setting <code>D=4</code> would lose it.</p>
+<p>The order is determined after combining the full coefficient of each
+master at the specified kinematics. With <code>x == y &amp;&amp; x &gt; 0</code>, the difference
+<code>(B0[-1,0,x] - B0[-1,0,y])/(D-4)</code> vanishes for every nonzero regulator.
+It requires no extra master terms. Dividing the same difference by <code>x-y</code>
+on this domain would require a separate kinematic limit.</p>
+<p>A finite-only formula cannot safely evaluate <code>B0[s,a,b]/(D-4)</code> through the
+finite term. This returns <code>Failure["InsufficientEpsilonOrder", ...]</code>, rather
+than inventing the missing positive-order master coefficient. Higher requested
+orders can be expensive even for Gamma formulas; ordinary execution limits
+remain important.</p>
+<h2 id="native-analytic-coverage-and-limitations">Native analytic coverage and limitations</h2>
+<p><code>Automatic</code> and <code>"Native"</code> use the same native formulas, without Package-X or
+FeynHelpers. Unknown domains return <code>UnsupportedIntegralDomain</code>. The legacy
+<code>"PackageX"</code> selector is no longer available. Historical successful calls through
+that optional adapter do not establish native support.</p>
+<p>The massive Euclidean triangles <code>C0[-1,-2,-3,1,2,3]</code> and
+<code>C0[-1,-2,-10,1,2,3]</code>, and the massive box
+<code>D0[-1,-5,-13,-9,-4,-10,1,2,3,4]</code>, now have native finite expressions.
+They need no external analytic package.</p>
+<h3 id="finite-euclidean-masters-with-positive-masses">Finite Euclidean masters with positive masses</h3>
+<p>For strictly negative pair invariants and nonnegative squared masses with
+at least one positive mass,
+a positive projective Feynman-parameter transformation provides a second native
+triangle formula and a massive-box formula. Each result is finite and real in
+this domain, although intermediate logarithms and dilogarithms may be complex.
+Their imaginary parts cancel in the complete expression; they are not discarded
+with a real-part projection. All propagator permutations move masses and pair
+invariants together.</p>
+<p>The triangle transformation makes one parameter polynomial linear. Its
+integration leaves six logarithmic factors divided by a quadratic; the final
+expression is a difference of dilogarithms at the quadratic roots. This
+provides the positive-Källén-discriminant cases and can avoid the older
+boundary-flux restriction for positive masses. The box uses the positive
+projective form of <a href="https://arxiv.org/abs/1005.2076">Denner and Dittmaier, §3.2.1</a>,
+with two parameter integrations done before the final dilogarithms.</p>
+<p>A nonzero quadratic leading coefficient must be established for a selected
+chart. The triangle discriminant is the external Källén polynomial; the box
+discriminant is the determinant of <code>Y[[i,j]] = mass[[i]] + mass[[j]] - invariant[i,j]</code>,
+with diagonal <code>2 mass[[i]]</code>. A proved zero discriminant uses the derivative of
+the complete dilogarithm sum, provided its coincident root is proved nonzero
+and the derivative arguments are resolved. No numerical small-discriminant
+threshold is used. Consistent permutations provide alternative charts; unresolved
+singular charts return <code>Failure</code>.</p>
+<p>The massless internal lines remain finite with these strictly negative pair
+invariants; this does not infer an on-shell infrared limit. C0 with two massless
+lines and D0 with two or three massless lines use separate logarithmic-constant
+limits before the dilogarithms. Simply substituting zero into normalized massive
+roots would lose these terms. The box limits follow <a href="https://arxiv.org/abs/1005.2076">Denner and Dittmaier,
+Eqs. (3.78)–(3.83)</a>. Their partial-fraction roots
+must be proved nonzero; unresolved exceptional charts, physical cuts and complex
+masses are not inferred. Previously supported special cases remain available.</p>
+<p>These formulas supply the finite master coefficient only. A singular multiplier
+requiring its positive regulator coefficients is refused. They neither extend
+<code>"ExactD"</code> nor introduce numerical integration into analytic production calls.
+Independent positive-simplex integrals, projective polynomial identities and
+permutation tests check the stated domain.</p>
+<p>For <strong>massless</strong> off-shell triangles with three negative invariants,
+the sign or vanishing of the discriminant must be established:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[
+  C0[-1, -2, -3, 0, 0, 0],
+  EvaluateIntegrals -&gt; True
+]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Here the Källén discriminant is
+<code>s1^2 + s2^2 + s3^2 - 2 s1 s2 - 2 s2 s3 - 2 s3 s1</code>.
+The result is finite; <code>Im[PolyLog[2, Exp[I theta]]]</code> represents the real
+Clausen function in the negative-discriminant region. Positive discriminant
+uses a real logarithm/dilogarithm form, and zero discriminant uses the direct
+logarithmic limit from <a href="https://arxiv.org/abs/hep-ph/9504431">Davydychev and Tausk, Eqs. (15)-(25)</a>.
+For example, <code>C0[-1,-1,-4,0,0,0]</code> is <code>-2 Log[2] + O[eps]</code>.
+A separate causal continuation also accepts three nonzero real invariants
+with individually proved signs. Three positive invariants give minus the
+all-negative finite result, with the same discriminant guards. For mixed signs,
+choose the invariant with the opposite sign as the reference channel. The
+explicit logarithm phases of <a href="https://arxiv.org/abs/hep-ph/9307327">Ussyukina and Davydychev, Eqs. (8)–(12)</a>
+retain the Feynman prescription; a principal logarithm of an invariant ratio
+alone would lose the imaginary contribution. For example,
+<code>C0[1,-3,-2,0,0,0]</code> has a negative imaginary part. Real and imaginary components
+are checked independently against a parameter boundary integral.</p>
+<p>Only the finite coefficient is supplied by these off-shell formulas. Unknown
+signs or unavailable positive regulator orders fail explicitly. A zero external
+invariant uses the separate infrared formulas, rather than substitution into
+this finite branch. This does not extend generic massive physical continuations.</p>
+<p>For nonnegative squared masses in the same negative-discriminant Euclidean
+region, a separate native formula follows directly from the parameter simplex.
+For example, replace the three zero masses in the call above by <code>1, 2, 3</code>.
+The result is real and finite, though its analytic representation can contain
+complex logarithms and dilogarithms in conjugate pairs.</p>
+<p>To specify the additional symbolic boundary condition, write the parameter
+polynomial as <code>Delta = m0 + l.x + x.G.x</code>, where <code>m0</code>, <code>m1</code>, <code>m2</code> are squared
+masses, <code>x = {x1,x2}</code>, and</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">G = {{s01, (s01 + s20 - s12)/2},
+     {(s01 + s20 - s12)/2, s20}};
+l = {m1 - m0 - s01, m2 - m0 - s20};
+c = -Inverse[G].l/2;</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Each squared mass must be proved either zero or strictly positive.
+This older boundary formula also requires each of <code>c[[2]]</code>, <code>1-Total[c]</code>, and <code>c[[1]]</code>
+to be proved zero or nonzero by the supplied assumptions. Zero boundary
+contributions are omitted before evaluating logarithms; undecidable cases are
+not assumed nonzero. Exact numerical inputs decide these conditions directly.
+This restriction avoids a spurious singularity when the stationary point lies
+on a boundary. The derivation uses</p>
+<div class="arithmatex">\[
+\nabla_x\!\cdot\!\left[
+\frac{(x-c)\log(\Delta/T)}{2(\Delta-T)}\right]=\frac1\Delta,
+\qquad T=m_0-\tfrac14 l^{\mathsf T}G^{-1}l.
+\]</div>
+<p>In this domain <code>G</code> is negative definite and <code>Delta</code> is positive inside
+the simplex. Boundary integration then gives logarithms and dilogarithms
+with fixed principal branches. The apparent singularity at <code>Delta=T</code> is
+removable. A zero mass can make <code>Delta</code> vanish at a vertex; these integrable
+endpoint zeros are handled by separate logarithm primitives, without taking
+differences of divergent expressions. With all three external invariants
+strictly spacelike, these cases have no UV or IR pole. This statement does
+not extend to on-shell mixed-mass triangles. No physical continuation of this
+formula is implied. General C0/D0 coverage remains incomplete.</p>
+<p>For an equality, supply its scalar residual <code>lhs - rhs</code>; enabled evaluation rejects an unevaluated equation.</p>
+<p>The supported input is a commuting scalar expression linear in scalar masters.
+This excludes a multiplier declared with FeynCalc's <code>DeclareNonCommutative</code>,
+even when the multiplier is a single symbol.
+For example, <code>SUNDelta[a,b] A0[1]</code> has open colour indices and cannot be evaluated
+as a scalar integral. Open spinors, Dirac or Pauli chains and free Cartesian indices are also excluded, even
+when a backend preserves them as single factors. A closed colour contraction
+that reduces to a scalar is allowed.
+Laurent requests require coefficients rational in the regulator; <code>"ExactD"</code>
+retains scalar coefficient functions without expanding them. Free-index/matrix coefficients,
+tensor PaVe objects, products or inverses of masters,
+<code>LoopTensorCoefficient</code> objects outside the <a href="#scaleless-one-loop-terms">two scaleless cases</a>,
+complex masses and dimension-dependent kinematics
+are outside both operations. Laurent requests also reject regulator-dependent
+kinematics. A formal scaleless integral is not
+assigned a UV/IR split. Integrals already erased by earlier scaleless policies
+cannot be recovered from zero.</p>
+<p>Unsupported domains, insufficient orders, dependency failures, diagnostics,
+aborts and timeouts return <code>Failure</code> with <code>Stage -&gt; "IntegralEvaluation"</code> and
+the imported <code>OriginalExpression</code>. No retry or numerical fallback occurs.
+<a href="TimeConstraint.html">TimeConstraint</a> also bounds this stage separately; it
+is not a whole-call limit. <a href="ShowTiming.html">ShowTiming</a> includes evaluation in
+the full-call total. Restricted methods reject enabled integral evaluation.</p>
+<h2 id="already-represented-scalar-pentagons">Already represented scalar pentagons</h2>
+<p>For an already represented rank-zero <code>PaVe[0, invariants, masses, ...]</code>, all
+ten cyclic invariants must vanish and the five squared masses must have the
+same positive value <span class="arithmatex">\(M\)</span>. Both Laurent and <code>"ExactD"</code> evaluation use the
+Gamma integral</p>
+<div class="arithmatex">\[
+J_5(D)=-\frac{\pi^{D/2-2}\Gamma(5-D/2)}{24}\,M^{D/2-5}.
+\]</div>
+<p>It is UV and IR finite near four dimensions. Poles in the complete multiplier
+can still require positive regulator orders, which the Gamma formula supplies.
+Generic pentagons, higher-point tensor coefficients and six-point masters
+remain unsupported. For raw one-loop integrands, FORM's <a href="ReduceToScalarMasters.html">scalar-master
+reduction</a> still extends only through boxes.</p>
+<p>Dimension recurrences for a generic pentagon contain a shifted-dimensional
+remainder proportional to D-4; multiplying by a regulator pole can make
+that remainder finite. See <a href="https://arxiv.org/abs/hep-ph/9212308">Bern, Dixon and Kosower</a>
+and <a href="https://arxiv.org/abs/1009.4436">Fleischer and Riemann</a>.</p>
+<p><a name="Selected two-loop vacuum family"></a></p>
+<h2 id="selected-two-loop-vacuum-family">Selected two-loop vacuum family</h2>
+<p>Two declared loop momenta can be evaluated in the following <strong>limited vacuum
+family</strong>, with no external momentum through its propagators:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[
+  FAD[{q, m}, {k, m}, q - k],
+  LoopMomenta -&gt; {q, k},
+  EvaluateIntegrals -&gt; {eps, 0, 0},
+  Assumptions -&gt; m &gt; 0
+]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The denominators are <code>q^2-m^2+i0</code>, <code>k^2-m^2+i0</code> and <code>(q-k)^2+i0</code>.
+The first two have positive integer powers; the massless connector has a
+nonnegative integer power. Power zero gives a product of two massive tadpole
+integrals. Both massive lines have the same positive squared mass <code>M=m^2</code>.
+Two occurrences of the same route count towards the same power when
+their squared masses are proved equal. For instance, under <code>m == 1</code>,
+<code>FAD[{q,1},{q,m},{k,1}]</code> has a double line on <code>q</code>.
+For example, <code>m = Sqrt[SPD[p]]</code> with <code>Assumptions -&gt; SPD[p] &gt; 0</code> gives
+a fixed squared mass. Its momentum retains its dimension tag throughout
+the expansion. The mass itself must be independent of the dimension and regulator.
+Only <code>IntegralEvaluationMethod -&gt; Automatic</code> or <code>"Native"</code> is available.
+<code>"ExactD"</code> retains the meromorphic answer; a Laurent request includes all
+positive master orders needed by its complete external multiplier.</p>
+<p>Both requests check for a zero divisor before combining equivalent vacuum
+integrals. For instance, a difference divided by <code>m^2-4</code> at fixed
+<code>Assumptions -&gt; m == 2</code> returns <code>Failure</code> even if the two integrals then
+coincide. Take the mass limit separately. A power of <code>D-4</code> in a denominator
+is a different case because it is defined away from the expansion point.</p>
+<p><code>TensorDecomposition -&gt; True</code> remains the required public setting (and default).
+For this selected path, FORM performs algebraic contraction and cancellation;
+the evaluator then reduces and evaluates the complete imported vacuum integrand.
+<code>TensorDecomposition -&gt; False</code> explicitly requests integrand algebra and is
+incompatible with this enabled two-loop evaluation. Ordinary disabled evaluation,
+one-loop calls and standalone export/import retain their existing behaviour.</p>
+<p>The normalized integral is</p>
+<div class="arithmatex">\[
+J_{abc}^{(D)}(M)=\frac{1}{(i\pi^2)^2}
+\int\frac{d^Dq\,d^Dk}
+{(q^2-M+i0)^a(k^2-M+i0)^b((q-k)^2+i0)^c}.
+\]</div>
+<p>It reduces to a rational function of <code>D</code> and <code>M</code> times <code>A0[M]^2</code>; that squared
+master is evaluated as one complete Gamma product, never by squaring a
+prematurely truncated tadpole. In particular,</p>
+<div class="arithmatex">\[
+J_{111}^{(D)}=\frac{D-2}{2(D-3)M}A_0(M)^2.
+\]</div>
+<p>The raw-integrand call above includes <strong>exactly one <code>(I Pi^2)^2</code> factor</strong>.
+At unit scale, its Laurent result is therefore</p>
+<div class="arithmatex">\[
+-\pi^4 M\left[
+\frac{1}{\epsilon^2}+\frac{3-2L}{\epsilon}
++7-6L+2L^2+\frac{\pi^2}{6}\right]+O(\epsilon),
+\qquad L=\gamma_E+\log\pi+\log M.
+\]</div>
+<p><code>IntegralScale -&gt; mu</code> inserts <code>mu^(8-2D)</code>, one <code>mu^(4-D)</code> per loop.
+The full declared expression is integrated: an added constant is a scaleless
+sector, not an integral-free contribution. Unsupported/scaleless sectors cause
+an explicit failure rather than an invented evaluated value. In this adapter,
+<code>DropScaleless</code> does not broaden the family or discard refused sectors.
+Products of already represented one-loop masters are not reinterpreted as this
+raw two-loop family.</p>
+<p>Signed routes and exact rational changes of the two loop variables are accepted
+when the two massive routes form a matrix of determinant <code>+1</code> or <code>-1</code>, so the
+<code>D</code>-dimensional Jacobian is unity. The connector must be their sum or difference,
+up to sign. No external conservation relation, external shift or nonunit Jacobian
+is inferred. Complete multipliers are collected across interchangeable massive
+lines before regulator-order planning. Loop-dependent irreducible numerators,
+unequal massive lines, other topologies and further integral factors are refused.
+For a custom symbolic dimension, use consistent momentum tags on both loops.
+<a href="Dimension.html"><code>Dimension -&gt; Automatic</code></a> infers the symbol from these tags.</p>
+<p>The <code>111</code> sector has a double UV pole and no massless soft IR divergence. Higher
+connector powers can introduce IR poles: <code>J222</code> is UV finite and has the soft
+IR residue <code>-1/(6 M^2 eps)</code> in the normalized convention above. The ordinary
+regulator retains these poles without automatically separating their origins.
+A vacuum integral with one massive and two massless lines is not generally
+scaleless; it belongs to a different, unsupported family.</p>
+<p>The reduction follows independent Schwinger-parameter integration and IBP
+identities, with the conventions of <a href="https://arxiv.org/abs/2210.10593">Davydychev and Schroeder,
+arXiv:2210.10593, §2.2</a> translated to the measure
+above. This is not a general multiloop or nonzero-momentum sunrise evaluator.</p>
+<h2 id="references">References</h2>
+<p>The conventions and tests use independent Wick-rotated Gamma and
+Feynman-parameter representations. The massless box uses the explicit
+normalisation conversion of Eqs. (2.1), (2.2) and (4.18) in
+<a href="https://arxiv.org/abs/0712.1851">Ellis and Zanderighi, arXiv:0712.1851</a>.
+The one-null massless triangle uses the independently derived parameter
+identity and convention conversion of Eqs. (4.6)-(4.7) in the same reference.
+The finite off-shell massless triangle uses Eqs. (11), (19) and (21) of
+<a href="https://arxiv.org/abs/hep-ph/9504431">Davydychev and Tausk, hep-ph/9504431</a>,
+with the loop normalisation converted as stated above.
+The exact-D bubble formulas follow directly from Euler's parameter integrals;
+see the <a href="https://reference.wolfram.com/language/ref/AppellF1.html">Wolfram AppellF1 reference</a>.
+For the broader exact-dimensional hypergeometric framework, see
+<a href="https://arxiv.org/abs/hep-ph/0307113">Fleischer, Jegerlehner and Tarasov, hep-ph/0307113</a>.
+General exact-D triangles and boxes from that framework are not implemented here.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#explicit-laurent-expansion">Explicit Laurent expansion</a></li>
+<li><a href="#scaleless-one-loop-terms">Scaleless one-loop terms</a></li>
+<li><a href="#meaning-of-the-finite-coefficient">Meaning of the finite coefficient</a></li>
+<li><a href="#approximating-a-laurent-coefficient">Approximating a Laurent coefficient</a></li>
+<li><a href="#normalisation-and-scale">Normalisation and scale</a></li>
+<li><a href="#exact-dependence-on-d">Exact dependence on D</a></li>
+<li><a href="#native-laurent-coverage">Native Laurent coverage</a></li>
+<li><a href="#zero-invariant-unequal-mass-triangles-and-boxes">Zero-invariant unequal-mass triangles and boxes</a></li>
+<li><a href="#zero-invariant-infrared-boxes">Zero-invariant infrared boxes</a></li>
+<li><a href="#selected-timelike-branches">Selected timelike branches</a></li>
+<li><a href="#equal-mass-triangle-with-two-identical-invariants">Equal-mass triangle with two identical invariants</a></li>
+<li><a href="#physical-cut-of-the-one-mass-collinear-triangle">Physical cut of the one-mass collinear triangle</a></li>
+<li><a href="#unequal-mass-timelike-bubbles">Unequal-mass timelike bubbles</a></li>
+<li><a href="#equal-mass-physical-scattering-box">Equal-mass physical scattering box</a></li>
+<li><a href="#selected-massive-soft-and-collinear-triangles">Selected massive soft and collinear triangles</a></li>
+<li><a href="#spacelike-massless-boxes">Spacelike massless boxes</a></li>
+<li><a href="#relabelling-physical-massless-boxes">Relabelling physical massless boxes</a></li>
+<li><a href="#massless-boxes-with-nonnegative-pair-invariants">Massless boxes with nonnegative pair invariants</a></li>
+<li><a href="#mixed-sign-massless-boxes">Mixed-sign massless boxes</a></li>
+<li><a href="#finite-massless-boxes-with-four-off-shell-legs">Finite massless boxes with four off-shell legs</a></li>
+<li><a href="#finite-boxes-with-one-or-two-positive-masses">Finite boxes with one or two positive masses</a></li>
+<li><a href="#one-mass-collinear-box">One-mass collinear box</a></li>
+<li><a href="#one-mass-soft-and-collinear-box-limits">One-mass soft and collinear box limits</a></li>
+<li><a href="#adjacent-two-mass-infrared-boxes">Adjacent two-mass infrared boxes</a></li>
+<li><a href="#opposite-mass-and-three-mass-soft-boxes">Opposite-mass and three-mass soft boxes</a></li>
+<li><a href="#physical-massless-box">Physical massless box</a></li>
+<li><a href="#massless-triangle-with-one-null-external-invariant">Massless triangle with one null external invariant</a></li>
+<li><a href="#complex-mass-boundary">Complex-mass boundary</a></li>
+<li><a href="#massive-triangles-with-three-positive-invariants">Massive triangles with three positive invariants</a></li>
+<li><a href="#massive-triangles-with-resolved-normal-cuts">Massive triangles with resolved normal cuts</a></li>
+<li><a href="#massive-boxes-with-resolved-normal-cuts">Massive boxes with resolved normal cuts</a></li>
+<li><a href="#positive-mass-null-invariant-boundaries">Positive-mass null-invariant boundaries</a></li>
+<li><a href="#epsilon-order-planning">Epsilon-order planning</a></li>
+<li><a href="#native-analytic-coverage-and-limitations">Native analytic coverage and limitations</a></li>
+<li><a href="#already-represented-scalar-pentagons">Already represented scalar pentagons</a></li>
+<li><a href="#selected-two-loop-vacuum-family">Selected two-loop vacuum family</a></li>
+<li><a href="#references">References</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

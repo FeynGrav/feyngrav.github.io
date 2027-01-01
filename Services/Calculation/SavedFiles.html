@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Saved calculations and compatibility · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Saved calculations and compatibility · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="saved-calculations-and-compatibility">Saved calculations and compatibility</h1>
+<p>Keep each FORM result together with the exact mapping file created by the same export. <code>FeynGravFORMImport</code> checks their correspondence before reconstructing the FeynCalc expression. Renaming or moving the pair is possible if you supply their new paths; editing or reformatting the mapping breaks its digest, even when the JSON appears equivalent.</p>
+<h2 id="supported-versions">Supported versions</h2>
+<p>The current importer accepts mapping versions 1 through 8. Export selects the format required by the expression and enabled calculation stages; users do not need to select a version manually. Versions cover ordinary tensor/scalar algebra, epsilon conventions, Dirac/colour processing, one-loop tensor decomposition, saved coefficient reduction and scalar-master reduction. Unsupported versions return <code>Failure["InvalidMapping", ...]</code>.</p>
+<p>Older supported files remain importable. Use documentation matching the installed package; a newer export need not be readable by an older package. The restricted <code>FORMBenchmark</code> method uses different internal job files; do not pass those files to the full-pipeline import commands.</p>
+<h2 id="checking-for-incomplete-output">Checking for incomplete output</h2>
+<p>New exports include <code>"ResultFraming":"CFCEndV1"</code> in the mapping covered by the result header's digest. The generated program writes a final <code>CFC_END</code> line for every result, including zero. A missing terminator or further data after it causes import to fail. The marker establishes that the writer reached the end of the output. It cannot detect changes within the body or replace checking FORM's exit status.</p>
+<p>Earlier mappings have no <code>ResultFraming</code> field. Their incremental <code>CFC_GROUP_BODY</code> records already require <code>CFC_END</code>. Other legacy results can end at any complete summand. A truncated file can therefore look like a valid shorter result, even a lone zero. If completion is uncertain, export the original expression again and rerun FORM before using the result.</p>
+<p>Import also rejects division by zero and undefined powers of zero when the zero comes from a shared coefficient. A shared coefficient may itself be zero.
+The same matrix-word and trace-line checks apply inside parenthesised
+denominator groups. A second implicit matrix word or repeated trace line
+in a product is invalid even if the factors have separate parentheses.</p>
+<p><a name="Conventions and integrity"></a></p>
+<h2 id="conventions-and-integrity">Conventions and integrity</h2>
+<p>Saved mappings preserve symbol contexts, dimensions and the conventions used by the selected features. Relevant epsilon, colour and scalar-product settings are checked at import. A <code>CoefficientConventionMismatch</code> means that the supplied scalar-product identities no longer match the export: re-export under the intended definitions. Do not edit a mapping to bypass a mismatch.</p>
+<p>The correspondence digest detects mismatched files; it is not authentication or an independent check of the FORM calculation. Retained jobs contain the symbolic input and diagnostic files. Keep them deliberately, and keep the matching mapping whenever preserving a result for later import.</p>
+<h2 id="diagnostic-files-and-failed-calls">Diagnostic files and failed calls</h2>
+<p>A failed <code>FeynGravSimplify</code> call returns its structured <code>Failure</code> and emits a short
+native message. If a retained diagnostic directory still exists, the summary
+includes it. Inspect the failure's <code>JobDirectory</code>, <code>Cause</code>, <code>Check</code> and <code>Process</code>
+fields when present. A result file alone does not establish success.</p>
+<p>Successful jobs are normally removed; <code>KeepFiles -&gt; True</code> preserves them and
+reports <code>FeynGravSimplify::files</code>. Unsuccessful cleanup reports <code>::cleanup</code>
+without discarding a valid result. Export, execution and import failures retain
+their existing job evidence. Early refusals may create no job at all.
+An ordinary availability probe removes its directory. A failed
+<a href="../Options/FORMMemoryLimit.html">memory-controlled probe</a> can retain the
+directory and return its path in <code>JobDirectory</code>. Optional evaluation or
+final PaVe conversion can fail after ordinary full-job cleanup; request
+<code>KeepFiles -&gt; True</code> beforehand if those files are needed. IR jobs remain until
+pole projection succeeds.</p>
+<p>Native <code>Quiet</code> or <code>Off</code> can suppress the public summary without modifying the
+returned failure or its raw diagnostics. See <a href="Guide.html#error-messages-and-returned-failures">error messages and returned
+failures</a>.</p>
+<p>See the <a href="Guide.html#Manual%20workflow">manual workflow</a>, <a href="FeynGravFORMImport.html">import command</a> and <a href="RestrictedFORM.html">restricted FORM method</a>.</p>
+<!-- Compatibility anchors for former guide sections. -->
+<p><a id="persisted-formats-versions-1-through-8"></a><a id="version-and-correspondence"></a><a id="version-selection"></a><a id="mapping-fields"></a><a id="denominator-authority-and-multiplicity"></a><a id="restricted-mathematica-expression-encoding"></a><a id="form-result-grammar"></a><a id="tokenisation-and-precedence"></a><a id="polarisation-vector-extension"></a><a id="version-two-lorentz-epsilon-tensors"></a><a id="version-three-dirac-and-colour-translation"></a><a id="version-four-configured-dirac-processing-and-explicit-traces"></a><a id="version-five-sun-colour-processing"></a><a id="grouped-propagator-results"></a><a id="factorised-coefficients"></a><a id="bounded-rational-coefficient-output"></a><a id="numerator-cancellation-without-a-format-change"></a><a id="dimension-only-rational-coefficients"></a><a id="version-six-one-loop-tensor-coefficients"></a><a id="optional-reduction-metadata"></a><a id="version-seven-reduction-of-existing-coefficients"></a><a id="optional-compact-reduction-blocks-versions-six-and-seven"></a><a id="optional-shared-coefficient-definitions-versions-six-and-seven"></a><a id="incremental-denominator-groups-versions-six-and-seven"></a><a id="version-eight-scalar-master-reduction"></a><a id="optional-coefficient-kinematics-snapshot"></a></p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#supported-versions">Supported versions</a></li>
+<li><a href="#checking-for-incomplete-output">Checking for incomplete output</a></li>
+<li><a href="#conventions-and-integrity">Conventions and integrity</a></li>
+<li><a href="#diagnostic-files-and-failed-calls">Diagnostic files and failed calls</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

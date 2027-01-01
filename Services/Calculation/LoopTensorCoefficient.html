@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="LoopTensorCoefficient · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>LoopTensorCoefficient · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="looptensorcoefficient">LoopTensorCoefficient</h1>
+<p class="source-links"><a href="index.html">Group overview</a> · <a href="../../index.html">Documentation index</a></p>
+<p><strong>Symbol:</strong> <code>CalcFormConverter`LoopTensorCoefficient</code>. <strong>Baseline:</strong> 5.0.0.</p>
+<p>An <strong>inert output head</strong> for a normalised one-loop tensor coefficient. It is not an evaluator.</p>
+<h2 id="structure">Structure</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">LoopTensorCoefficient[indices, chords, massesSquared, powers, dimension]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>chords</code> starts with zero and labels denominators <code>(q + chord)^2 - massSquared</code>. <code>massesSquared</code> and positive integer <code>powers</code> match the denominator family. Paired zero labels in <code>indices</code> represent metrics; <code>{0}</code> denotes a scalar coefficient. Empty families retain polynomial vacuum integrals. <code>dimension</code> is the coefficient's dimension.</p>
+<h2 id="normalisation-and-reduction">Normalisation and reduction</h2>
+<p>The corresponding unnormalised integral carries <code>I Pi^2</code>. Do not add this factor twice when combining returned converter expressions. There are no options on the inert head itself.</p>
+<p><code>FeynGravSimplify[expression, ReduceLoopCoefficients -&gt; True]</code> can lower supported repeated powers. Default <code>ReduceToScalarMasters -&gt; True</code> additionally reduces supported coefficients through boxes to scalar PaVe masters. Formal coefficients can remain for unsupported, singular or scaleless cases. Keep them when saving symbolic results.</p>
+<p>Positive labels specify Feynman-parameter moments even when two chords
+coincide. For example, define</p>
+<div class="codewrap"><pre class="highlight"><code class="language-wl">f[a_, b_] := LoopTensorCoefficient[{1}, {0, 0}, {a, b}, {1, 1}, D]
+FeynGravSimplify[f[1, 2] + f[2, 1], Dimension -&gt; D,
+  ReduceToScalarMasters -&gt; False, ReduceLoopCoefficients -&gt; True]
+(* Equivalent to -B0[0, 1, 2] *)</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Reversing the masses exchanges the two Feynman parameters. The two
+weights are <code>-x</code> and <code>-(1-x)</code>, whose sum is <code>-1</code>. Both inputs already
+represent integrals, so the result has no additional <code>I Pi^2</code> factor.</p>
+<p><a href="../Options/EvaluateIntegrals.html#scaleless-one-loop-terms">Native analytic evaluation</a>
+recognises <code>LoopTensorCoefficient[{0}, {}, {}, {}, D]</code> and
+<code>LoopTensorCoefficient[{0}, {0}, {0}, {1}, D]</code> as zero. Valid paired metric
+labels also qualify in scalar expressions. The dimension must agree with
+the selected symbolic dimension. A power list <code>{2}</code> on a massless line
+instead describes a logarithmic integral with separate UV and IR poles.</p>
+<p>See the <a href="Guide.html#One-loop%20tensor%20decomposition">one-loop guide</a> and <a href="FeynGravSimplify.html">calculation command</a>.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#structure">Structure</a></li>
+<li><a href="#normalisation-and-reduction">Normalisation and reduction</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

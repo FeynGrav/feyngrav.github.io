@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="FeynGravValidateProcess · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>FeynGravValidateProcess · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="feyngravvalidateprocess">FeynGravValidateProcess</h1>
+<p class="source-links"><a href="index.html">Group overview</a> · <a href="../../index.html">Documentation index</a></p>
+<p><strong>Symbol:</strong> <code>FeynGrav`FeynArtsIntegration`FeynGravValidateProcess</code>. <strong>Baseline:</strong> 5.0.0.</p>
+<p>Optional pure-GR companion interface. It is narrower than ordinary native FeynArts use with the supplied models.</p>
+<h2 id="syntax-and-arguments">Syntax and arguments</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravValidateProcess[spec]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>spec</code> is an association with <code>Model</code>, <code>Incoming</code>, <code>Outgoing</code>, <code>LoopOrder</code> and optional <code>OneParticleIrreducible</code> keys. Only <code>"GR"</code> is accepted. External fields are <code>FeynArts`T[1]</code>. Tree processes have one or more legs on each side and three or four legs in total, with <code>LoopOrder -&gt; 0</code> and no 1PI request. The historical one-loop allowlist case is one incoming and one outgoing graviton with <code>OneParticleIrreducible -&gt; True</code>.</p>
+<h2 id="loading">Loading</h2>
+<p>Use a fresh kernel with FeynCalc-patched FeynArts and load <code>FeynArtsIntegration/FeynArtsIntegration.wl</code> explicitly before native model initialisation. The companion is not loaded by ordinary FeynGrav initialisation. Loading its definitions alone starts no process, initialises no model and writes no bundle.</p>
+<h2 id="options">Options</h2>
+<p>No options are advertised for this interface.</p>
+<h2 id="result-and-limits">Result and limits</h2>
+<p>Returns an allowed-process association or <code>Failure</code>, without initialising FeynArts. Allowlist success is not permission from the later model-fingerprint gate: the corrected model still refuses loop construction.</p>
+<p>The corrected GR release supports the stated trees; loop compatibility remains deferred. General matter processes, higher-multiplicity trees and automatic model extension are outside this companion's scope. Use native model workflows for their separately documented supported sectors.</p>
+<h2 id="worked-workflow-and-evidence">Worked workflow and evidence</h2>
+<ul>
+<li><a href="Guide.html#Small%20explicit%20tree%20workflow">Complete bridge example</a></li>
+<li><a href="../../Models/GeneralRelativity/NativeModel.html">Native GR guide</a></li>
+<li><a href="../../ScientificScope.html#General%20relativity">Scientific scope</a></li>
+<li>Source (<code>FeynArtsIntegration/Process.wl</code>)</li>
+</ul></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#syntax-and-arguments">Syntax and arguments</a></li>
+<li><a href="#loading">Loading</a></li>
+<li><a href="#options">Options</a></li>
+<li><a href="#result-and-limits">Result and limits</a></li>
+<li><a href="#worked-workflow-and-evidence">Worked workflow and evidence</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

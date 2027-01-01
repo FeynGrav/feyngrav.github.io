@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="FeynGrav function reference · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>FeynGrav function reference · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="assets/manual.css" rel="stylesheet"/>
+<script defer="" src="assets/manual.js"></script>
+<script defer="" src="assets/math-config.js"></script>
+<script defer="" src="assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="index.html" data-index="assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="GettingStarted.html">Getting started</a></li>
+<li><a href="UserGuide.html">User guide</a></li>
+<li><a href="Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="Topics.html">Commands by subject</a></li>
+<li><a href="Symbols.html">Alphabetical index</a></li>
+<li><a href="Models.html">Physical models</a></li>
+<li><a href="Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="Examples/index.html">Worked examples</a></li>
+<li><a href="Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="ScientificScope.html">Scientific scope</a></li>
+<li><a href="ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="Topics.html">Command reference</a></nav>
+<article><h1 id="feyngrav-function-reference">FeynGrav function reference</h1>
+<p>Use <a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify</code></a> for a complete FORM calculation. The <a href="#FORM%20commands">individual FORM commands</a> let you check availability, export a job, import a result or request installation.</p>
+<p>For the rest of the 5.0.0 interface, see <a href="UserGuide.html#Installation%20and%20help">installation</a>, the <a href="Examples/index.html">example notebooks</a>, the <a href="Services/RuleConstruction/Contracts.html">rule constructors</a> and the <a href="Services/LibraryGeneration/Guide.html">library generator</a>.</p>
+<h2 id="contents">Contents</h2>
+<p>For individual command and parameter pages, use the <a href="Symbols.html">complete alphabetical index</a>,
+<a href="Services/index.html">service groups</a> and <a href="Parameters/index.html">constants and parameters</a>.
+The sections below retain the older overview and link targets.</p>
+<ul>
+<li><a href="#Conventions%20and%20return%20values">Conventions and return values</a></li>
+<li><a href="#Conventions%20report">Conventions report</a></li>
+<li><a href="#density-vierbein-gravity-and-scalar-rules">Density vierbein gravity and scalar rules</a></li>
+<li><a href="#Propagators">Propagators</a></li>
+<li><a href="#Interaction%20vertices">Interaction vertices</a></li>
+<li><a href="#Polarisation%20objects">Polarisation objects</a></li>
+<li><a href="#Projectors%20and%20operators">Projectors and operators</a></li>
+<li><a href="#Library%20importers">Library importers</a></li>
+<li><a href="#Library%20import%20records">Library import records</a></li>
+<li><a href="#Gauge%20parameters%20and%20coupling">Gauge parameters and coupling</a></li>
+<li><a href="#Command%20discovery%20and%20initialisation">Command discovery and initialisation</a></li>
+<li><a href="#FORM%20commands">FORM commands</a></li>
+</ul>
+<p><a name="Conventions and return values"></a></p>
+<h2 id="conventions-and-return-values">Conventions and return values</h2>
+<p>Read <a href="Conventions.html">Common conventions</a> for the shared mathematical
+definitions, momentum and polarisation conventions, and integral normalisation.
+For a first session, use <a href="GettingStarted.html">Getting started</a>.</p>
+<p>Load <code>&lt;&lt; FeynGrav`</code> in a fresh kernel. The main interface is in the <code>FeynGrav</code> context; projector utilities belong to <code>Nieuwenhuizen</code> and converter commands to <code>CalcFormConverter</code>. Their short names are available after loading. Use fully qualified names if another package exports the same spelling.</p>
+<p>In the signatures below:</p>
+<ul>
+<li><code>pairs</code> means a <strong>flat</strong> list <code>{mu1, nu1, ..., mun, nun}</code> of graviton index pairs.</li>
+<li><code>triples</code> means a <strong>flat</strong> list <code>{mu1, nu1, k1, ..., mun, nun, kn}</code> of graviton index–index–momentum triples.</li>
+<li><code>momenta</code> means <code>{p1, ..., ps}</code>. Symbols such as <code>mu</code>, <code>p</code>, <code>m</code> and <code>g</code> denote indices, momenta, masses and couplings, respectively; they are not literal argument names.</li>
+<li>Vertex momenta are incoming. Explicit momentum arguments can contain linear combinations where the corresponding FeynCalc objects support them. Polarisation shortcuts have the stricter symbol-only signatures stated below.</li>
+<li>Tensor rules use FeynCalc's symbolic D-dimensional objects unless specified otherwise. Masses and couplings may remain symbolic. Propagators use <code>FAD</code> notation; expand denominators deliberately with FeynCalc when explicit rational expressions are needed.</li>
+</ul>
+<p>Successful propagator and vertex calls return symbolic FeynCalc expressions, including their implemented factors of <code>I</code> and coupling constants. They do not add diagram symmetry factors, loop integration or on-shell conditions. No optional arguments are accepted unless listed. Singular parameter choices are not automatically diagnosed.</p>
+<p><strong>Loaded vertices match the available library signatures.</strong> An unavailable order, wrong list length or unmatched call can remain unevaluated; these wrappers do not promise a <code>Failure</code> for every invalid call. Rule-generation functions in <code>Rules</code> have a separate validation contract. Importers and converter commands have explicit failure handling described below. Do not interpret an unevaluated vertex or <code>Failure</code> as a zero interaction.</p>
+<p><a name="Conventions report"></a></p>
+<h2 id="conventions-report">Conventions report</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravConventions[]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Prints a fully visible, static report and returns <code>Null</code>. The command takes no arguments or options; invalid calls return <code>Failure</code>. It is listed by <a href="Services/PackageInformation/FeynGravCommands.html"><code>FeynGravCommands[]</code></a> and has <code>?</code> help. Mathematical formulas appear in notebook notation, with tables protected by <code>StandardForm</code>; kernels without a front end receive plain text.</p>
+<p>The six sections cover:</p>
+<ol>
+<li>The curvature definition, positive Fourier phase, its D-dimensional extension, metric expansion and gravitational coupling normalisation. Cheung–Remmen variables are a separate parametrisation.</li>
+<li>Lorentz dimensions, incoming vertex momenta and the current assignment to <a href="Parameters/Conventions/D.html"><code>D</code></a>.</li>
+<li>Initial and current gauge parameters, actual loaded orders, and differences between recorded import settings and the current session.</li>
+<li>Momentum-first polarisation syntax, conjugation labels, current transversality defaults and limitations of the tensor product shortcuts.</li>
+<li>Rank-four epsilon conventions, trace normalisation, the current FeynCalc Dirac scheme, supported Dirac operations and fundamental SU(N) normalisation. The independent defaults of <a href="Services/Calculation/CalcFormExport.html"><code>CalcFormExport</code></a>, <a href="Services/Calculation/FeynGravFORMExport.html"><code>FeynGravFORMExport</code></a> and <a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify</code></a> are shown separately, together with the configured <a href="Services/Options/Method.html"><code>Method</code></a> and the distinction between the full pipeline and restricted methods.</li>
+<li>Factors already supplied by interaction rules and factors the converter does not add, together with the limits of ordinary <code>FAD</code> prescription information.</li>
+</ol>
+<p>Fixed formulas are inert display data: assignments to symbols do not change them. Historical import settings remain held when displayed. The report reads the existing <a href="#Library%20import%20records">library import records</a>; it does not import libraries, calculate tensors, launch FORM, write files or change settings. It is not printed automatically on loading.</p>
+<p>“Not recorded” means that provenance is unavailable. Records describe the last successful import, not historical generation settings, manually redefined vertices or previously calculated user expressions. Reimport a library when a gauge value was substituted into its vertices. Other setting differences need not affect every expression. Use <a href="Services/LibraryManagement/FeynGravLibraryInformation.html"><code>FeynGravLibraryInformation[]</code></a> for detailed diagnostic data, including paths and hashes.</p>
+<p>FeynCalc's Cartesian metric setting is reported separately from the package's spacetime convention; changing it does not transform stored interactions. Likewise, displaying a FeynCalc Dirac scheme does not imply converter support for all operations in that scheme. Unavailable dependency settings are labelled explicitly.</p>
+<p>The polarisation table shows each FeynGrav command's configured <a href="Services/Options/Transversality.html"><code>Transversality</code></a> setting and the effective default when a call omits the option. <code>Automatic</code> inherits the current value from <code>Options[Polarization]</code>. A Boolean setting overrides that value for its own command. FeynCalc's four-dimensional <code>PolarizationVector</code> uses the <code>Polarization</code> default. Delayed option defaults (<code>:&gt;</code>), including <a href="Services/Options/Method.html"><code>Method</code></a>, are displayed as held expressions labelled “Delayed default”, without evaluating them or choosing explanatory text from their values.</p>
+<p>Representative curvature and momentum-space checks and the display checks are recorded in <a href="Conventions.html">Conventions verification</a>. They do not constitute a proof for every interaction or perturbative order.</p>
+<p><a id="density-vierbein-hilbert-rules"></a></p>
+<h2 id="density-vierbein-gravity-and-scalar-rules">Density vierbein gravity and scalar rules</h2>
+<p>The <a href="Models/GeneralRelativity/DensityVierbein.html">DVV guide</a> documents
+<code>DVVFields</code>, <code>DVVTensor</code>, <code>DVVMetricMap</code>, <code>DVVPropagator</code> and <code>DVVVertex</code>,
+including the unrestricted auxiliary field, shifted multiplier, determinant
+pair, gauge ghosts, all thirteen elementary gravity bulk vertices, and
+minimally coupled real scalar vertices with <code>DVVScalarMass</code>. The commands
+load with the main package, keep symbolic D, accept explicit normalization
+options and return <code>Failure</code> for malformed calls.</p>
+<p><a name="Propagators"></a></p>
+<h2 id="propagators">Propagators</h2>
+<p>These definitions require no additional vertex library. All tensor indices are D-dimensional. The displayed signatures have no optional arguments.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Meaning and restrictions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Models/Scalar/ScalarPropagator.html"><code>ScalarPropagator[p, m]</code></a></td>
+<td>Scalar propagator <code>I FAD[{p,m}]</code>; <code>m = 0</code> is supported.</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>RaritaSchwingerPropagator[mu, nu, p, mass]</code></a></td>
+<td>Flat-space massive Dirac spin-3/2 inverse; nonzero mass, formal <code>D != 1</code>.</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>MasslessRaritaSchwingerPropagator[mu, nu, p]</code></a></td>
+<td>Strict gamma-trace <code>psi/barpsi</code> block, including a double pole; requires the mixed blocks and formal <code>D != 2</code>.</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>RaritaSchwingerMixedPropagator[mu, p]</code></a></td>
+<td>Either mixed <code>psi_mu/barB</code> or <code>B/barpsi_mu</code> coefficient, individually.</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>RaritaSchwingerMultiplierPropagator[p]</code></a></td>
+<td>Zero <code>B/barB</code> block; mixed propagation remains nonzero.</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>RaritaSchwingerGhostPropagator[left, right, p]</code></a></td>
+<td>Commuting spinor ghosts: species strings <code>"c"</code> and <code>"chi"</code>; crossed blocks nonzero, diagonal blocks zero.</td>
+</tr>
+<tr>
+<td><a href="Models/Vector/ProcaPropagator.html"><code>ProcaPropagator[mu, nu, p, m]</code></a></td>
+<td>Massive-vector propagator, with numerator <code>-I (MTD[mu,nu] - FVD[p,mu] FVD[p,nu]/m^2)</code>. Its massless limit cannot be obtained by substituting <code>m = 0</code>.</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/GravitonPropagator.html"><code>GravitonPropagator[mu, nu, alpha, beta, p]</code></a></td>
+<td>General-relativity propagator using the current <a href="Parameters/GaugeFixing/GaugeFixingEpsilon.html"><code>GaugeFixingEpsilon</code></a>, initially 2.</td>
+</tr>
+<tr>
+<td><a href="Models/MassiveSpin2/GravitonPropagatorMassive.html"><code>GravitonPropagatorMassive[mu, nu, alpha, beta, p, m]</code></a></td>
+<td>Massive-gravity propagator with the implemented <code>1/(D-1)</code> trace subtraction. Requires nonsingular mass and dimension choices; <code>m = 0</code> is not a massless-propagator shortcut.</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/GhostVectorPropagator.html"><code>GhostVectorPropagator[mu, nu, p]</code></a></td>
+<td>Conventional gravitational Faddeev–Popov source propagator <code>-I MTD[mu,nu] FAD[p]</code> (ordered ghost–antighost contraction). The shipped <code>GR</code> model has the same negative line; its <a href="Services/FeynArtsIntegration/Guide.html#tree-level-ghost-sector">tree-level release</a> defers loop compatibility checks.</td>
+</tr>
+<tr>
+<td><a href="Models/QuadraticGravity/GhostVectorPropagatorHD.html"><code>GhostVectorPropagatorHD[mu, nu, p]</code></a></td>
+<td>Ghost propagator for higher-derivative gauge fixing; depends on <a href="Parameters/GaugeFixing/GaugeFixingEpsilonHD0.html"><code>GaugeFixingEpsilonHD0</code></a> and <a href="Parameters/GaugeFixing/GaugeFixingEpsilonHD1.html"><code>GaugeFixingEpsilonHD1</code></a>, including their inverse combinations.</td>
+</tr>
+<tr>
+<td><a href="Models/QuadraticGravity/QuadraticGravityPropagator.html"><code>QuadraticGravityPropagator[mu, nu, alpha, beta, p, m0, m2]</code></a></td>
+<td>Quadratic-gravity propagator with conventional gauge fixing, using the current <a href="Parameters/GaugeFixing/GaugeFixingEpsilon.html"><code>GaugeFixingEpsilon</code></a>.</td>
+</tr>
+<tr>
+<td><a href="Models/QuadraticGravity/QuadraticGravityPropagatorHD.html"><code>QuadraticGravityPropagatorHD[mu, nu, alpha, beta, p, m0, m2]</code></a></td>
+<td>Quadratic-gravity propagator with higher-derivative gauge fixing, using all three HD gauge parameters.</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/CheungRemmen/GravitonPropagatorCR.html"><code>GravitonPropagatorCR[mu, nu, alpha, beta, p]</code></a></td>
+<td>Cheung–Remmen graviton propagator using the current <a href="Parameters/GaugeFixing/GaugeFixingEpsilonCR.html"><code>GaugeFixingEpsilonCR</code></a>, initially <code>-1/2</code>.</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/CheungRemmen/GravitonPropagatorAuxiliaryCR.html"><code>GravitonPropagatorAuxiliaryCR[lambda1, mu1, nu1, lambda2, mu2, nu2]</code></a></td>
+<td>Algebraic auxiliary-field propagator in Cheung–Remmen variables. Each group of three indices labels one auxiliary field; there is no momentum argument.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Spin-3/2 propagators return <code>Failure</code> for invalid arities/types and an explicit
+zero massive parameter. Their symbolic-<code>D</code> inverse identities are algebraic;
+the physical model considered is four-dimensional. See the
+<a href="Models/RaritaSchwinger/Propagators.html">spin-3/2 guide</a> for Fourier signs, the
+full massless block structure and conversion to four-dimensional notation.</p>
+<p>For both quadratic-gravity propagators, <code>m2</code> is the massive spin-2 pole parameter. <code>m0</code> equals the scalar pole mass in four dimensions. The implemented scalar pole mass squared in D dimensions is</p>
+<div class="arithmatex">\[
+m_s^2=\frac{3(D-2)m_0^2m_2^2}{(D-4)m_0^2+2(D-1)m_2^2}.
+\]</div>
+<p>The parameter denominators and projector denominators must be treated symbolically before taking singular limits. See <a href="#Gauge%20parameters%20and%20coupling">gauge parameters</a> for when their values are applied.</p>
+<p><a name="Interaction vertices"></a></p>
+<h2 id="interaction-vertices">Interaction vertices</h2>
+<h3 id="scalars-fermions-and-vectors">Scalars, fermions and vectors</h3>
+<p>The listed libraries are loaded through order 2 during successful package initialisation. For an order <code>n</code>, supply <code>2 n</code> entries in <code>pairs</code> or <code>3 n</code> in <code>triples</code>, as specified. Higher orders require the corresponding files and importer call. These signatures have no optional arguments.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments and returned interaction</th>
+<th>Library preparation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Models/Scalar/GravitonScalarVertex.html"><code>GravitonScalarVertex[pairs, p1, p2, m]</code></a></td>
+<td>Two incoming scalar momenta and their mass; minimal scalar coupling to <code>n</code> gravitons.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportScalars.html"><code>FeynGravImportScalars[n]</code></a></td>
+</tr>
+<tr>
+<td><a href="Models/Scalar/GravitonScalarPotentialVertex.html"><code>GravitonScalarPotentialVertex[pairs, lambda]</code></a></td>
+<td>Scalar-potential vertex with the supplied potential coupling; no scalar momentum arguments. The convention is the potential monomial <code>lambda phi^r/r!</code>.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportScalars.html"><code>FeynGravImportScalars[n]</code></a></td>
+</tr>
+<tr>
+<td><a href="Models/Fermion/GravitonFermionVertex.html"><code>GravitonFermionVertex[triples, p1, p2, m]</code></a></td>
+<td>Incoming fermion and antifermion momenta, then mass; returns a Dirac-matrix expression.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportFermions.html"><code>FeynGravImportFermions[n]</code></a></td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Vertices.html"><code>GravitonRaritaSchwingerVertex[triples, mu, p1, nu, p2, mass]</code></a></td>
+<td>Ordered Dirac vector-spinor coefficient; massless classical case at <code>mass = 0</code>.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportRaritaSchwinger.html"><code>FeynGravImportRaritaSchwinger[n]</code></a></td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Vertices.html"><code>GravitonRaritaSchwingerGaugeFixingVertex[triples, mu]</code></a></td>
+<td>Strict gamma-trace multiplier, one orientation at a time.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportRaritaSchwinger.html"><code>FeynGravImportRaritaSchwinger[n]</code></a></td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Vertices.html"><code>GravitonRaritaSchwingerGhostVertex[triples, p1, p2]</code></a></td>
+<td>One crossed commuting spinor-ghost sector at a time.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportRaritaSchwinger.html"><code>FeynGravImportRaritaSchwinger[n]</code></a></td>
+</tr>
+<tr>
+<td><a href="Models/Vector/GravitonMassiveVectorVertex.html"><code>GravitonMassiveVectorVertex[pairs, lambda1, p1, lambda2, p2, m]</code></a></td>
+<td>Each vector is specified by index then momentum, followed by their mass.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportVectors.html"><code>FeynGravImportVectors[n]</code></a></td>
+</tr>
+<tr>
+<td><a href="Models/Vector/GravitonVectorVertex.html"><code>GravitonVectorVertex[triples, lambda1, p1, lambda2, p2]</code></a></td>
+<td>Massless-vector vertex; depends on the vector gauge value used during import.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportVectors.html"><code>FeynGravImportVectors[n]</code></a></td>
+</tr>
+<tr>
+<td><a href="Models/Vector/GravitonVectorGhostVertex.html"><code>GravitonVectorGhostVertex[pairs, p1, p2]</code></a></td>
+<td>Two incoming momenta of the massless-vector Faddeev–Popov ghosts.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportVectors.html"><code>FeynGravImportVectors[n]</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<p><a name="Graviton self-interactions and gravitational ghosts"></a></p>
+<h3 id="graviton-self-interactions-and-gravitational-ghosts">Graviton self-interactions and gravitational ghosts</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments and returned interaction</th>
+<th>Availability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Models/GeneralRelativity/GravitonVertex.html"><code>GravitonVertex[mu1, nu1, p1, ..., mur, nur, pr]</code></a></td>
+<td><code>r &gt;= 3</code> graviton legs supplied as separate arguments, <strong>not a list</strong>. Each leg has index–index–momentum order.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportGravitons.html"><code>FeynGravImportGravitons[r-2]</code></a>; three- and four-leg vertices are loaded initially.</td>
+</tr>
+<tr>
+<td><a href="Models/QuadraticGravity/QuadraticGravityVertex.html"><code>QuadraticGravityVertex[triples, m0, m2]</code></a></td>
+<td><code>r &gt;= 3</code> graviton legs in one flat list, followed by the two quadratic-gravity mass parameters.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportQuadraticGravity.html"><code>FeynGravImportQuadraticGravity[r-2]</code></a>; not loaded initially.</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/GravitonGhostVertex.html"><code>GravitonGhostVertex[rho, sigma, k, mu, p1, nu, p2]</code></a></td>
+<td>One graviton <code>(rho,sigma,k)</code> and two gravitational ghost legs <code>(mu,p1)</code>, <code>(nu,p2)</code>; all momenta incoming.</td>
+<td>Direct definition, no extra import.</td>
+</tr>
+<tr>
+<td><a href="Models/QuadraticGravity/GravitonGhostVertexHD.html"><code>GravitonGhostVertexHD[rho, sigma, k, mu, p1, nu, p2]</code></a></td>
+<td>Same leg order with higher-derivative ghost gauge fixing; depends on <a href="Parameters/GaugeFixing/GaugeFixingEpsilonHD0.html"><code>GaugeFixingEpsilonHD0</code></a> and <a href="Parameters/GaugeFixing/GaugeFixingEpsilonHD1.html"><code>GaugeFixingEpsilonHD1</code></a>.</td>
+<td>Direct definition, no extra import.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ghost commands implement these fixed signatures; they do not generate arbitrary multi-graviton ghost vertices. Quadratic-gravity mass parameters have the meaning given in <a href="#Propagators">Propagators</a>.</p>
+<h3 id="sun-yangmills-interactions">SU(N) Yang–Mills interactions</h3>
+<p>Call <a href="Services/LibraryManagement/FeynGravImportSUNYM.html"><code>FeynGravImportSUNYM[n]</code></a> first. Colour labels are adjoint indices; all momenta are incoming. Gluon and ghost argument orders differ, so use the explicit signatures below.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments and returned interaction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Models/YangMills/GravitonGluonVertex.html"><code>GravitonGluonVertex[triples, p1, lambda1, a1, ..., pl, lambdal, al]</code></a></td>
+<td><code>l = 2, 3, 4</code> gluons, each supplied as momentum–Lorentz-index–colour-index. Selects the two-, three- or four-gluon library by argument count.</td>
+</tr>
+<tr>
+<td><a href="Models/YangMills/GravitonQuarkGluonVertex.html"><code>GravitonQuarkGluonVertex[pairs, lambda, a]</code></a></td>
+<td>Quark–antiquark–gluon coupling; the gluon is specified by its Lorentz and colour indices. No momentum arguments.</td>
+</tr>
+<tr>
+<td><a href="Models/YangMills/GravitonYMGhostVertex.html"><code>GravitonYMGhostVertex[pairs, p1, a1, p2, a2]</code></a></td>
+<td>Two Yang–Mills ghost momenta and colour labels.</td>
+</tr>
+<tr>
+<td><a href="Models/YangMills/GravitonGluonGhostVertex.html"><code>GravitonGluonGhostVertex[pairs, lambda1, a1, p1, lambda2, a2, p2, lambda3, a3, p3]</code></a></td>
+<td>Gluon–ghost interaction in the existing library interface, with three index–colour–momentum groups. Retain all nine leg arguments, including the ghost-position Lorentz placeholders.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These functions return the expressions stored in the selected libraries. The generator now preserves dimensional quark gamma matrices and named <code>SMP</code> couplings; migration did not regenerate distributed libraries. Do not assume newly generated and older stored expressions use identical colour or coupling notation. <a href="Parameters/GaugeFixing/GaugeFixingEpsilonSUNYM.html"><code>GaugeFixingEpsilonSUNYM</code></a> is applied during import.</p>
+<h3 id="horndeski-axion-and-scalargaussbonnet-interactions">Horndeski, axion and scalar–Gauss–Bonnet interactions</h3>
+<p>The <a href="Models/Horndeski/index.html">Horndeski model page</a> gives the action, definition of <span class="arithmatex">\(X\)</span>, coupling normalisations and installed monomials. The <a href="ScientificScope.html#Horndeski">scientific scope</a> lists the independently checked libraries and orders.</p>
+<p>Each row requires its sector importer. There are no optional vertex arguments; coupling constants are explicit final arguments.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Scalar count and leg structure</th>
+<th>Preparation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Models/Horndeski/HorndeskiG2.html"><code>HorndeskiG2[pairs, momenta, b, lambda]</code></a></td>
+<td><code>s = a + 2 b</code> scalar momenta; graviton indices only.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG2.html"><code>FeynGravImportHorndeskiG2[]</code></a></td>
+</tr>
+<tr>
+<td><a href="Models/Horndeski/HorndeskiG3.html"><code>HorndeskiG3[triples, momenta, b, lambda]</code></a></td>
+<td><code>s = a + 2 b + 1</code>; graviton triples.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG3.html"><code>FeynGravImportHorndeskiG3[]</code></a></td>
+</tr>
+<tr>
+<td><a href="Models/Horndeski/HorndeskiG4.html"><code>HorndeskiG4[triples, momenta, b, lambda]</code></a></td>
+<td><code>s = a + 2 b</code>; graviton triples.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG4.html"><code>FeynGravImportHorndeskiG4[]</code></a></td>
+</tr>
+<tr>
+<td><a href="Models/Horndeski/HorndeskiG5.html"><code>HorndeskiG5[triples, momenta, b, lambda]</code></a></td>
+<td><code>s = a + 2 b + 1</code>; graviton triples.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG5.html"><code>FeynGravImportHorndeskiG5[]</code></a></td>
+</tr>
+<tr>
+<td><a href="Models/AxionVector/GravitonAxionVectorVertex.html"><code>GravitonAxionVectorVertex[pairs, lambda1, p1, lambda2, p2, theta]</code></a></td>
+<td>Two vector index–momentum groups and axion coupling <code>theta</code>; no axion momentum argument.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportAxionVectorVertex.html"><code>FeynGravImportAxionVectorVertex[n]</code></a></td>
+</tr>
+<tr>
+<td><a href="Models/ScalarGaussBonnet/ScalarGaussBonnet.html"><code>ScalarGaussBonnet[triples, g]</code></a></td>
+<td><code>n &gt;= 2</code> graviton legs, followed by the scalar–Gauss–Bonnet coupling; no separate scalar momentum argument.</td>
+<td><a href="Services/LibraryManagement/FeynGravImportScalarGaussBonnet.html"><code>FeynGravImportScalarGaussBonnet[n]</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<p>For the Horndeski monomial <code>lambda phi^a X^b</code>, <code>a</code> and <code>b</code> are non-negative integers. The library filename encodes <code>a</code>, <code>b</code> and graviton count <code>n</code>; the vertex call must match an installed triple. These wrappers do not automatically generate missing combinations. Generator-specific selection filters and rule limitations are documented separately.</p>
+<p>Around flat space, each curvature begins at first order in the graviton perturbation. The scalar–Gauss–Bonnet interaction therefore starts at two gravitons. Its one-graviton contribution is zero, but the library interface requires at least two legs; it is not a command for returning that zero.</p>
+<p><a name="Cheung–Remmen vertices"></a></p>
+<h3 id="cheungremmen-vertices">Cheung–Remmen vertices</h3>
+<p>These direct <a href="Models/GeneralRelativity/CheungRemmen/index.html#Cubic%20rules">Feynman rules</a> include their coupling powers and <span class="arithmatex">\(i\)</span> times the labelled action derivative. They take no options and require no additional library import.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Leg order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Models/GeneralRelativity/CheungRemmen/GravitonVertexCRhhh.html"><code>GravitonVertexCRhhh[mu1, nu1, p1, mu2, nu2, p2, mu3, nu3, p3]</code></a></td>
+<td>Three graviton index–index–momentum triples as separate arguments.</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/CheungRemmen/GravitonVertexCRBhh.html"><code>GravitonVertexCRBhh[alpha, rho, sigma, mu1, nu1, p1, mu2, nu2, p2]</code></a></td>
+<td>Three auxiliary-field indices, then two graviton triples.</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/CheungRemmen/GravitonVertexCRBBh.html"><code>GravitonVertexCRBBh[alpha1, rho1, sigma1, alpha2, rho2, sigma2, mu, nu]</code></a></td>
+<td>Two groups of auxiliary-field indices, then graviton indices. No momentum arguments.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a name="Polarisation objects"></a></p>
+<h2 id="polarisation-objects">Polarisation objects</h2>
+<p>Massive spin-3/2 completeness utilities also require no vertex libraries:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Result and assumptions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Models/RaritaSchwinger/ExternalStates.html"><code>RaritaSchwingerProjector[mu, nu, p, mass]</code></a></td>
+<td>On-shell spin-3/2 projector retaining both energy sectors.</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/ExternalStates.html"><code>RaritaSchwingerSpinSum[mu, nu, p, mass, species : "u"]</code></a></td>
+<td>Particle (<code>"u"</code>) or antiparticle (<code>"v"</code>) sum; no spin average.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These use future-directed physical <code>p</code>, <code>p^2=mass^2</code>, positive mass and
+formal symbolic-D FeynCalc tensors for the four-dimensional physical model.
+They assign no scalar products. Their expression arguments may be composite;
+they are not the symbol-only polarisation shortcuts below. See the linked
+guide for the Fourier-label mapping and normalization.</p>
+<p>These shortcuts require no vertex libraries. <code>p</code>, <code>mu</code> and <code>nu</code> must be standalone symbols. Their argument order begins with the <strong>momentum</strong>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Dimension and result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Services/Polarisation/PolarizationVectorD.html"><code>PolarizationVectorD[p, mu, phase : I, opts]</code></a></td>
+<td>D-dimensional <code>Pair[LorentzIndex[mu,D], Momentum[Polarization[p,phase,...],D]]</code>.</td>
+</tr>
+<tr>
+<td><a href="Services/Polarisation/PolarizationTensor.html"><code>PolarizationTensor[p, mu, nu, phase : I, opts]</code></a></td>
+<td>Four-dimensional product of two polarisation vectors with the same momentum and phase.</td>
+</tr>
+<tr>
+<td><a href="Services/Polarisation/PolarizationTensorD.html"><code>PolarizationTensorD[p, mu, nu, phase : I, opts]</code></a></td>
+<td>The corresponding D-dimensional factorised product.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here <code>phase : I</code> indicates an optional positional argument with default <code>I</code>; call with <code>I</code> or <code>-I</code>, not that pattern notation. <code>-I</code> denotes complex conjugation of the vector. These labels are neither multiplicative factors nor helicity labels.</p>
+<p>Each command has its own <a href="Services/Options/Transversality.html"><code>Transversality</code></a> setting. An explicit value in a call takes precedence over that command's <code>SetOptions</code> setting. The initial value <code>Automatic</code> leaves the option out of <code>Polarization</code>, so FeynCalc's current default applies (initially <code>False</code>). An explicit <code>Automatic</code> restores inheritance for that call.</p>
+<p><code>True</code> imposes only a zero momentum–polarisation contraction. <code>False</code> leaves the contraction unrestricted even when FeynCalc's default is <code>True</code>. Mass shell, the null-vector condition and normalisation are separate assumptions.</p>
+<p>For nonzero massless on-shell momentum, the factorised spin-2 tensor is transverse and traceless when its underlying vector is transverse and null. The D-dimensional shortcut does not construct a complete polarisation basis. Wrong patterns can remain unevaluated rather than producing <code>Failure</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">PolarizationTensorD[p, mu, nu, -I, Transversality -&gt; True]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>FeynCalc supplies the four-dimensional <code>PolarizationVector[p, mu, ...]</code>; it is not a new FeynGrav function.</p>
+<p><a name="Projectors and operators"></a></p>
+<h2 id="projectors-and-operators">Projectors and operators</h2>
+<p>These public helpers are loaded from <code>Nieuwenhuizen</code>. All tensor objects are D-dimensional; the package retains the fixed <code>1/3</code> coefficients in <a href="Services/Projectors/NieuwenhuizenOperator0.html"><code>NieuwenhuizenOperator0</code></a> and <a href="Services/Projectors/NieuwenhuizenOperator2.html"><code>NieuwenhuizenOperator2</code></a>. Do not replace them by <code>1/(D-1)</code> when interpreting this interface: the implemented basis and inverse use these conventions.</p>
+<p>The transverse and longitudinal tensors are respectively <code>theta = eta - p p/p^2</code> and <code>omega = p p/p^2</code>. Their implementation uses FeynCalc propagator notation for inverse momentum squares. No singularity check at <code>p^2 = 0</code> is performed.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Returned object</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Services/Projectors/GaugeProjector.html"><code>GaugeProjector[mu, nu, p]</code></a></td>
+<td><code>theta(mu,nu)</code>.</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/GaugeProjectorBar.html"><code>GaugeProjectorBar[mu, nu, p]</code></a></td>
+<td><code>omega(mu,nu)</code>.</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperator1.html"><code>NieuwenhuizenOperator1[mu, nu, alpha, beta, p]</code></a></td>
+<td>Half the sum of the four mixed <code>theta omega</code> terms.</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperator2.html"><code>NieuwenhuizenOperator2[mu, nu, alpha, beta, p]</code></a></td>
+<td>Symmetrised transverse identity minus <code>theta(mu,nu) theta(alpha,beta)/3</code>.</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperator0.html"><code>NieuwenhuizenOperator0[mu, nu, alpha, beta, p]</code></a></td>
+<td><code>theta(mu,nu) theta(alpha,beta)/3</code>.</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperator0Bar.html"><code>NieuwenhuizenOperator0Bar[mu, nu, alpha, beta, p]</code></a></td>
+<td><code>omega(mu,nu) omega(alpha,beta)</code>.</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperator0BarBar.html"><code>NieuwenhuizenOperator0BarBar[mu, nu, alpha, beta, p]</code></a></td>
+<td><code>theta(mu,nu) omega(alpha,beta) + omega(mu,nu) theta(alpha,beta)</code>, without an extra square-root normalisation.</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperator.html"><code>NieuwenhuizenOperator[z1, z2, z0, zb, zbb, mu, nu, alpha, beta, p]</code></a></td>
+<td>Linear combination in exactly this coefficient order: <code>1, 2, 0, 0Bar, 0BarBar</code>.</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperatorInverse.html"><code>NieuwenhuizenOperatorInverse[z1, z2, z0, zb, zbb, mu, nu, alpha, beta, p]</code></a></td>
+<td>The implemented D-dependent inverse in the same basis, assuming its scalar denominators are nonzero. Singular cases are not diagnosed automatically.</td>
+</tr>
+<tr>
+<td><code>Nieuwenhuizen`Private`NieuwenhuizenSymmetryCheck[T, mu, nu, alpha, beta, p]</code></td>
+<td>Internal helper used by <a href="Services/Projectors/NieuwenhuizenOperatorExpansion.html"><code>NieuwenhuizenOperatorExpansion</code></a>, not an exported command. Checks both within-pair swaps and exchange of the two pairs; requires usable FORM.</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperatorExpansion.html"><code>NieuwenhuizenOperatorExpansion[T, mu, nu, alpha, beta, p]</code></a></td>
+<td>Returns <code>{z1,z2,z0,zb,zbb}</code> only after symmetry checks, coefficient extraction and complete reconstruction verification; requires usable FORM.</td>
+</tr>
+</tbody>
+</table></div>
+<p>There are no <code>LongForm</code> options. Projector constructors accept symbolic expressions rather than lists or associations for each argument. Structural errors return <code>Failure</code>, and incoming dependency failures propagate. Expansion is limited to tensors representable by this five-element basis with scalar coefficients. Unsupported residual tensor structures, inconclusive verification and calculation failures have distinct diagnostics. Check <code>FailureQ</code> before using coefficients; a failed FORM call is not a failed physical symmetry identity.</p>
+<p><a name="Library importers"></a></p>
+<h2 id="library-importers">Library importers</h2>
+<p><strong>Importer naming update:</strong> the former <code>import…</code> commands are now <code>FeynGravImport…</code>, retaining their suffixes and argument signatures. Replace <code>printOutput</code> (including its old private form) with <a href="Services/Options/Verbose.html"><code>Verbose</code></a>. Old names are not compatibility aliases. Restart the kernel after updating to avoid retaining previous definitions. Imports are silent by default; use, for example, <a href="Services/LibraryManagement/FeynGravImportScalars.html"><code>FeynGravImportScalars[2, Verbose -&gt; True]</code></a> to print diagnostics. <a href="Services/LibraryManagement/FeynGravLibraryInformation.html"><code>FeynGravLibraryInformation</code></a> accepts the renamed symbols and reports their fully qualified names. Historical reports and saved notebook outputs retain their original spelling.</p>
+<p>Imports read local extensionless files. Successful calls return <code>Null</code> after installing definitions. They use <code>Verbose -&gt; False</code> by default. Set <code>Verbose -&gt; True</code> to print inventory and progress messages.</p>
+<p>Malformed calls return <code>Failure["InvalidImportArguments", …]</code>. Invalid orders, unknown options and non-Boolean <code>Verbose</code> values have <a href="Services/LibraryManagement/index.html#argument-errors">separate failure tags</a>. Rejected calls preserve existing definitions and import records.</p>
+<p>For order-limited importers, omitted <code>n</code> defaults to 2. The axion importer accepts zero for the flat vertex. Gauss–Bonnet starts at two. Other order-limited importers require a positive integer. The requested maximum is capped by the installed families, but missing intermediate files cause failure. Failed reads or invalid orders preserve previously installed definitions. A successful lower-order reimport replaces the family's definitions through the selected order; it does not retain previously loaded higher orders.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Files and order convention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportGravitons.html"><code>FeynGravImportGravitons[n : 2, opts]</code></a></td>
+<td><code>GravitonVertex_j</code>, <code>1 &lt;= j &lt;= n</code>; <code>j + 2</code> graviton legs. Loaded initially with 2.</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportScalars.html"><code>FeynGravImportScalars[n : 2, opts]</code></a></td>
+<td>Scalar kinetic and potential files for 1 through <code>n</code> graviton pairs. Loaded initially with 2.</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportFermions.html"><code>FeynGravImportFermions[n : 2, opts]</code></a></td>
+<td>Fermion files for 1 through <code>n</code> graviton triples. Loaded initially with 2.</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportRaritaSchwinger.html"><code>FeynGravImportRaritaSchwinger[n : 2, opts]</code></a></td>
+<td>Classical spin-3/2, gamma-trace multiplier and crossed-ghost files for orders 1 through <code>n</code>; optional explicit import, shipped through 2.</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportVectors.html"><code>FeynGravImportVectors[n : 2, opts]</code></a></td>
+<td>Massive vector, massless vector and vector ghost files through <code>n</code>. Loaded initially with 2.</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportSUNYM.html"><code>FeynGravImportSUNYM[n : 2, opts]</code></a></td>
+<td>Six Yang–Mills file families: two-, three- and four-gluon, quark–gluon, ghost and gluon–ghost.</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportAxionVectorVertex.html"><code>FeynGravImportAxionVectorVertex[n : 2, opts]</code></a></td>
+<td>Flat axion–photon rule and direct contacts through <code>n</code> graviton pairs.</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportQuadraticGravity.html"><code>FeynGravImportQuadraticGravity[n : 2, opts]</code></a></td>
+<td><code>QuadraticGravityVertex_j</code>, where <code>j + 2</code> is the number of graviton legs.</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportScalarGaussBonnet.html"><code>FeynGravImportScalarGaussBonnet[n : 2, opts]</code></a></td>
+<td>Files for 2 through <code>n</code> graviton triples; requires <code>n &gt;= 2</code>.</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG2.html"><code>FeynGravImportHorndeskiG2[opts]</code></a></td>
+<td>All available G2 files; no order argument.</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG3.html"><code>FeynGravImportHorndeskiG3[opts]</code></a></td>
+<td>All available G3 files; no order argument.</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG4.html"><code>FeynGravImportHorndeskiG4[opts]</code></a></td>
+<td>All available G4 files; no order argument.</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG5.html"><code>FeynGravImportHorndeskiG5[opts]</code></a></td>
+<td>All available G5 files; no order argument.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>n : 2</code> above describes the default; actual calls use <a href="Services/LibraryManagement/FeynGravImportScalars.html"><code>FeynGravImportScalars[]</code></a> or <a href="Services/LibraryManagement/FeynGravImportScalars.html"><code>FeynGravImportScalars[2]</code></a>. Horndeski filenames have the form <code>HorndeskiG2_a_b_n</code>, and the installed files determine the accepted vertex signatures. Use <code>Verbose -&gt; True</code> to inspect that selection. Avoid assuming every requested model/order is distributed.</p>
+<p><a name="Library import records"></a></p>
+<h2 id="library-import-records">Library import records</h2>
+<p><a href="Services/LibraryManagement/FeynGravLibraryInformation.html"><code>FeynGravLibraryInformation[]</code></a> returns an association keyed by fully qualified importer names. <a href="Services/LibraryManagement/FeynGravLibraryInformation.html"><code>FeynGravLibraryInformation[FeynGravImportVectors]</code></a> selects the last successful vector import; pass the importer symbol without <code>[]</code>. Unknown importers or malformed query arguments return <code>Failure</code>. Families with no recorded import return <code>Missing["NotRecorded"]</code>.</p>
+<p>Every successful import, including initialisation, publishes its record together with the new vertex definitions. A failed or aborted import preserves both. Reimporting replaces the record for that importer, so it describes the currently installed import rather than accumulating a history. Package reloads preserve records for optional families that are not reimported.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Importer</code>, <code>Targets</code></td>
+<td>Fully qualified importer and vertex-function names.</td>
+</tr>
+<tr>
+<td><code>Orders</code></td>
+<td>Actual orders loaded, grouped by library filename family; these may be fewer than requested.</td>
+</tr>
+<tr>
+<td><code>Files</code></td>
+<td>Absolute path, SHA-256 hash, filename family, order and complete filename indices for each loaded file. Horndeski indices retain <code>{a,b,n}</code>.</td>
+</tr>
+<tr>
+<td><code>ImportedAt</code></td>
+<td>UTC <code>DateObject</code> recorded on successful import.</td>
+</tr>
+<tr>
+<td><code>Settings</code></td>
+<td>Held snapshots of the relevant settings when importing.</td>
+</tr>
+<tr>
+<td><code>CurrentSettings</code></td>
+<td>Corresponding settings when the query runs.</td>
+</tr>
+<tr>
+<td><code>ChangedSettings</code></td>
+<td>Names of settings whose current values differ from their import snapshots.</td>
+</tr>
+<tr>
+<td><code>GenerationSettings</code></td>
+<td><code>Missing["NotRecorded"]</code>: historical library-generation settings cannot be recovered from these files.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Snapshots cover <code>FeynGrav</code>'s gravitational coupling and <a href="Parameters/Conventions/D.html"><code>D</code></a> for every importer, the vector/Yang–Mills gauge parameter for its corresponding importer, and <code>$LeviCivitaSign</code> for axion–vector imports. They describe the import environment, not necessarily a nontrivial dependence of every individual vertex. Propagator-only gauge parameters do not enter these records. Arbitrary user-defined FeynCalc scalar products and transformation rules are not captured.</p>
+<p>Values are wrapped in <code>HoldComplete</code> to prevent an unassigned symbol in an old record from acquiring a later assignment. Do not release that hold to reconstruct past settings: it allows evaluation in the current session.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">information = FeynGravLibraryInformation[FeynGravImportVectors];
+information["Settings"]
+information["ChangedSettings"]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>For example, if vectors were imported with <code>GaugeFixingEpsilonVector = -1</code>, then changing it to <code>-2</code> makes <code>ChangedSettings</code> identify that parameter. Reimport the required vector order to update the loaded definitions and record together. A change indicates a difference in settings, not a proof that a particular expression has changed.</p>
+<p>The query reads in-memory records and settings without reopening files, importing libraries or launching FORM. At import time, FeynGrav checks the <a href="Services/LibraryManagement/index.html#file-integrity">expected SHA-256 checksum</a> and verifies the file again after reading. The recorded hash identifies the file at import time. The record does not track later edits to files, manual vertex redefinitions or expressions computed earlier. Successful queries return associations.</p>
+<p><a name="Gauge parameters and coupling"></a></p>
+<h2 id="gauge-parameters-and-coupling">Gauge parameters and coupling</h2>
+<p>These are public symbols, not functions or options. Initialisation assigns or clears them as below. They require no additional library to exist.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Initial value</th>
+<th>Where the value is used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Parameters/GaugeFixing/GaugeFixingEpsilon.html"><code>GaugeFixingEpsilon</code></a></td>
+<td><code>2</code></td>
+<td>Conventional gravitational propagators when called.</td>
+</tr>
+<tr>
+<td><a href="Parameters/GaugeFixing/GaugeFixingEpsilonCR.html"><code>GaugeFixingEpsilonCR</code></a></td>
+<td><code>-1/2</code></td>
+<td>Cheung–Remmen graviton propagator when called.</td>
+</tr>
+<tr>
+<td><a href="Parameters/GaugeFixing/GaugeFixingEpsilonHD.html"><code>GaugeFixingEpsilonHD</code></a></td>
+<td>Unassigned</td>
+<td>Overall higher-derivative graviton gauge contribution.</td>
+</tr>
+<tr>
+<td><a href="Parameters/GaugeFixing/GaugeFixingEpsilonHD0.html"><code>GaugeFixingEpsilonHD0</code></a></td>
+<td>Unassigned</td>
+<td>HD graviton/ghost propagators and ghost vertex.</td>
+</tr>
+<tr>
+<td><a href="Parameters/GaugeFixing/GaugeFixingEpsilonHD1.html"><code>GaugeFixingEpsilonHD1</code></a></td>
+<td>Unassigned</td>
+<td>HD longitudinal coefficient in those propagators and ghost vertex; represents the surviving longitudinal combination in the package convention.</td>
+</tr>
+<tr>
+<td><a href="Parameters/GaugeFixing/GaugeFixingEpsilonVector.html"><code>GaugeFixingEpsilonVector</code></a></td>
+<td><code>-1</code></td>
+<td>Massless-vector libraries during <a href="Services/LibraryManagement/FeynGravImportVectors.html"><code>FeynGravImportVectors</code></a>. Set before reimporting to change imported dependence.</td>
+</tr>
+<tr>
+<td><a href="Parameters/GaugeFixing/GaugeFixingEpsilonSUNYM.html"><code>GaugeFixingEpsilonSUNYM</code></a></td>
+<td><code>-1</code></td>
+<td>Yang–Mills libraries during <a href="Services/LibraryManagement/FeynGravImportSUNYM.html"><code>FeynGravImportSUNYM</code></a>. Set before importing.</td>
+</tr>
+<tr>
+<td><code>FeynGrav`\[Kappa]</code></td>
+<td>Symbolic</td>
+<td>Gravitational coupling appearing in package expressions. The corresponding Unicode symbol is <code>κ</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Changing a gauge parameter after a library import cannot restore symbolic dependence already replaced during that import. Restarting or reloading can reset initialised defaults. These symbols themselves perform no parameter validation or singularity diagnosis.</p>
+<p><a name="Command discovery and initialisation"></a></p>
+<h2 id="command-discovery-and-initialisation">Command discovery and initialisation</h2>
+<ul>
+<li><a href="Services/PackageInformation/FeynGravCommands.html"><code>FeynGravCommands[]</code></a> prints the main command list and returns <code>Null</code>; it is a discovery aid, not an exhaustive list of every dependency export.</li>
+<li><code>?FunctionName</code> shows the installed usage message. <code>Options[FunctionName]</code> inspects supported options. This Markdown reference is not native F1 help.</li>
+<li><a href="Services/PackageInformation/DisplayInitializationMessages.html"><code>DisplayInitializationMessages[]</code></a> reprints the introduction and returns <code>Null</code>; it does not import libraries or check FORM.</li>
+<li><code>FeynGravInitialized</code> is the package's initialisation state flag. Successful required imports set it to <code>True</code>; initialisation failures leave it false and report <code>InitializationFailed</code>. Treat it as state to inspect, not a configuration switch to set manually.</li>
+</ul>
+<p>Main-package loading imports default libraries and evaluates definitions but starts no FORM process. The separate generator loads rule implementations with some identical short names: use a <strong>different fresh kernel</strong> for generation to avoid shadowing the library-backed interface.</p>
+<p><a name="FORM commands"></a></p>
+<h2 id="form-commands">FORM commands</h2>
+<p>Start with <a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify</code></a> after loading FeynGrav. For individual FORM operations, use the commands below. See the <a href="Services/Calculation/Guide.html#Command%20and%20option%20reference">converter guide</a> for options and failure handling.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Return and dependency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify[expr, opts]</code></a></td>
+<td>Run the complete calculation.</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/FeynGravFORMExport.html"><code>FeynGravFORMExport[expr, file, opts]</code></a></td>
+<td>Job-path association or <code>Failure</code>; writes source/mapping, without executing FORM.</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/FeynGravFORMImport.html"><code>FeynGravFORMImport[resultFile, mappingFile]</code></a></td>
+<td>Reconstructed FeynCalc expression or <code>Failure</code>; no executable needed.</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/FeynGravFORMCheck.html"><code>FeynGravFORMCheck[opts]</code></a></td>
+<td>Availability association or an option/setup <code>Failure</code>; may launch a small probe.</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/FeynGravFORMInstall.html"><code>FeynGravFORMInstall[opts]</code></a></td>
+<td>Explicit installation workflow on supported systems; never invoked implicitly.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="Compatibility.html">Using an older notebook?</a></p>
+<p>The default worker setting is <code>FORMThreads -&gt; Automatic</code>. <a href="Services/Options/FORMMemoryLimit.html">FORMMemoryLimit</a> defaults to <code>Infinity</code>; it can cap the FORM process tree separately from the calling Wolfram kernel. Supported Dirac algebra is enabled by <code>DiracAlgebra -&gt; Automatic</code>; fundamental SU(N) reduction by <code>ColourAlgebra -&gt; True</code>. Disabling either selects preservation for that space, subject to the converter's vocabulary restrictions. With one explicitly declared loop momentum, <code>TensorDecomposition -&gt; True</code> (the default) returns integral coefficient functions with FeynCalc's <code>I Pi^2</code> normalisation. <code>DropScaleless -&gt; False</code> preserves formal scaleless terms. Empty loop metadata or disabled decomposition retains integrand algebra. Default <code>ReduceToScalarMasters -&gt; True</code> reduces supported tensor coefficients through boxes to rank-zero PaVe masters and includes necessary power reduction. False retains coefficient functions. Saved coefficients can be reduced without a new integration variable. Exceptional cases remain explicit and are reported as partial reduction. By default the result retains the scalar masters. To request explicit values in a supported domain, use <a href="Services/Options/EvaluateIntegrals.html">EvaluateIntegrals</a>. The <a href="Services/Calculation/Guide.html#One-loop%20tensor%20decomposition">converter guide</a> describes the reduction step.</p>
+<h3 id="simplified-calculation-front-end">Simplified calculation front end</h3>
+<p>The calculation interface was introduced in <a href="ReleaseNotes-4.2.0.html#new-calculation-interface">4.2.0</a>. <code>Method -&gt; Automatic</code> and <code>Method -&gt; "FORM"</code> select the full pipeline. <code>"FORMBenchmark"</code> selects the restricted FORM adapter. Unsupported settings return <code>MethodCapability</code>. See <a href="Services/Calculation/Methods.html">method selection</a>.</p>
+<p><code>PaVeToABCD -&gt; True</code> converts supported final PaVe coefficients to named functions. Use <code>False</code> to retain their PaVe representation. The restricted method accepts this option without performing a conversion. <a href="Services/Calculation/Guide.html#Final%20PaVe%20conversion%20%28%60FeynGravSimplify%60%20only%29">Conversion details</a></p>
+<p>The option-taking commands in the <code>CalcFormConverter`</code> context each have their own defaults. Explicit call options take precedence. <code>FeynGravFORMImport</code> accepts only the result and mapping filenames. <a href="Services/Calculation/Guide.html#simplified-front-end">Option handling and failures</a></p>
+<h3 id="reducing-repeated-power-loop-coefficients">Reducing repeated-power loop coefficients</h3>
+<p><a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify[answer, ReduceLoopCoefficients -&gt; True]</code></a> can reduce saved
+<a href="Services/Calculation/LoopTensorCoefficient.html"><code>LoopTensorCoefficient</code></a> expressions without declaring <a href="Services/Options/LoopMomenta.html"><code>LoopMomenta</code></a> or
+repeating their original tensor calculation. The option defaults to <code>False</code>.
+It also applies after active one-loop decomposition. Supported nonsingular
+families reduce to ordinary unit-power PaVe coefficients; this is not analytic
+evaluation. Scaleless terms remain unless <code>DropScaleless -&gt; True</code> is specified.
+See the <a href="Services/Calculation/Guide.html#Optional%20reduction%20of%20repeated%20powers">converter guide</a>
+for topology limits, singular cases and normalisation.</p>
+<h2 id="native-scalar-extensions">Native scalar extensions</h2>
+<p><code>Single-Scalar-Tensor-Minimal-Coupling</code>, <code>John</code> and <code>Einstein-scalar-Gauss-Bonnet</code> are supplied alongside <code>GR</code>, with matching generic/classes files in individual model folders. Use a fresh kernel and the same name for <code>Model</code> and <code>GenericModel</code>. The optional pure-GR bridge remains restricted to its existing processes. See <a href="Models/FeynArts.html">model index</a> for actions, native examples and verification limits. The EsGB source is checked against an independent curvature expansion through four gravitons; the corrected three-graviton library is included. The native bundle still uses only its unchanged two-graviton Gauss–Bonnet contacts. Vertex order is limited to kappa squared; potential contacts still require up to six legs. Loops are not validated.</p>
+<p>The native EsGB model uses unassigned <a href="Parameters/ScalarGaussBonnet/GaussBonnetG1.html"><code>GaussBonnetG1</code></a> and <a href="Parameters/ScalarGaussBonnet/GaussBonnetG2.html"><code>GaussBonnetG2</code></a> for the positive terms phi G and phi^2 G / 2!, respectively. <a href="Parameters/Scalar/ScalarMass.html"><code>ScalarMass</code></a> remains independent. Select <code>Model -&gt; "Einstein-scalar-Gauss-Bonnet"</code> and <code>GenericModel -&gt; "Einstein-scalar-Gauss-Bonnet"</code>; specialise parameters by replacement after conversion. Two TTS vertices generate g1-squared diagrams of total order kappa^4 even though each vertex is at most order kappa^2. The <a href="Models/ScalarGaussBonnet/NativeModel.html">model guide</a> gives the exact action and native recipe.</p>
+<p><code>GR-SU-N-Yang-Mills</code> contains SU(N) Yang–Mills and one fundamental Dirac quark
+flavour with symbolic <a href="Parameters/Conventions/SUNN.html"><code>SUNN</code></a>, unassigned <a href="Parameters/YangMills/YangMillsCoupling.html"><code>YangMillsCoupling</code></a> and <a href="Parameters/YangMills/QuarkMass.html"><code>QuarkMass</code></a>.
+<code>F[1]</code>/<code>-F[1]</code> are quark/antiquark, <code>S[1]</code>/<code>-S[1]</code> the vector gravitational
+ghosts (formerly <code>F</code>), and <code>U[1]</code>/<code>-U[1]</code> the scalar YM ghosts. Both gauges are
+fixed (GR 2, YM −1). The <a href="Models/YangMills/NativeModel.html">model guide</a>
+documents its 21 families, colour/fermion conventions and native workflow.
+See the <a href="ScientificScope.html#Yang%E2%80%93Mills%20and%20fermions">Scientific scope</a>, including
+selected symbolic-D/mass Ward checks and the FORM example. The Yang–Mills model’s native loop amplitudes remain unverified. For the independently checked minimal-scalar loop see <a href="Examples/index.html">example 08</a>. The previous <a href="ScientificScope.html#Yang%E2%80%93Mills%20and%20fermions">Scientific scope</a>
+for mixed gluon κ powers is retained separately.</p>
+<h2 id="citation-guidance">Citation guidance</h2>
+<p><a href="Services/PackageInformation/FeynGravHowToCite.html"><code>FeynGravHowToCite[]</code></a> prints the four FeynGrav references with links, followed by a reminder to cite dependencies when used, and returns <code>Null</code>. Cite the publications relevant to the version and features used. Notebook references are clickable; a kernel without a front end prints citation text and URLs. No libraries, settings, network requests or calculations are involved. Any supplied arguments return <code>Failure["InvalidArgumentCount", ...]</code>. The command appears in <a href="Services/PackageInformation/FeynGravCommands.html"><code>FeynGravCommands[]</code></a> and in startup help.</p>
+<p>The initialisation banner identifies the default import requests: cubic/quartic gravity and matter interactions with up to two gravitons. It lists the seven supplied FeynArts models by their descriptive names, without initialising them. The banner uses FeynCalc-style text with automatic wrapping and links to the help commands; publication references are shown by <a href="Services/PackageInformation/FeynGravHowToCite.html"><code>FeynGravHowToCite[]</code></a>. Actual import failures remain reported by the existing initialisation diagnostics; consult <a href="Services/LibraryManagement/FeynGravLibraryInformation.html"><code>FeynGravLibraryInformation[]</code></a> for successful imports.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#contents">Contents</a></li>
+<li><a href="#conventions-and-return-values">Conventions and return values</a></li>
+<li><a href="#conventions-report">Conventions report</a></li>
+<li><a href="#density-vierbein-gravity-and-scalar-rules">Density vierbein gravity and scalar rules</a></li>
+<li><a href="#propagators">Propagators</a></li>
+<li><a href="#interaction-vertices">Interaction vertices</a></li>
+<li><a href="#polarisation-objects">Polarisation objects</a></li>
+<li><a href="#projectors-and-operators">Projectors and operators</a></li>
+<li><a href="#library-importers">Library importers</a></li>
+<li><a href="#library-import-records">Library import records</a></li>
+<li><a href="#gauge-parameters-and-coupling">Gauge parameters and coupling</a></li>
+<li><a href="#command-discovery-and-initialisation">Command discovery and initialisation</a></li>
+<li><a href="#form-commands">FORM commands</a></li>
+<li><a href="#native-scalar-extensions">Native scalar extensions</a></li>
+<li><a href="#citation-guidance">Citation guidance</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="UserGuide · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>UserGuide · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="assets/manual.css" rel="stylesheet"/>
+<script defer="" src="assets/manual.js"></script>
+<script defer="" src="assets/math-config.js"></script>
+<script defer="" src="assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="index.html" data-index="assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="GettingStarted.html">Getting started</a></li>
+<li><a aria-current="page" href="UserGuide.html">User guide</a></li>
+<li><a href="Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="Topics.html">Commands by subject</a></li>
+<li><a href="Symbols.html">Alphabetical index</a></li>
+<li><a href="Models.html">Physical models</a></li>
+<li><a href="Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="Examples/index.html">Worked examples</a></li>
+<li><a href="Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="ScientificScope.html">Scientific scope</a></li>
+<li><a href="ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="UserGuide.html">User guide</a></nav>
+<article><p><a id="feyngrav-420"></a></p>
+<h1 id="feyngrav-500">FeynGrav 5.0.0</h1>
+<p class="source-links"><a href="index.html">Directory overview</a> · <a href="GettingStarted.html">Getting started</a> · <a href="Conventions.html">Common conventions</a></p>
+<p><strong>FeynGrav 5.0.0.</strong> See the <a href="ReleaseNotes-5.0.0.html">5.0.0 release notes</a> for migration instructions and the <a href="ReleaseNotes-4.2.0.html">4.2.0 release notes</a> for the preceding version.</p>
+<p>FeynGrav is an extension of FeynCalc for gravitational Feynman rules in the Wolfram Language. It provides propagators, interaction vertices, polarisation tensors, and tools for working with the Nieuwenhuizen operators.</p>
+<p><a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify</code></a> sends supported Lorentz tensors, rank-four epsilon tensors, ordinary Dirac chains and traces, and fundamental SU(N) colour expressions to FORM, then reconstructs the results in FeynCalc notation.</p>
+<p>Supported models include general relativity, minimally coupled scalar, fermion and vector fields, SU(N) Yang–Mills theory, Horndeski interactions, axion-like couplings, and quadratic gravity. The package also includes a massive-gravity propagator and Cheung–Remmen variables for general relativity.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="index.html">Documentation index</a> and <a href="Reference.html">function reference</a></li>
+<li><a href="#Requirements">Requirements</a></li>
+<li><a href="#Installation%20and%20help">Installation and help</a></li>
+<li><a href="#loading-a-local-installation">Loading a local installation</a></li>
+<li><a href="OptionalDependencies.html">Optional dependency setup</a></li>
+<li><a href="#Interaction%20libraries">Interaction libraries</a></li>
+<li><a href="#CalcFormConverter">Calculations with FORM</a></li>
+<li><a href="#Examples">Examples</a></li>
+<li><a href="#Benchmarks">Benchmarks</a></li>
+<li><a href="#Package%20structure">Package structure</a></li>
+<li><a href="#Troubleshooting%20and%20support">Troubleshooting and support</a></li>
+<li><a href="#Version%20history">Version history</a></li>
+<li><a href="#Citations%20and%20licence">Citations and licence</a></li>
+</ul>
+<p><a name="Requirements"></a></p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong>FeynCalc 10.2.1 or newer.</strong> Version 10.2.1 moved legacy functions, including the native <code>Calc</code>, out of the core package. FeynGrav does not require <code>Calc</code> or FeynCalcLegacy. See the <a href="https://github.com/FeynCalc/feyncalc/releases/tag/Release-10_2_1">FeynCalc 10.2.1 release</a> and <a href="https://feyncalc.github.io/">installation instructions</a>.</li>
+<li><strong>Wolfram Mathematica / Wolfram Language 12.2 or newer.</strong> The package uses language features introduced in 12.2, including <a href="https://reference.wolfram.com/language/ref/WithCleanup.html">WithCleanup</a>. Use a Wolfram version also supported by your chosen FeynCalc release. Compatibility checks used Wolfram 15.0.1 and FeynCalc 10.2.1; the full range of older Wolfram versions has not been tested.</li>
+<li><strong>FORM is optional for ordinary FeynGrav use.</strong> Loading the package and exporting or importing FORM files do not require a FORM installation. Executing those files requires FORM; parallel execution with <code>FORMThreads &gt; 1</code> requires TFORM. The converter has been tested with FORM/TFORM 4.3. The library generator uses the same converter runtime; compatibility with earlier FORM versions has not been established by the current verification. Obtain executables from the <a href="https://github.com/form-dev/form">FORM project</a> or your distribution's packages.</li>
+</ul>
+<p>For workflows using FeynArts, FeynHelpers/Package-X, or FORM/TFORM, follow <a href="OptionalDependencies.html">optional dependency setup and checks</a>. Install only the tools required by your chosen workflow.</p>
+<p><a name="Installation and help"></a></p>
+<h2 id="installation-and-help">Installation and help</h2>
+<h3 id="automatic-installation">Automatic installation</h3><div class="install-notice" role="note"><strong>Before you install</strong><br/>These instructions describe the forthcoming 5.0.0 installer. The public <code>main</code> branch still installs 4.2.0. For that version, use the <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">4.2.0 release</a> and its matching installer.</div>
+<p><code>InstallFeynGrav[]</code> downloads the current contents of public <code>main</code>. To install a specific ZIP, load its accompanying <code>install.m</code> and set <code>FeynGravArchive</code> to the ZIP’s path. Use the 5.0.0 installer with the 5.0.0 archive because the 4.2.0 installer expects an older directory layout. The installer protects existing Git working copies.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Import["https://raw.githubusercontent.com/BorisNLatosh/FeynGrav/main/install.m"];
+InstallFeynGrav[]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Importing the script only defines the installer and prints instructions. <code>InstallFeynGrav[]</code> downloads GitHub <code>main</code>, checks the archive and bundled default libraries, verifies FeynCalc and the staged package in fresh kernels, and installs into <code>$UserBaseDirectory/Applications/FeynGrav</code>. No Git, Python, FORM or administrator access is required for this installation. If Mathematica reports <code>InternetDisabled</code>, enable <code>$AllowInternet = True</code> in the current session or use a local archive with FeynCalc preinstalled; the installer does not override your Internet setting. Internet access to GitHub and permission to launch a fresh Wolfram kernel are required; an inability to launch a kernel or a 180-second verification timeout produces a failure.</p>
+<details>
+<summary>Optional: install a specific published version</summary>
+<p>The default remains installation from <code>main</code>; ordinary installation does not require choosing a tag.</p>
+<p>To install the published 4.2.0 baseline, select its tag explicitly:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">InstallFeynGrav[FeynGravReference -&gt; "v4.2.0"]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>This selects the package archive at that tag; the preceding <code>Import</code> still loads the installer from <code>main</code>. For a fully pinned workflow, load <code>install.m</code> from the same tag by replacing <code>main</code> in its URL with <code>v4.2.0</code>. A commit hash may also be supplied through <code>FeynGravReference</code>.</p>
+</details>
+<p>A compatible FeynCalc installation is retained. If FeynCalc is missing or older than 10.2.1, the installer asks before invoking the <a href="https://feyncalc.github.io/">official FeynCalc installer</a>, whose own prompts remain enabled. Its changes are separate from FeynGrav installation and are not rolled back by this installer. FORM/TFORM and additional library datasets are not installed. The FeynGrav installer does not change front-end preferences; the official FeynCalc installer may offer its own preference settings.</p>
+<p>When FeynGrav already exists, replacement is requested only after the new package passes verification. The complete old directory is retained beside it under a unique <code>FeynGrav.backup-...</code> name. Additional libraries, edited notebooks and configuration remain in that backup; they are not merged into the new installation automatically. If the replacement move fails, the installer attempts to restore the old directory and reports recovery paths if restoration fails.</p>
+<p>After installation, <strong>restart the kernel</strong>, then load the package with <code>&lt;&lt; FeynGrav`</code>. A successful call returns an association with <code>InstalledPath</code>, <code>Reference</code>, <code>Source</code>, <code>Verification</code> and <code>BackupPath</code>; failures return a <code>Failure</code> with an explanation. Incomplete archives report <code>MissingFiles</code>; failed fresh-kernel checks include stdout/stderr and exit status under <code>Verification["Diagnostics"]</code> (or directly in a probe failure). These diagnostics remain available after temporary files are cleaned up. <code>Reference</code> is <code>Null</code> for a local archive, whose provenance the installer cannot infer. A custom destination does not automatically change <code>$Path</code>; load its <code>FeynGrav.wl</code> by absolute path, or add its parent directory to <code>$Path</code> yourself.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InstallFeynGravTo</code></td>
+<td><code>Automatic</code></td>
+<td>User <code>Applications/FeynGrav</code> directory; otherwise an absolute package-directory path. Git checkouts and destinations inside them are refused.</td>
+</tr>
+<tr>
+<td><code>FeynGravReference</code></td>
+<td><code>"main"</code></td>
+<td>Official GitHub branch, tag or commit. Pin a commit for reproducible installation.</td>
+</tr>
+<tr>
+<td><code>FeynGravArchive</code></td>
+<td><code>Automatic</code></td>
+<td>Download from GitHub, or use a local ZIP containing a single package root. A local archive takes precedence over the reference. Use only trusted archives: verification loads their Wolfram code.</td>
+</tr>
+<tr>
+<td><code>OverwriteFeynGrav</code></td>
+<td><code>Automatic</code></td>
+<td>Ask before replacing an existing installation. <code>True</code> consents with a retained backup; <code>False</code> refuses.</td>
+</tr>
+<tr>
+<td><code>InstallFeynCalcDependency</code></td>
+<td><code>Automatic</code></td>
+<td>Ask before invoking FeynCalc's installer when needed. <code>True</code> consents; <code>False</code> requires compatible FeynCalc to be installed already.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notebook sessions display consent dialogs. Without a notebook front end, a required <code>Automatic</code> consent returns <code>Failure["ConsentRequired", ...]</code>; set the relevant option explicitly. Consenting to FeynCalc installation does not suppress its own prompts, so unattended use should preinstall FeynCalc and set <code>InstallFeynCalcDependency -&gt; False</code>.</p>
+<p>After loading the <code>install.m</code> supplied with the ZIP, substitute its absolute archive path below. The installer returns an association containing <code>InstalledPath</code>. In a fresh kernel, add its parent to <code>$Path</code> before following <a href="GettingStarted.html">Getting started</a>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">InstallFeynGrav[
+  FeynGravArchive -&gt; "/absolute/path/to/FeynGrav.zip",
+  InstallFeynGravTo -&gt; FileNameJoin[{$TemporaryDirectory, "FeynGrav-install-test", "FeynGrav"}],
+  InstallFeynCalcDependency -&gt; False,
+  OverwriteFeynGrav -&gt; False
+]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The installer accepts ordinary ZIP archives; encrypted, split, ZIP64 and link-containing archives are rejected. Interrupted or failed operations may report retained temporary paths for manual inspection. Successful backups are never deleted automatically.</p>
+<h3 id="loading-a-local-installation">Loading a local installation</h3>
+<p>To select a particular copy when several versions are installed, start a fresh kernel and load its package entry point directly.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Get["/absolute/path/to/FeynGrav/FeynGrav.wl"];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Replace the path with the location of your installation. For FeynArts calculations, request the add-on first, as described in the <a href="Models/FeynArts.html#Common%20loading%20workflow">native-model loading guide</a>. The startup banner reads <strong>FeynGrav 5.0.0</strong>. Use the examples and libraries from that installation and restart the kernel before switching versions.</p>
+<h3 id="manual-installation-and-help">Manual installation and help</h3>
+<ol>
+<li>Install FeynCalc and verify that it loads in a fresh kernel.</li>
+<li>Evaluate <code>$UserBaseDirectory</code> in Mathematica. Place the complete <code>FeynGrav</code> directory inside its <code>Applications</code> subdirectory, so the main file is at <code>Applications/FeynGrav/FeynGrav.wl</code>. Retain all package subdirectories, including <code>Rules/</code>, <code>Libs/</code> and <code>FeynGravSimplify/</code> with its nested <code>CalcFormConverter/</code> engine.</li>
+<li>Load FeynGrav:</li>
+</ol>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>FeynGrav loads FeynCalc if necessary, along with its own rules, default interaction libraries, and CalcFormConverter. Loading does not probe or install FORM or launch a FORM process. Restart the kernel after updating package files.</p>
+<p>Check <code>FeynGrav`FeynGravInitialized</code> before using the rules if loading reported an error. An incomplete companion or a failed required library import leaves it <code>False</code>. A failed or aborted initialisation restores the caller's context and search path. Restore the affected files from a trusted copy and retry with an explicit <code>Get["FeynGrav`"]</code>. A normal reload can reuse healthy companion packages and their option settings.</p>
+<p>Use <code>FeynGravCommands[]</code> to list available commands. Mathematica's <code>?FunctionName</code> syntax displays usage information, including <code>?GravitonVertex</code>, <code>?FeynGravImportGravitons</code>, and <code>?FeynGravSimplify</code>. Calculation workflows are provided in the <a href="#Examples">examples</a>.</p>
+<p><a name="Interaction libraries"></a></p>
+<h2 id="interaction-libraries">Interaction libraries</h2>
+<p>At initialisation, FeynGrav calls <code>FeynGravImportGravitons[2]</code>, <code>FeynGravImportScalars[2]</code>, <code>FeynGravImportFermions[2]</code>, and <code>FeynGravImportVectors[2]</code>. Additional sectors and higher orders must be loaded explicitly.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Commands</th>
+<th>Meaning of the requested order <code>n</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FeynGravImportGravitons[n]</code>, <code>FeynGravImportQuadraticGravity[n]</code></td>
+<td>Load vertex libraries through order <code>n</code>; order <code>n</code> supplies a vertex with <code>n + 2</code> graviton legs.</td>
+</tr>
+<tr>
+<td><code>FeynGravImportScalars[n]</code>, <code>FeynGravImportFermions[n]</code>, <code>FeynGravImportVectors[n]</code></td>
+<td>Load matter vertices with up to <code>n</code> graviton legs.</td>
+</tr>
+<tr>
+<td><code>FeynGravImportSUNYM[n]</code>, <code>FeynGravImportAxionVectorVertex[n]</code></td>
+<td>Load the corresponding matter interactions with up to <code>n</code> graviton legs.</td>
+</tr>
+<tr>
+<td><code>FeynGravImportScalarGaussBonnet[n]</code></td>
+<td>Load vertices with 2 through <code>n</code> graviton legs; the flat-background interaction begins at two.</td>
+</tr>
+<tr>
+<td><code>FeynGravImportHorndeskiG2[]</code> through <code>FeynGravImportHorndeskiG5[]</code></td>
+<td>Load all available libraries for the selected Horndeski sector.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The order-limited import commands load up to the available order when the requested maximum is higher than the installed libraries. They read local files; they do not download missing libraries. Imports are silent by default (<code>Verbose -&gt; False</code>). Use <code>Verbose -&gt; True</code> to report available and imported orders. Consult each command's usage message for its interface.</p>
+<p>Use <code>FeynGravConventions[]</code> for a readable report of geometry, Fourier, dimension, gauge, polarisation, algebra and diagram conventions. It distinguishes fixed definitions from current settings and shows loaded orders and settings changed since import. The command prints static mathematical output (plain text in a kernel without a front end), returns <code>Null</code>, and changes no settings. See the <a href="Reference.html#Conventions%20report">conventions report</a>.</p>
+<p>Use <code>FeynGravLibraryInformation[]</code> to inspect the last successful imports: source paths and hashes, actual orders, import times and relevant settings. <code>FeynGravLibraryInformation[FeynGravImportVectors]</code> selects one importer and identifies settings changed since that import. See <a href="Reference.html#Library%20import%20records">library import records</a> for the scope and limitations.</p>
+<p>Older precomputed rules are available in the <a href="https://data.mendeley.com/datasets/9xrw2jjrbr/2">FeynGrav Libraries dataset, version 2, published 14 May 2024</a>. This dataset predates version 4 and is historical material, not a compatibility-certified extension of this version. <strong>Keep the libraries shipped with your package version; do not overwrite them with files from the dataset or an older installation.</strong> A matching filename or successful import does not establish correct action conventions, coupling powers or normalisation.</p>
+<p>Later releases corrected matter-vertex multiplicities and mixed Yang–Mills coupling powers, among other scientific changes. Older package installations may also contain superseded Horndeski and Gauss–Bonnet rules. Retaining the current ghost rules alone is therefore insufficient. Consult the <a href="ReleaseNotes-4.1.0.html">4.1.0 scientific corrections</a>, <a href="ReleaseNotes-4.2.0.html">4.2.0 release notes</a> and <a href="ScientificScope.html">current scientific scope</a> before reusing older files. A universal rescaling cannot repair all affected rules or saved amplitudes.</p>
+<p>FeynGrav checks the SHA-256 digest of each imported file against <code>Libs/LibraryChecksums.json</code> or the matching checksum supplied by the generator. A failed import preserves the previous rules and their import records for that family. Zero-valued vertices are valid. Checksums detect changed bytes. They do not establish who created a library or whether the formula is correct. <strong>Load only trusted libraries</strong>, since Mathematica evaluates their contents.</p>
+<p>To add an order, use the current generator in a separate directory.</p>
+<ol>
+<li>Select a separate <code>OutputDirectory</code> in the <a href="Services/LibraryGeneration/Guide.html">library generator</a>. Check the documented source bounds and unresolved sectors.</li>
+<li>Establish compatibility with the current action, conventions and documented corrections through an independent mathematical comparison. Preserve the source version and file identities.</li>
+<li>In a separate package copy, put the generated file in <code>Libs/</code> and its matching <code>&lt;filename&gt;.sha256</code> in <code>Libs/LibraryChecksums/</code>. Keep the shipped JSON file intact. An individual checksum takes precedence for its file. Restore the library and its matching metadata together if a check fails.</li>
+<li>In a fresh kernel use the relevant importer with <code>Verbose -&gt; True</code>. Inspect <code>FeynGravLibraryInformation[]</code> for the actual loaded orders, paths and hashes before adopting the new rules.</li>
+</ol>
+<p>Most users can start with the shipped libraries. Additional stored orders are not guaranteed to exist for every sector. Restart the kernel and recompute affected expressions after changing a library set; previously saved results do not update themselves.</p>
+<h2 id="feynarts-models">FeynArts models</h2>
+<p>Each folder under <code>FeynArts/Models/</code> contains a matching <code>.gen</code> and <code>.mod</code> pair and its <code>manifest.json</code>. The <a href="Models/FeynArts.html">model catalogue</a> links to each model’s guide. Loading FeynArts together with FeynGrav registers these model folders on FeynArts' <code>$ModelPath</code>, so the supplied models are available by name:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-wl">$LoadAddOns = {"FeynArts"};
+&lt;&lt; FeynGrav`;
+
+InitializeModel["GR", GenericModel -&gt; "GR"];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>GenericModel</code> is required because the classes file does not name its generic model and the FeynArts default is the stock <code>"Lorentz"</code> file. The snapshot covers the cubic and quartic graviton interactions and the oriented ghost coupling at gauge parameter 2 with symbolic <code>D</code>. The ordinary ghost line is <code>-I MTD[mu,nu] FAD[p]</code>. This release is ready for three-/four-graviton trees; loop compatibility checks are deferred and the optional bridge deliberately rejects the new snapshot's loop requests. Start a fresh kernel after updating the model. See the <a href="Models/GeneralRelativity/NativeModel.html">GR guide</a> for details and hashes, and <code>Examples/04. Graviton_Scattering_Tree_Level_FeynArts.nb</code> for a worked off-shell four-graviton tree calculation.</p>
+<p>A separate <a href="Models/Scalar/NativeModel.html">Single-Scalar-Tensor-Minimal-Coupling model</a> adds one real minimally coupled scalar of arbitrary symbolic mass, including <code>TSS</code> and <code>TTSS</code> through <span class="arithmatex">\(\kappa^2\)</span>. It is supplied ready for the tested native tree workflows; no rebuild is needed. Use <code>InitializeModel["Single-Scalar-Tensor-Minimal-Coupling", GenericModel -&gt; "Single-Scalar-Tensor-Minimal-Coupling"]</code> with the same loading workflow; its guide also shows explicit path registration without loading FeynGrav. The optional pure-GR bridge is unchanged; independent positive cubic and quartic scalar self-interactions are included. Setting both couplings to zero gives the minimal massive scalar sector. With both potential couplings zero, <a href="Examples/index.html">example 08</a> checks the five one-loop diagrams for the scalar–graviton vertex, its off-shell UV tensor and selected long-distance coefficients. Non-minimal interactions use separate models.</p>
+<p>The <a href="Models/YangMills/NativeModel.html">GR + SU(N) Yang–Mills model</a>
+uses <code>"GR-SU-N-Yang-Mills"</code> for both model names. It includes all 21 families
+through κ² per vertex, with symbolic D/N, <code>YangMillsCoupling</code>, both ghost species
+and five/six-leg contacts. It includes one massive fundamental quark flavour (<code>QuarkMass</code>), with <code>F[1]</code>
+for quarks, <code>S[1]</code> for vector GR ghosts and <code>U[1]</code> for YM ghosts. Selected native
+tree Ward checks passed for this Yang–Mills model. Its loop amplitudes remain unverified.</p>
+<p><a name="CalcFormConverter"></a></p>
+<p><a id="calcformconverter"></a></p>
+<h2 id="calculations-with-form">Calculations with FORM</h2>
+<p>Use <a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify</code></a> for a complete calculation. Loading FeynGrav supplies it automatically. For standalone use, load <code>FeynGravSimplify/FeynGravSimplify.wl</code> as shown in the <a href="Services/Calculation/Guide.html#Manual%20workflow">FORM workflow</a>. It supports exact Lorentz tensors and polarisation vectors, rank-four single-space epsilon tensors, ordinary Dirac chains and traces, fundamental SU(N) colour tensors and traces, ordinary quadratic propagators, and scalar <code>A0</code> through <code>D0</code> notation. Supported Dirac and colour processing are enabled by default. External spinors, gamma-five, mixed Lorentz spaces and general Lie groups remain outside this interface.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify[expr, opts]</code></a></td>
+<td>Run the complete calculation and return the reconstructed result.</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/FeynGravFORMExport.html"><code>FeynGravFORMExport[expr, file, options]</code></a></td>
+<td>Write a FORM program and its JSON mapping; return the input, mapping, and expected result paths.</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/FeynGravFORMImport.html"><code>FeynGravFORMImport[resultFile, mappingFile]</code></a></td>
+<td>Reconstruct the dedicated FORM result in FeynCalc internal notation.</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/FeynGravFORMCheck.html"><code>FeynGravFORMCheck[options]</code></a></td>
+<td>Locate the selected FORM/TFORM executable and verify it with a small calculation.</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/FeynGravFORMInstall.html"><code>FeynGravFORMInstall[options]</code></a></td>
+<td>Check availability and explicitly attempt installation on supported Debian/Ubuntu systems.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="Compatibility.html">Using an older notebook?</a></p>
+<p><code>FORMThreads -&gt; Automatic</code> is the default for checking, installation, and calculation: it prefers up to eight TFORM workers, capped by the processor count, and falls back to serial FORM when TFORM is missing. Explicit worker counts do not fall back; an explicit executable with automatic threads uses one worker. More workers do not guarantee a faster calculation.</p>
+<p><code>ShowTiming -&gt; True</code> on <code>FeynGravSimplify</code> reports separate export, backend
+execution and import wall times, plus performed analytic/conversion stages and
+an independently measured total. Backend time includes process communication
+and cleanup; it is not FORM algebra CPU time. <code>ShowProgress</code> separately reports
+stages and elapsed execution time. Final completion follows requested integral
+evaluation and PaVe conversion. Use <code>AbsoluteTiming</code> around the command for an
+independent complete-call measurement; the displayed total ends before the final
+native error summary. See the <a href="Services/Options/ShowTiming.html">timing boundaries</a>.</p>
+<p>The converter performs algebra and Lorentz contractions. It automatically groups complete propagator products, applies guarded numerator cancellation, and simplifies eligible scalar coefficients in FORM. Prepared tensor stages and incremental, factor-preserving import reduce intermediate work; these are automatic implementation choices, not new public options. With <code>LoopMomenta -&gt; {q}</code>, default <code>TensorDecomposition -&gt; True</code> expresses one-loop integrals through tensor coefficient functions using FeynCalc's <code>I Pi^2</code> conversion normalisation. Empty loop metadata or <code>TensorDecomposition -&gt; False</code> retains integrand algebra. <code>DropScaleless -&gt; False</code> preserves formal scaleless terms. Optional <code>ReduceLoopCoefficients -&gt; True</code> lowers repeated propagator powers in FORM and can also process previously computed coefficients without declaring a new integration variable. Singular and unsupported families remain formal. The default <code>ReduceToScalarMasters -&gt; True</code> further reduces supported coefficients through boxes to scalar PaVe masters, including necessary repeated-power reduction. Set it to False to stop at coefficient functions. Exceptional and preserved scaleless cases may remain formal, with a partial-reduction diagnostic.</p>
+<p>With the default <code>EvaluateIntegrals -&gt; False</code>, masters remain symbolic. Explicit
+<a href="Services/Options/EvaluateIntegrals.html">EvaluateIntegrals</a> adds evaluation only
+in its documented domains. No missing diagram symmetry factors, additional
+integration-measure factors or renormalisation prescriptions are supplied. Checking and calculating never install software implicitly.</p>
+<p>See the <a href="Services/Calculation/Guide.html">user guide</a> for workflows, supported expressions, options, installation details, and performance guidance; the <a href="Services/Calculation/SavedFiles.html">format specification</a> for saved-file compatibility.</p>
+<h3 id="simplified-front-end">Simplified front end</h3>
+<p>The default <code>Method -&gt; Automatic</code> and explicit <code>Method -&gt; "FORM"</code> select the full pipeline. The restricted <code>"FORMBenchmark"</code> method accepts only its documented inputs and settings. See <a href="Services/Calculation/Methods.html">calculation methods</a>.</p>
+<p><code>FeynGravSimplify</code> defaults to <code>PaVeToABCD -&gt; True</code>: supported final coefficients
+become named integral functions such as <code>A0</code>, <code>B0</code>, <code>C0</code> and <code>D0</code>. Use <code>False</code>
+to preserve the prior PaVe output. Unsupported coefficients remain. This option
+is independent of tensor/master reduction and is a Boolean no-op on restricted
+methods. See the <a href="Services/Calculation/Guide.html#Final%20PaVe%20conversion%20%28%60FeynGravSimplify%60%20only%29">full contract</a>.</p>
+<p>For classified one-loop pole terms, explicitly select <code>ResultPart -&gt; "UV"</code> or
+<code>"IR"</code>; <code>All</code> keeps the ordinary calculation. Both pole modes require
+<code>EvaluateIntegrals -&gt; False</code>. Both pole modes accept either Boolean <code>DropScaleless</code> setting and preserve the requested pole locally, including during fallback. A retained massless bubble at zero invariant gives <code>2/EpsilonIR</code> in IR mode before the raw-integral measure. An input that has already evaluated to zero has lost that information. These modes do not provide a complete UV/IR/finite split; see the
+<a href="Services/Options/ResultPart.html">domains and option policies</a>.</p>
+<p>A failed <code>FeynGravSimplify</code> call emits a concise native Wolfram message and
+returns the original structured <code>Failure</code>, independently of progress/timing
+flags. Use <code>FailureQ</code> to inspect the result. Native <code>Check</code> responds to messages,
+including valid-result warnings, so it can replace a returned value with its
+fallback. <code>Quiet</code>/<code>Off</code> control display without changing the failure payload.
+See <a href="Services/Calculation/Guide.html#error-messages-and-returned-failures">error messages and returned failures</a>
+for suppression nesting, retained files and cancellation limits.</p>
+<p><a name="Examples"></a></p>
+<h2 id="examples">Examples</h2>
+<p>The <a href="Examples/index.html">examples guide</a> lists the numbered notebooks in their suggested reading order, with requirements and scope. Run each notebook in a fresh kernel and evaluate its setup cells before its calculation cells.</p>
+<p>Example 08 recomputes the one-loop scalar–graviton vertex with its native symmetry factors. Examples 07, 09 and 11 illustrate collecting scalar integrals, isolating gravitational exchange and testing graviton Ward identities. See the <a href="Examples/index.html#Verification%20and%20saved-output%20status">checked calculations and saved displays</a>.</p>
+<p>Use the <a href="Examples/index.html">complete notebook catalogue</a> for all eighteen examples, including massive quark graviton emission in example 13 and four-graviton scattering in quadratic gravity in example 14. That page maintains the reading order, dependency list and <a href="Examples/index.html#Verification%20and%20saved-output%20status">per-notebook verification and saved-output status</a>.</p>
+<p>The selected scalar-model checks are described in <a href="ScientificScope.html#Scalar%20models">Scientific scope</a>. For examples 12 and 13, see the <a href="ScientificScope.html#Yang%E2%80%93Mills%20and%20fermions">Yang–Mills and fermion scope</a>. These model checks and saved notebook results have distinct verification limits.</p>
+<p>The converter's <code>FeynGravSimplify/CalcFormConverter/Examples/ScalarBubble.wl</code> demonstrates manual and automated FORM workflows for a scalar-projected quadratic-gravity bubble. It requires the cubic quadratic-gravity library, loaded with <code>FeynGravImportQuadraticGravity[1]</code>, and FORM/TFORM for execution.</p>
+<p><a name="Benchmarks"></a></p>
+<h2 id="benchmarks">Benchmarks</h2>
+<p>The <a href="Benchmarks/index.html">Benchmark notebooks</a> measure export, FORM execution, import, complete CalcFormConverter calls and library generation. Select <strong>Quick</strong> or <strong>Full</strong> before running. Inputs and import fixtures are generated locally; no extra tools beyond Mathematica, the package dependencies, and FORM/TFORM are required. Reports include raw timings, validation status and source hashes.</p>
+<p><a name="Package structure"></a></p>
+<h2 id="package-structure">Package structure</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FeynGrav.wl</code></td>
+<td>Main package, public commands, and library loading.</td>
+</tr>
+<tr>
+<td><code>Conventions.wl</code></td>
+<td>Read-only conventions report and static formatting.</td>
+</tr>
+<tr>
+<td><code>Rules</code></td>
+<td>Interaction-rule construction, structural validation and projector utilities.</td>
+</tr>
+<tr>
+<td><code>Libs</code></td>
+<td>Precomputed vertex libraries and the <a href="Services/LibraryGeneration/Guide.html">library generator</a>, which uses CalcFormConverter.</td>
+</tr>
+<tr>
+<td><code>Examples</code></td>
+<td>Calculation notebooks.</td>
+</tr>
+<tr>
+<td><a href="Models/FeynArts.html">FeynArts/Models</a></td>
+<td>Seven native model bundles, with their field content, vertex cutoffs and verified examples.</td>
+</tr>
+<tr>
+<td><a href="index.html">Documentation</a></td>
+<td>Model descriptions, command reference and usage guides.</td>
+</tr>
+<tr>
+<td><a href="Benchmarks/index.html">Benchmark</a></td>
+<td>Reproducible converter and library-generation measurements.</td>
+</tr>
+<tr>
+<td><code>FeynGravSimplify/FeynGravSimplify.wl</code></td>
+<td>Standalone calculation entry point.</td>
+</tr>
+<tr>
+<td><code>FeynGravSimplify/CalcFormConverter/</code></td>
+<td>FORM engine, runtime, templates and converter examples.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a name="Troubleshooting and support"></a></p>
+<h2 id="troubleshooting-and-support">Troubleshooting and support</h2>
+<ul>
+<li><strong>The package cannot be found:</strong> check that <code>FeynGrav.wl</code> is directly inside <code>$UserBaseDirectory/Applications/FeynGrav</code>, and that FeynCalc loads in the same kernel.</li>
+<li><strong>A vertex remains unevaluated or a library cannot be loaded:</strong> check the argument syntax, required sector, and installed library order. Use <code>Verbose -&gt; True</code> on the relevant import command to inspect what is available.</li>
+<li><strong>FORM works in a terminal but cannot be found in Mathematica:</strong> the kernel may have a different <code>PATH</code>. Supply the absolute executable path using <code>FORMExecutable</code> when checking or calculating. Multiple workers require a working TFORM executable.</li>
+<li><strong>A FORM calculation returns <code>Failure</code>:</strong> read the native summary, then inspect the complete failure's nested cause, stage, process and available paths. Early refusals may create no job; a later analytic/conversion failure can follow successful full-job cleanup. Use <code>KeepFiles -&gt; True</code> in advance when those files are needed. The summary reports a retained directory only when it exists. See <a href="Services/Calculation/SavedFiles.html#diagnostic-files-and-failed-calls">saved diagnostics</a> and <a href="Services/Calculation/Guide.html#Troubleshooting">troubleshooting</a>.</li>
+<li><strong>Definitions appear inconsistent after an update:</strong> restart the kernel and rerun the notebook's setup cells.</li>
+</ul>
+<p>Report problems through <a href="https://github.com/BorisNLatosh/FeynGrav/issues">GitHub issues</a> or contact Dr Boris Latosh at <a href="mailto:latosh.boris@gmail.com">latosh.boris@gmail.com</a>. Include your operating system, Wolfram and FeynCalc versions, FeynGrav revision, and a minimal reproducible expression. For converter issues, include the FORM/TFORM version, options, full failure details, and relevant logs.</p>
+<p><a name="Version history"></a></p>
+<h2 id="version-history">Version history</h2>
+<h3 id="version-500">Version 5.0.0</h3>
+<p>The <a href="ReleaseNotes-5.0.0.html">5.0.0 release notes</a> list the changes since 4.2.0, the supported domains and the calculations affected by corrected rules.</p>
+<h3 id="version-420">Version 4.2.0</h3>
+<p>Version 4.2.0 is a minor release because it adds compatible public commands
+and calculation capabilities. It introduces <code>FeynGravSimplify</code> and four
+<code>FeynGravFORM*</code> wrappers, one-loop coefficient/master reduction, shared output
+and bounded coefficient simplification, plus reliability and example repairs.
+The existing <code>CalcForm*</code> commands remained available in 4.2.0. See the
+<a href="ReleaseNotes-4.2.0.html">4.2.0 release notes</a> for verification and migration
+limits.</p>
+<h3 id="version-410-20-october-2026">Version 4.1.0 — 20 October 2026</h3>
+<p>Release tag: <code>v4.1.0</code>. See the <a href="ReleaseNotes-4.1.0.html">4.1.0 release notes</a> for migration instructions, scientific corrections and known limitations.</p>
+<p>From this release onward, versions follow MAJOR.MINOR.PATCH: incompatible public-interface changes increment MAJOR, compatible additions MINOR, and compatible corrections PATCH. Version 4.1.0 is the explicitly chosen transition release and includes the incompatible changes listed below.</p>
+<ul>
+<li>Added a two-command installer with dependency checks, package verification, and backups when replacing an existing installation.</li>
+<li>Added CalcFormConverter for exchanging supported FeynCalc expressions with FORM, including Lorentz contractions, rank-four epsilon tensors, ordinary Dirac algebra, and fundamental SU(N) colour algebra. Automated FORM/TFORM execution includes timing and progress reporting.</li>
+<li>Added automatic propagator grouping, guarded numerator cancellation, coefficient simplification, verified tensor-stage symmetries and incremental result import. See the <a href="Services/Calculation/Guide.html">current converter guide</a> for scope and memory limits.</li>
+<li>Added D-dimensional polarisation vectors and factorised polarisation tensors in four and D dimensions.</li>
+<li>Migrated interaction-library generation to CalcFormConverter and added reproducible benchmarks for conversion and library generation.</li>
+<li>Improved rule-input validation and library loading, preserving existing definitions when an import fails.</li>
+<li>Added <code>FeynGravConventions[]</code> and <code>FeynGravLibraryInformation[]</code> to inspect mathematical conventions, current settings, and the provenance of loaded libraries.</li>
+<li>Expanded the function reference and numbered the calculation examples, including native scalar, John and EsGB scattering.</li>
+<li>Added four standalone native FeynArts models through κ² per vertex: GR, a massive scalar with cubic/quartic potential, John and Einstein–scalar–Gauss–Bonnet. Loop validation is deferred.</li>
+<li>Corrected the ordinary gravitational ghost sign, scalar potential/EsGB source normalisations and missing graviton differentiation multiplicities; rebuilt affected libraries and scalar models. See the release notes for scope and evidence.</li>
+<li>Renamed public library importers to <code>FeynGravImport*</code> and their diagnostic option to <code>Verbose</code>, defaulting to <code>False</code>; old names are not aliases.</li>
+<li>Added <code>FeynGravHowToCite[]</code> and refreshed the startup message.</li>
+</ul>
+<p><strong>Compatibility:</strong> requires FeynCalc 10.2.1 or newer and Wolfram Language 12.2 or newer, subject to the requirements of the selected FeynCalc version. The local <code>Calc</code> implementation has been removed, and the library generator is now loaded from <code>Libs/Generator.wl</code>. FORM remains optional for loading FeynGrav; it is required for converter execution and library generation.</p>
+<h3 id="version-40">Version 4.0</h3>
+<ul>
+<li>Revised the BRST treatment of general relativity and quadratic gravity to use a finite set of graviton–Faddeev–Popov ghost interaction rules.</li>
+<li>Added higher-derivative gauge fixing for quadratic gravity, with the corresponding graviton and ghost propagators and ghost–graviton interaction.</li>
+<li>Implemented the pure-gravity Cheung–Remmen formulation, including its auxiliary field, propagators, and finite set of interaction vertices.</li>
+<li>Added commands to construct, invert, and decompose linear combinations of Nieuwenhuizen operators, and updated command descriptions. See <a href="https://doi.org/10.1016/j.cpc.2026.110199">FeynGrav 4.0</a>, <a href="https://arxiv.org/html/2510.17320v3#S4">Section 4</a>.</li>
+</ul>
+<h3 id="version-30">Version 3.0</h3>
+<ul>
+<li>Added Horndeski interactions, scalar–Gauss–Bonnet interactions, axion-like coupling to a vector field, and quadratic gravity.</li>
+<li>Added a massive-graviton propagator.</li>
+<li>Introduced recursive tensor-construction algorithms, memoisation, and FORM-assisted interaction-library generation.</li>
+<li>Added selective loading of interaction libraries and standardised propagator interfaces around FeynCalc’s <code>FAD</code> notation. See <a href="https://arxiv.org/html/2406.14872#S7">FeynGrav 3.0</a>.</li>
+</ul>
+<h3 id="version-20">Version 2.0</h3>
+<ul>
+<li>Extended minimally coupled scalar, Dirac, and vector fields to arbitrary masses.</li>
+<li>Added gravitational interactions for SU(N) Yang–Mills theory, including the associated ghost sector.</li>
+<li>Extended gravitational gauge fixing to an arbitrary gauge parameter and included the corresponding ghost interactions. See <a href="https://arxiv.org/abs/2302.14310">FeynGrav 2.0</a>.</li>
+</ul>
+<h3 id="version-10">Version 1.0</h3>
+<ul>
+<li>Introduced FeynGrav as a FeynCalc extension for gravitational Feynman rules.</li>
+<li>Supported general relativity and minimally coupled massless fields of spin 0, 1/2, and 1.</li>
+<li>Provided examples of tree-level graviton scattering, one-loop self-energies, and scalar–gravity interactions. See <a href="https://arxiv.org/abs/2201.06812">the original FeynGrav publication</a>.</li>
+</ul>
+<p><a name="Citations and licence"></a></p>
+<h2 id="citations-and-licence">Citations and licence</h2>
+<p>Evaluate <code>FeynGravHowToCite[]</code> to print the reference list and links in your session. Like <code>FeynCalcHowToCite[]</code>, it prints guidance and returns <code>Null</code>; it does not fetch information online.</p>
+<p>When using FeynGrav in published work, cite the publications relevant to the version and features used:</p>
+<ul>
+<li>Boris Latosh, <a href="https://doi.org/10.1088/1361-6382/ac7e15">FeynGrav</a>, <em>Classical and Quantum Gravity</em> <strong>39</strong> (2022), 165006.</li>
+<li>Boris Latosh, <a href="https://doi.org/10.1016/j.cpc.2023.108871">FeynGrav 2.0</a>, <em>Computer Physics Communications</em> <strong>292</strong> (2023), 108871.</li>
+<li>Boris Latosh, <a href="https://doi.org/10.1016/j.cpc.2025.109508">FeynGrav 3.0</a>, <em>Computer Physics Communications</em> <strong>310</strong> (2025), 109508.</li>
+<li>Boris Latosh, <em>FeynGrav 4.0</em>, <a href="https://doi.org/10.1016/j.cpc.2026.110199">Comput.Phys.Commun. 326 (2026) 110199</a>. <a href="https://arxiv.org/abs/2510.17320">arXiv:2510.17320</a>.</li>
+</ul>
+<p>Follow the citation guidance of FeynCalc and FORM when using those packages as well.</p>
+<p>FeynGrav is distributed under the GNU General Public Licence version 3; see Licence (<code>LICENSE</code>). Separately downloaded datasets carry the licence stated on their distribution page.</p>
+<h2 id="native-scalar-extensions">Native scalar extensions</h2>
+<p><code>Single-Scalar-Tensor-Minimal-Coupling</code>, <code>John</code> and <code>Einstein-scalar-Gauss-Bonnet</code> are supplied alongside <code>GR</code>, with matching generic/classes files in individual model folders. Use a fresh kernel and the same name for <code>Model</code> and <code>GenericModel</code>. The optional pure-GR bridge remains restricted to its existing processes. See <a href="Models/FeynArts.html">model index</a> for actions, native examples and verification limits. The EsGB source is checked against an independent curvature expansion through four gravitons; the corrected three-graviton library is included. The native bundle still uses only its unchanged two-graviton Gauss–Bonnet contacts. The shipped scalar models stop at order κ² per vertex; potential contacts can still require six legs.</p>
+<p><a href="Examples/index.html#Verification%20and%20saved-output%20status">Example 08</a> checks one loop calculation with the minimal scalar model: the five diagrams of the scalar–graviton vertex with both scalar-potential couplings set to zero. The checks cover the off-shell UV coefficients and selected on-shell long-distance terms. They do not establish other scalar loops, loops in the John or Einstein–scalar–Gauss–Bonnet models, or one-loop support in the separate pure-GR bridge.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#contents">Contents</a></li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#installation-and-help">Installation and help</a></li>
+<li><a href="#interaction-libraries">Interaction libraries</a></li>
+<li><a href="#feynarts-models">FeynArts models</a></li>
+<li><a href="#calculations-with-form">Calculations with FORM</a></li>
+<li><a href="#examples">Examples</a></li>
+<li><a href="#benchmarks">Benchmarks</a></li>
+<li><a href="#package-structure">Package structure</a></li>
+<li><a href="#troubleshooting-and-support">Troubleshooting and support</a></li>
+<li><a href="#version-history">Version history</a></li>
+<li><a href="#citations-and-licence">Citations and licence</a></li>
+<li><a href="#native-scalar-extensions">Native scalar extensions</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

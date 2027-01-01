@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="GravitonVertex · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>GravitonVertex · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../Models.html">Physical models</a></nav>
+<article><h1 id="gravitonvertex">GravitonVertex</h1>
+<p class="source-links"><a href="index.html">Model overview</a> · <a href="../../Conventions.html">Common conventions</a> · <a href="../../Reference.html">Command index</a></p>
+<p>Returns a stored conventional Einstein–Hilbert graviton self-interaction vertex.</p>
+<p><strong>Context:</strong> <code>FeynGrav`</code>. <strong>Documentation baseline:</strong> 5.0.0.</p>
+<h2 id="syntax">Syntax</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">GravitonVertex[mu1, nu1, p1, mu2, nu2, p2, mu3, nu3, p3]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<h2 id="arguments">Arguments</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mui, nui</code></td>
+<td>Two Lorentz indices for graviton leg i.</td>
+</tr>
+<tr>
+<td><code>pi</code></td>
+<td>Incoming momentum of graviton leg i.</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>Number of graviton legs, at least three; inferred from the arguments, not supplied as an extra argument.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="availability">Availability</h2>
+<p>Pass separate index–index–momentum triples, with no enclosing list. The cubic and quartic libraries are loaded initially. For r legs, request <code>FeynGravImportGravitons[r - 2]</code>; this reads installed libraries, caps the request at availability, and does not generate missing rules. The current five-graviton library requires <code>FeynGravImportGravitons[3]</code>. Inspect actual imports with <code>FeynGravLibraryInformation[FeynGravImportGravitons]</code>.</p>
+<h2 id="options-and-settings">Options and settings</h2>
+<p>No vertex options. Conventional graviton self-interactions do not depend on <code>GaugeFixingEpsilon</code>. Importer options belong to the importer, not this command. See <a href="../../Reference.html#Gauge%20parameters%20and%20coupling">gauge parameters and coupling</a>.</p>
+<h2 id="returned-expression">Returned expression</h2>
+<p>Returns a symbolic FeynCalc expression with the implemented Feynman-rule phase and coupling factor <span class="arithmatex">\(\kappa^{r-2}\)</span>. All momenta are incoming. Momentum conservation, external on-shell conditions and polarisations are not imposed by this retrieval call.</p>
+<p>Rules use the <a href="../../Conventions.html">shared momentum, dimension and normalisation conventions</a>. Diagram factors, loop measures and external-state choices belong to the assembled calculation.</p>
+<h2 id="example">Example</h2>
+<p>Use a fresh kernel with unassigned index and momentum symbols, symbolic <code>D</code> and κ. This example retrieves the rule; it does not construct a physical amplitude.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`
+v3 = GravitonVertex[mu1, nu1, p1, mu2, nu2, p2, mu3, nu3, p3];
+v3 =!= Null &amp;&amp; FreeQ[v3, _GravitonVertex | _Failure | $Failed | $Aborted]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Expected result: <code>True</code> when the required libraries are loaded and the call evaluates. This checks that <code>v3</code> contains neither an unevaluated <code>GravitonVertex</code> call nor one of the listed failure markers; it does not test the tensor identity or physical correctness. If it returns <code>False</code>, inspect <code>v3</code> and the loading messages. Evaluate <code>v3</code> on its own to display the expression.</p>
+<h2 id="limitations">Limitations</h2>
+<p>A call at an unavailable order or with an unmatched signature can remain unevaluated; it is not a zero interaction and does not promise a structured <code>Failure</code>. The shipped native <code>GR</code> model stops at κ² per vertex even when the main package has imported the κ³ contact. This library-backed <code>FeynGrav</code> command differs from the same-named generator-side function in <code>GravitonVertex</code> context.</p>
+<h2 id="verification-scope">Verification scope</h2>
+<p>The cubic/quartic native interactions and stored quintic contact have the checks described in <a href="../../ScientificScope.html#General%20relativity">Scientific scope</a>. The contact has a complete off-shell tensor comparison. The <a href="HigherOrders.html">order-three native tree</a> has separate four-dimensional amplitude, Ward and leading soft checks.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="GravitonPropagator.html">GravitonPropagator</a></li>
+<li><a href="GravitonGhostVertex.html">GravitonGhostVertex</a></li>
+<li>Main-package source (<code>FeynGrav.wl</code>)</li>
+<li><a href="../../Reference.html#Library%20importers">Graviton library import</a></li>
+<li><a href="NativeModel.html">Native GR guide</a></li>
+</ul></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#syntax">Syntax</a></li>
+<li><a href="#arguments">Arguments</a></li>
+<li><a href="#availability">Availability</a></li>
+<li><a href="#options-and-settings">Options and settings</a></li>
+<li><a href="#returned-expression">Returned expression</a></li>
+<li><a href="#example">Example</a></li>
+<li><a href="#limitations">Limitations</a></li>
+<li><a href="#verification-scope">Verification scope</a></li>
+<li><a href="#see-also">See also</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

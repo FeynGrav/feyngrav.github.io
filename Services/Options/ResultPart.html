@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="ResultPart · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>ResultPart · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="resultpart">ResultPart</h1>
+<p class="source-links"><a href="index.html">Options</a> · <a href="../Calculation/FeynGravSimplify.html">FeynGravSimplify</a></p>
+<p><strong>Symbol:</strong> <code>CalcFormConverter`ResultPart</code>. <strong>Baseline:</strong> 5.0.0.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>All</code> (default)</td>
+<td>The ordinary complete calculation, with the existing reduction, evaluation and presentation options.</td>
+</tr>
+<tr>
+<td><code>"UV"</code></td>
+<td>Only the classified one-loop ultraviolet pole terms, after collecting complete coefficients and cancellations.</td>
+</tr>
+<tr>
+<td><code>"IR"</code></td>
+<td>Only the classified one-loop infrared single and double poles, including logarithms multiplying poles; see the <a href="../Calculation/InfraredPoles.html">IR guide</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This option belongs to <code>FeynGravSimplify</code>, not the standalone FORM export/import
+commands. The complete UV/IR/finite split is not implemented. For the full
+Laurent expansion in <code>D = 4 - 2 eps</code>, including its finite coefficient in
+supported domains, use <code>ResultPart -&gt; All</code> with
+<a href="EvaluateIntegrals.html">EvaluateIntegrals</a>. That evaluation does not classify
+the pole origins. The sum of the two pole-only selectors cannot reconstruct
+the finite coefficient, including finite remnants from dimension-dependent
+multipliers. Neither a finite Laurent coefficient nor deletion of poles by
+itself supplies a renormalised, IR-safe observable.</p>
+<p>The internal residue calculation uses a unit <code>PaVeUVPart</code> prefactor.
+Changing the FeynCalc default for a separate calculation leaves this
+normalisation unchanged. The same applies to scalar-product expansion and
+external display options used in the pole calculation.</p>
+<p>The sections below describe UV extraction; see
+<a href="../Calculation/InfraredPoles.html">IR poles</a> for its different kinematic domains,
+coefficient depth and scale policy.</p>
+<p>Both pole selectors check scalar denominators before projecting out finite terms.
+They account for dimension dependence in assigned scalar products, including
+a routed product such as <code>SPD[p+k]</code> whose expansion gives <code>D-4</code>.
+When contraction itself can introduce a dimension-dependent scalar product,
+the projector keeps the complete coefficients until import. For example,
+if <code>SPD[p,p] = D-4</code>, contracting <code>FVD[p,mu]^2</code> cancels a simple UV pole
+and lowers an IR double pole to a single pole.
+An assignment can also introduce an integral. With <code>SPD[p,p] = A0[2]</code>, the
+UV part of <code>A0[1] + FVD[p,mu]^2</code> is <code>-6/EpsilonUV</code>. The product
+<code>A0[1] FVD[p,mu]^2</code> falls outside the linear one-loop domain.
+Clear the scalar-product assignment after this example.</p>
+<p>For example, <code>1 - x^2 + (x-1) (x+1)</code> is identically zero. Dividing a finite
+integral by this polynomial returns <code>Failure</code>. A denominator that vanishes only
+at <code>D = 4</code> instead requires the Laurent expansion of the complete coefficient.
+The identity check has a bounded polynomial expansion allowance.</p>
+<h2 id="regulator-and-normalisation">Regulator and normalisation</h2>
+<p>UV output uses the existing FeynCalc symbol <code>EpsilonUV</code>. Its convention is</p>
+<div class="arithmatex">\[
+ \mathrm{EpsilonUV}=D-4=-2\epsilon_{\mathrm{UV}},
+ \qquad D=4-2\epsilon_{\mathrm{UV}}.
+\]</div>
+<p>Thus a tadpole gives <code>-2 m^2/EpsilonUV</code>, equivalently
+<span class="arithmatex">\(m^2/\epsilon_{\mathrm{UV}}\)</span>. This is a pole term, not only its residue.
+Do not identify <code>EpsilonUV</code> with the regulator chosen for <code>EvaluateIntegrals</code>
+without this conversion. Tensor dimension labels remain symbolic: this does
+not replace <code>Momentum[p,D]</code> or <code>LorentzIndex[mu,D]</code> by four-dimensional objects.</p>
+<p>Raw one-loop integrands receive the existing <code>I Pi^2</code> normalisation exactly
+once. Already represented PaVe/named integrals receive no extra measure.
+There is no implicit <code>(2 Pi)^(-D)</code>, renormalisation scale, subtraction,
+counterterm or renormalisation prescription. A regular scale factor equal to
+one at <code>D=4</code> cannot change a simple UV residue. Finite scale logarithms are
+excluded; logarithms multiplying an actual UV pole are retained.</p>
+<h2 id="supported-expressions">Supported expressions</h2>
+<ul>
+<li>A supported raw one-loop integrand with polynomial Lorentz/Dirac numerator,
+  positive integer quadratic propagator powers, one explicit <code>LoopMomenta</code>
+  entry and <code>TensorDecomposition -&gt; True</code>.</li>
+<li>Linear combinations of represented <code>PaVe</code> coefficients and named
+  <code>A0</code>, <code>A00</code>, <code>B0</code>, <code>B1</code>, <code>B00</code>, <code>B11</code>, <code>C0</code>, <code>D0</code>, with
+  <code>LoopMomenta -&gt; {}</code>. PaVe tensor labels and kinematic arguments are validated.
+  Masses and invariants must be integral-free. Both pole selectors refuse
+  nested integrals such as <code>B0[-1,A0[1],1]</code>.
+  UV polynomials need no Gram determinant inverse. Generic and exceptional
+  invariants therefore use the same residue formula.</li>
+<li>Valid <code>LoopTensorCoefficient</code> objects in the selected symbolic dimension,
+  including positive repeated powers. Their UV residues follow by mass
+  differentiation before equal/zero masses are substituted.</li>
+<li>Integral-free, explicitly classified <code>EpsilonUV</code> counterterms, including
+  higher poles. Pure <code>EpsilonIR</code> terms and regular terms contribute zero.</li>
+</ul>
+<p>With a declared loop momentum, propagators carrying only external momenta are
+scalar multipliers of the loop integral. UV preparation writes those factors as
+ordinary inverse quadratic forms before checking coefficient regularity. This
+also applies when external and loop propagators share one <code>FeynAmpDenominator</code>.
+A negative integer power of an ordinary <code>FAD</code> is a polynomial numerator.
+It may vanish on shell without creating a singular propagator.
+Loop-dependent propagators retain their routing and powers. Without a declared
+loop momentum, raw denominators remain ambiguous and are refused.</p>
+<p>Regularity at <code>D=4</code> belongs to each complete integral coefficient, with
+equivalent named/PaVe spellings combined. The fast path first tries a sufficient
+regularity certificate. If it cannot certify the input, coefficients are
+assembled by the existing path before checking regularity; individually singular
+summands are not rejected when their complete coefficient is regular.
+Dimension-dependent factors are expanded without changing the order of Dirac or colour objects.
+The final pole coefficients undergo exact rational combination, so poles that
+cancel across different integrals disappear too. Global <code>$Assumptions</code> is not
+used and no kinematic conditions are introduced.</p>
+<p>Before taking a UV series, FeynGrav expands supported scalar products of
+momentum sums in the coefficient. This applies to integral multipliers and
+labelled counterterms. When regularity requires grouping integral coefficients,
+the same bilinear expansion matches equivalent invariants and squared masses.
+For instance, <code>A0[SPD[p+k]]</code> and <code>A0[SPD[p]+2 SPD[p,k]+SPD[k]]</code> share one
+coefficient, even if the separate multipliers have poles at <code>D == 4</code>.
+This grouping also recognises a common scalar factor distributed across the
+invariant. The rational identity check has a bounded polynomial work allowance.
+Active colour traces are linear in the represented integrals. A product
+of two integrals inside one trace still falls outside the one-loop contract. For example, bilinearity gives <code>u == 0</code> here for every
+dimension, so <code>w</code> equals one away from <code>D == 4</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">u = SPD[p-q] - SPD[p] - SPD[q] + 2 SPD[p,q];
+w = (D-4)/(D-4+u);
+FeynGravSimplify[w A0[1], ResultPart -&gt; "UV"]                 (* -2/EpsilonUV *)
+FeynGravSimplify[w A0[1] + 2/EpsilonUV, ResultPart -&gt; "UV"]   (* 0 *)</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The calculation preserves tensor dimension labels and uses the same
+<a href="Assumptions.html">bounded scalar-product expansion</a> as the Laurent and IR
+paths. UV extraction uses no assumptions about the external kinematics.</p>
+<p>A genuinely singular integral coefficient requires finite or higher master
+terms and justified UV/IR provenance. This mode returns <code>InsufficientUVDepth</code>
+or <code>UVPoleProvenance</code> instead of treating residue-only substitution as a complete
+answer. Derivative/generalized integral heads, nonlinear products of integrals,
+mixed raw/represented integrations, multiloop input and unresolved functions of
+the regulator are refused. An integral-free unlabelled <code>1/(D-4)</code> is also
+refused: its origin cannot be inferred from its power alone. Coupled UV/IR
+regulator terms require a separate split contract.</p>
+<p>With <a href="ColourAlgebra.html">colour algebra</a> enabled, the denominator
+<code>D-4+SUNN-CA</code> is exactly <code>D-4</code>. Its inverse multiplying a finite
+triangle still requires information beyond a UV residue. This check
+also applies when <code>DiracAlgebra -&gt; False</code> preserves a spin trace.
+A regular quotient such as <code>(D-4)/(D-4+SUNN-CA)</code> has a different
+limit and preserves the original pole.</p>
+<p>Both pole modes include the effective <code>TraceOfOne</code> multiplier when checking
+the integral content. An explicit setting overrides a saved FeynCalc default.
+For example, a trace normalised by <code>A0[3]</code> can supply one represented integral.
+When <code>DiracAlgebra -&gt; False</code> holds the trace, a multiplier containing
+an integral or depending on the regulator is factored out of the trace
+before projection. The remaining trace has <code>TraceOfOne -&gt; 1</code>. This keeps
+its contribution even in a sum of different integrals. For instance,
+<code>TraceOfOne -&gt; D - 4</code> converts a double pole into a single pole.
+Multiplying it by <code>A0[2]</code> or a raw loop integrand leaves the supported one-loop
+domain. A pure algebra call with <code>ResultPart -&gt; All</code> and integral evaluation
+disabled can still retain a product of represented masters.</p>
+<h2 id="interaction-with-other-options">Interaction with other options</h2>
+<p><code>ResultPart -&gt; "UV"</code> requires the full FORM method and <code>EvaluateIntegrals -&gt; False</code>.
+Conflicting method or integral-evaluation requests return <code>Failure</code> before
+calculation. Either Boolean value of <code>DropScaleless</code> is accepted: <strong>UV extraction
+takes precedence over dropping complete scaleless integrals</strong>. Locally, the
+export/import pipeline uses <code>DropScaleless -&gt; False</code>, including every fallback
+path, so a separate scaleless UV pole cannot be erased. Non-Boolean values remain
+invalid. With <code>ShowProgress -&gt; True</code>, a request for <code>DropScaleless -&gt; True</code>
+prints an explanation of this precedence. The same precedence applies to
+<code>ResultPart -&gt; "IR"</code> for its separately classified poles. In that mode a retained
+massless bubble at zero external invariant gives <code>2/EpsilonIR</code> with either setting.</p>
+<p>UV mode deliberately evaluates <strong>unreduced tensor residues</strong>, without
+scalar-master or IBP reduction. Both Boolean <code>ReduceToScalarMasters</code> and
+<code>ReduceLoopCoefficients</code> settings are validated but select no extra reduction
+in this mode. <code>ShowProgress -&gt; True</code> reports that policy. This avoids artificial
+singular reduction coefficients and unnecessary finite-integral work.</p>
+<p><code>PaVeToABCD</code> is validated but has nothing to convert in successful UV output.
+<code>IntegralScale</code> and <code>Assumptions</code> remain inactive in UV mode. FeynGrav still
+checks <a href="IntegralEvaluationMethod.html">IntegralEvaluationMethod</a>, although the
+method does not affect the UV poles.</p>
+<p>Boolean inputs pass through, as in the ordinary facade. For an equality, supply
+the residual <code>lhs-rhs</code> and compare its returned UV part with zero. A UV-zero
+result does not establish equality of the finite amplitudes.</p>
+<h2 id="uv-specific-calculation">UV-specific calculation</h2>
+<p>Eligible calls calculate the UV sector early instead of constructing a complete
+tensor-integral answer and projecting it only after import. The full original
+input is still validated before any term is discarded.</p>
+<p>For a raw family with positive denominator powers <span class="arithmatex">\(a_i\)</span>, write
+<span class="arithmatex">\(P=\sum_i a_i\)</span>. A tensor coefficient with <span class="arithmatex">\(n\)</span> metric pairs has no UV pole
+when</p>
+<div class="arithmatex">\[
+ n+2-P&lt;0.
+\]</div>
+<p>This test is applied after propagator cancellation and shifting the loop anchor,
+before enumerating the corresponding tensor structures. Thus ordinary scalar
+<code>C0</code>, <code>D0</code> and <code>D00</code> coefficients can be omitted, while <code>C00</code> and <code>D0000</code> must be
+retained. A UV-finite integral can still have IR poles.</p>
+<p>For eligible families, a bounded set of exact residue rules is prepared and
+substituted inside FORM. FORM combines their multipliers before writing the
+result. Already represented, linear PaVe/named/formal inputs use the same early
+residue substitution. Integral-free finite terms are discarded separately; they
+are never multiplied by an artificial pole.</p>
+<p>For a certified regular residue <span class="arithmatex">\(R(D)\)</span>, the final pole is
+<span class="arithmatex">\(R(4)/\mathrm{EpsilonUV}\)</span>. Eligible jobs finish the scalar dimension
+replacement and exact monomial collection inside FORM, after the
+D-dimensional contractions and before writing the result. Dimension labels
+on tensors and momenta stay symbolic. Wolfram then reconstructs the residue
+and attaches its UV pole and the appropriate loop normalisation, without
+repeating a whole-expression dimension replacement or rational collection.</p>
+<p>This finalisation also handles dimension dependence in mapped scalar
+abbreviations. Non-monomial scalar denominators, unevaluated trace metadata
+and oversized scalar-definition tables retain the existing checked
+finalisation path. No unlimited multivariate rational simplification is
+implied. Older retained UV results keep their original interpretation; the
+private result envelope distinguishes them from residues finalised in FORM.</p>
+<p>The shortcut requires certified scalar regularity, including trace
+normalisations and denominators introduced by colour algebra, and
+regulator-independent masses and invariants. If certification is unavailable,
+the calculation collects each complete coefficient and checks its Laurent
+expansion. For certified raw input, the planner reuses repeated numerator
+structures when estimating the tensor rank and propagator powers. If a residue
+dictionary exceeds the planning limits, FORM still returns the surviving tensor
+coefficients. Wolfram groups their complete multipliers, skips masters with
+zero UV residue, and evaluates the remaining regular multipliers at scalar
+<span class="arithmatex">\(D=4\)</span>, preserving the tensor dimension labels. Selection limits are not memory
+guarantees. An actual timeout, abort or FORM failure is reported rather than
+silently retried.</p>
+<p><code>ShowProgress -&gt; True</code> identifies residue assembly, tensor-sector pruning or the
+fallback before FORM execution, and reports completion after the final pole
+projection. The ordinary <code>All</code> calculation and standalone FORM export/import
+retain their full-result meaning. Retained UV job files are partial diagnostic
+artifacts; ordinary standalone import deliberately rejects them.</p>
+<h2 id="scaleless-information">Scaleless information</h2>
+<p>A logarithmically scaleless integral can be zero in ordinary dimensional
+regularisation while its separate UV and IR poles are nonzero. UV mode keeps
+this information locally through reconstruction and extraction, without changing
+global FeynCalc switches. <code>DropScaleless -&gt; True</code> therefore does not discard
+these UV poles in this mode. Terms with a certified zero UV residue and finite
+remnants still disappear. Dropping a complete scaleless integral first and then
+extracting UV poles would be a different operation and could lose counterterms.</p>
+<p>Wolfram evaluates arguments before entering this command. If a saved scaleless
+PaVe has already become literal zero, its former UV/IR content is unrecoverable.
+Use the raw integrand or a retained formal coefficient. If constructing a
+scaleless PaVe explicitly, construct <strong>and consume it</strong> inside
+<code>Block[{$KeepLogDivergentScalelessIntegrals=True}, ...]</code>.</p>
+<h2 id="worked-checks">Worked checks</h2>
+<p>In a fresh kernel:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`
+uv = FeynGravSimplify[A0[m^2], ResultPart -&gt; "UV"];
+uv === -2 m^2/EpsilonUV</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The tadpole has the expected UV pole; the check returns <code>True</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[(1 - 3/(D - 1)) A0[m^2], ResultPart -&gt; "UV"] === 0</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The complete multiplier is <code>(D-4)/(D-1)</code>, so it cancels the pole. This returns
+<code>True</code>; a finite remnant from direct <code>PaVeUVPart</code> substitution is not a UV pole.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[A0[m^2] - m^2 B0[s,a,b], ResultPart -&gt; "UV"] === 0</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Here the poles of two different integrals cancel. This also returns <code>True</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">uv = FeynGravSimplify[FAD[{q,0,2}], LoopMomenta -&gt; {q},
+  ResultPart -&gt; "UV", DropScaleless -&gt; True];
+uv === -2 I Pi^2/EpsilonUV</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>This scaleless logarithmic integral has a nonzero UV sector, despite the zero
+of its combined UV-minus-IR value. The check returns <code>True</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[C0[0,0,s,0,0,0], ResultPart -&gt; "UV"] === 0</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>This massless triangle is UV finite. The result says nothing about its IR poles.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[(D-4) (a/EpsilonUV^2 + b/EpsilonUV + c),
+  ResultPart -&gt; "UV"] === a/EpsilonUV</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The explicit UV counterterm retains the pole after multiplying by <code>D-4</code>.
+In contrast, <code>FeynGravSimplify[B0[s,a,b]/(D-4), ResultPart -&gt; "UV"]</code> returns
+a depth/provenance failure: the finite part of the bubble would also contribute
+to the requested pole. No incomplete expression is returned as success.</p>
+<h2 id="execution-and-verification-limits">Execution and verification limits</h2>
+<p>FORM contraction uses the existing execution/cancellation machinery.
+<code>TimeConstraint</code> bounds the UV input checks, residue preparation, FORM execution
+and final UV projection separately,
+not the complete call. Successful FORM files may have been removed before an
+analytic-stage failure; use <code>KeepFiles -&gt; True</code> when diagnosing a job.
+Projection failures retain the imported expression and a structured cause.
+No failed run is silently retried.</p>
+<p>Exact checks cover independent weighted simplex moments through six
+denominators, repeated-power tensor residues, symbolic dimension factors,
+shifted/rational loop routing and propagator cancellation. The complete six
+shifted massive four-photon box numerators give a zero UV sum at generic
+off-shell momenta; removing one box gives the independently predicted nonzero
+residue. Serial FORM and TFORM agree on the checked raw and represented cases. These
+checks establish UV extraction, not the finite four-photon amplitude, arbitrary
+multiloop classification, IR extraction or renormalisation.</p>
+<p>The tensor-residue algorithm uses the public
+<a href="https://feyncalc.github.io/FeynCalcBookDev/PaVeUVPart.html">FeynCalc PaVeUVPart</a>
+on validated individual coefficients, based on
+<a href="https://arxiv.org/abs/hep-ph/0609282v3">Sulyok, hep-ph/0609282v3</a>.
+The regulator spelling follows the
+<a href="https://feyncalc.github.io/FeynCalcBookDev/EpsilonUV.html">FeynCalc EpsilonUV convention</a>.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#regulator-and-normalisation">Regulator and normalisation</a></li>
+<li><a href="#supported-expressions">Supported expressions</a></li>
+<li><a href="#interaction-with-other-options">Interaction with other options</a></li>
+<li><a href="#uv-specific-calculation">UV-specific calculation</a></li>
+<li><a href="#scaleless-information">Scaleless information</a></li>
+<li><a href="#worked-checks">Worked checks</a></li>
+<li><a href="#execution-and-verification-limits">Execution and verification limits</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

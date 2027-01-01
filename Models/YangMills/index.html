@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="SU(N) Yang–Mills, quarks and ghosts · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>SU(N) Yang–Mills, quarks and ghosts · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../Models.html">Physical models</a></nav>
+<article><h1 id="sun-yangmills-quarks-and-ghosts">SU(N) Yang–Mills, quarks and ghosts</h1>
+<p class="source-links"><a href="../../Models.html">Model index</a> · <a href="../../Conventions.html">Common conventions</a> · <a href="../../index.html">Documentation index</a></p>
+<p><strong>Baseline:</strong> 5.0.0. These pages describe the installed interfaces and their supported limits.</p>
+<h2 id="fields-action-and-parameters">Fields, action and parameters</h2>
+<p>The sector contains an SU(N) gauge field and its ghosts coupled to GR. The native bundle also includes one fundamental Dirac quark of arbitrary mass. Its physical action contains</p>
+<div class="arithmatex">\[
+\mathcal L=-\frac{2R}{\kappa^2}-\frac14F^a_{\mu\nu}F^{a\mu\nu}
++\frac{i}{2}\bar q e_a{}^\mu\gamma^a\overleftrightarrow D_\mu q-m\bar q q,
+\]</div>
+<p>with <code>D_mu = nabla_mu - i g_s T^a A^a_mu</code>, plus the gauge-fixing and two ghost determinants detailed in the native guide. The fundamental generators obey <code>tr(T^a T^b) = delta^(ab)/2</code>. <code>SUNN</code> denotes N and is independent of spacetime dimension D.</p>
+<p>The native parameters are <code>YangMillsCoupling</code>, <code>QuarkMass</code>, κ and FeynCalc's <code>SUNN</code>. Leave them symbolic and specialise converted expressions by replacement. Direct vertices use <span class="arithmatex">\(e^{+ipx}\)</span> and native FeynArts couplings use <span class="arithmatex">\(e^{-ipx}\)</span>. The <a href="NativeModel.html#momentum-routing-and-ghost-order">native guide</a> explains how this changes the three-gluon and gluon–ghost vertices and how to order the ghost legs. It also gives the spinor momentum map.</p>
+<h2 id="gauge-fixing-libraries-and-native-support">Gauge fixing, libraries and native support</h2>
+<p>Use <code>FeynGravImportSUNYM[n]</code> for the six stored families: two-, three- and four-gluon, quark–gluon, Yang–Mills ghost and gluon–ghost. The optional family is not loaded initially. <code>GaugeFixingEpsilonSUNYM</code>, initially -1, is applied during import.</p>
+<p>The <code>GR-SU-N-Yang-Mills</code> native bundle fixes conventional gravity gauge 2 and Yang–Mills gauge -1 and stops at κ² per vertex. It contains separate gravitational vector ghosts and Yang–Mills scalar ghosts. The model-local field labels and ghost arrows are specified in the guide; they are not interchangeable with those in the pure-GR bundle.</p>
+<h2 id="commands">Commands</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="GravitonGluonGhostVertex.html">GravitonGluonGhostVertex</a></td>
+<td>Gluon–ghost interaction in the existing library interface, with three index–colour–momentum groups. Retain all nine leg arguments, including the ghost-position Lorentz placeholders.</td>
+</tr>
+<tr>
+<td><a href="GravitonGluonVertex.html">GravitonGluonVertex</a></td>
+<td><code>l = 2, 3, 4</code> gluons, each supplied as momentum–Lorentz-index–colour-index. Selects the two-, three- or four-gluon library by argument count.</td>
+</tr>
+<tr>
+<td><a href="GravitonQuarkGluonVertex.html">GravitonQuarkGluonVertex</a></td>
+<td>Quark–antiquark–gluon coupling; the gluon is specified by its Lorentz and colour indices. No momentum arguments.</td>
+</tr>
+<tr>
+<td><a href="GravitonYMGhostVertex.html">GravitonYMGhostVertex</a></td>
+<td>Two Yang–Mills ghost momenta and colour labels.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read the individual pages for exact argument order and retrieval examples. A rule that remains unevaluated can indicate a missing library or an unmatched signature; it is not evidence of a vanishing interaction.</p>
+<h2 id="examples-and-further-reading">Examples and further reading</h2>
+<ul>
+<li><a href="NativeModel.html">Detailed guide and contracts</a></li>
+<li><a href="../../Examples/index.html">Worked notebook index</a></li>
+<li><a href="../../Reference.html#Library%20importers">Library imports and provenance</a></li>
+</ul>
+<h2 id="verification-and-limitations">Verification and limitations</h2>
+<p>See <a href="../../ScientificScope.html#Yang%E2%80%93Mills%20and%20fermions">Scientific scope</a> for the checked contacts and selected trees. Native tree checks do not certify arbitrary loops or all higher-order generated vertices.</p>
+<p>For the supplied FeynArts bundle, see the <a href="NativeModel.html">native model guide</a> and <a href="HigherOrders.html">order limits</a>.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#fields-action-and-parameters">Fields, action and parameters</a></li>
+<li><a href="#gauge-fixing-libraries-and-native-support">Gauge fixing, libraries and native support</a></li>
+<li><a href="#commands">Commands</a></li>
+<li><a href="#examples-and-further-reading">Examples and further reading</a></li>
+<li><a href="#verification-and-limitations">Verification and limitations</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

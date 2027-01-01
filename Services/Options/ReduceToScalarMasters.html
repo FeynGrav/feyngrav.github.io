@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="ReduceToScalarMasters · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>ReduceToScalarMasters · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="reducetoscalarmasters">ReduceToScalarMasters</h1>
+<p class="source-links"><a href="index.html">Group overview</a> · <a href="../../index.html">Documentation index</a></p>
+<p><strong>Symbol:</strong> <code>CalcFormConverter`ReduceToScalarMasters</code>. <strong>Baseline:</strong> 5.0.0.</p>
+<p>This is an option symbol; it is supplied as a rule to an owning command, not called as a function.</p>
+<h2 id="meaning-and-accepted-values">Meaning and accepted values</h2>
+<p>ReduceToScalarMasters is an option for <code>FeynGravFORMExport</code> and <code>FeynGravSimplify</code>, default True. It reduces supported one-loop coefficients through boxes to scalar PaVe masters in FORM and includes necessary repeated-power reduction. False retains the existing coefficient basis. Exceptional or scaleless coefficients can remain formal. No scalar integral evaluation or dimensional expansion is performed.</p>
+<h2 id="equal-mass-triangle-at-zero-invariant-distances">Equal-mass triangle at zero invariant distances</h2>
+<p>For three equal <strong>nonzero squared masses</strong> <span class="arithmatex">\(a\)</span>, with all three invariant
+arguments exactly zero, the constant Feynman-parameter polynomial permits an
+exact reduction to a tadpole. In the usual coefficient normalisation,</p>
+<div class="arithmatex">\[
+ C_{00}(0,0,0;a,a,a)=\frac{D-2}{8a}A_0(a),\qquad
+ C_0(0,0,0;a,a,a)=\frac{(D-2)(D-4)}{8a^2}A_0(a).
+\]</div>
+<p>The reduction supports metric and momentum coefficient labels and positive
+integer propagator powers. It applies to saved <code>PaVe</code>/<code>C0</code> inputs and supported
+loop integrands. Zero invariant distances do not set the chord vectors to zero:
+tensor coefficients are defined by their parameter integrals at this point.
+The same integral normalisation is retained; a newly integrated loop carries
+its usual <span class="arithmatex">\(i\pi^2\)</span> factor, while a saved coefficient does not acquire one.</p>
+<p>For example, with symbolic <code>a</code> denoting nonzero mass squared:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-wl">FeynGravSimplify[
+  PaVe[0, 0, {0, 0, 0}, {a, a, a},
+    PaVeAutoOrder -&gt; False, PaVeAutoReduce -&gt; False]]
+(* (D - 2) A0[a]/(8 a) *)</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Keep <span class="arithmatex">\(D\)</span> symbolic until the master integrals have been expanded. For positive
+<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(C_{00}\)</span> has a UV pole and no IR pole; the factor <span class="arithmatex">\(D-2\)</span> contributes
+also to its finite part. With <span class="arithmatex">\(D=4-2\epsilon\)</span> and the reference measure
+<span class="arithmatex">\((2\pi\mu)^{4-D}/(i\pi^2)\)</span>,</p>
+<div class="arithmatex">\[
+ C_{00}=\frac14\left[\Delta_{\rm UV}-\log\frac{a}{\mu^2}\right]
+ +O(\epsilon),\qquad
+ \Delta_{\rm UV}=\frac1{\epsilon_{\rm UV}}-\gamma_E+\log(4\pi).
+\]</div>
+<p>The converter returns the exact coefficient identity; it does not insert this
+scale convention or perform a Laurent expansion. Setting <span class="arithmatex">\(D=4\)</span> prematurely
+would add a spurious finite <span class="arithmatex">\(1/4\)</span> in this convention.</p>
+<p>The zero-mass case is a separate scaleless domain. Do not obtain it by
+substituting <code>a -&gt; 0</code> into the reduced massive formula. <code>DropScaleless -&gt; False</code>
+preserves formal coefficients; <code>True</code> applies the existing scaleless-zero
+policy. Neither setting separates UV and IR poles. In particular, the
+scaleless logarithmic <span class="arithmatex">\(C_{00}\)</span> has the pole bookkeeping
+<span class="arithmatex">\(\tfrac14(1/\epsilon_{\rm UV}-1/\epsilon_{\rm IR})\)</span>, even though its ordinary
+unsplit dimensional-regularisation value is zero. FeynCalc may evaluate a
+scaleless <code>PaVe</code> to zero before this command is called; preserving it at input
+requires its scoped <code>$KeepLogDivergentScalelessIntegrals</code> setting or an explicit
+<code>LoopTensorCoefficient</code>. A massless triangle with a nonzero invariant is not
+covered by the scaleless-zero rule.</p>
+<p>See <a href="https://arxiv.org/abs/1503.01469">Patel, Appendix B and Case 6</a>
+for constant-polynomial coefficients and <a href="https://arxiv.org/abs/hep-ph/0609282">Sulyok</a>
+for one-loop UV residues.</p>
+<h2 id="other-exact-exceptional-configurations">Other exact exceptional configurations</h2>
+<p>The constant-polynomial reduction also covers four equal nonzero squared masses
+with <strong>all six</strong> box invariant distances exactly zero. For example,</p>
+<div class="arithmatex">\[
+ D_0=\frac{(D-2)(D-4)(D-6)}{48a^3}A_0(a),\qquad
+ D_{00}=\frac{(D-2)(D-4)}{48a^2}A_0(a),\qquad
+ D_{0000}=\frac{D-2}{48a}A_0(a).
+\]</div>
+<p>These tensor-coefficient names denote the corresponding <code>PaVe</code> labels.
+At positive mass, the first two expressions are UV/IR finite near four
+dimensions; the four-zero-label coefficient has UV residue <span class="arithmatex">\(1/24\)</span> in
+the <span class="arithmatex">\(D=4-2\epsilon\)</span> convention and no IR pole.</p>
+<p>Through boxes, the dispatcher distinguishes the following <strong>exact</strong> cases.
+Here <span class="arithmatex">\(Y_{ij}=a_i+a_j-(r_i-r_j)^2\)</span>, <span class="arithmatex">\(\delta=\det Y\)</span>, and <span class="arithmatex">\(G\)</span> is the
+Gram determinant in the reduction's convention.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Reduction and its domain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(G=0,\ \delta\ne0\)</span></td>
+<td>The existing dimension-preserving pinch identity applies.</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(G=\delta=0\)</span>, with a certified vector <span class="arithmatex">\(Yv=0,\ \sum_i v_i=0\)</span></td>
+<td>Parameter integration by parts lowers nonpivot powers until a line is pinched. This includes unequal-mass zero-invariant families and supported collinear families. Known coincident masses use their own finite coalescence branch.</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(G\ne0,\ \delta=0\)</span>, raised scalar powers</td>
+<td>An exact dimension-shift identity lowers total powers; nonsingular descendants return to the ordinary scalar basis. Unit-power scalar masters may remain as masters. If a known massless pinch would require an unrepresentable preserved dimension shift, the original coefficient remains formal when <code>DropScaleless -&gt; False</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Metric and momentum labels are treated using their parameter definitions.
+The null-vector identity does not assume that Gram-null chord combinations
+vanish as Minkowski vectors. Generic nonzero divisors remain domain restrictions.
+When a mass or invariant is specialised further, supply that specialisation
+<strong>before</strong> reduction; substituting it afterwards into a formula with a vanishing
+denominator is not a validated limiting operation.</p>
+<p>The identities are exact in symbolic <span class="arithmatex">\(D\)</span>, with the original Feynman
+prescription and normalisation. See <a href="https://arxiv.org/abs/hep-ph/9907327">Fleischer, Jegerlehner and Tarasov,
+§2.2</a>. They do not implement numerical
+small-determinant expansions, analytic master evaluation, or arbitrary
+exceptional-limit evaluation. Unsupported families remain formal.</p>
+<h3 id="thresholds-and-dimensional-continuation">Thresholds and dimensional continuation</h3>
+<p>A vanishing Cayley determinant can occur at a nonpinching pseudothreshold or
+at a physical threshold. Algebraic reduction alone does not identify these
+as the same physical limit. The exact-threshold identities are meromorphic
+continuations in <span class="arithmatex">\(D\)</span> from a convergence domain. Taking a kinematic limit
+after expanding around four dimensions can give a different, divergent limit.</p>
+<p>For example, the equal-mass bubble at <span class="arithmatex">\(p^2=4a\)</span>, with propagator powers
+<span class="arithmatex">\((2,1)\)</span>, obeys the exact-point identity</p>
+<div class="arithmatex">\[
+ B^{(2,1)}_0(4a;a,a)
+ =\frac{(D-2)(D-4)}{8a^2(D-5)}A_0(a).
+\]</div>
+<p>Its initial convergence strip is <span class="arithmatex">\(5&lt;\operatorname{Re}D&lt;6\)</span>: the lower boundary
+is infrared and the upper one ultraviolet. The <span class="arithmatex">\(D=5\)</span> IR pole is retained.
+A finite meromorphic value at <span class="arithmatex">\(D=4\)</span> does <strong>not</strong> establish convergence of
+the unregularised threshold integral or of the limit from neighbouring
+kinematics. No threshold, UV or IR pole extraction is performed by this option.</p>
+<p>Likewise, a massless triangle with two null invariants and one nonzero invariant
+has infrared endpoint poles even though its unit-power integral is UV convergent
+near four dimensions. Poles of individual lower-point masters in a reduced
+expression do not by themselves classify the original integral as UV or IR.</p>
+<p>With <a href="ResultPart.html">ResultPart -&gt; "UV" or "IR"</a>, the facade keeps unreduced tensor
+coefficients for direct pole evaluation in the selected supported domain. Both Boolean values of this option are
+validated but select no scalar/IBP reduction on that explicit analytic path.
+Its default meaning for <code>ResultPart -&gt; All</code> and standalone export is unchanged.</p>
+<h2 id="owners-and-initial-defaults">Owners and initial defaults</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command or family</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../Calculation/CalcFormExport.html">CalcFormExport</a></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><a href="../Calculation/FeynGravFORMExport.html">FeynGravFORMExport</a></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><a href="../Calculation/FeynGravSimplify.html">FeynGravSimplify</a></td>
+<td><code>True</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>These are initial defaults, not a report of the current kernel. Inspect <code>Options[command]</code> for commands with option stores. The optional FeynArts amplitude adapter accepts only its explicit forwarding whitelist; its wrapper behaviour is documented on its own page. Passing an option in one call does not change another command's defaults.</p>
+<h2 id="related-documentation">Related documentation</h2>
+<ul>
+<li><a href="../Calculation/Guide.html">Converter option reference</a></li>
+<li><a href="../Calculation/Methods.html">Method policies</a></li>
+<li><a href="../LibraryGeneration/Guide.html">Library generator</a></li>
+<li><a href="../../UserGuide.html">Installation guide</a></li>
+</ul></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#meaning-and-accepted-values">Meaning and accepted values</a></li>
+<li><a href="#equal-mass-triangle-at-zero-invariant-distances">Equal-mass triangle at zero invariant distances</a></li>
+<li><a href="#other-exact-exceptional-configurations">Other exact exceptional configurations</a></li>
+<li><a href="#owners-and-initial-defaults">Owners and initial defaults</a></li>
+<li><a href="#related-documentation">Related documentation</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

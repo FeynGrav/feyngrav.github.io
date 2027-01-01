@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="General relativity in Cheung–Remmen variables · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>General relativity in Cheung–Remmen variables · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../../assets/manual.js"></script>
+<script defer="" src="../../../assets/math-config.js"></script>
+<script defer="" src="../../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../../index.html" data-index="../../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../../index.html">Overview</a></li>
+<li><a href="../../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../../UserGuide.html">User guide</a></li>
+<li><a href="../../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../../Topics.html">Commands by subject</a></li>
+<li><a href="../../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../../Models.html">Physical models</a></li>
+<li><a href="../../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../../Models.html">Physical models</a></nav>
+<article><h1 id="general-relativity-in-cheungremmen-variables">General relativity in Cheung–Remmen variables</h1>
+<p class="source-links"><a href="../index.html">General relativity</a> · <a href="../../../Conventions.html">Common conventions</a> · <a href="../../../index.html">Documentation home</a></p>
+<p><strong>FeynGrav 5.0.0 interface.</strong></p>
+<p>FeynGrav also exposes a separate GR parametrisation using a densitised inverse
+metric and an auxiliary field. For the fields and their shift see
+<a href="https://doi.org/10.1016/j.cpc.2026.110199">FeynGrav 4.0</a>,
+<a href="https://arxiv.org/html/2510.17320v3#S3.EGx87">Section 3, Eqs. (87) and (90)</a>.
+The three cubic vertices in 5.0.0 include the diagrammatic factor <span class="arithmatex">\(i\)</span>.
+<a href="../../../ReleaseNotes-5.0.0.html#Cheung%E2%80%93Remmen%20cubic%20vertices">Recompute diagrams made with the earlier rules</a>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Object</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="GravitonPropagatorCR.html"><code>GravitonPropagatorCR</code></a></td>
+<td>Propagating CR graviton</td>
+</tr>
+<tr>
+<td><a href="GravitonPropagatorAuxiliaryCR.html"><code>GravitonPropagatorAuxiliaryCR</code></a></td>
+<td>Algebraic auxiliary-field propagator, six index arguments and no momentum</td>
+</tr>
+<tr>
+<td><a href="GravitonVertexCRhhh.html"><code>GravitonVertexCRhhh</code></a></td>
+<td>Three CR gravitons</td>
+</tr>
+<tr>
+<td><a href="GravitonVertexCRBhh.html"><code>GravitonVertexCRBhh</code></a></td>
+<td>One auxiliary field and two CR gravitons</td>
+</tr>
+<tr>
+<td><a href="GravitonVertexCRBBh.html"><code>GravitonVertexCRBBh</code></a></td>
+<td>Two auxiliary fields and one CR graviton</td>
+</tr>
+</tbody>
+</table></div>
+<p>The main package defines all five commands directly.
+<code>GaugeFixingEpsilonCR</code> defaults to <code>-1/2</code>. Full argument orders are in the
+<a href="../../../Reference.html#Propagators">propagator reference</a> and
+<a href="../../../Reference.html#Cheung%E2%80%93Remmen%20vertices">CR vertex reference</a>.
+Use the returned powers of <span class="arithmatex">\(\kappa\)</span> directly. The conventional library
+order counts fields in a different parametrisation.</p>
+<p>There is no supplied CR FeynArts model and no dedicated public CR ghost-vertex
+command in the current interface. In particular, the conventional
+<code>GravitonGhostVertex</code> is not documented as a substitute for the CR ghost
+interaction. The cubic bosonic commands alone do not establish a complete
+gauge-fixed CR calculation. The standard <code>GR</code> model's source comparisons and
+ghost checks do not validate CR normalisations or a mixed-parametrisation
+amplitude. Use the <a href="../index.html#Native%20FeynArts%20model">conventional formulation</a> for the verified native workflow.</p>
+<h2 id="loading-and-use">Loading and use</h2>
+<p>Load FeynGrav in a fresh kernel with symbolic <code>D</code> and κ. Each command page gives the argument order and an example.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><a name="Cubic rules"></a></p>
+<h2 id="cubic-rules">Cubic rules</h2>
+<p>Write <span class="arithmatex">\(\sqrt{-g}\,g^{ab}=\eta^{ab}-\kappa h^{ab}\)</span> and use the shifted
+auxiliary field <span class="arithmatex">\(B^a{}_{bc}=B^a{}_{cb}\)</span>. All index moves use the flat
+metric. The following formulas hold off shell for <span class="arithmatex">\(D&gt;2\)</span>.</p>
+<p>For each incoming wave <span class="arithmatex">\(e^{ip\cdot x}\)</span> use <span class="arithmatex">\(\partial_a\to i p_a\)</span>.
+Let <span class="arithmatex">\(A\)</span> be the coefficient of three independently labelled waves in the
+action, with the momentum delta function removed. Each command returns
+the <strong>Feynman rule</strong> <span class="arithmatex">\(iA\)</span>. To recover the action coefficient, divide the
+returned expression by <code>I</code>. Keep the identical-leg sums already included
+in the rule. Graph symmetry factors belong to the assembled diagram.</p>
+<p>These contractions specify the rules on arbitrary symmetric sources.
+For graviton <span class="arithmatex">\(X^{ab}\)</span> and auxiliaries <span class="arithmatex">\(U^a{}_{bc}, V^a{}_{bc}\)</span> define</p>
+<div class="arithmatex">\[
+\begin{aligned}
+ t_m(U)&amp;=U^a{}_{am},\qquad [X]=\eta_{ab}X^{ab},\\
+ M_X(U,V)&amp;=2X^{mn}\left(U^a{}_{bm}V^b{}_{an}
+       -\frac{t_m(U)t_n(V)}{D-1}\right),\\
+ W_p(X)^a{}_{bc}&amp;=\frac12\left(p_b X^a{}_c+p_c X^a{}_b-p^a X_{bc}
+       +\frac{\eta_{bc} p^a [X]}{D-2}\right).
+\end{aligned}
+\]</div>
+<p>In this notation the cubic action density is</p>
+<div class="arithmatex">\[
+\mathcal{L}_3=-\kappa^{3-D} M_h(B+\kappa W_\partial(h), B+\kappa W_\partial(h)),
+\]</div>
+<p>where each derivative acts on its own field. With <span class="arithmatex">\(W_j=W_{p_j}(H_j)\)</span>,
+the three returned vertices contract to</p>
+<div class="arithmatex">\[
+\begin{aligned}
+ \mathcal{V}_{hhh}(H_1,H_2,H_3)
+   &amp;=2i\kappa^{5-D}\sum_{\mathrm{cyclic}}M_{H_i}(W_j,W_k),\\
+ \mathcal{V}_{Bhh}(U,X_p,Y_q)
+   &amp;=2\kappa^{4-D}\left[M_X(U,W_q(Y))+M_Y(U,W_p(X))\right],\\
+ \mathcal{V}_{BBh}(U,V,H)
+   &amp;=-2i\kappa^{3-D}M_H(U,V).
+\end{aligned}
+\]</div>
+<p>The cyclic sum uses <span class="arithmatex">\((i,j,k)=(1,2,3),(2,3,1),(3,1,2)\)</span>. In the mixed
+rule the auxiliary carries <span class="arithmatex">\(-p-q\)</span>. Its single derivative contributes
+<span class="arithmatex">\(i p_a\)</span>, which combines with the vertex factor <span class="arithmatex">\(i\)</span> to give a real rule.
+The two labelled auxiliary assignments in <span class="arithmatex">\(BBh\)</span> contribute equally.
+For an ordered symmetric pair use the projector
+<span class="arithmatex">\((\delta^a_m\delta^b_n+\delta^a_n\delta^b_m)/2\)</span>. To vary a single
+independent off-diagonal coordinate, vary both symmetric entries together.</p>
+<p>The normalisation follows the expanded coordinate action in
+<a href="https://arxiv.org/html/2510.17320v3#S3.EGx94">Eqs. (94)–(96)</a>.
+For comparison with <a href="https://arxiv.org/html/1705.00626v2#S2.E25">Cheung and Remmen, Eqs. (25)–(32)</a>,
+use a common background metric, set their density perturbation to
+<span class="arithmatex">\(\kappa h\)</span> and their shifted auxiliary to <span class="arithmatex">\(-B\)</span>, and multiply their
+stripped action by <span class="arithmatex">\(-2\kappa^{2-D}\)</span>. The mixed rule then agrees by
+momentum conservation.</p>
+<h3 id="graviton-normalisation">Graviton normalisation</h3>
+<p>The quadratic term for the propagating density perturbation has the
+factor <span class="arithmatex">\(\kappa^{4-D}\)</span>. Its inverse in
+<a href="GravitonPropagatorCR.html">the propagator</a> therefore contains
+<span class="arithmatex">\(\kappa^{D-4}\)</span>, as in <a href="https://arxiv.org/html/2510.17320v3#S3.E119">Eqs. (119)–(120)</a>.
+At the default gauge, after removing <span class="arithmatex">\(i\kappa^{D-4}/p^2\)</span>, the numerator is
+<span class="arithmatex">\(I_{\rm sym}-\eta\otimes\eta/2\)</span>. Here <span class="arithmatex">\(I_{\rm sym}\)</span> is the identity on symmetric
+rank-two tensors. The two three-graviton vertices and one internal
+graviton give <span class="arithmatex">\(\kappa^{2(5-D)+D-4}=\kappa^{6-D}\)</span>. The two mixed vertices
+and one auxiliary exchange give the same power.</p>
+<h3 id="contraction-with-form">Contraction with FORM</h3>
+<p>The direct commands retain symbolic <span class="arithmatex">\(D\)</span> and <span class="arithmatex">\(\kappa\)</span>. FORM export accepts
+integer and rational scalar exponents. Temporarily replace each common
+symbolic power, such as <span class="arithmatex">\(\kappa^{n-D}\)</span> in a cubic rule or <span class="arithmatex">\(\kappa^{D-4}\)</span>
+in a propagator, by a distinct fresh scalar. Restore each after contraction. This preserves the dimension of every Lorentz tensor.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">cr = GravitonVertexCRBBh[a, b, c, d, e, f, mu, nu] MTD[mu, nu];
+power = \[Kappa]^(3-D);
+factor = Unique["crCoupling"];
+input = cr /. power -&gt; factor;
+contracted = FeynGravSimplify[input, Method -&gt; "FORM", LoopMomenta -&gt; {}];
+contracted = contracted /. factor -&gt; power;</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><a name="Verification boundary"></a></p>
+<h2 id="verification-boundary">Verification boundary</h2>
+<p>The auxiliary two-point rule inverts the symmetric-field Hessian, including
+both trace sectors. Independent differentiation of the coordinate action
+reproduces the three complete off-shell cubic tensors for symbolic <span class="arithmatex">\(D\)</span>.
+For a constant graviton source <span class="arithmatex">\(H^{mn}=\eta^{mn}\)</span> the <span class="arithmatex">\(BBh\)</span> diagram
+rule is <span class="arithmatex">\(-i\kappa\)</span> times the auxiliary Hessian from
+<a href="https://arxiv.org/html/2510.17320v3#S3.EGx93">Eqs. (93) and (96)</a>.
+At the default gauge the graviton inverse acts as the identity with its
+kinetic operator on each symmetric basis tensor at <span class="arithmatex">\((D,\kappa)=(4,2),(5,1),(5,2)\)</span>.
+The three channels of the four-graviton tree, summed over both exchanged
+fields, give zero for two pure-gauge replacements and a nonzero physical
+control at the tested momenta. These are checks at specific kinematics.
+A general amplitude or loop calculation requires separate validation.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#loading-and-use">Loading and use</a></li>
+<li><a href="#cubic-rules">Cubic rules</a></li>
+<li><a href="#verification-boundary">Verification boundary</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

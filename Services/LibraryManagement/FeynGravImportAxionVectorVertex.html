@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="FeynGravImportAxionVectorVertex · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>FeynGravImportAxionVectorVertex · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="feyngravimportaxionvectorvertex">FeynGravImportAxionVectorVertex</h1>
+<p class="source-links"><a href="index.html">Group overview</a> · <a href="../../index.html">Documentation index</a></p>
+<p><strong>Symbol:</strong> <code>FeynGrav`FeynGravImportAxionVectorVertex</code>. <strong>Baseline:</strong> 5.0.0.</p>
+<p>Flat axion–photon rule and direct contacts through <code>n</code> graviton pairs.</p>
+<h2 id="syntax-and-arguments">Syntax and arguments</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravImportAxionVectorVertex[n : 2, opts]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The maximum defaults to 2. Supply a non-negative integer. Order 0 loads the flat vertex alone. In the signature <code>opts</code> denotes option rules. <code>n : 2</code> describes the default, not syntax to copy into a call.</p>
+<h2 id="options">Options</h2>
+<p><code>Verbose -&gt; False</code> is the sole option. <code>True</code> prints the inventory and progress. Unknown options and non-Boolean values return <code>Failure</code>.</p>
+<h2 id="result-and-replacement-behaviour">Result and replacement behaviour</h2>
+<p>Success returns <code>Null</code> after loading local extensionless libraries. Imports do not download or generate rules. Order-limited requests are capped at installed availability, but missing intermediate files cause failure. Failed reads or invalid orders preserve existing definitions and records. A successful lower-order reimport replaces the family and drops previously loaded higher orders.</p>
+<p>Once the <a href="index.html#file-integrity">file integrity checks</a> pass, a nonzero positive-order expression returns <code>Failure["InvalidAxionContactLibrary", …]</code>. Regenerate the old file before retrying. Every successful import records file paths, hashes, actual orders and relevant settings. Query <a href="FeynGravLibraryInformation.html">FeynGravLibraryInformation</a> to inspect them. Records do not certify the physics of a library or change expressions calculated earlier.</p>
+<h2 id="example">Example</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`
+FeynGravImportAxionVectorVertex[2];
+FeynGravLibraryInformation[FeynGravImportAxionVectorVertex]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The shipped order list is <code>{0,1,2}</code>. The import record includes the current FeynCalc epsilon convention.</p>
+<h2 id="compatibility-and-scope">Compatibility and scope</h2>
+<p>In 4.1.0, <code>importAxionVectorVertex</code> became <code>FeynGravImportAxionVectorVertex</code> and <code>printOutput</code> became <code>Verbose</code>. <a href="../../Compatibility.html#names-and-paths-changed-in-41">Compatibility and migration</a>. The <a href="index.html">library management overview</a> explains orders, settings and failures; each <a href="../../Models.html">model overview</a> states the relevant action and verification limits.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#syntax-and-arguments">Syntax and arguments</a></li>
+<li><a href="#options">Options</a></li>
+<li><a href="#result-and-replacement-behaviour">Result and replacement behaviour</a></li>
+<li><a href="#example">Example</a></li>
+<li><a href="#compatibility-and-scope">Compatibility and scope</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

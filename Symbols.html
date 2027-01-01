@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Complete symbol index · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Complete symbol index · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="assets/manual.css" rel="stylesheet"/>
+<script defer="" src="assets/manual.js"></script>
+</head>
+<body class="alphabetical" data-home="index.html" data-index="assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="GettingStarted.html">Getting started</a></li>
+<li><a href="UserGuide.html">User guide</a></li>
+<li><a href="Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="Topics.html">Commands by subject</a></li>
+<li><a aria-current="page" href="Symbols.html">Alphabetical index</a></li>
+<li><a href="Models.html">Physical models</a></li>
+<li><a href="Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="Examples/index.html">Worked examples</a></li>
+<li><a href="Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="ScientificScope.html">Scientific scope</a></li>
+<li><a href="ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="Topics.html">Command reference</a></nav>
+<article><h1 id="complete-symbol-index">Complete symbol index</h1>
+<p class="source-links"><a href="index.html">Documentation index</a> · <a href="Models.html">Models</a> · <a href="Services/index.html">Service functions</a> · <a href="Parameters/index.html">Constants and parameters</a></p>
+<p><strong>FeynGrav 5.0.0.</strong> This index covers the main package, library generator and optional companions. Where a standalone command and a main-package wrapper share an implementation, both link to the same guide.</p>
+<p>This index lists the user-facing commands, rule constructors, physical parameters, convention symbols and options covered by this manual. Optional interfaces require their own loading workflow; they are not all loaded by the main package.</p>
+<p>The <a href="Compatibility.html">compatibility and migration index</a> gives replacements for older names, including commands removed from the public interface.</p>
+<p>Each entry has one canonical page. A short name can occur in different contexts with different signatures; main-package retrieval and generator-side construction must be kept separate. The old <a href="Reference.html">function reference</a> remains available with its existing section links.</p>
+<nav aria-label="Jump to a symbol initial" class="letters"><a href="#fg-letter-36">$</a><a href="#fg-letter-C">C</a><a href="#fg-letter-D">D</a><a href="#fg-letter-E">E</a><a href="#fg-letter-F">F</a><a href="#fg-letter-G">G</a><a href="#fg-letter-H">H</a><a href="#fg-letter-I">I</a><a href="#fg-letter-J">J</a><a href="#fg-letter-92">\</a><a href="#fg-letter-K">K</a><a href="#fg-letter-L">L</a><a href="#fg-letter-M">M</a><a href="#fg-letter-N">N</a><a href="#fg-letter-O">O</a><a href="#fg-letter-R">R</a><a href="#fg-letter-A">A</a><a href="#fg-letter-P">P</a><a href="#fg-letter-Q">Q</a><a href="#fg-letter-S">S</a><a href="#fg-letter-T">T</a><a href="#fg-letter-V">V</a><a href="#fg-letter-W">W</a><a href="#fg-letter-Y">Y</a></nav><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Context</th>
+<th>Group</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr id="fg-letter-36">
+<td><a href="Services/LibraryGeneration/Legacy/%24FeynGravFORMExecutable.html"><code>$FeynGravFORMExecutable</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Compatibility.html#deprecated-generator-settings">Deprecated</a></td>
+<td>legacy setting</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/Legacy/%24FeynGravLibrariesGeneratorFORMCheck.html"><code>$FeynGravLibrariesGeneratorFORMCheck</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Compatibility.html#deprecated-generator-settings">Deprecated</a></td>
+<td>legacy setting</td>
+</tr>
+<tr id="fg-letter-C">
+<td><a href="Services/Calculation/CalcFormCheck.html"><code>CalcFormCheck</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Compatibility.html#still-supported">Still supported</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/CalcFormExport.html"><code>CalcFormExport</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Compatibility.html#still-supported">Still supported</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/CalcFormImport.html"><code>CalcFormImport</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Compatibility.html#still-supported">Still supported</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/CalcFormInstall.html"><code>CalcFormInstall</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Compatibility.html#still-supported">Still supported</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/FeynArtsIntegration/FeynGravCalculateAmplitude.html"><code>CalculationFunction</code></a></td>
+<td><code>FeynGrav`FeynArtsIntegration`</code></td>
+<td><a href="Services/FeynArtsIntegration/index.html">FeynArts companion</a></td>
+<td>testing option</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/CETensor/CETensor.html"><code>CETensor</code></a></td>
+<td><code>CETensor`</code></td>
+<td><a href="Services/RuleConstruction/CETensor/index.html">CETensor</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/CETensor/CETensorPlain.html"><code>CETensorPlain</code></a></td>
+<td><code>CETensor`</code></td>
+<td><a href="Services/RuleConstruction/CETensor/index.html">CETensor</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/CheckGravitonAxionVector.html"><code>CheckGravitonAxionVector</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/CheckGravitonFermions.html"><code>CheckGravitonFermions</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/CheckGravitonRaritaSchwinger.html"><code>CheckGravitonRaritaSchwinger</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">Library generation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/CheckGravitonScalars.html"><code>CheckGravitonScalars</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/CheckGravitonSUNYM.html"><code>CheckGravitonSUNYM</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/CheckGravitonVectors.html"><code>CheckGravitonVectors</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/CheckGravitonVertex.html"><code>CheckGravitonVertex</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/CheckHorndeskiG2.html"><code>CheckHorndeskiG2</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/CheckHorndeskiG3.html"><code>CheckHorndeskiG3</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/CheckHorndeskiG4.html"><code>CheckHorndeskiG4</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/CheckHorndeskiG5.html"><code>CheckHorndeskiG5</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/CheckQuadraticGravityVertex.html"><code>CheckQuadraticGravityVertex</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/CheckScalarGaussBonnet.html"><code>CheckScalarGaussBonnet</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Options/ColourAlgebra.html"><code>ColourAlgebra</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/CTensorGeneral/CTensorGeneral.html"><code>CTensorGeneral</code></a></td>
+<td><code>CTensorGeneral`</code></td>
+<td><a href="Services/RuleConstruction/CTensorGeneral/index.html">CTensorGeneral</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/CTensorGeneral/CTensorPlainGeneral.html"><code>CTensorPlainGeneral</code></a></td>
+<td><code>CTensorGeneral`</code></td>
+<td><a href="Services/RuleConstruction/CTensorGeneral/index.html">CTensorGeneral</a></td>
+<td>command</td>
+</tr>
+<tr id="fg-letter-D">
+<td><a href="Parameters/Conventions/D.html"><code>D</code></a></td>
+<td><code>System`</code></td>
+<td><a href="Parameters/Conventions/index.html">Conventions</a></td>
+<td>borrowed parameter</td>
+</tr>
+<tr>
+<td><a href="Services/Options/Dimension.html"><code>Dimension</code></a></td>
+<td><code>FeynCalc`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>borrowed option</td>
+</tr>
+<tr>
+<td><a href="Services/Options/DiracAlgebra.html"><code>DiracAlgebra</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/PackageInformation/DisplayInitializationMessages.html"><code>DisplayInitializationMessages</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/PackageInformation/index.html">PackageInformation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Options/DropScaleless.html"><code>DropScaleless</code></a></td>
+<td><code>FeynCalc`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>borrowed option</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/Contracts.html"><code>DummyArray</code></a></td>
+<td><code>DummyArray`</code></td>
+<td><a href="Services/RuleConstruction/index.html">Rule construction</a></td>
+<td>construction helper</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/Contracts.html"><code>DummyArrayK</code></a></td>
+<td><code>DummyArray`</code></td>
+<td><a href="Services/RuleConstruction/index.html">Rule construction</a></td>
+<td>construction helper</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVCoupling</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVFields</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVFields</code></a></td>
+<td><code>DensityVierbein`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>standalone command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVLorentzScale</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>parameter</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVMetricMap</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVMetricMap</code></a></td>
+<td><code>DensityVierbein`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>standalone command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVNormalization</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVPropagator</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVPropagator</code></a></td>
+<td><code>DensityVierbein`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>standalone command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVRho</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVScalarMass</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVTensor</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVTensor</code></a></td>
+<td><code>DensityVierbein`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>standalone command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html"><code>DVVVertex</code></a></td>
+<td><code>DensityVierbein`</code></td>
+<td><a href="Models/GeneralRelativity/DensityVierbein.html">Density vierbein</a></td>
+<td>standalone command</td>
+</tr>
+<tr id="fg-letter-E">
+<td><a href="Services/RuleConstruction/ETensor/ETensor.html"><code>ETensor</code></a></td>
+<td><code>ETensor`</code></td>
+<td><a href="Services/RuleConstruction/ETensor/index.html">ETensor</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/ETensor/ETensorPlain.html"><code>ETensorPlain</code></a></td>
+<td><code>ETensor`</code></td>
+<td><a href="Services/RuleConstruction/ETensor/index.html">ETensor</a></td>
+<td>command</td>
+</tr>
+<tr id="fg-letter-F">
+<td><a href="Services/Options/FeynGravArchive.html"><code>FeynGravArchive</code></a></td>
+<td><code>FeynGravInstaller`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/FeynArtsIntegration/FeynGravBuildModel.html"><code>FeynGravBuildModel</code></a></td>
+<td><code>FeynGrav`FeynArtsIntegration`</code></td>
+<td><a href="Services/FeynArtsIntegration/index.html">FeynArtsIntegration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/FeynArtsIntegration/FeynGravCalculateAmplitude.html"><code>FeynGravCalculateAmplitude</code></a></td>
+<td><code>FeynGrav`FeynArtsIntegration`</code></td>
+<td><a href="Services/FeynArtsIntegration/index.html">FeynArtsIntegration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/PackageInformation/FeynGravCommands.html"><code>FeynGravCommands</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/PackageInformation/index.html">PackageInformation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/PackageInformation/FeynGravConventions.html"><code>FeynGravConventions</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/PackageInformation/index.html">PackageInformation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/FeynArtsIntegration/FeynGravCreateAmplitude.html"><code>FeynGravCreateAmplitude</code></a></td>
+<td><code>FeynGrav`FeynArtsIntegration`</code></td>
+<td><a href="Services/FeynArtsIntegration/index.html">FeynArtsIntegration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/FeynGravFORMCheck.html"><code>FeynGravFORMCheck</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Calculation/index.html">Calculation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/FeynGravFORMExport.html"><code>FeynGravFORMExport</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Calculation/index.html">Calculation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/FeynGravFORMImport.html"><code>FeynGravFORMImport</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Calculation/index.html">Calculation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/FeynGravFORMInstall.html"><code>FeynGravFORMInstall</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Calculation/index.html">Calculation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/PackageInformation/FeynGravHowToCite.html"><code>FeynGravHowToCite</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/PackageInformation/index.html">PackageInformation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportAxionVectorVertex.html"><code>FeynGravImportAxionVectorVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/LibraryManagement/index.html">LibraryManagement</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportFermions.html"><code>FeynGravImportFermions</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/LibraryManagement/index.html">LibraryManagement</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportGravitons.html"><code>FeynGravImportGravitons</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/LibraryManagement/index.html">LibraryManagement</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG2.html"><code>FeynGravImportHorndeskiG2</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/LibraryManagement/index.html">LibraryManagement</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG3.html"><code>FeynGravImportHorndeskiG3</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/LibraryManagement/index.html">LibraryManagement</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG4.html"><code>FeynGravImportHorndeskiG4</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/LibraryManagement/index.html">LibraryManagement</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportHorndeskiG5.html"><code>FeynGravImportHorndeskiG5</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/LibraryManagement/index.html">LibraryManagement</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportQuadraticGravity.html"><code>FeynGravImportQuadraticGravity</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/LibraryManagement/index.html">LibraryManagement</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportRaritaSchwinger.html"><code>FeynGravImportRaritaSchwinger</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/LibraryManagement/index.html">Library management</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportScalarGaussBonnet.html"><code>FeynGravImportScalarGaussBonnet</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/LibraryManagement/index.html">LibraryManagement</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportScalars.html"><code>FeynGravImportScalars</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/LibraryManagement/index.html">LibraryManagement</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportSUNYM.html"><code>FeynGravImportSUNYM</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/LibraryManagement/index.html">LibraryManagement</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravImportVectors.html"><code>FeynGravImportVectors</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/LibraryManagement/index.html">LibraryManagement</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/PackageInformation/FeynGravInitialized.html"><code>FeynGravInitialized</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/PackageInformation/index.html">PackageInformation</a></td>
+<td>state</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/FeynGravLibrariesGeneratorFORMInformation.html"><code>FeynGravLibrariesGeneratorFORMInformation</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/FeynGravLibrariesGeneratorPrintFORMStatus.html"><code>FeynGravLibrariesGeneratorPrintFORMStatus</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryManagement/FeynGravLibraryInformation.html"><code>FeynGravLibraryInformation</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/LibraryManagement/index.html">LibraryManagement</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Options/FeynGravReference.html"><code>FeynGravReference</code></a></td>
+<td><code>FeynGravInstaller`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Calculation/index.html">Calculation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/FeynArtsIntegration/FeynGravValidateProcess.html"><code>FeynGravValidateProcess</code></a></td>
+<td><code>FeynGrav`FeynArtsIntegration`</code></td>
+<td><a href="Services/FeynArtsIntegration/index.html">FeynArtsIntegration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/FeynArtsIntegration/FeynGravWithAllowedProcess.html"><code>FeynGravWithAllowedProcess</code></a></td>
+<td><code>FeynGrav`FeynArtsIntegration`</code></td>
+<td><a href="Services/FeynArtsIntegration/index.html">FeynArtsIntegration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Options/FORMExecutable.html"><code>FORMExecutable</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/Options/FORMMemoryLimit.html"><code>FORMMemoryLimit</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/Options/FORMThreads.html"><code>FORMThreads</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr id="fg-letter-G">
+<td><a href="Services/RuleConstruction/GammaTensor/GammaTensor.html"><code>GammaTensor</code></a></td>
+<td><code>GammaTensor`</code></td>
+<td><a href="Services/RuleConstruction/GammaTensor/index.html">GammaTensor</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Parameters/GaugeFixing/GaugeFixingEpsilon.html"><code>GaugeFixingEpsilon</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/GaugeFixing/index.html">GaugeFixing</a></td>
+<td>physical parameter</td>
+</tr>
+<tr>
+<td><a href="Parameters/GaugeFixing/GaugeFixingEpsilonCR.html"><code>GaugeFixingEpsilonCR</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/GaugeFixing/index.html">GaugeFixing</a></td>
+<td>physical parameter</td>
+</tr>
+<tr>
+<td><a href="Parameters/GaugeFixing/GaugeFixingEpsilonHD0.html"><code>GaugeFixingEpsilonHD0</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/GaugeFixing/index.html">GaugeFixing</a></td>
+<td>physical parameter</td>
+</tr>
+<tr>
+<td><a href="Parameters/GaugeFixing/GaugeFixingEpsilonHD1.html"><code>GaugeFixingEpsilonHD1</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/GaugeFixing/index.html">GaugeFixing</a></td>
+<td>physical parameter</td>
+</tr>
+<tr>
+<td><a href="Parameters/GaugeFixing/GaugeFixingEpsilonHD.html"><code>GaugeFixingEpsilonHD</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/GaugeFixing/index.html">GaugeFixing</a></td>
+<td>physical parameter</td>
+</tr>
+<tr>
+<td><a href="Parameters/GaugeFixing/GaugeFixingEpsilonSUNYM.html"><code>GaugeFixingEpsilonSUNYM</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/GaugeFixing/index.html">GaugeFixing</a></td>
+<td>physical parameter</td>
+</tr>
+<tr>
+<td><a href="Parameters/GaugeFixing/GaugeFixingEpsilonVector.html"><code>GaugeFixingEpsilonVector</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/GaugeFixing/index.html">GaugeFixing</a></td>
+<td>physical parameter</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/GaugeProjector.html"><code>GaugeProjector</code></a></td>
+<td><code>Nieuwenhuizen`</code></td>
+<td><a href="Services/Projectors/index.html">Projectors</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/GaugeProjectorBar.html"><code>GaugeProjectorBar</code></a></td>
+<td><code>Nieuwenhuizen`</code></td>
+<td><a href="Services/Projectors/index.html">Projectors</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Parameters/ScalarGaussBonnet/GaussBonnetG1.html"><code>GaussBonnetG1</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/ScalarGaussBonnet/index.html">ScalarGaussBonnet</a></td>
+<td>physical parameter</td>
+</tr>
+<tr>
+<td><a href="Parameters/ScalarGaussBonnet/GaussBonnetG2.html"><code>GaussBonnetG2</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/ScalarGaussBonnet/index.html">ScalarGaussBonnet</a></td>
+<td>physical parameter</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateGravitonAxionVector.html"><code>GenerateGravitonAxionVector</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateGravitonAxionVectorSpecific.html"><code>GenerateGravitonAxionVectorSpecific</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateGravitonFermions.html"><code>GenerateGravitonFermions</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateGravitonFermionsSpecific.html"><code>GenerateGravitonFermionsSpecific</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateGravitonRaritaSchwinger.html"><code>GenerateGravitonRaritaSchwinger</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">Library generation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateGravitonRaritaSchwingerSpecific.html"><code>GenerateGravitonRaritaSchwingerSpecific</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">Library generation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateGravitonScalars.html"><code>GenerateGravitonScalars</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateGravitonScalarsSpecific.html"><code>GenerateGravitonScalarsSpecific</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateGravitonSUNYM.html"><code>GenerateGravitonSUNYM</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateGravitonSUNYMSpecific.html"><code>GenerateGravitonSUNYMSpecific</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateGravitonVectors.html"><code>GenerateGravitonVectors</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateGravitonVectorsSpecific.html"><code>GenerateGravitonVectorsSpecific</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateGravitonVertex.html"><code>GenerateGravitonVertex</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateGravitonVertexSpecific.html"><code>GenerateGravitonVertexSpecific</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateHorndeskiG2.html"><code>GenerateHorndeskiG2</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateHorndeskiG2Specific.html"><code>GenerateHorndeskiG2Specific</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateHorndeskiG3.html"><code>GenerateHorndeskiG3</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateHorndeskiG3Specific.html"><code>GenerateHorndeskiG3Specific</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateHorndeskiG4.html"><code>GenerateHorndeskiG4</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateHorndeskiG4Specific.html"><code>GenerateHorndeskiG4Specific</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateHorndeskiG5.html"><code>GenerateHorndeskiG5</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateHorndeskiG5Specific.html"><code>GenerateHorndeskiG5Specific</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateQuadraticGravityVertex.html"><code>GenerateQuadraticGravityVertex</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateQuadraticGravityVertexSpecific.html"><code>GenerateQuadraticGravityVertexSpecific</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateScalarGaussBonnet.html"><code>GenerateScalarGaussBonnet</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/LibraryGeneration/GenerateScalarGaussBonnetSpecific.html"><code>GenerateScalarGaussBonnetSpecific</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/LibraryGeneration/index.html">LibraryGeneration</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/GhostVectorPropagator.html"><code>GhostVectorPropagator</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/index.html">GeneralRelativity</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/QuadraticGravity/GhostVectorPropagatorHD.html"><code>GhostVectorPropagatorHD</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/QuadraticGravity/index.html">QuadraticGravity</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/AxionVector/GravitonAxionVectorVertex.html"><code>GravitonAxionVectorVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/AxionVector/index.html">AxionVector</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonAxionVectorVertex/GravitonAxionVectorVertex.html"><code>GravitonAxionVectorVertex</code></a></td>
+<td><code>GravitonAxionVectorVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonAxionVectorVertex/index.html">GravitonAxionVectorVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonAxionVectorVertex/GravitonAxionVectorVertexUncontracted.html"><code>GravitonAxionVectorVertexUncontracted</code></a></td>
+<td><code>GravitonAxionVectorVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonAxionVectorVertex/index.html">GravitonAxionVectorVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/Fermion/GravitonFermionVertex.html"><code>GravitonFermionVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/Fermion/index.html">Fermion</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonFermionVertex/GravitonFermionVertex.html"><code>GravitonFermionVertex</code></a></td>
+<td><code>GravitonFermionVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonFermionVertex/index.html">GravitonFermionVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonFermionVertex/GravitonFermionVertexUncontracted.html"><code>GravitonFermionVertexUncontracted</code></a></td>
+<td><code>GravitonFermionVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonFermionVertex/index.html">GravitonFermionVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/GravitonFourGluonVertex.html"><code>GravitonFourGluonVertex</code></a></td>
+<td><code>GravitonSUNYM`</code></td>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/index.html">GravitonSUNYM</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/GravitonFourGluonVertexUncontracted.html"><code>GravitonFourGluonVertexUncontracted</code></a></td>
+<td><code>GravitonSUNYM`</code></td>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/index.html">GravitonSUNYM</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/GravitonGhostVertex.html"><code>GravitonGhostVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/index.html">GeneralRelativity</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/QuadraticGravity/GravitonGhostVertexHD.html"><code>GravitonGhostVertexHD</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/QuadraticGravity/index.html">QuadraticGravity</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/YangMills/GravitonGluonGhostVertex.html"><code>GravitonGluonGhostVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/YangMills/index.html">YangMills</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/GravitonGluonGhostVertex.html"><code>GravitonGluonGhostVertex</code></a></td>
+<td><code>GravitonSUNYM`</code></td>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/index.html">GravitonSUNYM</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/GravitonGluonGhostVertexUncontracted.html"><code>GravitonGluonGhostVertexUncontracted</code></a></td>
+<td><code>GravitonSUNYM`</code></td>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/index.html">GravitonSUNYM</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/YangMills/GravitonGluonVertex.html"><code>GravitonGluonVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/YangMills/index.html">YangMills</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/GravitonGluonVertex.html"><code>GravitonGluonVertex</code></a></td>
+<td><code>GravitonSUNYM`</code></td>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/index.html">GravitonSUNYM</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/GravitonGluonVertexUncontracted.html"><code>GravitonGluonVertexUncontracted</code></a></td>
+<td><code>GravitonSUNYM`</code></td>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/index.html">GravitonSUNYM</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/Vector/GravitonMassiveVectorVertex.html"><code>GravitonMassiveVectorVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/Vector/index.html">Vector</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonVectorVertex/GravitonMassiveVectorVertex.html"><code>GravitonMassiveVectorVertex</code></a></td>
+<td><code>GravitonVectorVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonVectorVertex/index.html">GravitonVectorVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonVectorVertex/GravitonMassiveVectorVertexUncontracted.html"><code>GravitonMassiveVectorVertexUncontracted</code></a></td>
+<td><code>GravitonVectorVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonVectorVertex/index.html">GravitonVectorVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Options/GravitonOrder.html"><code>GravitonOrder</code></a></td>
+<td><code>FeynGrav`FeynArtsIntegration`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/GravitonPropagator.html"><code>GravitonPropagator</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/index.html">GeneralRelativity</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/CheungRemmen/GravitonPropagatorAuxiliaryCR.html"><code>GravitonPropagatorAuxiliaryCR</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/CheungRemmen/index.html">CheungRemmen</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/CheungRemmen/GravitonPropagatorCR.html"><code>GravitonPropagatorCR</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/CheungRemmen/index.html">CheungRemmen</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/MassiveSpin2/GravitonPropagatorMassive.html"><code>GravitonPropagatorMassive</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/MassiveSpin2/index.html">MassiveSpin2</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/YangMills/GravitonQuarkGluonVertex.html"><code>GravitonQuarkGluonVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/YangMills/index.html">YangMills</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/GravitonQuarkGluonVertex.html"><code>GravitonQuarkGluonVertex</code></a></td>
+<td><code>GravitonSUNYM`</code></td>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/index.html">GravitonSUNYM</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/GravitonQuarkGluonVertexUncontracted.html"><code>GravitonQuarkGluonVertexUncontracted</code></a></td>
+<td><code>GravitonSUNYM`</code></td>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/index.html">GravitonSUNYM</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Vertices.html"><code>GravitonRaritaSchwingerGaugeFixingVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/RaritaSchwinger/Vertices.html">Spin-3/2</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/RaritaSchwinger.html"><code>GravitonRaritaSchwingerGaugeFixingVertex</code></a></td>
+<td><code>GravitonRaritaSchwingerGaugeFixingVertex`</code></td>
+<td><a href="Services/RuleConstruction/index.html">Rule construction</a></td>
+<td>source constructor</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/RaritaSchwinger.html"><code>GravitonRaritaSchwingerGaugeFixingVertexUncontracted</code></a></td>
+<td><code>GravitonRaritaSchwingerGaugeFixingVertex`</code></td>
+<td><a href="Services/RuleConstruction/index.html">Rule construction</a></td>
+<td>source constructor</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Vertices.html"><code>GravitonRaritaSchwingerGhostVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/RaritaSchwinger/Vertices.html">Spin-3/2</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/RaritaSchwinger.html"><code>GravitonRaritaSchwingerGhostVertex</code></a></td>
+<td><code>GravitonRaritaSchwingerGhostVertex`</code></td>
+<td><a href="Services/RuleConstruction/index.html">Rule construction</a></td>
+<td>source constructor</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/RaritaSchwinger.html"><code>GravitonRaritaSchwingerGhostVertexUncontracted</code></a></td>
+<td><code>GravitonRaritaSchwingerGhostVertex`</code></td>
+<td><a href="Services/RuleConstruction/index.html">Rule construction</a></td>
+<td>source constructor</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Vertices.html"><code>GravitonRaritaSchwingerVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/RaritaSchwinger/Vertices.html">Spin-3/2</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/RaritaSchwinger.html"><code>GravitonRaritaSchwingerVertex</code></a></td>
+<td><code>GravitonRaritaSchwingerVertex`</code></td>
+<td><a href="Services/RuleConstruction/index.html">Rule construction</a></td>
+<td>source constructor</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/RaritaSchwinger.html"><code>GravitonRaritaSchwingerVertexUncontracted</code></a></td>
+<td><code>GravitonRaritaSchwingerVertex`</code></td>
+<td><a href="Services/RuleConstruction/index.html">Rule construction</a></td>
+<td>source constructor</td>
+</tr>
+<tr>
+<td><a href="Models/Scalar/GravitonScalarPotentialVertex.html"><code>GravitonScalarPotentialVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/Scalar/index.html">Scalar</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonScalarVertex/GravitonScalarPotentialVertex.html"><code>GravitonScalarPotentialVertex</code></a></td>
+<td><code>GravitonScalarVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonScalarVertex/index.html">GravitonScalarVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonScalarVertex/GravitonScalarPotentialVertexUncontracted.html"><code>GravitonScalarPotentialVertexUncontracted</code></a></td>
+<td><code>GravitonScalarVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonScalarVertex/index.html">GravitonScalarVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/Scalar/GravitonScalarVertex.html"><code>GravitonScalarVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/Scalar/index.html">Scalar</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonScalarVertex/GravitonScalarVertex.html"><code>GravitonScalarVertex</code></a></td>
+<td><code>GravitonScalarVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonScalarVertex/index.html">GravitonScalarVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonScalarVertex/GravitonScalarVertexUncontracted.html"><code>GravitonScalarVertexUncontracted</code></a></td>
+<td><code>GravitonScalarVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonScalarVertex/index.html">GravitonScalarVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/GravitonThreeGluonVertex.html"><code>GravitonThreeGluonVertex</code></a></td>
+<td><code>GravitonSUNYM`</code></td>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/index.html">GravitonSUNYM</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/GravitonThreeGluonVertexUncontracted.html"><code>GravitonThreeGluonVertexUncontracted</code></a></td>
+<td><code>GravitonSUNYM`</code></td>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/index.html">GravitonSUNYM</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/Vector/GravitonVectorGhostVertex.html"><code>GravitonVectorGhostVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/Vector/index.html">Vector</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonVectorVertex/GravitonVectorGhostVertex.html"><code>GravitonVectorGhostVertex</code></a></td>
+<td><code>GravitonVectorVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonVectorVertex/index.html">GravitonVectorVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonVectorVertex/GravitonVectorGhostVertexUncontracted.html"><code>GravitonVectorGhostVertexUncontracted</code></a></td>
+<td><code>GravitonVectorVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonVectorVertex/index.html">GravitonVectorVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/Vector/GravitonVectorVertex.html"><code>GravitonVectorVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/Vector/index.html">Vector</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonVectorVertex/GravitonVectorVertex.html"><code>GravitonVectorVertex</code></a></td>
+<td><code>GravitonVectorVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonVectorVertex/index.html">GravitonVectorVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonVectorVertex/GravitonVectorVertexUncontracted.html"><code>GravitonVectorVertexUncontracted</code></a></td>
+<td><code>GravitonVectorVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonVectorVertex/index.html">GravitonVectorVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/GravitonVertex.html"><code>GravitonVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/index.html">GeneralRelativity</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonVertex/GravitonVertex.html"><code>GravitonVertex</code></a></td>
+<td><code>GravitonVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonVertex/index.html">GravitonVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/CheungRemmen/GravitonVertexCRBBh.html"><code>GravitonVertexCRBBh</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/CheungRemmen/index.html">CheungRemmen</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/CheungRemmen/GravitonVertexCRBhh.html"><code>GravitonVertexCRBhh</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/CheungRemmen/index.html">CheungRemmen</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/GeneralRelativity/CheungRemmen/GravitonVertexCRhhh.html"><code>GravitonVertexCRhhh</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/GeneralRelativity/CheungRemmen/index.html">CheungRemmen</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonVertex/GravitonVertexUncontracted.html"><code>GravitonVertexUncontracted</code></a></td>
+<td><code>GravitonVertex`</code></td>
+<td><a href="Services/RuleConstruction/GravitonVertex/index.html">GravitonVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/YangMills/GravitonYMGhostVertex.html"><code>GravitonYMGhostVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/YangMills/index.html">YangMills</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/GravitonYMGhostVertex.html"><code>GravitonYMGhostVertex</code></a></td>
+<td><code>GravitonSUNYM`</code></td>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/index.html">GravitonSUNYM</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/GravitonYMGhostVertexUncontracted.html"><code>GravitonYMGhostVertexUncontracted</code></a></td>
+<td><code>GravitonSUNYM`</code></td>
+<td><a href="Services/RuleConstruction/GravitonSUNYM/index.html">GravitonSUNYM</a></td>
+<td>command</td>
+</tr>
+<tr id="fg-letter-H">
+<td><a href="Models/Horndeski/HorndeskiG2.html"><code>HorndeskiG2</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/Horndeski/index.html">Horndeski</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/HorndeskiG2/HorndeskiG2.html"><code>HorndeskiG2</code></a></td>
+<td><code>HorndeskiG2`</code></td>
+<td><a href="Services/RuleConstruction/HorndeskiG2/index.html">HorndeskiG2</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/HorndeskiG2/HorndeskiG2Uncontracted.html"><code>HorndeskiG2Uncontracted</code></a></td>
+<td><code>HorndeskiG2`</code></td>
+<td><a href="Services/RuleConstruction/HorndeskiG2/index.html">HorndeskiG2</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/Horndeski/HorndeskiG3.html"><code>HorndeskiG3</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/Horndeski/index.html">Horndeski</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/HorndeskiG3/HorndeskiG3.html"><code>HorndeskiG3</code></a></td>
+<td><code>HorndeskiG3`</code></td>
+<td><a href="Services/RuleConstruction/HorndeskiG3/index.html">HorndeskiG3</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/HorndeskiG3/HorndeskiG3Uncontracted.html"><code>HorndeskiG3Uncontracted</code></a></td>
+<td><code>HorndeskiG3`</code></td>
+<td><a href="Services/RuleConstruction/HorndeskiG3/index.html">HorndeskiG3</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/Horndeski/HorndeskiG4.html"><code>HorndeskiG4</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/Horndeski/index.html">Horndeski</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/HorndeskiG4/HorndeskiG4.html"><code>HorndeskiG4</code></a></td>
+<td><code>HorndeskiG4`</code></td>
+<td><a href="Services/RuleConstruction/HorndeskiG4/index.html">HorndeskiG4</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/HorndeskiG4/HorndeskiG4Uncontracted.html"><code>HorndeskiG4Uncontracted</code></a></td>
+<td><code>HorndeskiG4`</code></td>
+<td><a href="Services/RuleConstruction/HorndeskiG4/index.html">HorndeskiG4</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/Horndeski/HorndeskiG5.html"><code>HorndeskiG5</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/Horndeski/index.html">Horndeski</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/HorndeskiG5/HorndeskiG5.html"><code>HorndeskiG5</code></a></td>
+<td><code>HorndeskiG5`</code></td>
+<td><a href="Services/RuleConstruction/HorndeskiG5/index.html">HorndeskiG5</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/HorndeskiG5/HorndeskiG5Uncontracted.html"><code>HorndeskiG5Uncontracted</code></a></td>
+<td><code>HorndeskiG5`</code></td>
+<td><a href="Services/RuleConstruction/HorndeskiG5/index.html">HorndeskiG5</a></td>
+<td>command</td>
+</tr>
+<tr id="fg-letter-I">
+<td><a href="Services/RuleConstruction/Contracts.html"><code>indexArraySymmetrization</code></a></td>
+<td><code>indexArraySymmetrization`</code></td>
+<td><a href="Services/RuleConstruction/index.html">Rule construction</a></td>
+<td>construction helper</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/Contracts.html"><code>indexArraySymmetrization3</code></a></td>
+<td><code>indexArraySymmetrization`</code></td>
+<td><a href="Services/RuleConstruction/index.html">Rule construction</a></td>
+<td>construction helper</td>
+</tr>
+<tr>
+<td><a href="Services/Options/InstallFeynCalcDependency.html"><code>InstallFeynCalcDependency</code></a></td>
+<td><code>FeynGravInstaller`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/Installation/InstallFeynGrav.html"><code>InstallFeynGrav</code></a></td>
+<td><code>FeynGravInstaller`</code></td>
+<td><a href="Services/Installation/index.html">Installation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Options/InstallFeynGravTo.html"><code>InstallFeynGravTo</code></a></td>
+<td><code>FeynGravInstaller`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/ITensor/ITensor.html"><code>ITensor</code></a></td>
+<td><code>ITensor`</code></td>
+<td><a href="Services/RuleConstruction/ITensor/index.html">ITensor</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/ITensor/ITensorPlain.html"><code>ITensorPlain</code></a></td>
+<td><code>ITensor`</code></td>
+<td><a href="Services/RuleConstruction/ITensor/index.html">ITensor</a></td>
+<td>command</td>
+</tr>
+<tr id="fg-letter-J">
+<td><a href="Parameters/Horndeski/John/JohnBeta.html"><code>JohnBeta</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/Horndeski/John/index.html">John</a></td>
+<td>physical parameter</td>
+</tr>
+<tr id="fg-letter-92">
+<td><a href="Parameters/Gravity/Kappa.html"><code>\[Kappa]</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/Gravity/index.html">Gravity</a></td>
+<td>physical parameter</td>
+</tr>
+<tr id="fg-letter-K">
+<td><a href="Services/Options/KeepFiles.html"><code>KeepFiles</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr id="fg-letter-L">
+<td><a href="Services/Options/LoopMomenta.html"><code>LoopMomenta</code></a></td>
+<td><code>FeynCalc`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>borrowed option</td>
+</tr>
+<tr>
+<td><a href="Services/Calculation/LoopTensorCoefficient.html"><code>LoopTensorCoefficient</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Calculation/index.html">Calculation</a></td>
+<td>inert expression head</td>
+</tr>
+<tr id="fg-letter-M">
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>MasslessRaritaSchwingerPropagator</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/RaritaSchwinger/Propagators.html">Rarita–Schwinger</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>MasslessRaritaSchwingerPropagator</code></a></td>
+<td><code>RaritaSchwingerPropagators`</code></td>
+<td><a href="Models/RaritaSchwinger/Propagators.html">Rarita–Schwinger</a></td>
+<td>standalone command</td>
+</tr>
+<tr>
+<td><a href="Services/Options/Method.html"><code>Method</code></a></td>
+<td><code>System`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>borrowed option</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/Contracts.html"><code>MTDWrapper</code></a></td>
+<td><code>MTDWrapper`</code></td>
+<td><a href="Services/RuleConstruction/index.html">Rule construction</a></td>
+<td>construction helper</td>
+</tr>
+<tr id="fg-letter-N">
+<td><a href="Services/Projectors/NieuwenhuizenOperator0.html"><code>NieuwenhuizenOperator0</code></a></td>
+<td><code>Nieuwenhuizen`</code></td>
+<td><a href="Services/Projectors/index.html">Projectors</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperator0Bar.html"><code>NieuwenhuizenOperator0Bar</code></a></td>
+<td><code>Nieuwenhuizen`</code></td>
+<td><a href="Services/Projectors/index.html">Projectors</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperator0BarBar.html"><code>NieuwenhuizenOperator0BarBar</code></a></td>
+<td><code>Nieuwenhuizen`</code></td>
+<td><a href="Services/Projectors/index.html">Projectors</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperator1.html"><code>NieuwenhuizenOperator1</code></a></td>
+<td><code>Nieuwenhuizen`</code></td>
+<td><a href="Services/Projectors/index.html">Projectors</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperator2.html"><code>NieuwenhuizenOperator2</code></a></td>
+<td><code>Nieuwenhuizen`</code></td>
+<td><a href="Services/Projectors/index.html">Projectors</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperator.html"><code>NieuwenhuizenOperator</code></a></td>
+<td><code>Nieuwenhuizen`</code></td>
+<td><a href="Services/Projectors/index.html">Projectors</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperatorExpansion.html"><code>NieuwenhuizenOperatorExpansion</code></a></td>
+<td><code>Nieuwenhuizen`</code></td>
+<td><a href="Services/Projectors/index.html">Projectors</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Projectors/NieuwenhuizenOperatorInverse.html"><code>NieuwenhuizenOperatorInverse</code></a></td>
+<td><code>Nieuwenhuizen`</code></td>
+<td><a href="Services/Projectors/index.html">Projectors</a></td>
+<td>command</td>
+</tr>
+<tr id="fg-letter-O">
+<td><a href="Services/Options/OutputDirectory.html"><code>OutputDirectory</code></a></td>
+<td><code>FeynGravLibrariesGenerator`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/Options/OverwriteFeynGrav.html"><code>OverwriteFeynGrav</code></a></td>
+<td><code>FeynGravInstaller`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/Options/OverwriteTarget.html"><code>OverwriteTarget</code></a></td>
+<td><code>System`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>borrowed option</td>
+</tr>
+<tr id="fg-letter-R">
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>RaritaSchwingerGhostPropagator</code></a></td>
+<td><code>RaritaSchwingerPropagators`</code></td>
+<td><a href="Models/RaritaSchwinger/Propagators.html">Rarita–Schwinger</a></td>
+<td>standalone command</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>RaritaSchwingerMixedPropagator</code></a></td>
+<td><code>RaritaSchwingerPropagators`</code></td>
+<td><a href="Models/RaritaSchwinger/Propagators.html">Rarita–Schwinger</a></td>
+<td>standalone command</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>RaritaSchwingerMultiplierPropagator</code></a></td>
+<td><code>RaritaSchwingerPropagators`</code></td>
+<td><a href="Models/RaritaSchwinger/Propagators.html">Rarita–Schwinger</a></td>
+<td>standalone command</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/ExternalStates.html"><code>RaritaSchwingerProjector</code></a></td>
+<td><code>RaritaSchwingerStates`</code></td>
+<td><a href="Models/RaritaSchwinger/ExternalStates.html">Rarita–Schwinger</a></td>
+<td>standalone command</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>RaritaSchwingerPropagator</code></a></td>
+<td><code>RaritaSchwingerPropagators`</code></td>
+<td><a href="Models/RaritaSchwinger/Propagators.html">Rarita–Schwinger</a></td>
+<td>standalone command</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/ExternalStates.html"><code>RaritaSchwingerSpinSum</code></a></td>
+<td><code>RaritaSchwingerStates`</code></td>
+<td><a href="Models/RaritaSchwinger/ExternalStates.html">Rarita–Schwinger</a></td>
+<td>standalone command</td>
+</tr>
+<tr id="fg-letter-A">
+<td><a href="Services/Options/Assumptions.html"><code>Assumptions</code></a></td>
+<td><code>System`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>borrowed option</td>
+</tr>
+<tr>
+<td><a href="Services/Options/ResultPart.html"><code>ResultPart</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/Options/EvaluateIntegrals.html"><code>EvaluateIntegrals</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/Options/IntegralScale.html"><code>IntegralScale</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/Options/IntegralEvaluationMethod.html"><code>IntegralEvaluationMethod</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr id="fg-letter-P">
+<td><a href="Services/Options/PaVeToABCD.html"><code>PaVeToABCD</code></a></td>
+<td><code>FeynCalc`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>borrowed option</td>
+</tr>
+<tr>
+<td><a href="Services/Polarisation/PolarizationTensor.html"><code>PolarizationTensor</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/Polarisation/index.html">Polarisation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Polarisation/PolarizationTensorD.html"><code>PolarizationTensorD</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/Polarisation/index.html">Polarisation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Polarisation/PolarizationVectorD.html"><code>PolarizationVectorD</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Services/Polarisation/index.html">Polarisation</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/Vector/ProcaPropagator.html"><code>ProcaPropagator</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/Vector/index.html">Vector</a></td>
+<td>command</td>
+</tr>
+<tr id="fg-letter-Q">
+<td><a href="Models/QuadraticGravity/QuadraticGravityPropagator.html"><code>QuadraticGravityPropagator</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/QuadraticGravity/index.html">QuadraticGravity</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/QuadraticGravity/QuadraticGravityPropagatorHD.html"><code>QuadraticGravityPropagatorHD</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/QuadraticGravity/index.html">QuadraticGravity</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/QuadraticGravity/QuadraticGravityVertex.html"><code>QuadraticGravityVertex</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/QuadraticGravity/index.html">QuadraticGravity</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/QuadraticGravityVertex/QuadraticGravityVertex.html"><code>QuadraticGravityVertex</code></a></td>
+<td><code>QuadraticGravityVertex`</code></td>
+<td><a href="Services/RuleConstruction/QuadraticGravityVertex/index.html">QuadraticGravityVertex</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Parameters/YangMills/QuarkMass.html"><code>QuarkMass</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/YangMills/index.html">YangMills</a></td>
+<td>physical parameter</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>RaritaSchwingerGhostPropagator</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/RaritaSchwinger/Propagators.html">Rarita–Schwinger</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>RaritaSchwingerMixedPropagator</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/RaritaSchwinger/Propagators.html">Rarita–Schwinger</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>RaritaSchwingerMultiplierPropagator</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/RaritaSchwinger/Propagators.html">Rarita–Schwinger</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/Propagators.html"><code>RaritaSchwingerPropagator</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/RaritaSchwinger/Propagators.html">Rarita–Schwinger</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/ExternalStates.html"><code>RaritaSchwingerProjector</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/RaritaSchwinger/ExternalStates.html">Rarita–Schwinger</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Models/RaritaSchwinger/ExternalStates.html"><code>RaritaSchwingerSpinSum</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/RaritaSchwinger/ExternalStates.html">Rarita–Schwinger</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Options/ReduceLoopCoefficients.html"><code>ReduceLoopCoefficients</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/Options/ReduceToScalarMasters.html"><code>ReduceToScalarMasters</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr id="fg-letter-S">
+<td><a href="Models/ScalarGaussBonnet/ScalarGaussBonnet.html"><code>ScalarGaussBonnet</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/ScalarGaussBonnet/index.html">ScalarGaussBonnet</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/ScalarGaussBonnet/ScalarGaussBonnet.html"><code>ScalarGaussBonnet</code></a></td>
+<td><code>ScalarGaussBonnet`</code></td>
+<td><a href="Services/RuleConstruction/ScalarGaussBonnet/index.html">ScalarGaussBonnet</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Parameters/Scalar/ScalarLambda3.html"><code>ScalarLambda3</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/Scalar/index.html">Scalar</a></td>
+<td>physical parameter</td>
+</tr>
+<tr>
+<td><a href="Parameters/Scalar/ScalarLambda4.html"><code>ScalarLambda4</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/Scalar/index.html">Scalar</a></td>
+<td>physical parameter</td>
+</tr>
+<tr>
+<td><a href="Parameters/Scalar/ScalarMass.html"><code>ScalarMass</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/Scalar/index.html">Scalar</a></td>
+<td>physical parameter</td>
+</tr>
+<tr>
+<td><a href="Models/Scalar/ScalarPropagator.html"><code>ScalarPropagator</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Models/Scalar/index.html">Scalar</a></td>
+<td>command</td>
+</tr>
+<tr>
+<td><a href="Services/Options/ShowProgress.html"><code>ShowProgress</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/Options/ShowTiming.html"><code>ShowTiming</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Parameters/Conventions/SUNN.html"><code>SUNN</code></a></td>
+<td><code>FeynCalc`</code></td>
+<td><a href="Parameters/Conventions/index.html">Conventions</a></td>
+<td>borrowed parameter</td>
+</tr>
+<tr id="fg-letter-T">
+<td><a href="Services/Options/TensorDecomposition.html"><code>TensorDecomposition</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr>
+<td><a href="Services/Options/TimeConstraint.html"><code>TimeConstraint</code></a></td>
+<td><code>System`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>borrowed option</td>
+</tr>
+<tr>
+<td><a href="Services/Options/Transversality.html"><code>Transversality</code></a></td>
+<td><code>FeynCalc`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>borrowed option</td>
+</tr>
+<tr id="fg-letter-V">
+<td><a href="Services/Options/Verbose.html"><code>Verbose</code></a></td>
+<td><code>System`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>borrowed option</td>
+</tr>
+<tr>
+<td><a href="Services/RuleConstruction/QuadraticGravityVertex/VertexRicciSquare.html"><code>VertexRicciSquare</code></a></td>
+<td><code>QuadraticGravityVertex`</code></td>
+<td><a href="Services/RuleConstruction/QuadraticGravityVertex/index.html">QuadraticGravityVertex</a></td>
+<td>command</td>
+</tr>
+<tr id="fg-letter-W">
+<td><a href="Services/Options/WorkingDirectory.html"><code>WorkingDirectory</code></a></td>
+<td><code>CalcFormConverter`</code></td>
+<td><a href="Services/Options/index.html">Options</a></td>
+<td>option</td>
+</tr>
+<tr id="fg-letter-Y">
+<td><a href="Parameters/YangMills/YangMillsCoupling.html"><code>YangMillsCoupling</code></a></td>
+<td><code>FeynGrav`</code></td>
+<td><a href="Parameters/YangMills/index.html">YangMills</a></td>
+<td>physical parameter</td>
+</tr>
+</tbody>
+</table></div></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline" hidden="">
+<p>On this page</p><nav><ul>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

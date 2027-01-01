@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Density-vierbein gravity and scalar rules · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Density-vierbein gravity and scalar rules · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../Models.html">Physical models</a></nav>
+<article><h1 id="density-vierbein-gravity-and-scalar-rules">Density-vierbein gravity and scalar rules</h1>
+<p class="source-links"><a href="index.html">General relativity</a> · <a href="../../Symbols.html">Symbol index</a></p>
+<p>Ordinary package use exposes the five DVV commands in the <code>FeynGrav`</code> context. Loading <code>Rules/DensityVierbein.wl</code> directly in a fresh kernel exposes the calculation functions in <code>DensityVierbein`</code>. Use the public wrappers for the package’s default coupling, scale and normalization settings.</p>
+<p>The DVV interface supplies the torsion-free pure Hilbert action in density
+vierbein variables, with its unrestricted auxiliary field, constraint
+multiplier, determinant pair and both gravitational gauge-ghost sectors,
+and a minimally coupled real scalar with an optional mass.
+It is available after loading FeynGrav in a fresh kernel; no vertex library
+import is needed.</p>
+<h2 id="worked-notebooks">Worked notebooks</h2>
+<p>The self-contained examples are <a download="" href="../../downloads/16.%20Density_Vierbein_Introduction.nb">16: DVV fields and rules</a>, <a download="" href="../../downloads/17.%20Density_Vierbein_Scalar_Annihilation.nb">17: scalar annihilation</a> and <a download="" href="../../downloads/18.%20Density_Vierbein_Graviton_Scattering.nb">18: four-graviton scattering</a>. The first retains symbolic D. The two native scattering examples set D = 4 and obtain exact energy and angular dependence, also retaining the scalar speed. All four scalar and sixteen graviton helicity amplitudes agree with separate metric-GR trees.</p>
+<p>Each scattering notebook leaves one Theta leg arbitrary while checking a complete basis of four diffeomorphism and six Lorentz variations; the other helicity signs remain symbolic. It also checks cancellation of the Lorentz-gauge contact coefficient. The p3 leg is tested in scalar annihilation and p1 in graviton scattering. The full auxiliary exchange matrix is retained. The <a href="../../Examples/index.html#examples-16-18-density-vierbein-gravity">example guide</a> explains dependencies, normalization and verification scope.</p>
+<h2 id="fields-and-conventions">Fields and conventions</h2>
+<p>Write <span class="arithmatex">\(E^\mu{}_a=\delta^\mu_a+\kappa\theta^\mu{}_a\)</span>.
+Use the invertible, positive-determinant branch and <span class="arithmatex">\(D&gt;2\)</span>. Every index passed
+to these commands is a background Lorentz slot, contracted with the flat
+metric of signature <span class="arithmatex">\(+---\)</span>. The index arguments have the usual FeynCalc
+meaning; they do not perform conversions with a nonlinear vierbein.</p>
+<p><code>DVVFields[]</code> returns the slot counts, statistics and symmetries:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Species string</th>
+<th>Slots</th>
+<th>Statistics and symmetry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"Scalar"</code></td>
+<td>0</td>
+<td>Real bosonic scalar; use an empty index list</td>
+</tr>
+<tr>
+<td><code>"Theta"</code></td>
+<td>2</td>
+<td>Bosonic, nonsymmetric</td>
+</tr>
+<tr>
+<td><code>"B"</code></td>
+<td>3</td>
+<td>Bosonic, unrestricted</td>
+</tr>
+<tr>
+<td><code>"Lambda"</code></td>
+<td>3</td>
+<td>Bosonic, symmetric in the first two slots; denotes <span class="arithmatex">\(\widehat\Lambda\)</span></td>
+</tr>
+<tr>
+<td><code>"Xi"</code>, <code>"XiBar"</code></td>
+<td>3</td>
+<td>Independent Grassmann determinant fields, unrestricted</td>
+</tr>
+<tr>
+<td><code>"Ghost"</code>, <code>"GhostBar"</code></td>
+<td>1</td>
+<td>Diffeomorphism ghost and antighost</td>
+</tr>
+<tr>
+<td><code>"LorentzGhost"</code>, <code>"LorentzGhostBar"</code></td>
+<td>2</td>
+<td>Antisymmetric Grassmann fields</td>
+</tr>
+<tr>
+<td><code>"GaugeB"</code></td>
+<td>1</td>
+<td>Diffeomorphism gauge-fixing multiplier</td>
+</tr>
+<tr>
+<td><code>"LorentzGaugeB"</code></td>
+<td>2</td>
+<td>Antisymmetric Lorentz gauge-fixing multiplier</td>
+</tr>
+</tbody>
+</table></div>
+<p>The independent <code>"B"</code> is the original mixed auxiliary field with its coordinate
+slot identified using the flat background. Do not impose the background image
+condition on interacting B legs. Its nonlinear constraint is enforced by the
+multiplier vertices and the <strong>complete B–Lambda propagator matrix</strong>.</p>
+<p>The propagator basis uses
+<span class="arithmatex">\(\widehat\Lambda=\Lambda+\kappa R\partial\theta\)</span> in canonical normalization.
+<code>"LorentzGhost"</code> denotes
+<span class="arithmatex">\(c_{\mu\nu}=\chi_{\mu\nu}-\tfrac12(\partial_\mu c_\nu-\partial_\nu c_\mu)\)</span>;
+the Lorentz antighost is unchanged. Original-multiplier or original-ghost
+correlators can be reconstructed by undoing these linear shifts.</p>
+<p>All momenta enter vertices, with Fourier convention <span class="arithmatex">\(\partial_\mu\to i p_\mu\)</span>.
+Repeated indices run over their full ranges. Symmetric and antisymmetric
+projectors include their factors of <span class="arithmatex">\(1/2\)</span>.
+Theta and B must not be assigned ordinary symmetric-graviton index-pair rules.</p>
+<h2 id="action-and-path-integral">Action and path integral</h2>
+<p>The following formulas specify the default <strong>canonical</strong> normalization,
+<span class="arithmatex">\(S_{\mathrm H}=-2\kappa^{-2}\int d^D x\,\sqrt{-g}\,R\)</span>.
+The conversion to "Manuscript" normalization is given below. The density
+vierbein determines the inverse metric by</p>
+<div class="arithmatex">\[
+ g^{\mu\nu}=(\det E)^{-2/(D-2)}
+             \eta^{ab}E^\mu{}_a E^\nu{}_b,\qquad
+ \sqrt{-g}=(\det E)^{2/(D-2)}.
+\]</div>
+<p>Perturbative index operations use the background metric. An inverse density
+vierbein is used only where it is explicitly written; lowering an index of
+<span class="arithmatex">\(E^\mu{}_a\)</span> does not invert it.</p>
+<p>For an arbitrary rank-three tensor <span class="arithmatex">\(Y\)</span>, the constant coefficients used in
+the action are specified by</p>
+<div class="arithmatex">\[
+\begin{aligned}
+ (\mathscr P_0Y)_{ijk}
+ &amp;=2\bigg[-Y_{jki}+Y_{ikj}-Y_{kji}-Y_{kij}+Y_{ijk}+Y_{jik}
+       -2\eta_{ij}Y^s{}_{sk}-\frac{2}{D-2}\eta_{jk}Y_{is}{}^s\bigg],\\
+ (\mathscr P_0^{-1}Y)_{ijk}
+ &amp;=\frac14Y_{ikj}-\frac18\eta_{jk}Y_{is}{}^s,\\
+ (RY)_{ijk}
+ &amp;=2\big[Y_{ikj}+Y_{jki}+Y_{kji}+Y_{kij}
+          -Y_{ijk}-Y_{jik}+2\eta_{ij}Y^s{}_{sk}\big].
+\end{aligned}
+\]</div>
+<p>The superscript <span class="arithmatex">\(-1\)</span> denotes this specified coefficient on unrestricted
+slots. It does not make the degenerate <span class="arithmatex">\(\mathscr P_0\)</span> invertible on the full
+tensor space.</p>
+<p>Define the original mixed auxiliary field and its local components by</p>
+<div class="arithmatex">\[
+\begin{aligned}
+ A^i{}_\alpha{}^k
+ &amp;=B^i{}_\alpha{}^k+
+   \kappa^{-1}(\mathscr P_0)^i{}_\alpha{}^k{}^l{}_\beta{}^m
+                  \partial_l\theta^\beta{}_m,\\
+ A_{ijk}&amp;=\eta_{ir}\eta_{ks}E^\alpha{}_j A^r{}_\alpha{}^s,
+ &amp;J_i{}^\alpha{}_k&amp;=E^\sigma{}_i\partial_\sigma E^\alpha{}_k.
+\end{aligned}
+\]</div>
+<p>The mixed slots of <span class="arithmatex">\(\mathscr P_0\)</span> are obtained from its displayed local
+coefficients by flat identification. These are definitions of <span class="arithmatex">\(A\)</span> in terms
+of the integrated <span class="arithmatex">\(E,B\)</span>, not additional independent integration variables.
+Here <span class="arithmatex">\(\partial_l=\delta_l^\mu\partial_\mu\)</span>.</p>
+<p>The exact nonlinear auxiliary constraint is</p>
+<div class="arithmatex">\[
+ F_{ijk}(E,B)
+ =(\mathscr P_0^{-1})_{(ij)k}{}^{lmn}A_{lmn}
+ =\frac18(A_{ikj}+A_{jki})
+   -\frac1{16}\big(\eta_{jk}A_{is}{}^s+\eta_{ik}A_{js}{}^s\big)=0.
+\]</div>
+<p>It has <span class="arithmatex">\(D^2(D+1)/2\)</span> independent equations on the invertible-frame patch.
+Its dependence on <span class="arithmatex">\(E,B,\partial\theta\)</span> is essential. Its background
+reduction alone does not define the interacting theory.</p>
+<p>In the diagram basis, the augmented and determinant densities are</p>
+<div class="arithmatex">\[
+\begin{aligned}
+ \mathcal L_{\mathrm{aug}}
+ &amp;=-\frac{\kappa^2}{2}A^{ijk}(\mathscr P_0^{-1})_{ijk}{}^{lmn}A_{lmn}
+   +A^i{}_\alpha{}^kJ_i{}^\alpha{}_k\\
+ &amp;\quad+
+ \big(\widehat\Lambda^{ijk}
+       -\kappa R^{ijk}{}_{rst}\partial^r\theta^{st}\big)
+       (\mathscr P_0^{-1})_{ijk}{}^{lmn}A_{lmn},\\
+ \mathcal L_{\mathrm{det}}
+ &amp;=\overline\xi^{ijk}E^\alpha{}_j\xi_{i\alpha k}.
+\end{aligned}
+\]</div>
+<p>The multiplier is symmetric in its first two slots. Thus its integral enforces
+<span class="arithmatex">\(F=0\)</span>, while the shift displayed in <span class="arithmatex">\(\mathcal L_{\mathrm{aug}}\)</span> removes
+the free <span class="arithmatex">\(B\)</span>-<span class="arithmatex">\(\theta\)</span> mixing without changing <span class="arithmatex">\(B\)</span>. The determinant fields
+have unrestricted slots and no derivative kinetic term.</p>
+<p>The linear gauges and their multipliers are</p>
+<div class="arithmatex">\[
+ \mathcal G^\mu=\kappa\partial_\nu
+       (\eta^{\nu a}\theta^\mu{}_a+\eta^{\mu a}\theta^\nu{}_a),
+ \qquad
+ \mathcal Z_{mn}=\kappa(\theta_{mn}-\theta_{nm}),
+\]</div>
+<div class="arithmatex">\[
+ \mathcal L_{\mathrm{gf}}
+ =b_\mu\mathcal G^\mu-\frac{\kappa^2}{4}b_\mu b^\mu
+  +\mathfrak b^{mn}\mathcal Z_{mn}
+  -\frac{\rho\kappa^2}{2}\mathfrak b_{mn}\mathfrak b^{mn}.
+\]</div>
+<p>This fixes <span class="arithmatex">\(\epsilon=1/2\)</span>, with <span class="arithmatex">\(\rho\ne0\)</span>. Eliminating the two
+gauge-fixing multipliers gives
+<span class="arithmatex">\(\mathcal G^2/\kappa^2+\mathcal Z^2/(2\rho\kappa^2)\)</span>.
+The interface also supplies their original mixed contractions before
+elimination.</p>
+<p>For the shifted Lorentz ghost <span class="arithmatex">\(c_{mn}\)</span>, write</p>
+<div class="arithmatex">\[
+\begin{aligned}
+ \chi_{mn}&amp;=c_{mn}+\frac12(\partial_m c_n-\partial_n c_m),\\
+ \mathcal N^\mu{}_a
+ &amp;=c^\rho\partial_\rho\theta^\mu{}_a
+   -\theta^\rho{}_a\partial_\rho c^\mu
+   +\frac12\theta^\mu{}_a\partial_\rho c^\rho
+   +\chi_a{}^b\theta^\mu{}_b .
+\end{aligned}
+\]</div>
+<p>The complete gauge-ghost density is</p>
+<div class="arithmatex">\[
+\begin{aligned}
+ \mathcal L_{\mathrm{gh}}
+ &amp;=\overline c_\mu\Box c^\mu+2\overline\chi^{mn}c_{mn}\\
+ &amp;\quad+\kappa(\partial_\nu\overline c_\mu)
+       (\eta^{\nu a}\mathcal N^\mu{}_a+\eta^{\mu a}\mathcal N^\nu{}_a)\\
+ &amp;\quad-\kappa\overline\chi^{mn}
+       (\eta_{m\mu}\mathcal N^\mu{}_n-\eta_{n\mu}\mathcal N^\mu{}_m).
+\end{aligned}
+\]</div>
+<p>The vector <span class="arithmatex">\(c^\mu\)</span> and antisymmetric <span class="arithmatex">\(c_{mn}\)</span> are different fields.
+Antighosts stand to the left of ghosts. Full antisymmetric-index summation
+accounts for the factor two in the free Lorentz-ghost term.</p>
+<p>Equivalently, <span class="arithmatex">\(\mathcal L_{\mathrm{gf}}+\mathcal L_{\mathrm{gh}}\)</span>, up to
+integration by parts, follows from the BRST gauge fermion</p>
+<div class="arithmatex">\[
+ \Psi=\int d^Dx\left[
+  \overline c_\mu\left(\mathcal G^\mu-\frac{\kappa^2}{4}b^\mu\right)
+ +\overline\chi^{mn}
+       \left(\mathcal Z_{mn}-\frac{\rho\kappa^2}{2}\mathfrak b_{mn}\right)
+ \right].
+\]</div>
+<p>Here <span class="arithmatex">\(s\overline c=b\)</span>, <span class="arithmatex">\(s\overline\chi=\mathfrak b\)</span>, <span class="arithmatex">\(sb=s\mathfrak b=0\)</span>,
+and the density-vierbein variation is</p>
+<div class="arithmatex">\[
+ s\theta^\mu{}_a
+ =\kappa^{-1}\left(-\partial_a c^\mu
+   +\frac12\delta_a^\mu\partial_\rho c^\rho+\chi_a{}^b\delta_b^\mu\right)
+   +\mathcal N^\mu{}_a .
+\]</div>
+<p>The action in the supplied rules is</p>
+<div class="arithmatex">\[
+ S=\int d^Dx\,
+  (\mathcal L_{\mathrm{aug}}+\mathcal L_{\mathrm{det}}
+   +\mathcal L_{\mathrm{gf}}+\mathcal L_{\mathrm{gh}})
+   +S_{\mathrm{boundary}} .
+\]</div>
+<p>For boundary conditions with a nonzero surface term, the same Hilbert boundary
+contribution must accompany both representations:</p>
+<div class="arithmatex">\[
+ S_{\mathrm{boundary}}
+ =-\frac{2}{\kappa^2}\int_{\partial M}d^{D-1}S_\mu
+  (E^\mu{}_aE^\nu{}_b-E^\mu{}_bE^\nu{}_a)\,\omega_\nu{}^{ab}.
+\]</div>
+<p>Here <span class="arithmatex">\(\omega_\nu{}^{ab}\)</span> is the torsion-free connection of
+<span class="arithmatex">\(e^\mu{}_a=(\det E)^{-1/(D-2)}E^\mu{}_a\)</span>; the density-connection trace
+drops out of this antisymmetric contraction. The displayed elementary rules
+are bulk scattering rules with vanishing surface contributions.</p>
+<p>The pure-gravity path integral integrates the eleven gravitational, auxiliary
+and ghost species listed above, with
+a prescribed gravitational measure <span class="arithmatex">\(\mathcal DE\)</span>, a flat mixed-component
+<span class="arithmatex">\(\mathcal DB\)</span>, independent symmetric multiplier components, and independent
+Grassmann pairs. At fixed <span class="arithmatex">\(E\)</span>, integrating the multiplier imposes <span class="arithmatex">\(F=0\)</span>.
+Eliminating the constrained auxiliary field gives</p>
+<div class="arithmatex">\[
+ A_{ijk}=\kappa^{-2}(\mathscr P_0)_{ijk}{}^{lmn}X_{lmn},
+ \qquad X_{ijk}=(E^{-1})_{\alpha j}J_i{}^\alpha{}_k,
+\]</div>
+<p>where <span class="arithmatex">\((E^{-1})_{\alpha j}=\eta_{jl}(E^{-1})^l{}_\alpha\)</span>.
+Substitution recovers the Hilbert bulk density
+<span class="arithmatex">\(\tfrac12\kappa^{-2}X\mathscr P_0X\)</span>.
+The auxiliary Gaussian produces <span class="arithmatex">\((\det E)^{-D^2}\)</span>; integrating
+<span class="arithmatex">\(\overline\xi,\xi\)</span> produces the compensating <span class="arithmatex">\((\det E)^{D^2}\)</span>.
+This is a relative Gaussian/Berezin identity at a common finite coordinate
+regulator, on the positive-determinant patch with a common contour and phase
+prescription. It holds for sources for the unchanged gravitational variable
+with the same <span class="arithmatex">\(\mathcal DE\)</span>, gauge choice and boundary term. It does not by
+itself prove regulator-independent loop equivalence. The finite-component
+Gaussian is defined first at integer <span class="arithmatex">\(D&gt;2\)</span>; symbolic-<span class="arithmatex">\(D\)</span> tensor identities
+supply the dimensional continuation used for the local rules.
+The <a href="DensityVierbeinLoops.html">loop guide</a> specifies the dimensional regulator,
+the continued determinant identity and a renormalized scalar-loop comparison.</p>
+<p>Expanding this specified action in <span class="arithmatex">\(\theta,B,\widehat\Lambda\)</span> and the shifted
+ghosts gives the thirteen elementary classes below: ten cubic and three
+quartic. The linear gauge functions introduce no interactions involving
+<span class="arithmatex">\(b\)</span> or <span class="arithmatex">\(\mathfrak b\)</span>.</p>
+<h2 id="tensor-helpers">Tensor helpers</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">DVVTensor["P", {i,j,k}, {l,m,n}]
+DVVTensor["InverseP", {i,j,k}, {l,m,n}]
+DVVTensor["R", {i,j,k}, {l,m,n}]
+DVVTensor["KernelProjector", {i,j,k}, {l,m,n}]
+DVVMetricMap[mu,nu,a,b]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The four tensor names give respectively <span class="arithmatex">\(\mathscr P_0\)</span>,
+its specified restricted-inverse coefficient <span class="arithmatex">\(\mathscr P_0^{-1}\)</span>, <span class="arithmatex">\(R\)</span>,
+and the non-self-adjoint kernel projector <span class="arithmatex">\(\mathcal P\)</span>. They carry no
+coupling or factor <span class="arithmatex">\(i\)</span>. In particular,</p>
+<div class="arithmatex">\[
+ \mathscr P_0^{-1}\mathscr P_0=1-\mathcal P,\qquad
+ \mathscr P_0^{-1}R=\mathcal P.
+\]</div>
+<p><code>"InverseP"</code> specifies its coefficient on unrestricted slots; it does not
+assert that the degenerate <code>"P"</code> has a full inverse.</p>
+<p><code>DVVMetricMap</code> gives the linear relation</p>
+<div class="arithmatex">\[
+ h_{\mu\nu}=-2\theta_{(\mu\nu)}
+       +\frac{2}{D-2}\eta_{\mu\nu}\theta^\alpha{}_\alpha .
+\]</div>
+<p>For a transverse traceless external metric polarization <span class="arithmatex">\(h\)</span>, use
+<span class="arithmatex">\(\theta=-h/2\)</span>. More generally,
+<span class="arithmatex">\(\theta_{(\mu\nu)}=-h_{\mu\nu}/2+\eta_{\mu\nu}h^\alpha{}_\alpha/4\)</span>.</p>
+<h2 id="propagators">Propagators</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">DVVPropagator[{"Theta",{mu,nu}}, {"Theta",{rho,sigma}}, p]
+DVVPropagator[{"B",{i,j,k}}, {"Lambda",{l,m,n}}, p]
+DVVPropagator[{"Xi",{i,j,k}}, {"XiBar",{l,m,n}}, p]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The return value is <span class="arithmatex">\(\langle\mathrm{left}(p)\mathrm{right}(-p)\rangle_0\)</span>,
+including <span class="arithmatex">\(i\)</span>. In canonical normalization,</p>
+<div class="arithmatex">\[
+ \langle\theta_{\mu\nu}\theta_{\rho\sigma}\rangle_0
+ =\frac{i}{8}\left[
+ \frac{\eta_{\mu\rho}\eta_{\nu\sigma}+\eta_{\mu\sigma}\eta_{\nu\rho}
+       -\eta_{\mu\nu}\eta_{\rho\sigma}}{p^2+i0}
+ +\rho(\eta_{\mu\rho}\eta_{\nu\sigma}-\eta_{\mu\sigma}\eta_{\nu\rho})\right],
+\]</div>
+<div class="arithmatex">\[
+ \langle BB\rangle_0=-i\kappa^{-2}\mathscr P_0,\qquad
+ \langle B\widehat\Lambda\rangle_0=iR,\qquad
+ \langle\widehat\Lambda\widehat\Lambda\rangle_0=i\kappa^2R .
+\]</div>
+<p>The interface also returns the determinant and gauge-ghost contractions and
+the mixed Theta–gauge-multiplier contractions. The two gauge-multiplier
+self-contractions vanish. All other valid absent blocks return zero.</p>
+<p>Bosonic reversal exchanges the legs and sends <span class="arithmatex">\(p\to-p\)</span>. Reversing a
+Grassmann pair adds a minus sign. Poles use FeynCalc <code>FAD[p]</code> and the common
+Feynman prescription; momentum-independent terms are contact propagators.</p>
+<p>These rules fix the diffeomorphism gauge to the manuscript's
+<span class="arithmatex">\(\epsilon=1/2\)</span>. The separate global metric-gravity gauge options do not
+change the DVV rules.</p>
+<h2 id="vertices">Vertices</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">DVVVertex[{
+  {"Theta",{mu1,nu1},p1},
+  {"Theta",{mu2,nu2},p2},
+  {"B",{i,j,k},p3}
+}]
+
+DVVVertex[{
+  {"GhostBar",{mu},p1},
+  {"LorentzGhost",{a,b},p2},
+  {"Theta",{rho,sigma},p3}
+}]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The result is the fully indexed functional derivative of the interaction
+action, including <span class="arithmatex">\(i\)</span>, momentum factors and coupling. Identical bosonic
+legs are summed with their full labelled multiplicities. Do not append a
+vertex factorial. Momentum conservation, on-shell conditions and external
+polarizations are left to the caller.</p>
+<p>All thirteen elementary bulk classes are included:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Cubic</th>
+<th>Quartic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Theta³; Theta² B; Theta B²</td>
+<td>Theta⁴; Theta³ B; Theta² B²</td>
+</tr>
+<tr>
+<td>Theta B Lambda; Theta² Lambda</td>
+<td></td>
+</tr>
+<tr>
+<td>XiBar Xi Theta</td>
+<td></td>
+</tr>
+<tr>
+<td>GhostBar Ghost Theta; GhostBar LorentzGhost Theta</td>
+<td></td>
+</tr>
+<tr>
+<td>LorentzGhostBar Ghost Theta; LorentzGhostBar LorentzGhost Theta</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The antighost must precede its ghost, ignoring intervening bosonic legs.
+This ordered convention gives <span class="arithmatex">\(iM\)</span> for an interaction
+<span class="arithmatex">\(\overline u\,M v\)</span>. A closed Grassmann loop has the usual minus sign.
+For any cubic request with one <code>Theta</code> and two ghost-sector legs, the ordering
+check precedes the species check. An incorrect order returns <code>Failure</code> even
+for a species pair without a coupling. A correctly ordered absent coupling
+returns zero. Higher-valence ghost interactions vanish in either order.</p>
+<p>At least three legs are required. Pure-gravity valences above four and all
+interactions with gauge-fixing multipliers return zero. The scalar mass
+vertices below have a different valence bound. Diagram symmetry factors remain
+the caller's responsibility.</p>
+<h2 id="minimally-coupled-massive-scalar">Minimally coupled massive scalar</h2>
+<p>The scalar is unchanged between the two gravitational normalizations. Add</p>
+<div class="arithmatex">\[
+ S_\phi=\frac12\int d^Dx\left[
+ \eta^{ab}E^\mu{}_a E^\nu{}_b\,\partial_\mu\phi\,\partial_\nu\phi
+ -m^2(\det E)^{2/(D-2)}\phi^2\right]
+\]</div>
+<p>to the augmented action and integrate over the real field <span class="arithmatex">\(\phi\)</span>. This is
+exactly <span class="arithmatex">\(\tfrac12\int\sqrt{-g}(g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi-m^2\phi^2)\)</span>.
+It introduces no direct B, multiplier, determinant-field or gauge-ghost
+couplings. The existing auxiliary constraint and its measure compensation
+are unchanged. There is no scalar potential beyond the mass term in this API.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">DVVPropagator[{"Scalar",{}}, {"Scalar",{}}, p, DVVScalarMass -&gt; m]
+DVVVertex[{
+  {"Scalar",{},p}, {"Scalar",{},q}, {"Theta",{mu,nu},r}
+}, DVVScalarMass -&gt; m]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The propagator is <span class="arithmatex">\(i/(p^2-m^2+i0)\)</span>. With both scalar momenta incoming, the
+one-Theta vertex is</p>
+<div class="arithmatex">\[
+ -i\kappa\left[p_\mu q_\nu+q_\mu p_\nu
+             +\frac{2m^2}{D-2}\eta_{\mu\nu}\right].
+\]</div>
+<p>The two-Theta kinetic vertex is</p>
+<div class="arithmatex">\[
+ -i\kappa^2\eta_{\nu_1\nu_2}
+  (p_{\mu_1}q_{\mu_2}+q_{\mu_1}p_{\mu_2}).
+\]</div>
+<p>There are no kinetic vertices with three or more Theta legs. For any positive
+integer <span class="arithmatex">\(n\)</span>, the mass contribution with <span class="arithmatex">\(n\)</span> labelled Theta legs is</p>
+<div class="arithmatex">\[
+ -i m^2\kappa^n\sum_{\pi\in S_n}
+ (-1)^{n-c(\pi)}\left(\frac{2}{D-2}\right)^{c(\pi)}
+ \prod_{j=1}^n\eta_{\nu_j\mu_{\pi(j)}},
+\]</div>
+<p>where <span class="arithmatex">\(c(\pi)\)</span> counts all permutation cycles, including fixed points. This
+formula is the full functional derivative; no extra scalar or Theta factorial
+is needed. Scalar legs may occur anywhere in the input list.</p>
+<p>At symbolic <span class="arithmatex">\(D\)</span>, the mass term generally has unbounded gravitational valence.
+In four dimensions it is <span class="arithmatex">\(\det E\)</span>, so it ends at four Theta legs (six total
+legs). In three dimensions it is <span class="arithmatex">\((\det E)^2\)</span>, ending at six Theta legs.
+The code applies a finite polynomial cutoff when the dimension is specified
+before evaluation, for example <code>Block[{D=4}, DVVVertex[legs, DVVScalarMass-&gt;m]]</code>.
+Substituting <code>D-&gt;4</code> into an already generated higher-valence tensor may leave
+a dimension-specific antisymmetrization identity unevaluated. Setting
+<code>DVVScalarMass -&gt; 0</code> removes all mass vertices and leaves at most two Theta legs
+in any dimension.</p>
+<h2 id="options-and-normalization">Options and normalization</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Option or parameter</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DVVNormalization</code></td>
+<td><code>"Canonical"</code></td>
+<td>Hilbert coefficient <span class="arithmatex">\(-2/\kappa^2\)</span>, with symbolic <span class="arithmatex">\(D\)</span></td>
+</tr>
+<tr>
+<td><code>DVVCoupling</code></td>
+<td><code>\[Kappa]</code></td>
+<td>Nonzero gravitational coupling</td>
+</tr>
+<tr>
+<td><code>DVVRho</code></td>
+<td><code>1/DVVLorentzScale^2</code></td>
+<td>Nonzero Lorentz-gauge contact coefficient; propagators only</td>
+</tr>
+<tr>
+<td><code>DVVLorentzScale</code></td>
+<td>Unassigned</td>
+<td>Positive mass scale specifying the default Lorentz gauge</td>
+</tr>
+<tr>
+<td><code>DVVScalarMass</code></td>
+<td><code>0</code></td>
+<td>Real or symbolic mass of the minimally coupled real scalar</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>DVVNormalization -&gt; "Manuscript"</code> instead uses the coefficient
+<span class="arithmatex">\(-2/\kappa_m^{D-2}\)</span> and the manuscript field normalizations. To represent
+the same density vierbein in the two modes, choose</p>
+<div class="arithmatex">\[
+ \kappa_{\mathrm F}^{\,2}=\kappa_m^{D-2},\qquad
+ \theta_{\mathrm F}=(\kappa_m/\kappa_{\mathrm F})\theta_m .
+\]</div>
+<p>B, the multiplier, the determinant pair and both ghosts remain unchanged.
+Both antighosts and both gauge-fixing multipliers transform as
+<span class="arithmatex">\(\overline c_{\mathrm F}=\kappa_m^{4-D}\overline c_m\)</span>, with the same factor
+for <span class="arithmatex">\(\overline\chi,b,\mathfrak b\)</span>. The gauge parameter <span class="arithmatex">\(\rho\)</span> is unchanged.</p>
+<p>Canonical mode changes coupling powers consistently with those field
+rescalings. It retains <span class="arithmatex">\(D\)</span> in every tensor coefficient; it does not
+substitute <span class="arithmatex">\(D=4\)</span>. No fractional-power coupling replacement is applied
+automatically. The two conventions coincide at <span class="arithmatex">\(D=4\)</span>.</p>
+<p>Public <code>SetOptions[DVVVertex, ...]</code> and <code>SetOptions[DVVPropagator, ...]</code>
+defaults survive reloading <code>FeynGrav.wl</code>. Explicit options in an individual
+call override those defaults. Both commands accept individual option rules
+or lists of rules. For repeated DVV settings, the last rule wins. The rule
+evaluates each winning delayed setting once in the caller's environment
+before applying its internal tensor conventions. A fresh kernel starts
+with the defaults above.</p>
+<p>Take a sharp Lorentz gauge only after obtaining the inverse, for example
+by substituting <code>rho -&gt; 0</code> in a result computed with <code>DVVRho -&gt; rho</code>.
+Passing zero directly is rejected.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">DVVVertex[{
+  {"Theta",{a,b},p1}, {"Theta",{c,d},p2}, {"Lambda",{i,j,k},p3}
+}, DVVNormalization -&gt; "Manuscript", DVVCoupling -&gt; km]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Unknown options, invalid field names/ranks, unsupported normalization strings,
+zero coupling, zero <code>DVVRho</code>, malformed or nonreal numerical scalar mass,
+and numerically specified <span class="arithmatex">\(D\leq2\)</span> return
+<code>Failure</code>. A failed required companion load also blocks public DVV calls.
+No successful result is memoized, no worker kernels are launched, and calls
+do not assign scalar products, dimensions or gauge parameters.</p>
+<h2 id="verification-and-limits">Verification and limits</h2>
+<p>The local checks compare all thirteen exported vertices with an independent
+expansion of the augmented action as exact Lorentz-contraction polynomials
+at symbolic dimension and coupling. They also check the auxiliary identities,
+the graviton inverse and its metric residue, the ghost and gauge-multiplier
+normalizations, and both coupling conventions.</p>
+<p>The physical comparison is the complete four-graviton tree: the quartic
+contact, Theta exchange and BB, B–Lambda, Lambda–B and Lambda–Lambda
+exchange in all three channels. Exact polynomial scattering-angle checks
+cover the full sixteen-element real physical polarization basis in four
+dimensions. Gauge checks span every vector and antisymmetric gauge
+direction on each external leg, with the remaining physical states
+unrestricted within that basis. The Lorentz gauge contact cancels from
+these amplitudes. Deliberately omitting multiplier exchanges changes
+nonzero physical results.</p>
+<p>The complete five-graviton tree has also been checked against the conventional
+cubic, quartic and quintic GR rules. All ten cubic–quartic cuts and fifteen
+three-cubic cuts are included, with the full B/multiplier matrix. At each of
+two exact four-dimensional kinematic points, all 32 real physical polarization
+combinations agree with GR and all gauge replacements on every external leg
+vanish: 640 diffeomorphism and 960 Lorentz identities across the two points.
+Every coefficient through <span class="arithmatex">\(\rho^2\)</span> cancels separately. Omitting multiplier
+exchanges or the cubic–quartic contributions changes nonzero physical results.
+The points use incoming momenta
+<span class="arithmatex">\((E,0,0,E),(E,0,0,-E),(-a,-a,0,0),(-b,0,-b,0),(-c,a,b,0)\)</span>,
+with <span class="arithmatex">\(E=(a+b+c)/2\)</span> and <span class="arithmatex">\((a,b,c)=(3,4,5),(5,12,13)\)</span>.
+This is a complete physical-basis check at the stated points; the general
+five-point momentum dependence has not been established by these checks.</p>
+<p>Scalar vertices through six Theta legs also agree with an independent
+symbolic-<span class="arithmatex">\(D\)</span> action expansion and direct exact matrix expansions in
+<span class="arithmatex">\(D=3,4,5\)</span>. The scalar action and the displayed permutation formula specify
+all finite valences; explicit coefficient checks cover the stated six orders.</p>
+<p>The complete tree <span class="arithmatex">\(\phi\phi\to hh\)</span> agrees with the unchanged conventional
+FeynGrav scalar and graviton libraries for all four real physical polarization
+choices. The comparison retains exact dependence on both scattering angle and
+mass-to-energy ratio. It includes the scalar contact, both scalar-exchange
+channels and graviton exchange. All sixteen diffeomorphism and twenty-four
+Lorentz Ward replacements vanish, with the Lorentz-gauge contact checked
+separately. Removing the scalar contact changes physical results. This also
+checks the crossed gravitational Compton process by crossing of the same
+tree amplitude; no separate numerical Compton calculation is claimed.</p>
+<p>The <a href="DensityVierbeinLoops.html">loop calculation</a> additionally checks the
+complete massive-scalar contribution to the graviton two-point function at
+symbolic D, including the seagull, one-point term, nonlinear field map and
+cosmological counterterm. UV subtraction, finite form factors and the scalar
+threshold agree with the independent metric result. The auxiliary and
+determinant loops cancel through six background insertions in D=3,4,
+consistent with the general Hessian-congruence identity.</p>
+<p>These checks establish the stated local rules, four-dimensional
+four-graviton and qualified five-graviton tree identities, and the specified
+scalar-loop observable. General pure-gravity loop amplitudes, gravity checks
+beyond five points, additional matter models and curved-background rules
+are not supplied by this interface.
+The <a href="DensityVierbeinFeynArts.html">native DVV model</a> supplies standalone
+FeynArts generation with the full constrained sector and scalar vertices
+through six Theta legs; its assembly and ghost-loop checks have the scope
+stated in that guide.
+No performance comparison is claimed.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#worked-notebooks">Worked notebooks</a></li>
+<li><a href="#fields-and-conventions">Fields and conventions</a></li>
+<li><a href="#action-and-path-integral">Action and path integral</a></li>
+<li><a href="#tensor-helpers">Tensor helpers</a></li>
+<li><a href="#propagators">Propagators</a></li>
+<li><a href="#vertices">Vertices</a></li>
+<li><a href="#minimally-coupled-massive-scalar">Minimally coupled massive scalar</a></li>
+<li><a href="#options-and-normalization">Options and normalization</a></li>
+<li><a href="#verification-and-limits">Verification and limits</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

@@ -1,0 +1,628 @@
+Notebook[{Cell["Density-vierbein gravity: fields and Feynman rules", 
+   "Title"], Cell["This notebook introduces the constrained density-vierbein \
+(DVV) formulation of Hilbert gravity and its five public commands. Evaluate \
+the cells in order in a fresh kernel. Local tensor identities retain symbolic \
+D > 2. The background metric has signature (+, \[Minus], \[Minus], \[Minus]). \
+No scattering calculation or polarization sum is implicit in a tensor \
+projector.", "Text"], Cell["1. Load the package and identify the fields", 
+   "Section"], Cell["FeynGrav loads the DVV rules directly. No library import \
+or FeynArts model initialization is needed for these commands. The small zero \
+test below performs exact tensor contraction; an unresolved expression does \
+not count as zero.", "Text"], 
+  Cell[BoxData[RowBox[{RowBox[{"$HistoryLength", "=", "0"}], ";", 
+      "\[IndentingNewLine]", RowBox[{"$FeynCalcStartupMessages", "=", 
+        "False"}], ";", "\[IndentingNewLine]", 
+      RowBox[{"<<", "\"FeynGrav`\""}], ";", "\[IndentingNewLine]", 
+      RowBox[{"FeynCalc`FCClearScalarProducts", "[", "]"}], ";", 
+      "\[IndentingNewLine]", RowBox[{RowBox[{"dvvZero", "[", "x_", "]"}], 
+        ":=", RowBox[{"TrueQ", "[", RowBox[{RowBox[{"Factor", "[", 
+              RowBox[{"FeynCalc`Contract", "[", RowBox[{"Expand", "[", 
+                  RowBox[{"FeynCalc`FCI", "[", "x", "]"}], "]"}], "]"}], 
+              "]"}], "===", "0"}], "]"}]}], ";", "\[IndentingNewLine]"}]], 
+   "Input", CellLabel -> "In[1]:="], 
+  Cell["All index slots are background Lorentz slots. Theta is the original \
+nonsymmetric rank-two field; B is the original unrestricted rank-three field. \
+Lambda denotes the shifted multiplier, symmetric in its first two slots. Xi \
+and XiBar compensate the algebraic measure and are distinct from the two \
+Faddeev\[Dash]Popov ghost pairs. GaugeB and LorentzGaugeB impose the two \
+linear gauges.", "Text"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{RowBox[{"fieldInformation", "=", 
+           RowBox[{"DVVFields", "[", "]"}]}], ";", "\[IndentingNewLine]", 
+         RowBox[{"Grid", "[", RowBox[{RowBox[{"Prepend", "[", RowBox[
+                {RowBox[{"KeyValueMap", "[", RowBox[{RowBox[{RowBox[{"{", 
+                         RowBox[{"#1", ",", RowBox[{"#2", "[", "\"Slots\"", 
+                          "]"}], ",", RowBox[{"#2", "[", "\"Statistics\"", 
+                          "]"}], ",", RowBox[{"#2", "[", "\"Symmetry\"", 
+                          "]"}]}], "}"}], "&"}], ",", "fieldInformation"}], 
+                   "]"}], ",", RowBox[{"{", RowBox[{"\"Species\"", ",", 
+                     "\"Slots\"", ",", "\"Statistics\"", ",", 
+                     "\"Slot symmetry\""}], "}"}]}], "]"}], ",", 
+             RowBox[{"Frame", "\[Rule]", "All"}], ",", 
+             RowBox[{"Alignment", "\[Rule]", "Left"}]}], "]"}]}]], "Input", CellLabel -> "In[2]:="], 
+     Cell[BoxData[TagBox[GridBox[{{"\"Species\"", "\"Slots\"", 
+           "\"Statistics\"", "\"Slot symmetry\""}, {"\"Scalar\"", "0", 
+           "\"Boson\"", "\"None\""}, {"\"Theta\"", "2", "\"Boson\"", 
+           "\"None\""}, {"\"B\"", "3", "\"Boson\"", "\"None\""}, 
+          {"\"Lambda\"", "3", "\"Boson\"", "\"FirstTwoSymmetric\""}, 
+          {"\"Xi\"", "3", "\"Grassmann\"", "\"None\""}, {"\"XiBar\"", "3", 
+           "\"Grassmann\"", "\"None\""}, {"\"Ghost\"", "1", "\"Grassmann\"", 
+           "\"None\""}, {"\"GhostBar\"", "1", "\"Grassmann\"", "\"None\""}, 
+          {"\"LorentzGhost\"", "2", "\"Grassmann\"", "\"Antisymmetric\""}, 
+          {"\"LorentzGhostBar\"", "2", "\"Grassmann\"", "\"Antisymmetric\""}, 
+          {"\"GaugeB\"", "1", "\"Boson\"", "\"None\""}, {"\"LorentzGaugeB\"", 
+           "2", "\"Boson\"", "\"Antisymmetric\""}}, GridBoxAlignment -> 
+          {"Columns" -> {{Left}}}, AutoDelete -> False, 
+         GridBoxFrame -> {"Columns" -> {{True}}, "Rows" -> {{True}}}, 
+         GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
+           "Rows" -> {{Automatic}}}], "Grid"]], "Output", 
+      CellLabel -> "Out[2]="]}, Open]], 
+  Cell["2. The moving auxiliary constraint", "Section"], 
+  Cell["The density vierbein is expanded about flat space. Raising or \
+lowering its indices uses the background metric; it does not invert the \
+density vierbein. In canonical normalization the Hilbert coefficient is \
+\[Minus]2/\[Kappa]\262.", "Text"], 
+  Cell[BoxData[FormBox[FormBox[TagBox[RowBox[{SubsuperscriptBox["E", "a", 
+          "\[Mu]"], "\[LongEqual]", RowBox[{SubsuperscriptBox["\[Delta]", 
+            "a", "\[Mu]"], "+", RowBox[{"\[Kappa]", " ", SubsuperscriptBox[
+              "\[Theta]", "a", "\[Mu]"]}]}]}], HoldForm], TraditionalForm], 
+     TraditionalForm]], "DisplayFormula"], Cell["The mixed auxiliary field A \
+is defined from B and a derivative of Theta. Its local middle index is \
+converted with E. The multiplier enforces the following nonlinear constraint, \
+with A understood in these local slots. Its dependence on E and on the \
+derivative shift must be retained in interactions.", "Text"], 
+  Cell[BoxData[FormBox[FormBox[
+      TagBox[RowBox[{TemplateBox[{"A", "\[Alpha]", RowBox[{"i", " ", "k"}]}, 
+          "Subsuperscript", SyntaxForm -> SubsuperscriptBox], "\[LongEqual]", 
+         RowBox[{TemplateBox[{"B", "\[Alpha]", RowBox[{"i", " ", "k"}]}, 
+            "Subsuperscript", SyntaxForm -> SubsuperscriptBox], "+", 
+           FractionBox[RowBox[{TemplateBox[{SubscriptBox["\[ScriptCapitalP]", 
+                 "0"], RowBox[{"\[Alpha]", " ", "\[Beta]"}], RowBox[
+                 {"i", " ", "k", " ", "l", " ", "m"}]}, "Subsuperscript", 
+               SyntaxForm -> SubsuperscriptBox], " ", SubscriptBox[
+               "\[PartialD]", "l"], " ", TemplateBox[{"\[Theta]", "m", 
+                "\[Beta]"}, "Subsuperscript", SyntaxForm -> 
+                SubsuperscriptBox]}], "\[Kappa]"]}]}], HoldForm], 
+      TraditionalForm], TraditionalForm]], "DisplayFormula"], 
+  Cell[BoxData[FormBox[FormBox[
+      TagBox[RowBox[{SubscriptBox["A", RowBox[{"i", " ", "j", " ", "k"}]], 
+         "\[LongEqual]", RowBox[{SubscriptBox["\[Eta]", 
+            RowBox[{"i", " ", "r"}]], " ", SubscriptBox["\[Eta]", 
+            RowBox[{"k", " ", "s"}]], " ", TemplateBox[{"E", "j", 
+             "\[Alpha]"}, "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+           " ", TemplateBox[{"A", "\[Alpha]", RowBox[{"r", " ", "s"}]}, 
+            "Subsuperscript", SyntaxForm -> SubsuperscriptBox]}]}], 
+       HoldForm], TraditionalForm], TraditionalForm]], "DisplayFormula"], 
+  Cell[BoxData[FormBox[FormBox[
+      TagBox[RowBox[{RowBox[{SubscriptBox["F", RowBox[{"i", " ", "j", " ", 
+              "k"}]], "(", RowBox[{"E", ",", "B"}], ")"}], "\[LongEqual]", 
+         RowBox[{RowBox[{FractionBox["1", "8"], " ", RowBox[{"(", RowBox[
+                {SubscriptBox["A", RowBox[{"i", " ", "k", " ", "j"}]], "+", 
+                 SubscriptBox["A", RowBox[{"j", " ", "k", " ", "i"}]]}], 
+               ")"}]}], "-", RowBox[{FractionBox["1", "16"], " ", 
+             RowBox[{"(", RowBox[{RowBox[{SubscriptBox["\[Eta]", RowBox[
+                     {"j", " ", "k"}]], " ", SubsuperscriptBox["A", 
+                    RowBox[{"i", " ", "s"}], "s"]}], "+", RowBox[
+                  {SubscriptBox["\[Eta]", RowBox[{"i", " ", "k"}]], " ", 
+                   SubsuperscriptBox["A", RowBox[{"j", " ", "s"}], "s"]}]}], 
+               ")"}]}]}], "\[LongEqual]", "0"}], HoldForm], TraditionalForm], 
+     TraditionalForm]], "DisplayFormula"], Cell["The diagram field is the \
+shifted multiplier \[CapitalLambda]\:0302 = \[CapitalLambda] + \[Kappa] R \
+\[PartialD]Theta. This removes free Theta\[Dash]B mixing without replacing B. \
+The exact action, measures and index conventions are given in \
+Documentation/Models/GeneralRelativity/DensityVierbein.md. A flat projector \
+alone does not impose the interacting constraint.", "Text"], 
+  Cell["DVVTensor returns the constant tensor coefficients without coupling \
+powers or i. The name InverseP refers to the specified coefficient on \
+unrestricted slots, not a full inverse of the degenerate P. Display that \
+coefficient and then check its two defining products.", "Text"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"TraditionalForm", "[", 
+         RowBox[{"DVVTensor", "[", RowBox[{"\"InverseP\"", ",", 
+             RowBox[{"{", RowBox[{"a", ",", "b", ",", "c"}], "}"}], ",", 
+             RowBox[{"{", RowBox[{"d", ",", "e", ",", "f"}], "}"}]}], "]"}], 
+         "]"}]], "Input", CellLabel -> "In[3]:="], 
+     Cell[BoxData[TagBox[FormBox[RowBox[{RowBox[{FractionBox["1", "4"], " ", 
+             SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox["a", 
+                  TraditionalForm], TraditionalForm], FormBox[FormBox["d", 
+                  TraditionalForm], TraditionalForm]}]], " ", 
+             SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox["b", 
+                  TraditionalForm], TraditionalForm], FormBox[FormBox["f", 
+                  TraditionalForm], TraditionalForm]}]], " ", 
+             SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox["c", 
+                  TraditionalForm], TraditionalForm], FormBox[FormBox["e", 
+                  TraditionalForm], TraditionalForm]}]]}], "-", 
+           RowBox[{FractionBox["1", "8"], " ", SuperscriptBox[RowBox[{"g"}], 
+              RowBox[{FormBox[FormBox["a", TraditionalForm], 
+                 TraditionalForm], FormBox[FormBox["d", TraditionalForm], 
+                 TraditionalForm]}]], " ", SuperscriptBox[RowBox[{"g"}], 
+              RowBox[{FormBox[FormBox["b", TraditionalForm], 
+                 TraditionalForm], FormBox[FormBox["c", TraditionalForm], 
+                 TraditionalForm]}]], " ", SuperscriptBox[RowBox[{"g"}], 
+              RowBox[{FormBox[FormBox["e", TraditionalForm], 
+                 TraditionalForm], FormBox[FormBox["f", TraditionalForm], 
+                 TraditionalForm]}]]}]}], TraditionalForm], TraditionalForm, 
+        Editable -> True]], "Output", CellLabel -> "Out[3]="]}, Open]], 
+  Cell[BoxData[FormBox[FormBox[
+      TagBox[RowBox[{RowBox[{TemplateBox[{SubscriptBox["\[ScriptCapitalP]", 
+              "0"], RowBox[{"-", "1"}]}, "Superscript", SyntaxForm -> 
+             SuperscriptBox], " ", SubscriptBox["\[ScriptCapitalP]", "0"]}], 
+         "\[LongEqual]", RowBox[{"1", "-", "\[ScriptCapitalP]"}]}], 
+       HoldForm], TraditionalForm], TraditionalForm]], "DisplayFormula"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"dvvZero", "[", 
+         RowBox[{RowBox[{RowBox[{"DVVTensor", "[", RowBox[{"\"InverseP\"", 
+                 ",", RowBox[{"{", RowBox[{"a", ",", "b", ",", "c"}], "}"}], 
+                 ",", RowBox[{"{", RowBox[{"u", ",", "v", ",", "w"}], 
+                   "}"}]}], "]"}], " ", RowBox[{"DVVTensor", "[", RowBox[
+                {"\"P\"", ",", RowBox[{"{", RowBox[{"u", ",", "v", ",", 
+                     "w"}], "}"}], ",", RowBox[{"{", RowBox[{"d", ",", "e", 
+                     ",", "f"}], "}"}]}], "]"}]}], "+", 
+           RowBox[{"DVVTensor", "[", RowBox[{"\"KernelProjector\"", ",", 
+               RowBox[{"{", RowBox[{"a", ",", "b", ",", "c"}], "}"}], ",", 
+               RowBox[{"{", RowBox[{"d", ",", "e", ",", "f"}], "}"}]}], 
+             "]"}], "-", RowBox[{RowBox[{"MTD", "[", RowBox[{"a", ",", "d"}], 
+               "]"}], " ", RowBox[{"MTD", "[", RowBox[{"b", ",", "e"}], 
+               "]"}], " ", RowBox[{"MTD", "[", RowBox[{"c", ",", "f"}], 
+               "]"}]}]}], "]"}]], "Input", CellLabel -> "In[4]:="], 
+     Cell[BoxData["True"], "Output", CellLabel -> "Out[4]="]}, Open]], 
+  Cell[BoxData[FormBox[FormBox[
+      TagBox[RowBox[{RowBox[{TemplateBox[{SubscriptBox["\[ScriptCapitalP]", 
+              "0"], RowBox[{"-", "1"}]}, "Superscript", SyntaxForm -> 
+             SuperscriptBox], " ", "R"}], "\[LongEqual]", 
+         "\[ScriptCapitalP]"}], HoldForm], TraditionalForm], 
+     TraditionalForm]], "DisplayFormula"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"dvvZero", "[", 
+         RowBox[{RowBox[{RowBox[{"DVVTensor", "[", RowBox[{"\"InverseP\"", 
+                 ",", RowBox[{"{", RowBox[{"a", ",", "b", ",", "c"}], "}"}], 
+                 ",", RowBox[{"{", RowBox[{"u", ",", "v", ",", "w"}], 
+                   "}"}]}], "]"}], " ", RowBox[{"DVVTensor", "[", RowBox[
+                {"\"R\"", ",", RowBox[{"{", RowBox[{"u", ",", "v", ",", 
+                     "w"}], "}"}], ",", RowBox[{"{", RowBox[{"d", ",", "e", 
+                     ",", "f"}], "}"}]}], "]"}]}], "-", 
+           RowBox[{"DVVTensor", "[", RowBox[{"\"KernelProjector\"", ",", 
+               RowBox[{"{", RowBox[{"a", ",", "b", ",", "c"}], "}"}], ",", 
+               RowBox[{"{", RowBox[{"d", ",", "e", ",", "f"}], "}"}]}], 
+             "]"}]}], "]"}]], "Input", CellLabel -> "In[5]:="], 
+     Cell[BoxData["True"], "Output", CellLabel -> "Out[5]="]}, Open]], 
+  Cell["The kernel coefficient is idempotent. It acts on auxiliary tensor \
+slots; it is not a sum over physical graviton helicities.", "Text"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"dvvZero", "[", 
+         RowBox[{RowBox[{RowBox[{"DVVTensor", "[", RowBox[
+                {"\"KernelProjector\"", ",", RowBox[{"{", RowBox[{"a", ",", 
+                     "b", ",", "c"}], "}"}], ",", RowBox[{"{", RowBox[
+                    {"u", ",", "v", ",", "w"}], "}"}]}], "]"}], " ", 
+             RowBox[{"DVVTensor", "[", RowBox[{"\"KernelProjector\"", ",", 
+                 RowBox[{"{", RowBox[{"u", ",", "v", ",", "w"}], "}"}], ",", 
+                 RowBox[{"{", RowBox[{"d", ",", "e", ",", "f"}], "}"}]}], 
+               "]"}]}], "-", RowBox[{"DVVTensor", "[", 
+             RowBox[{"\"KernelProjector\"", ",", RowBox[{"{", RowBox[
+                  {"a", ",", "b", ",", "c"}], "}"}], ",", RowBox[
+                {"{", RowBox[{"d", ",", "e", ",", "f"}], "}"}]}], "]"}]}], 
+         "]"}]], "Input", 
+      CellLabel -> "In[6]:="], Cell[BoxData["True"], "Output", 
+      CellLabel -> "Out[6]="]}, Open]], 
+  Cell["3. Propagators and physical metric states", "Section"], 
+  Cell["DVVPropagator returns \:27e8left(p) right(\[Minus]p)\:27e9, including \
+i and the Feynman pole prescription. The arbitrary symbol rho is the \
+Lorentz-gauge contact coefficient. The diffeomorphism gauge is already fixed \
+by the DVV construction.", "Text"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{RowBox[{"thetaPropagator", "=", 
+           RowBox[{"DVVPropagator", "[", RowBox[{RowBox[{"{", RowBox[
+                  {"\"Theta\"", ",", RowBox[{"{", RowBox[{"mu", ",", "nu"}], 
+                     "}"}]}], "}"}], ",", RowBox[{"{", RowBox[{"\"Theta\"", 
+                   ",", RowBox[{"{", RowBox[{"alpha", ",", "beta"}], "}"}]}], 
+                 "}"}], ",", "p", ",", RowBox[{"DVVRho", "\[Rule]", 
+                 "rho"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+         RowBox[{"TraditionalForm", "[", "thetaPropagator", "]"}]}]], 
+      "Input", CellLabel -> "In[7]:="], 
+     Cell[BoxData[TagBox[FormBox[RowBox[{FractionBox["1", "8"], " ", 
+           "\[ImaginaryI]", " ", RowBox[{"(", RowBox[{FormBox[FractionBox[
+                 RowBox[{RowBox[{SuperscriptBox[RowBox[{"g"}], RowBox[
+                       {FormBox[FormBox["alpha", TraditionalForm], 
+                         TraditionalForm], FormBox[FormBox["nu", 
+                          TraditionalForm], TraditionalForm]}]], " ", 
+                     SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox[
+                          "beta", TraditionalForm], TraditionalForm], 
+                        FormBox[FormBox["mu", TraditionalForm], 
+                         TraditionalForm]}]]}], "+", RowBox[{SuperscriptBox[
+                      RowBox[{"g"}], RowBox[{FormBox[FormBox["alpha", 
+                          TraditionalForm], TraditionalForm], FormBox[
+                         FormBox["mu", TraditionalForm], TraditionalForm]}]], 
+                     " ", SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[
+                         FormBox["beta", TraditionalForm], TraditionalForm], 
+                        FormBox[FormBox["nu", TraditionalForm], 
+                         TraditionalForm]}]]}], "-", RowBox[{SuperscriptBox[
+                      RowBox[{"g"}], RowBox[{FormBox[FormBox["alpha", 
+                          TraditionalForm], TraditionalForm], FormBox[
+                         FormBox["beta", TraditionalForm], 
+                         TraditionalForm]}]], " ", SuperscriptBox[RowBox[
+                       {"g"}], RowBox[{FormBox[FormBox["mu", 
+                          TraditionalForm], TraditionalForm], FormBox[
+                         FormBox["nu", TraditionalForm], 
+                         TraditionalForm]}]]}]}], InterpretationBox[
+                  SuperscriptBox[FormBox[FormBox["p", TraditionalForm], 
+                    TraditionalForm], 2], Pair[Momentum[p, D], Momentum[p, 
+                    D]], Editable -> False]], TraditionalForm], "+", RowBox[
+                {"rho", " ", RowBox[{"(", RowBox[{RowBox[{SuperscriptBox[
+                        RowBox[{"g"}], RowBox[{FormBox[FormBox["alpha", 
+                          TraditionalForm], TraditionalForm], FormBox[FormBox[
+                          "mu", TraditionalForm], TraditionalForm]}]], " ", 
+                       SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox[
+                          "beta", TraditionalForm], TraditionalForm], 
+                          FormBox[FormBox["nu", TraditionalForm], 
+                          TraditionalForm]}]]}], "-", RowBox[{SuperscriptBox[
+                        RowBox[{"g"}], RowBox[{FormBox[FormBox["alpha", 
+                          TraditionalForm], TraditionalForm], FormBox[FormBox[
+                          "nu", TraditionalForm], TraditionalForm]}]], " ", 
+                       SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox[
+                          "beta", TraditionalForm], TraditionalForm], 
+                          FormBox[FormBox["mu", TraditionalForm], 
+                          TraditionalForm]}]]}]}], ")"}]}]}], ")"}]}], 
+         TraditionalForm], TraditionalForm, Editable -> True]], "Output", 
+      CellLabel -> "Out[7]="]}, Open]], Cell["B and the shifted multiplier \
+form a complete algebraic propagator matrix. Here P and R mean their rank-six \
+coefficients with the displayed left and right slots. Both mixed orientations \
+are required when sewing diagrams.", "Text"], 
+  Cell[BoxData[FormBox[FormBox[TagBox[RowBox[{"G", "\[LongEqual]", 
+         RowBox[{"\[ImaginaryI]", " ", RowBox[{"(", "\[NoBreak]", 
+             GridBox[{{RowBox[{"-", FractionBox[SubscriptBox[
+                    "\[ScriptCapitalP]", "0"], SuperscriptBox["\[Kappa]", 
+                    "2"]]}], "R"}, {"R", RowBox[{SuperscriptBox["\[Kappa]", 
+                   "2"], " ", "R"}]}}, RowSpacings -> 1, ColumnSpacings -> 1, 
+              RowAlignments -> Baseline, ColumnAlignments -> Center], 
+             "\[NoBreak]", ")"}]}]}], HoldForm], TraditionalForm], 
+     TraditionalForm]], "DisplayFormula"], 
+  Cell[BoxData[RowBox[{RowBox[{"auxiliarySpecies", "=", 
+        RowBox[{"{", RowBox[{"\"B\"", ",", "\"Lambda\""}], "}"}]}], ";", 
+      "\[IndentingNewLine]", RowBox[{"auxiliaryPropagators", "=", 
+        RowBox[{"Table", "[", RowBox[{RowBox[{"DVVPropagator", "[", 
+              RowBox[{RowBox[{"{", RowBox[{RowBox[{"auxiliarySpecies", 
+                      "\[LeftDoubleBracket]", "i", "\[RightDoubleBracket]"}], 
+                    ",", RowBox[{"{", RowBox[{"a", ",", "b", ",", "c"}], 
+                      "}"}]}], "}"}], ",", RowBox[{"{", RowBox[
+                   {RowBox[{"auxiliarySpecies", "\[LeftDoubleBracket]", "j", 
+                      "\[RightDoubleBracket]"}], ",", RowBox[{"{", RowBox[
+                       {"d", ",", "e", ",", "f"}], "}"}]}], "}"}], ",", 
+                "p"}], "]"}], ",", RowBox[{"{", RowBox[{"i", ",", "2"}], 
+              "}"}], ",", RowBox[{"{", RowBox[{"j", ",", "2"}], "}"}]}], 
+          "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"pCoefficient", "=", RowBox[{"DVVTensor", "[", 
+          RowBox[{"\"P\"", ",", RowBox[{"{", RowBox[{"a", ",", "b", ",", 
+                "c"}], "}"}], ",", RowBox[{"{", RowBox[{"d", ",", "e", ",", 
+                "f"}], "}"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"rCoefficient", "=", RowBox[{"DVVTensor", "[", 
+          RowBox[{"\"R\"", ",", RowBox[{"{", RowBox[{"a", ",", "b", ",", 
+                "c"}], "}"}], ",", RowBox[{"{", RowBox[{"d", ",", "e", ",", 
+                "f"}], "}"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"expectedAuxiliary", "=", RowBox[{"\[ImaginaryI]", " ", 
+          RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{RowBox[{"-", FractionBox[
+                     "pCoefficient", SuperscriptBox["\[Kappa]", "2"]]}], ",", 
+                  "rCoefficient"}], "}"}], ",", RowBox[{"{", RowBox[
+                 {"rCoefficient", ",", RowBox[{SuperscriptBox["\[Kappa]", 
+                     "2"], " ", "rCoefficient"}]}], "}"}]}], "}"}]}]}], ";", 
+      "\[IndentingNewLine]"}]], "Input", 
+   CellLabel -> "In[8]:="], Cell["Check every block against its coefficient \
+and verify that no momentum pole has entered the auxiliary matrix.", "Text"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{RowBox[{"And", "@@", RowBox[{"Flatten", "[", 
+             RowBox[{"Table", "[", RowBox[{RowBox[{"dvvZero", "[", 
+                   RowBox[{RowBox[{"auxiliaryPropagators", 
+                       "\[LeftDoubleBracket]", RowBox[{"i", ",", "j"}], 
+                       "\[RightDoubleBracket]"}], "-", RowBox[
+                      {"expectedAuxiliary", "\[LeftDoubleBracket]", RowBox[
+                        {"i", ",", "j"}], "\[RightDoubleBracket]"}]}], "]"}], 
+                 ",", RowBox[{"{", RowBox[{"i", ",", "2"}], "}"}], ",", 
+                 RowBox[{"{", RowBox[{"j", ",", "2"}], "}"}]}], "]"}], 
+             "]"}]}], "&&", RowBox[{"FreeQ", "[", 
+           RowBox[{"auxiliaryPropagators", ",", "p"}], "]"}]}]], "Input", CellLabel -> "In[9]:="], 
+     Cell[BoxData["True"], "Output", CellLabel -> "Out[9]="]}, Open]], 
+  Cell["The determinant field also has an algebraic propagator. Reversing the \
+order of a Grassmann pair changes its sign.", "Text"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"TraditionalForm", "[", 
+         RowBox[{"DVVPropagator", "[", RowBox[
+            {RowBox[{"{", RowBox[{"\"Xi\"", ",", RowBox[{"{", RowBox[
+                    {"a", ",", "b", ",", "c"}], "}"}]}], "}"}], ",", 
+             RowBox[{"{", RowBox[{"\"XiBar\"", ",", RowBox[{"{", RowBox[
+                    {"d", ",", "e", ",", "f"}], "}"}]}], "}"}], ",", "p"}], 
+           "]"}], "]"}]], "Input", 
+      CellLabel -> "In[10]:="], 
+     Cell[BoxData[TagBox[FormBox[RowBox[{"\[ImaginaryI]", " ", 
+           SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox["a", 
+                TraditionalForm], TraditionalForm], FormBox[FormBox["d", 
+                TraditionalForm], TraditionalForm]}]], " ", 
+           SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox["b", 
+                TraditionalForm], TraditionalForm], FormBox[FormBox["e", 
+                TraditionalForm], TraditionalForm]}]], " ", 
+           SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox["c", 
+                TraditionalForm], TraditionalForm], FormBox[FormBox["f", 
+                TraditionalForm], TraditionalForm]}]]}], TraditionalForm], 
+        TraditionalForm, Editable -> True]], "Output", 
+      CellLabel -> "Out[10]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"dvvZero", "[", 
+         RowBox[{RowBox[{"DVVPropagator", "[", RowBox[{RowBox[
+                {"{", RowBox[{"\"Xi\"", ",", RowBox[{"{", RowBox[{"a", ",", 
+                       "b", ",", "c"}], "}"}]}], "}"}], ",", RowBox[
+                {"{", RowBox[{"\"XiBar\"", ",", RowBox[{"{", RowBox[
+                      {"d", ",", "e", ",", "f"}], "}"}]}], "}"}], ",", "p"}], 
+             "]"}], "+", RowBox[{"DVVPropagator", "[", 
+             RowBox[{RowBox[{"{", RowBox[{"\"XiBar\"", ",", RowBox[
+                    {"{", RowBox[{"d", ",", "e", ",", "f"}], "}"}]}], "}"}], 
+               ",", RowBox[{"{", RowBox[{"\"Xi\"", ",", RowBox[{"{", 
+                     RowBox[{"a", ",", "b", ",", "c"}], "}"}]}], "}"}], ",", 
+               RowBox[{"-", "p"}]}], "]"}]}], "]"}]], "Input", CellLabel -> "In[11]:="], 
+     Cell[BoxData["True"], "Output", CellLabel -> "Out[11]="]}, Open]], 
+  Cell["DVVMetricMap gives the linear metric perturbation in terms of Theta. \
+A transverse, traceless physical metric state therefore has Theta = \
+\[Minus]h/2. Applying the map to both ends of the full Theta propagator \
+reproduces the conventional metric pole and removes its Lorentz-gauge \
+contact.", "Text"], 
+  Cell[BoxData[FormBox[FormBox[
+      TagBox[RowBox[{SubscriptBox["h", RowBox[{"\[Mu]", " ", "\[Nu]"}]], 
+         "\[LongEqual]", RowBox[{RowBox[{"-", SubscriptBox["\[Theta]", 
+              RowBox[{"\[Mu]", " ", "\[Nu]"}]]}], "-", SubscriptBox[
+            "\[Theta]", RowBox[{"\[Nu]", " ", "\[Mu]"}]], "+", 
+           FractionBox[RowBox[{"2", " ", SubscriptBox["\[Eta]", RowBox[
+                {"\[Mu]", " ", "\[Nu]"}]], " ", TemplateBox[{"\[Theta]", 
+                "\[Alpha]", "\[Alpha]"}, "Subsuperscript", SyntaxForm -> 
+                SubsuperscriptBox]}], RowBox[{"D", "-", "2"}]]}]}], 
+       HoldForm], TraditionalForm], TraditionalForm]], "DisplayFormula"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"TraditionalForm", "[", 
+         RowBox[{"DVVMetricMap", "[", RowBox[{"mu", ",", "nu", ",", "a", ",", 
+             "b"}], "]"}], "]"}]], "Input", 
+      CellLabel -> "In[12]:="], 
+     Cell[BoxData[TagBox[FormBox[RowBox[{FractionBox[
+            RowBox[{"2", " ", SuperscriptBox[RowBox[{"g"}], RowBox[
+                {FormBox[FormBox["a", TraditionalForm], TraditionalForm], 
+                 FormBox[FormBox["b", TraditionalForm], TraditionalForm]}]], 
+              " ", SuperscriptBox[RowBox[{"g"}], RowBox[
+                {FormBox[FormBox["mu", TraditionalForm], TraditionalForm], 
+                 FormBox[FormBox["nu", TraditionalForm], 
+                  TraditionalForm]}]]}], RowBox[{"D", "-", "2"}]], "-", 
+           RowBox[{RowBox[{SuperscriptBox[RowBox[{"g"}], RowBox[
+                 {FormBox[FormBox["a", TraditionalForm], TraditionalForm], 
+                  FormBox[FormBox["nu", TraditionalForm], 
+                   TraditionalForm]}]]}], " ", SuperscriptBox[RowBox[{"g"}], 
+              RowBox[{FormBox[FormBox["b", TraditionalForm], 
+                 TraditionalForm], FormBox[FormBox["mu", TraditionalForm], 
+                 TraditionalForm]}]]}], "-", RowBox[
+            {SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox["a", 
+                  TraditionalForm], TraditionalForm], FormBox[FormBox["mu", 
+                  TraditionalForm], TraditionalForm]}]], " ", 
+             SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox["b", 
+                  TraditionalForm], TraditionalForm], FormBox[FormBox["nu", 
+                  TraditionalForm], TraditionalForm]}]]}]}], 
+         TraditionalForm], TraditionalForm, Editable -> True]], "Output", 
+      CellLabel -> "Out[12]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"dvvZero", "[", 
+         RowBox[{RowBox[{RowBox[{"SPD", "[", RowBox[{"p", ",", "p"}], "]"}], 
+             " ", RowBox[{"FeynAmpDenominatorExplicit", "[", RowBox[
+                {RowBox[{"DVVMetricMap", "[", RowBox[{"mu", ",", "nu", ",", 
+                     "a", ",", "b"}], "]"}], " ", RowBox[{"DVVPropagator", 
+                   "[", RowBox[{RowBox[{"{", RowBox[{"\"Theta\"", ",", 
+                         RowBox[{"{", RowBox[{"a", ",", "b"}], "}"}]}], 
+                       "}"}], ",", RowBox[{"{", RowBox[{"\"Theta\"", ",", 
+                         RowBox[{"{", RowBox[{"c", ",", "d"}], "}"}]}], 
+                       "}"}], ",", "p", ",", RowBox[{"DVVRho", "\[Rule]", 
+                       "rho"}]}], "]"}], " ", RowBox[{"DVVMetricMap", "[", 
+                   RowBox[{"alpha", ",", "beta", ",", "c", ",", "d"}], 
+                   "]"}]}], "]"}]}], "-", RowBox[{"\[ImaginaryI]", " ", 
+             RowBox[{"(", RowBox[{RowBox[{FractionBox["1", "2"], " ", 
+                   RowBox[{"(", RowBox[{RowBox[{RowBox[{"MTD", "[", RowBox[
+                          {"mu", ",", "alpha"}], "]"}], " ", RowBox[{"MTD", 
+                          "[", RowBox[{"nu", ",", "beta"}], "]"}]}], "+", 
+                       RowBox[{RowBox[{"MTD", "[", RowBox[{"mu", ",", 
+                          "beta"}], "]"}], " ", RowBox[{"MTD", "[", RowBox[
+                          {"nu", ",", "alpha"}], "]"}]}]}], ")"}]}], "-", 
+                 FractionBox[RowBox[{RowBox[{"MTD", "[", RowBox[{"mu", ",", 
+                        "nu"}], "]"}], " ", RowBox[{"MTD", "[", RowBox[
+                       {"alpha", ",", "beta"}], "]"}]}], RowBox[{"D", "-", 
+                    "2"}]]}], ")"}]}]}], "]"}]], "Input", CellLabel -> "In[13]:="], 
+     Cell[BoxData["True"], "Output", CellLabel -> "Out[13]="]}, Open]], 
+  Cell["For a factorized physical helicity tensor h = e \[CircleTimes] e, \
+e\262 = 0 and p\[CenterDot]e = 0. The following check isolates the \
+normalization of that state; it does not perform a polarization sum.", 
+   "Text"], Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{RowBox[{"ttImage", "=", RowBox[{"Contract", "[", 
+             RowBox[{"FCI", "[", RowBox[{FractionBox["1", "2"], " ", 
+                 RowBox[{"(", RowBox[{"-", RowBox[{"DVVMetricMap", "[", 
+                       RowBox[{"mu", ",", "nu", ",", "a", ",", "b"}], 
+                       "]"}]}], ")"}], " ", RowBox[{"FVD", "[", RowBox[
+                    {"ee", ",", "a"}], "]"}], " ", RowBox[{"FVD", "[", 
+                   RowBox[{"ee", ",", "b"}], "]"}]}], "]"}], "]"}]}], ";", 
+         "\[IndentingNewLine]", RowBox[{"dvvZero", "[", 
+           RowBox[{RowBox[{"ttImage", "-", RowBox[{"FCI", "[", RowBox[
+                  {RowBox[{"FVD", "[", RowBox[{"ee", ",", "mu"}], "]"}], " ", 
+                   RowBox[{"FVD", "[", RowBox[{"ee", ",", "nu"}], "]"}]}], 
+                 "]"}]}], "/.", "\[VeryThinSpace]", 
+             RowBox[{RowBox[{"FCI", "[", RowBox[{"SPD", "[", RowBox[
+                    {"ee", ",", "ee"}], "]"}], "]"}], "\[Rule]", "0"}]}], 
+           "]"}]}]], "Input", 
+      CellLabel -> "In[14]:="], Cell[BoxData["True"], "Output", 
+      CellLabel -> "Out[14]="]}, Open]], 
+  Cell["4. Vertices, options and normalization", "Section"], 
+  Cell["Each leg specifies its species, ordered index slots and incoming \
+momentum. DVVVertex includes i, derivatives and the full multiplicity of \
+labelled identical legs. Do not add a vertex factorial. The next cell \
+constructs a pure-gravity Theta\[Dash]Theta\[Dash]B vertex without printing \
+its long tensor expression.", "Text"], 
+  Cell[BoxData[RowBox[{RowBox[{"thetaThetaB", "=", 
+        RowBox[{"DVVVertex", "[", RowBox[{"{", RowBox[
+             {RowBox[{"{", RowBox[{"\"Theta\"", ",", RowBox[{"{", RowBox[
+                     {"mu", ",", "nu"}], "}"}], ",", "p1"}], "}"}], ",", 
+              RowBox[{"{", RowBox[{"\"Theta\"", ",", RowBox[{"{", RowBox[
+                     {"alpha", ",", "beta"}], "}"}], ",", "p2"}], "}"}], ",", 
+              RowBox[{"{", RowBox[{"\"B\"", ",", RowBox[{"{", RowBox[
+                     {"a", ",", "b", ",", "c"}], "}"}], ",", "p3"}], "}"}]}], 
+            "}"}], "]"}]}], ";", "\[IndentingNewLine]"}]], "Input", CellLabel -> "In[15]:="], 
+  Cell["Interchanging the two complete Theta legs leaves this bosonic vertex \
+unchanged. The slots within a Theta leg are not symmetrized.", "Text"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"dvvZero", "[", RowBox[{"thetaThetaB", "-", 
+           RowBox[{"(", RowBox[{"thetaThetaB", "/.", "\[VeryThinSpace]", 
+               RowBox[{"{", RowBox[{RowBox[{"mu", "\[Rule]", "alpha"}], ",", 
+                   RowBox[{"nu", "\[Rule]", "beta"}], ",", RowBox[{"alpha", 
+                     "\[Rule]", "mu"}], ",", RowBox[{"beta", "\[Rule]", 
+                     "nu"}], ",", RowBox[{"p1", "\[Rule]", "p2"}], ",", 
+                   RowBox[{"p2", "\[Rule]", "p1"}]}], "}"}]}], ")"}]}], 
+         "]"}]], "Input", 
+      CellLabel -> "In[16]:="], Cell[BoxData["True"], "Output", 
+      CellLabel -> "Out[16]="]}, Open]], Cell["The shorter determinant vertex \
+displays the same interface. Antighost must precede ghost, even if a boson is \
+placed between them.", "Text"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"TraditionalForm", "[", 
+         RowBox[{"DVVVertex", "[", RowBox[{"{", RowBox[{RowBox[
+                {"{", RowBox[{"\"XiBar\"", ",", RowBox[{"{", RowBox[
+                      {"a", ",", "b", ",", "c"}], "}"}], ",", "p1"}], "}"}], 
+               ",", RowBox[{"{", RowBox[{"\"Xi\"", ",", RowBox[{"{", 
+                     RowBox[{"d", ",", "e", ",", "f"}], "}"}], ",", "p2"}], 
+                 "}"}], ",", RowBox[{"{", RowBox[{"\"Theta\"", ",", 
+                   RowBox[{"{", RowBox[{"mu", ",", "nu"}], "}"}], ",", 
+                   "p3"}], "}"}]}], "}"}], "]"}], "]"}]], "Input", CellLabel -> "In[17]:="], 
+     Cell[BoxData[TagBox[FormBox[RowBox[{"\[ImaginaryI]", " ", "\[Kappa]", 
+           " ", SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox["a", 
+                TraditionalForm], TraditionalForm], FormBox[FormBox["d", 
+                TraditionalForm], TraditionalForm]}]], " ", 
+           SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox["b", 
+                TraditionalForm], TraditionalForm], FormBox[FormBox["nu", 
+                TraditionalForm], TraditionalForm]}]], " ", 
+           SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox["c", 
+                TraditionalForm], TraditionalForm], FormBox[FormBox["f", 
+                TraditionalForm], TraditionalForm]}]], " ", 
+           SuperscriptBox[RowBox[{"g"}], RowBox[{FormBox[FormBox["e", 
+                TraditionalForm], TraditionalForm], FormBox[FormBox["mu", 
+                TraditionalForm], TraditionalForm]}]]}], TraditionalForm], 
+        TraditionalForm, Editable -> True]], "Output", 
+      CellLabel -> "Out[17]="]}, Open]], Cell["For scalar matter the direct \
+default mass is zero. Specify DVVScalarMass explicitly for a massive real \
+scalar. Check the one-Theta rule against the displayed action derivative.", 
+   "Text"], 
+  Cell[BoxData[FormBox[FormBox[TagBox[RowBox[{"V", "\[LongEqual]", 
+         RowBox[{RowBox[{"-", "\[ImaginaryI]"}], " ", "\[Kappa]", " ", 
+           RowBox[{"(", RowBox[{RowBox[{SubscriptBox["p", "\[Mu]"], " ", 
+                 SubscriptBox["q", "\[Nu]"]}], "+", RowBox[{SubscriptBox["q", 
+                  "\[Mu]"], " ", SubscriptBox["p", "\[Nu]"]}], "+", 
+               FractionBox[RowBox[{"2", " ", SuperscriptBox["m", "2"], " ", 
+                  SubscriptBox["\[Eta]", RowBox[{"\[Mu]", " ", "\[Nu]"}]]}], 
+                RowBox[{"D", "-", "2"}]]}], ")"}]}]}], HoldForm], 
+      TraditionalForm], TraditionalForm]], "DisplayFormula"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{RowBox[{"scalarLegs", "=", 
+           RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"\"Scalar\"", ",", 
+                   RowBox[{"{", "}"}], ",", "p1"}], "}"}], ",", RowBox[
+                {"{", RowBox[{"\"Scalar\"", ",", RowBox[{"{", "}"}], ",", 
+                   "p2"}], "}"}], ",", RowBox[{"{", RowBox[{"\"Theta\"", ",", 
+                   RowBox[{"{", RowBox[{"mu", ",", "nu"}], "}"}], ",", 
+                   "p3"}], "}"}]}], "}"}]}], ";", "\[IndentingNewLine]", 
+         RowBox[{"scalarVertex", "=", RowBox[{"DVVVertex", "[", 
+             RowBox[{"scalarLegs", ",", RowBox[{"DVVScalarMass", "\[Rule]", 
+                 "m"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+         RowBox[{"TraditionalForm", "[", "scalarVertex", "]"}]}]], "Input", CellLabel -> "In[18]:="], 
+     Cell[BoxData[TagBox[FormBox[RowBox[{RowBox[{"-", "\[ImaginaryI]"}], " ", 
+           "\[Kappa]", " ", RowBox[{"(", RowBox[{FractionBox[RowBox[
+                 {"2", " ", SuperscriptBox["m", "2"], " ", SuperscriptBox[
+                   RowBox[{"g"}], RowBox[{FormBox[FormBox["mu", 
+                       TraditionalForm], TraditionalForm], FormBox[FormBox[
+                       "nu", TraditionalForm], TraditionalForm]}]]}], 
+                RowBox[{"D", "-", "2"}]], "+", RowBox[{SuperscriptBox[
+                  RowBox[{FormBox[FormBox["p2", TraditionalForm], 
+                     TraditionalForm]}], FormBox[FormBox["mu", 
+                    TraditionalForm], TraditionalForm]], " ", SuperscriptBox[
+                  RowBox[{FormBox[FormBox["p1", TraditionalForm], 
+                     TraditionalForm]}], FormBox[FormBox["nu", 
+                    TraditionalForm], TraditionalForm]]}], "+", RowBox[
+                {SuperscriptBox[RowBox[{FormBox[FormBox["p1", 
+                      TraditionalForm], TraditionalForm]}], FormBox[
+                   FormBox["mu", TraditionalForm], TraditionalForm]], " ", 
+                 SuperscriptBox[RowBox[{FormBox[FormBox["p2", 
+                      TraditionalForm], TraditionalForm]}], FormBox[
+                   FormBox["nu", TraditionalForm], TraditionalForm]]}]}], 
+             ")"}]}], TraditionalForm], TraditionalForm, Editable -> True]], 
+      "Output", CellLabel -> "Out[18]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"dvvZero", "[", RowBox[{"scalarVertex", "+", 
+           RowBox[{"\[ImaginaryI]", " ", "\[Kappa]", " ", 
+             RowBox[{"(", RowBox[{RowBox[{RowBox[{"FVD", "[", RowBox[
+                      {"p1", ",", "mu"}], "]"}], " ", RowBox[{"FVD", "[", 
+                     RowBox[{"p2", ",", "nu"}], "]"}]}], "+", RowBox[
+                  {RowBox[{"FVD", "[", RowBox[{"p2", ",", "mu"}], "]"}], " ", 
+                   RowBox[{"FVD", "[", RowBox[{"p1", ",", "nu"}], "]"}]}], 
+                 "+", FractionBox[RowBox[{"2", " ", SuperscriptBox["m", "2"], 
+                    " ", RowBox[{"MTD", "[", RowBox[{"mu", ",", "nu"}], 
+                      "]"}]}], RowBox[{"D", "-", "2"}]]}], ")"}]}]}], "]"}]], 
+      "Input", 
+      CellLabel -> "In[19]:="], Cell[BoxData["True"], "Output", 
+      CellLabel -> "Out[19]="]}, Open]], Cell["Canonical normalization \
+retains symbolic D but uses \[Minus]2/\[Kappa]\262 in the Hilbert action. \
+Manuscript normalization uses \[Minus]2/\[Kappa]^(D\[Minus]2) and rescaled \
+fields; they coincide at D = 4. DVVCoupling can rename the coupling. Explicit \
+options override defaults without changing subsequent calls.", "Text"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"Grid", "[", RowBox[
+          {RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"\"Vertex defaults\"", 
+                   ",", RowBox[{"Options", "[", "DVVVertex", "]"}]}], "}"}], 
+               ",", RowBox[{"{", RowBox[{"\"Propagator defaults\"", ",", 
+                   RowBox[{"Options", "[", "DVVPropagator", "]"}]}], "}"}]}], 
+             "}"}], ",", RowBox[{"Alignment", "\[Rule]", "Left"}]}], "]"}]], 
+      "Input", CellLabel -> "In[20]:="], 
+     Cell[BoxData[TagBox[GridBox[{{"\"Vertex defaults\"", 
+           RowBox[{"{", RowBox[{RowBox[{"DVVNormalization", "\[Rule]", 
+                 "\"Canonical\""}], ",", RowBox[{"DVVCoupling", "\[Rule]", 
+                 "\[Kappa]"}], ",", RowBox[{"DVVScalarMass", "\[Rule]", 
+                 "0"}]}], "}"}]}, {"\"Propagator defaults\"", 
+           RowBox[{"{", RowBox[{RowBox[{"DVVNormalization", "\[Rule]", 
+                 "\"Canonical\""}], ",", RowBox[{"DVVCoupling", "\[Rule]", 
+                 "\[Kappa]"}], ",", RowBox[{"DVVScalarMass", "\[Rule]", 
+                 "0"}], ",", RowBox[{"DVVRho", "\[Rule]", FractionBox["1", 
+                  SuperscriptBox["DVVLorentzScale", "2"]]}]}], "}"}]}}, 
+         GridBoxAlignment -> {"Columns" -> {{Left}}}, AutoDelete -> False, 
+         GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
+           "Rows" -> {{Automatic}}}], "Grid"]], "Output", 
+      CellLabel -> "Out[20]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{RowBox[{"canonicalVertex", "=", 
+           RowBox[{"DVVVertex", "[", RowBox[{RowBox[{"{", RowBox[
+                  {RowBox[{"{", RowBox[{"\"Theta\"", ",", RowBox[{"{", 
+                         RowBox[{"mu", ",", "nu"}], "}"}], ",", "p1"}], 
+                     "}"}], ",", RowBox[{"{", RowBox[{"\"Theta\"", ",", 
+                       RowBox[{"{", RowBox[{"alpha", ",", "beta"}], "}"}], 
+                       ",", "p2"}], "}"}], ",", RowBox[{"{", RowBox[{"\"B\"", 
+                       ",", RowBox[{"{", RowBox[{"a", ",", "b", ",", "c"}], 
+                         "}"}], ",", "p3"}], "}"}]}], "}"}], ",", RowBox[
+                {"DVVCoupling", "\[Rule]", "k"}], ",", RowBox[
+                {"DVVNormalization", "\[Rule]", "\"Canonical\""}]}], "]"}]}], 
+         ";", "\[IndentingNewLine]", RowBox[{"manuscriptVertex", "=", 
+           RowBox[{"DVVVertex", "[", RowBox[{RowBox[{"{", RowBox[
+                  {RowBox[{"{", RowBox[{"\"Theta\"", ",", RowBox[{"{", 
+                         RowBox[{"mu", ",", "nu"}], "}"}], ",", "p1"}], 
+                     "}"}], ",", RowBox[{"{", RowBox[{"\"Theta\"", ",", 
+                       RowBox[{"{", RowBox[{"alpha", ",", "beta"}], "}"}], 
+                       ",", "p2"}], "}"}], ",", RowBox[{"{", RowBox[{"\"B\"", 
+                       ",", RowBox[{"{", RowBox[{"a", ",", "b", ",", "c"}], 
+                         "}"}], ",", "p3"}], "}"}]}], "}"}], ",", RowBox[
+                {"DVVCoupling", "\[Rule]", "k"}], ",", RowBox[
+                {"DVVNormalization", "\[Rule]", "\"Manuscript\""}]}], 
+             "]"}]}], ";", "\[IndentingNewLine]", 
+         RowBox[{"dvvZero", "[", RowBox[{RowBox[{"canonicalVertex", "-", 
+               "manuscriptVertex"}], "/.", "\[VeryThinSpace]", 
+             RowBox[{"D", "\[Rule]", "4"}]}], "]"}]}]], "Input", CellLabel -> "In[21]:="], 
+     Cell[BoxData["True"], "Output", CellLabel -> "Out[21]="]}, Open]], 
+  Cell["A sharp Lorentz gauge is a limit of an already constructed inverse: \
+obtain the propagator with symbolic rho, then replace rho by zero. Passing \
+DVVRho -> 0 directly is rejected. The direct scalar vertex supports any \
+finite requested number of Theta legs; the packaged native FeynArts model \
+contains up to six. In D = 4 the scalar mass determinant is polynomial and \
+ends at four Theta legs.", "Text"], Cell["Continue with examples 17 and 18 to calculate the physical helicity amplitudes for scalar annihilation and four-graviton scattering in the native DVV model.", "Text"]}, WindowTitle -> 
+  "Density-vierbein gravity: fields and Feynman rules", 
+ WindowSize -> {1100, 850}, StyleDefinitions -> "Default.nb", 
+ TaggingRules -> <|"FeynGravExample" -> 16|>, 
+ PrintingOptions -> {"PaperSize" -> {595.28, 841.89}, 
+   "PrintingMargins" -> {{40, 40}, {42, 42}}}, ShowCellLabel -> True]

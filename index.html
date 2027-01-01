@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="FeynGrav documentation · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="assets/manual.css" rel="stylesheet"/>
+<script defer="" src="assets/manual.js"></script>
+</head>
+<body class="front" data-home="index.html" data-index="assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a aria-current="page" href="index.html">Overview</a></li>
+<li><a href="GettingStarted.html">Getting started</a></li>
+<li><a href="UserGuide.html">User guide</a></li>
+<li><a href="Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="Topics.html">Commands by subject</a></li>
+<li><a href="Symbols.html">Alphabetical index</a></li>
+<li><a href="Models.html">Physical models</a></li>
+<li><a href="Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="Examples/index.html">Worked examples</a></li>
+<li><a href="Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="ScientificScope.html">Scientific scope</a></li>
+<li><a href="ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<article><h1 id="feyngrav-documentation">FeynGrav documentation</h1>
+<p class="intro"><strong>FeynGrav is an extension of <a href="https://feyncalc.github.io/">FeynCalc</a>.</strong> It supplies gravitational Feynman rules and returns propagators and interaction vertices in FeynCalc notation. This is the user manual for FeynGrav 5.0.0.</p>
+<h2 id="dependencies">Dependencies</h2>
+<p>To load FeynGrav and use its supplied rules, you need only:</p>
+<ul>
+<li><strong>FeynCalc 10.2.1 or newer.</strong> FeynGrav loads FeynCalc when you start the package.</li>
+<li><strong>Wolfram Language 12.2 or newer</strong> (for example, Mathematica). Choose a version supported by your FeynCalc installation.</li>
+</ul>
+<p>Additional tools depend on what you want to do:</p>
+<ul>
+<li><strong><a href="OptionalDependencies.html#form-and-tform">FORM</a></strong> executes the calculations that <code>FeynGravSimplify</code> sends to it and generates vertex libraries. Use <strong>TFORM</strong> for multiple workers.</li>
+<li><strong><a href="OptionalDependencies.html#feynarts">FeynArts</a></strong>, patched for FeynCalc, generates diagrams with the models shipped in the package. Using these files does not require Python.</li>
+<li><strong><a href="OptionalDependencies.html#feynhelpers-and-package-x">FeynHelpers</a></strong> supplies the <strong>Package-X</strong> component used in example 08. FeynGrav’s native one-loop integral evaluation does not require either.</li>
+<li>Ordinary FORM calculations do not need Python. To enforce an optional <a href="Services/Options/FORMMemoryLimit.html">FORM memory limit</a>, you need <strong>Python 3.9+</strong>, <strong>Linux cgroup v2</strong> and a <strong>systemd 254+</strong> user manager.</li>
+</ul>
+<p>See <a href="UserGuide.html#Requirements">installation requirements</a> and <a href="OptionalDependencies.html">setup and checks for optional tools</a>.</p>
+<div class="hero-links"><a href="GettingStarted.html">Install and load</a><a href="Topics.html">Browse commands →</a></div><h2 id="choose-a-route">Choose a route</h2>
+<ul class="route-list">
+<li><a href="GettingStarted.html">Getting started</a>: installation, loading and a first vertex.</li>
+<li><a href="Models.html">Models and interactions</a>: actions, commands and available libraries.</li>
+<li><a href="Services/index.html">Service functions</a>: calculation, imports and library generation.</li>
+<li><a href="Parameters/index.html">Constants and parameters</a>.</li>
+<li><a href="Symbols.html">Alphabetical symbol index</a>.</li>
+<li><a href="Compatibility.html">Compatibility and migration</a> for names and options found in older notebooks.</li>
+<li><a href="Conventions.html">Common conventions</a>: signs, momenta, dimensions and normalisation.</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>What you want to do</th>
+<th>Read next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Install or troubleshoot FeynGrav</td>
+<td><a href="UserGuide.html">User guide</a></td>
+</tr>
+<tr>
+<td>Construct an amplitude</td>
+<td><a href="Examples/index.html">Example notebooks</a></td>
+</tr>
+<tr>
+<td>Work with spin-3/2 fields</td>
+<td><a href="Models/RaritaSchwinger/Propagators.html">Propagators</a>, <a href="Models/RaritaSchwinger/ExternalStates.html">external states</a>, <a href="Models/RaritaSchwinger/Vertices.html">vertices</a> and <a href="Models/RaritaSchwinger/Compton.html">massive Compton example</a></td>
+</tr>
+<tr>
+<td>Simplify an expression or reduce a one-loop integral</td>
+<td><a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify</code></a>, <a href="Services/Calculation/index.html">individual calculation commands</a> and <a href="Services/Calculation/Guide.html">FORM guide</a></td>
+</tr>
+<tr>
+<td><a id="native-scalar-models"></a>Generate diagrams with FeynArts</td>
+<td><a href="Models/FeynArts.html">Native model catalogue</a></td>
+</tr>
+<tr>
+<td>Generate additional vertex libraries</td>
+<td><a href="Services/LibraryGeneration/index.html">Library-generation commands</a> and <a href="Services/LibraryGeneration/Guide.html">workflow</a></td>
+</tr>
+<tr>
+<td>Measure performance on your computer</td>
+<td><a href="Benchmarks/index.html">Benchmark notebooks</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Main-package retrieval commands and rule constructors can have identical short
+names but different signatures. Run library generation in a separate fresh kernel.</p>
+<p><a id="verification-and-history"></a></p>
+<h2 id="scientific-scope-and-corrections">Scientific scope and corrections</h2>
+<p>For changes that may affect earlier calculations, see the <a href="ReleaseNotes-5.0.0.html">5.0.0</a>, <a href="ReleaseNotes-4.2.0.html">4.2.0</a> and <a href="ReleaseNotes-4.1.0.html">4.1.0</a> release notes. For publications, see <a href="UserGuide.html#citations-and-licence">how to cite FeynGrav</a>.</p>
+<p>Read <a href="ScientificScope.html">Scientific scope</a> for the checked interaction orders,
+known limitations and the distinction between a vertex check and a complete
+amplitude. The release notes explain changes that require recomputing old results.
+An available or successfully imported rule is not automatically a verified prediction.</p>
+<h2 id="reading-locally">Reading locally</h2>
+<p>Open <code>Documentation/</code> as a vault in Obsidian, or open this page in a Markdown viewer. All user-guide pages are inside this folder. Mathematical rendering depends on the viewer; Obsidian reads the supplied Markdown and mathematical notation directly.</p>
+<p>Notebook examples, benchmarks and source files remain in the complete FeynGrav package. See <a href="PackageFiles.html">Opening notebooks and package files</a> for their locations and how to open them. Mathematica is needed to execute notebooks, not to read this manual. These Markdown pages do not install native Mathematica F1 documentation.</p>
+<h2 id="documentation-structure">Documentation structure</h2>
+<p>Model overviews connect actions and conventions to individual command pages.
+Service pages explain calculations, imports and optional generation workflows;
+parameter pages document values and when settings take effect. The alphabetical
+index lists the interfaces covered by this manual. Existing model and reference
+paths remain available.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#dependencies">Dependencies</a></li>
+<li><a href="#choose-a-route">Choose a route</a></li>
+<li><a href="#scientific-scope-and-corrections">Scientific scope and corrections</a></li>
+<li><a href="#reading-locally">Reading locally</a></li>
+<li><a href="#documentation-structure">Documentation structure</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Guide · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Guide · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><p><a id="calcformconverter"></a></p>
+<h1 id="calculations-with-form">Calculations with FORM</h1>
+<p><a href="../../index.html">Documentation home</a></p>
+<p><a href="FeynGravSimplify.html"><code>FeynGravSimplify</code></a> sends a supported exact FeynCalc expression to FORM and reconstructs the result in the Wolfram kernel. It loads automatically with FeynGrav. It does not load the library generator or FeynCalcLegacy.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#Getting%20started">Getting started</a></li>
+<li><a href="#Manual%20workflow">Manual workflow</a></li>
+<li><a href="#Automatic%20propagator%20grouping">Automatic propagator grouping</a></li>
+<li><a href="#Numerator%E2%80%93propagator%20cancellation">Numerator–propagator cancellation</a></li>
+<li><a href="#inverse-propagators">Inverse propagators</a></li>
+<li><a href="#Bounded%20coefficient%20simplification">Bounded coefficient simplification</a></li>
+<li><a href="#Automated%20workflow">Automated workflow</a></li>
+<li><a href="#simplified-front-end">Simplified front end</a></li>
+<li><a href="#One-loop%20tensor%20decomposition">One-loop tensor decomposition</a></li>
+<li><a href="#Scalar%20master%20reduction">Scalar master reduction</a></li>
+<li><a href="#Timing%2C%20progress%20and%20parallel%20execution">Timing, progress and parallel execution</a></li>
+<li><a href="#Explicit%20installation">Explicit installation</a></li>
+<li><a href="#Command%20and%20option%20reference">Command and option reference</a></li>
+<li><a href="#Export%20options%20and%20failures">Export options and failures</a></li>
+<li><a href="#Supported%20vocabulary">Supported vocabulary</a></li>
+<li><a href="#Polarisation%20vectors">Polarisation vectors</a></li>
+<li><a href="#Lorentz%20Levi-Civita%20tensors">Lorentz Levi-Civita tensors</a></li>
+<li><a href="#Dirac%20and%20colour%20translation">Dirac and colour translation</a></li>
+<li><a href="#SU%28N%29%20colour%20algebra">SU(N) colour algebra</a></li>
+<li><a href="#What%20FORM%20does">What FORM does</a></li>
+<li><a href="#Troubleshooting">Troubleshooting</a></li>
+<li><a href="#Performance%20guidance">Performance guidance</a></li>
+</ul>
+<p><a name="Getting started"></a></p>
+<h2 id="getting-started">Getting started</h2>
+<p>Use a Wolfram kernel with <code>WithCleanup</code> and an installed FeynCalc. Compatibility checks used Wolfram 15.0.1. Loading the converter, exporting a program and importing a saved result work without a FORM installation. Executing a program requires FORM.</p>
+<p>The converter loads with FeynGrav. To use it without loading the rest of FeynGrav, evaluate the <code>Get</code> command in the manual workflow below. FeynCalc is loaded as a package dependency. No vertex library is required for the neutral examples here. Restart the kernel after package updates to avoid mixing old and new definitions.</p>
+<p>A small complete calculation, after loading:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Clear[p, mu, nu];
+expression = MTD[mu, nu] FVD[p, mu] FVD[p, nu];
+result = FeynGravSimplify[expression, TimeConstraint -&gt; 60];
+If[FailureQ[result], result, result === FCI[SPD[p, p]]]
+(* True when FORM is available and the calculation succeeds. *)</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>FeynGravSimplify</code> checks availability itself. If it reports <code>FORMUnavailable</code>, inspect <code>FeynGravFORMCheck[]</code> before choosing an executable or explicitly installing FORM. It never installs software automatically.</p>
+<p>For a binary equality <code>lhs == rhs</code>, <code>FeynGravSimplify</code> sends the residual <code>lhs - rhs</code> through one FORM job and compares the imported result with zero. The answer can remain a symbolic equality when it cannot be decided. Inputs already evaluated to <code>True</code> or <code>False</code> are returned directly. Chained equalities are unsupported (<code>UnsupportedEquality</code>); compare one pair per call. Manual export/import still accepts algebraic expressions; files retained from an equality calculation contain its residual.</p>
+<p><a name="Manual workflow"></a></p>
+<h2 id="manual-workflow">Manual workflow</h2>
+<p>Loading FeynGrav makes the calculation commands available. To load them independently from a standard installation, evaluate</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Get[FileNameJoin[{$UserBaseDirectory, "Applications", "FeynGrav",
+  "FeynGravSimplify", "FeynGravSimplify.wl"}]];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Usage messages are available in Mathematica:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">?FeynGravSimplify
+?FeynGravFORMCheck
+?FeynGravFORMExport
+?FeynGravFORMImport
+?FeynGravFORMInstall
+?FORMThreads</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>After updating an already loaded package, restart the kernel and load FeynGrav again before comparing behaviour or performance.</p>
+<p>Create a fresh temporary directory and export once. This avoids existing-file conflicts and uses the operating system's temporary location rather than a fixed Unix path. Each rerun of the whole block creates a new directory; do not rerun just the export to an existing filename unless replacement is intended.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">jobDirectory = CreateDirectory[];
+programFile = FileNameJoin[{jobDirectory, "bubble.frm"}];
+expression = MTD[mu, nu] FVD[l, mu] FVD[p - l, nu] FAD[{l, m}, {p - l, m}];
+exportTiming = AbsoluteTiming[
+  job = FeynGravFORMExport[expression, programFile,
+    TensorDecomposition -&gt; False, LoopMomenta -&gt; {l}];
+];
+job</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>A successful export prints the paths labelled FORM program, Symbol mapping and Expected result. It returns an association with <code>InputFile</code>, <code>MappingFile</code>, and <code>ResultFile</code>. <code>exportTiming</code> is <code>{elapsedSeconds, Null}</code> because the assignment inside <code>AbsoluteTiming</code> ends with a semicolon. The final <code>job</code> displays the association. If it is a <code>Failure</code>, resolve that failure before continuing. Existing input, mapping or result files are refused by default; this example needs no <code>OverwriteTarget -&gt; True</code>.</p>
+<p>The exporter writes <code>bubble.frm</code> and <code>bubble.map.json</code>; FORM creates <code>bubble.out</code> when executed. Execute the exported program as a separate step, using the returned path:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">execution = RunProcess[{"form", job["InputFile"]}];
+execution</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>RunProcess</code> passes the filename as a separate argument, including when it contains spaces. It uses the kernel's PATH. If <code>form</code> is not found, replace <code>"form"</code> by its absolute executable path; see <a href="../../OptionalDependencies.html#FORM%20and%20TFORM">optional dependency setup</a>. This direct execution is outside <code>FeynGravSimplify</code> and has no converter <code>TimeConstraint</code>. To use four TFORM workers instead, replace the preceding execution block with:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">execution = RunProcess[{"tform", "-w4", job["InputFile"]}];
+execution</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Choose one execution block. Both executables use the same program and result format. Continue only when <code>execution</code> is an association with <code>"ExitCode" -&gt; 0</code> and the expected result file exists. If execution fails, inspect <code>"StandardOutput"</code> and <code>"StandardError"</code>; do not import an earlier result as though the new run succeeded.</p>
+<p>Then import in Mathematica:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">result = FeynGravFORMImport[job["ResultFile"], job["MappingFile"]];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>FeynGravSimplify</code> automates these export, execution and import stages; the workflow above exposes them individually. Keep the temporary directory until you have finished inspecting or saving its files.</p>
+<p>Keep the mapping alongside the result. The result header must match the mapping's digest. A mapping also fingerprints the original expression, so a result from a different expression is rejected even when its symbol vocabulary is identical. This is a consistency check, not a cryptographic authentication mechanism.</p>
+<p><a name="Automatic propagator grouping"></a></p>
+<h3 id="automatic-propagator-grouping">Automatic propagator grouping</h3>
+<p>Expressions containing ordinary quadratic propagators are automatically grouped by their <strong>complete product of denominator factors</strong>, including powers. There is no switch to disable this. For example, the result retains the structure</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FAD[{p, m}] (a + b) + FAD[{p, m}]^2 FAD[q] (c + d)</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>rather than distributing each denominator product over its coefficient. Terms without propagators form the unit-prefactor group. Before grouping, the generated programme cancels reducible polynomial numerator scalar products against ordinary propagators. This integrand-algebra stage does not impose kinematics, perform partial fractions or apply integral identities; the separately enabled coefficient-reduction stage can apply the latter operations after integration has been represented. Eligible commuting coefficients have common numerical and monomial factors extracted separately.</p>
+<p>New grouped results are read incrementally. The importer retains one complete top-level summand's source text at a time, parses it with the existing restricted grammar, and discards its text and tokens before continuing. The final expression and the largest coefficient still need memory. Older saved results keep their existing interpretation, and jobs without propagators retain their existing output path. Re-export and rerun an old job to obtain the new grouped layout; updating the package does not rewrite an existing <code>.out</code> file. Do not call <code>Expand</code> on a large imported result unless the expanded representation is actually needed.</p>
+<p><a name="Numerator–propagator cancellation"></a></p>
+<h3 id="numeratorpropagator-cancellation">Numerator–propagator cancellation</h3>
+<p>Both export and calculation automatically prepare a bounded basis of denominator polynomials. FORM expresses reducible scalar products through denominators present in each term, cancels their powers, restores unmatched numerator polynomials and then groups the surviving propagator products. For example:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[SPD[l] FAD[{l, m}], TensorDecomposition -&gt; False, LoopMomenta -&gt; {l}, PaVeToABCD -&gt; False]
+(* 1 + m^2 FCI[FAD[{l, m}]] *)</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>In this explicitly selected integrand mode, the constant term is retained. There are no momentum shifts, scaleless-integral deletions, integrations or partial fractions. Scalar products outside the selected basis remain in the numerator. <code>LoopMomenta</code> gives loop-dependent scalar products priority in basis selection; without it, selection uses a deterministic ordering of all scalar products in the denominator routings. The algebra remains valid in either case, but the output basis may differ.</p>
+<p>The current planner allows at most 256 nonempty independent denominator subsets. Before this search, a direct pass cancels matching squares against massless propagators with routing <code>a p</code>, where <code>a</code> is an exact nonzero rational. This pass handles repeated powers without creating terms. If the basis budget is exceeded, these direct cancellations remain in place. Routing matrices contain exact rational numbers only: no division by a mass difference, external invariant or Gram determinant is introduced. Cancellation does not penetrate opaque inverse-polynomial abbreviations or scalar functions. FORM also retains a hidden copy of the original expression and restores that directly cancelled expression if the candidate exceeds both 16 terms and twice the original expanded term count, or exceeds four times the original propagator-group count. This prevents large structural growth but does not guarantee smaller factored output. These checks apply to the complete job. For eligible version-one tensor jobs, the converter can evaluate independent vector-monomial sectors separately and stop once their accumulated term count already proves that the complete candidate must be rejected. This uses the same growth criterion; it does not abandon a potentially acceptable cancellation. Other jobs compute the complete candidate first. These checks are not execution-time or memory limits.</p>
+<p>Identities use ordinary quadratic propagators with their common Feynman prescription understood in the infinitesimal limit. They do not assert equality with a finite regulator omitted from a numerator. No new interpretation of older saved files is required; re-export existing programmes to include the stage.</p>
+<p>The approach follows numerator cancellation described in <a href="https://arxiv.org/pdf/1601.01167">FeynCalc 9.0, section 3.2</a> and the scalar-product basis approach of <a href="https://arxiv.org/pdf/1204.2314">Feng</a>. Small validation cases use <code>ApartFF[..., FDS -&gt; False, DropScaleless -&gt; False]</code> and direct rational identities, outside production calculations. See the <a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a>.</p>
+<p></p>
+<h3 id="inverse-propagators">Inverse propagators</h3>
+<p>In the full FORM workflow, <code>1/FAD[{q, m}]</code> supplies the numerator
+<span class="arithmatex">\(q^2-m^2\)</span>. For a negative integer power <code>-n</code> the numerator is
+<span class="arithmatex">\((q^2-m^2)^n\)</span>. If the <code>FAD</code> contains several lines, the power applies to
+their whole product. Leave the other propagators intact so FORM can cancel
+matching factors and reduce the surviving integrals.</p>
+<p>For example, the following ratio equals
+<span class="arithmatex">\(1+(m_3^2-m_1^2)/(l^2-m_3^2)\)</span> before integration.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">ratio = FAD[{l, m3}]/FAD[{l, m1}];
+FeynGravSimplify[ratio, Method -&gt; "FORM", LoopMomenta -&gt; {l},
+  TensorDecomposition -&gt; False]
+(* 1 + (m3^2 - m1^2) FCI[FAD[{l, m3}]] up to factorisation *)
+
+FeynGravSimplify[ratio, Method -&gt; "FORM", LoopMomenta -&gt; {l},
+  DropScaleless -&gt; True]
+(* I Pi^2 (m3^2 - m1^2) A0[m3^2] *)</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>With the default <code>DropScaleless -&gt; False</code>, the symbolic result also
+contains <code>I Pi^2 LoopTensorCoefficient[{0}, {}, {}, {}, D]</code>, the formal
+integral of the constant <code>1</code>. <a href="../Options/EvaluateIntegrals.html#scaleless-one-loop-terms">Native analytic evaluation</a>
+sets this integral to zero and evaluates the massive tadpole when
+<code>Assumptions -&gt; m3^2 &gt; 0</code> is supplied. If a second line <code>FAD[{l - p, m2}]</code>
+multiplies the ratio, cancellation leaves a massive tadpole instead.
+Both settings then give the same answer for generic masses.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[FAD[{l - p, m2}, {l, m3}]/FAD[{l, m1}],
+  Method -&gt; "FORM", LoopMomenta -&gt; {l}]
+(* I Pi^2 (A0[m2^2] + (m3^2 - m1^2) B0[FCI[SPD[p]], m2^2, m3^2]) *)</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Use ordinary quadratic propagators with exact rational coefficients in
+the momentum routing and exact scalar masses independent of the declared
+loop momenta. An unsupported reciprocal, such as <code>1/(1 + FAD[l])</code>,
+<code>1/Sqrt[FAD[l]]</code> or <code>1/SFAD[l]</code>, returns
+<code>Failure["UnsupportedInversePropagator", …]</code> during export. Its
+<code>"Expression"</code> field identifies the offending power in FeynCalc internal
+notation. The usual common infinitesimal Feynman prescription applies.</p>
+<p><a name="Bounded coefficient simplification"></a></p>
+<h3 id="bounded-coefficient-simplification">Bounded coefficient simplification</h3>
+<p>For version-one jobs, small scalar coefficients that have not already been compacted in the dimension undergo rational cancellation and numerator/denominator factorisation <strong>inside FORM</strong>, automatically in both <code>FeynGravFORMExport</code> programs and <code>FeynGravSimplify</code>. The initial selection limit is 1,000 expanded terms per coefficient and 12 potential scalar variables per job, counting mapped scalar symbols and scalar products of registered vectors. Reciprocal-polynomial abbreviations must use already mapped symbols; their outer inverse powers are limited to eight and polynomial powers to 32. Other scalar abbreviations, including radicals, exclude this multivariate procedure. Free-index, complex and scalar-function coefficients also bypass it. These are conservative work-selection limits, not time or memory guarantees.</p>
+<p>For remaining version-one coefficients, a separate pass simplifies rational dependence on the mapped symbolic Lorentz dimension alone. Momentum and mass monomials stay outside <code>PolyRatFun</code>; there is no full multivariate factorisation. Inverse polynomials depending only on that dimension are exposed within the same power limits. Other abbreviations remain opaque. This pass also accepts free-index, complex and scalar-function coefficients, and recognises a custom dimension symbol. It writes ordinary fractions and needs no importer or saved-format change. See the <a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a> for validation and realistic-trial limits.</p>
+<p>For eligible prepared tensor products, FORM also checks whether a remaining
+factor is symmetric under exchange of a connected index pair. When the check
+vanishes exactly, it combines equivalent intermediate terms before the next
+contraction. Failed checks leave that pair unchanged. This uses no assumed vertex
+symmetries and leaves the result vocabulary and mapping versions unchanged.</p>
+<p>Large prepared tensor stages cancel matching massless numerator squares before intermediate sorts and collect rational dimension dependence <strong>between</strong> completed contractions. Repeated dimension coefficients are temporarily represented by native FORM symbols during multiplication and restored before subsequent algebra and output; tensor indices are never hidden. Rational arithmetic is disabled during the tensor multiplication itself and enabled only on the sorted intermediate expression. This avoids both expanding dimension polynomials through later products and doing polynomial GCD work on every raw contraction. Before general numerator cancellation, eligible results with more than 1,000 terms receive another dimension-only pass. The general cancellation rules and growth guards remain enabled.</p>
+<p>Coefficients already represented by these internal rational functions use the dimension-only output path. Their reduced term count is not used to select potentially expensive multivariate factorisation. Pure numerical ratios are restored as numbers. No new public option is needed; re-export existing FORM programmes to use these changes.</p>
+<p>The remaining fallback uses <code>content_</code> to extract common numerical/monomial factors from coefficients with at most 20,000 terms and no free Lorentz indices, followed by momentum grouping. Epsilon, Dirac and colour jobs keep their existing single-level grouping. No new public option is needed. No Mathematica <code>Simplify</code> is called. Propagator factors stay opaque even when their scalar coefficient is simplified.</p>
+<p>For example, <code>FeynGravSimplify[FAD[p] (D^2-1)/(D-1)]</code> returns the equivalent <code>(D+1) FCI[FAD[p]]</code> at generic <code>D</code>. Cancellation does not define a value at the original pole. See the <a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a> for measured coverage and limits. Previously exported <code>.frm</code> files must be exported again to acquire this processing.</p>
+<p>The stage prepares batches of up to four coefficients per worker, computes their common factors once, and normalises the residual expressions with TFORM whole-expression scheduling. Serial FORM uses batches of one. <code>FORMThreads</code> or a manual <code>tform -w8 job.frm</code> selects the workers. The batching rule is not a RAM cap. An explicit <a href="../Options/FORMMemoryLimit.html">FORMMemoryLimit</a> request can cap the aggregate FORM process tree on supported Linux systems; export/import remain outside that boundary. Existing execution timeouts and cancellation still apply to the complete FORM program.</p>
+<p>Common factors are written outside the residual sums. Within each residual, a second native bracket groups repeated momentum monomials: for example, <code>p.q*(a+b) + q.q*(c+d)</code> keeps the two smaller sums instead of repeating the scalar products. The momentum dictionary supplies the grouping objects; no physical momentum names or on-shell relations are assumed. Scalar-only jobs retain the previous layout. This nested algebra is already supported by the restricted importer. This replaces the more expensive complete polynomial factorisation: output can be larger, but generating it can be much faster. The final imported expression must still fit in memory. See the <a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a> for current measurements and limitations, and the <a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a> for the preceding stage. Re-export existing programs to use the new stage.</p>
+<p>See <a href="SavedFiles.html#Conventions%20and%20integrity">grouped-result format</a> and the <a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a>.</p>
+<p>Loading the package does not change the working directory, write files, or locate/launch FORM. <code>FeynGravFORMExport</code> and <code>FeynGravFORMImport</code> do not launch external processes. The runtime commands below launch them only when explicitly called.</p>
+<p><a name="Automated workflow"></a></p>
+<h2 id="automated-workflow">Automated workflow</h2>
+<p><code>FeynGravSimplify</code> runs the complete calculation. In the coefficient examples below, <code>PaVeToABCD -&gt; False</code> retains the
+raw integral notation; the normal public default is <code>True</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">status = FeynGravFORMCheck[];
+(* If FORM is missing, installation is an explicit separate request: *)
+(* FeynGravFORMInstall[] *)
+
+result = FeynGravSimplify[expression, TensorDecomposition -&gt; False, LoopMomenta -&gt; {l}, PaVeToABCD -&gt; False];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>FeynGravFORMCheck[FORMExecutable -&gt; Automatic, FORMThreads -&gt; Automatic, TimeConstraint -&gt; 10]</code> searches the kernel's <code>PATH</code> and runs a small arithmetic probe. An explicit executable path takes precedence. Its association reports <code>Available</code>, <code>Status</code>, <code>Executable</code>, <code>Version</code>, <code>RequestedEngine</code>, <code>FORMThreads</code> and installation guidance, plus process diagnostics when a probe ran. <code>NotFound</code> means no executable was found; <code>LaunchFailed</code>, <code>ProbeFailed</code>, <code>TimedOut</code> and <code>Aborted</code> distinguish other failures. An available executable with an unrecognized banner has <code>Version -&gt; Missing["NotReported"]</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravFORMCheck[FORMExecutable -&gt; "/usr/bin/form"]
+result = FeynGravSimplify[expression,
+  FORMExecutable -&gt; "/usr/bin/form",
+  TensorDecomposition -&gt; False, LoopMomenta -&gt; {l},
+  TimeConstraint -&gt; 600,
+  WorkingDirectory -&gt; "/tmp",
+  KeepFiles -&gt; True,
+  PaVeToABCD -&gt; False
+];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Full-pipeline settings include <code>TensorDecomposition -&gt; True</code>, <code>ReduceLoopCoefficients -&gt; False</code>, <code>ReduceToScalarMasters -&gt; True</code>, <code>DropScaleless -&gt; False</code>, <code>DiracAlgebra -&gt; Automatic</code>, <code>ColourAlgebra -&gt; True</code>, <code>Dimension -&gt; Automatic</code>, <code>LoopMomenta -&gt; {}</code>, <code>FORMExecutable -&gt; Automatic</code>, <code>TimeConstraint -&gt; Infinity</code>, <code>WorkingDirectory -&gt; Automatic</code>, <code>KeepFiles -&gt; False</code>, <code>ShowTiming -&gt; False</code>, <code>ShowProgress -&gt; False</code>, <code>FORMThreads -&gt; Automatic</code>, and <a href="../Options/FORMMemoryLimit.html">FORMMemoryLimit</a> <code>-&gt; Infinity</code>. The facade additionally accepts <a href="../Options/ResultPart.html">ResultPart</a> (<code>All</code> by default, <code>"UV"</code> for classified one-loop ultraviolet poles, or <code>"IR"</code> for the <a href="InfraredPoles.html">supported infrared poles</a>), <code>Method</code>, <code>PaVeToABCD</code> (default <code>True</code>), opt-in <a href="../Options/EvaluateIntegrals.html">EvaluateIntegrals</a> with <a href="../Options/IntegralScale.html">IntegralScale</a>, <a href="../Options/IntegralEvaluationMethod.html">IntegralEvaluationMethod</a> and <a href="../Options/Assumptions.html">Assumptions</a>. The calculation timeout applies to FORM execution and separately to opted-in integral evaluation or UV/IR preparation/projection; the preceding availability probe has its own ten-second limit. <code>WorkingDirectory</code> names an existing parent directory; each call creates its own unique child. <code>Automatic</code> uses the system temporary directory. The Mathematica working directory is unchanged.</p>
+<p>Import reconstructs the expression in the Wolfram kernel, so its time is separate from FORM execution. Assign large results with a trailing semicolon, as in these examples, to avoid the additional cost of formatting and displaying the full expression in a notebook.</p>
+<p>An algebraic input returns a FeynCalc expression; a binary equality returns <code>True</code>, <code>False</code>, or a remaining symbolic equality. Errors emit a named Wolfram message and return the original <code>Failure</code> describing the stage and cause. The message is independent of progress/timing settings and does not trigger another calculation. Calculation failures after job creation include <code>JobDirectory</code>; process details include the exit code and log paths. Execution writes <code>stdout.log</code> and <code>stderr.log</code> while retaining only bounded diagnostic tails in memory. Timeout or user abort stops the calculation process and retains the job. One cleanup boundary covers log acquisition, execution and final inspection, including nonlocal exits. Probe directories have the same acquisition-to-cleanup protection. An abort during execution returns a failure rather than a partial expression.</p>
+<p>Successful jobs are deleted unless <code>KeepFiles -&gt; True</code>. Retained successful jobs report their path with <code>FeynGravSimplify::files</code>. Failed calculation jobs are retained once a job directory has been created; their error summary includes an existing diagnostic directory without a second <code>::files</code> notice. If successful-job removal fails, <code>FeynGravSimplify::cleanup</code> reports the retained directory while the successful result is preserved. A failure during the initial availability check can occur before there are any job files. <code>job.frm</code>, <code>job.map.json</code> and <code>job.out</code> can then be used with the manual workflow. Never infer a successful calculation solely from a result file: check the returned value.</p>
+<p>The examples above explicitly retain integrand algebra. Declaring one loop momentum without disabling tensor decomposition instead returns an integral expressed through coefficient functions, as described below.</p>
+<h2 id="simplified-front-end">Simplified front end</h2>
+<p>Use the complete calculation command or choose the stage you need.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="FeynGravSimplify.html"><code>FeynGravSimplify[expr, opts]</code></a></td>
+<td>Check, export, run FORM and import the result.</td>
+</tr>
+<tr>
+<td><a href="FeynGravFORMCheck.html"><code>FeynGravFORMCheck[opts]</code></a></td>
+<td>Probe FORM availability and report the selected executable.</td>
+</tr>
+<tr>
+<td><a href="FeynGravFORMExport.html"><code>FeynGravFORMExport[expr, file, opts]</code></a></td>
+<td>Write the program and its symbol mapping.</td>
+</tr>
+<tr>
+<td><a href="FeynGravFORMImport.html"><code>FeynGravFORMImport[resultFile, mappingFile]</code></a></td>
+<td>Read a result with its matching mapping.</td>
+</tr>
+<tr>
+<td><a href="FeynGravFORMInstall.html"><code>FeynGravFORMInstall[opts]</code></a></td>
+<td>Request installation explicitly.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../../Compatibility.html">Using an older notebook?</a></p>
+<p>The commands are defined in the <code>CalcFormConverter`</code> context and visible after main-package
+loading or a standalone converter load. <code>FeynGravSimplify/</code> modules are loaded
+once per kernel; a later <code>Needs["CalcFormConverter`"]</code> does not re-run them or
+reset configured options.</p>
+<h3 id="method-selection">Method selection</h3>
+<p><code>FeynGravSimplify</code> uses the Wolfram System option symbol <code>Method</code>,
+with default <code>Automatic</code>:</p>
+<ul>
+<li><code>Automatic</code> and <code>"FORM"</code> dispatch to the full converter pipeline with
+  the private export–execute–import runtime. Resolved converter options are forwarded as
+  ordinary rules.</li>
+<li><code>Method -&gt; "FORMBenchmark"</code> selects the restricted
+  FORM mode (<code>FORMExecutable</code>, <code>FORMThreads</code>). There is <strong>no automatic backend
+  fallback</strong> in either direction.</li>
+</ul>
+<p>UV and IR extraction require <code>Automatic</code> or <code>"FORM"</code>; restricted methods require
+<code>ResultPart -&gt; All</code>. Eligible UV calls select tensor sectors and combine exact residues
+in FORM before import; uncertified inputs retain the existing coefficient path.
+See <a href="../Options/ResultPart.html#uv-specific-calculation">UV-specific calculation</a>.</p>
+<p>Restricted methods accept only the fixed capability baseline for the
+full-pipeline settings <code>LoopMomenta</code>, <code>TensorDecomposition</code>,
+<code>ReduceLoopCoefficients</code>, <code>ReduceToScalarMasters</code>, <code>DropScaleless</code>,
+<code>DiracAlgebra</code>, <code>ColourAlgebra</code>, <code>Dimension</code>, <code>WorkingDirectory</code> and
+<a href="../Options/FORMMemoryLimit.html"><code>FORMMemoryLimit</code></a> (which must remain <code>Infinity</code>).
+A <code>MethodCapability</code> failure lists each deviation (<code>Setting</code>, <code>RequestedValue</code>,
+<code>RestrictedBaseline</code>) before FORM starts. Restricted calls do not delegate to the
+converter's Mathematica-side algebra or its public commands. After checking
+these settings, <code>FeynGravSimplify</code> resolves <code>FORMExecutable</code> and <code>FORMThreads</code>
+once and passes their values to the restricted FORM adapter. Immediate rules
+(<code>-&gt;</code>) retain ordinary Wolfram evaluation before the call. Unknown option names
+still fail with <code>InvalidOption</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[MTD[mu,nu] FVD[p,mu] FVD[q,nu]]
+FeynGravSimplify[MTD[mu,mu], Method -&gt; "FORMBenchmark", FORMThreads -&gt; 1]
+FeynGravSimplify[loopExpr, Method -&gt; "FORM", LoopMomenta -&gt; {q}, PaVeToABCD -&gt; False]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<h3 id="options-stores-and-failures">Options, stores and failures</h3>
+<p>Each option-taking facade command owns its own option store in the <code>CalcFormConverter`</code> context;
+<code>FeynGravSimplify</code> uses one union store containing all restricted and
+full-pipeline option names, including <code>Method</code>. The export,
+check and install wrappers start with the corresponding <code>CalcForm*</code> defaults
+and subsequently keep independent stores. The import wrapper has no options.
+<code>SetOptions</code> on a facade command affects only that command.
+Explicit options in a call take precedence over stored defaults, but a
+repeated option name in one call is resolved first-wins by the Wolfram
+evaluator: an option forced by a wrapper cannot be overridden by an argument
+of the same name. Every supplied key is validated against the union of
+call options and stored options before any process work; a non-documented
+key present in a directly modified store also produces <code>InvalidOption</code>.
+<code>FeynGravFORMImport</code> accepts exactly two arguments (<code>InvalidArguments</code>).</p>
+<p>Except for final PaVe conversion described below, full-pipeline option semantics,
+failures and file behaviour are those of <a href="#Automated%20workflow">FeynGravSimplify</a>. Restricted-method semantics, input limits and cancellation behaviour are described in <a href="Methods.html">Calculation methods</a>.</p>
+<p><a name="Final PaVe conversion (`FeynGravSimplify` only)"></a></p>
+<h3 id="final-pave-conversion-feyngravsimplify-only">Final PaVe conversion (<code>FeynGravSimplify</code> only)</h3>
+<p><code>PaVeToABCD -&gt; True</code> is the default. After the full FORM pipeline succeeds,
+the facade calls FeynCalc's <code>PaVeToABCD</code> once on results containing <code>PaVe</code>.
+Supported coefficients become <code>A0</code>, <code>A00</code>, <code>B0</code>, <code>B1</code>, <code>B00</code>, <code>B11</code>, <code>C0</code> or
+<code>D0</code>; unsupported PaVe coefficients and formal <code>LoopTensorCoefficient</code> objects
+remain. Set <code>PaVeToABCD -&gt; False</code> to return the existing pipeline representation
+without this conversion:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[expr, LoopMomenta -&gt; {l}]
+FeynGravSimplify[expr, LoopMomenta -&gt; {l}, PaVeToABCD -&gt; False]
+SetOptions[FeynGravSimplify, PaVeToABCD -&gt; False];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>This uses the existing <code>FeynCalc</code> context symbol and does not change global
+<code>PaVeAutoOrder</code> or <code>PaVeAutoReduce</code> settings. It is independent of
+<code>TensorDecomposition</code> and <code>ReduceToScalarMasters</code>: named tensor coefficients
+need not be scalar masters. Named functions can apply FeynCalc's evaluation
+rules, so conversion is not merely display formatting and does not promise
+smaller output. It introduces no new analytic integral evaluator. Supported
+named scalar input still round-trips; named tensor output does not automatically
+extend the converter's accepted input vocabulary.</p>
+<p>Standalone export and import
+retain their existing output and option stores. Both Boolean settings are valid
+no-ops on restricted methods, whose input domain is unchanged; other values
+return <code>InvalidOption</code>. Boolean and Failure results pass through unchanged.
+Existing partial-reduction diagnostics are retained. A diagnostic during final
+conversion returns <code>Failure["PaVeConversionFailed", ...]</code>; a conversion abort
+returns <code>Failure["Aborted", ...]</code>, both identifying the conversion stage. Since
+pipeline cleanup has already occurred, conversion failure does not guarantee
+retained job files; request <code>KeepFiles -&gt; True</code> beforehand if needed.</p>
+<p>With <code>ShowTiming -&gt; True</code>, a performed final conversion has its own
+<code>FORM PaVe-to-ABCD conversion</code> interval, followed by the total including pipeline
+execution, cleanup and conversion. The final <code>Complete</code> progress event now follows
+requested integral evaluation and PaVe conversion. A failed final operation emits
+<code>Failed</code> or <code>Aborted</code> instead; a completed individual stage remains successful.
+<code>TimeConstraint</code> does not impose a new limit on final Wolfram conversion.</p>
+<p>See the focused verification report (<a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a>).</p>
+<p><a name="One-loop tensor decomposition"></a></p>
+<h2 id="one-loop-tensor-decomposition">One-loop tensor decomposition</h2>
+<p><code>TensorDecomposition -&gt; True</code> is the default, but it acts only with an explicitly declared integration variable:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">result = FeynGravSimplify[
+  FVD[q, mu] FVD[q, nu] FAD[{q, m0}, {q + p, m1}],
+  LoopMomenta -&gt; {q},
+  PaVeToABCD -&gt; False
+];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>With <code>ReduceToScalarMasters -&gt; False</code>, the result is <code>I Pi^2</code> times the metric coefficient <code>PaVe[0,0,...]</code> and the external-momentum coefficient <code>PaVe[1,1,...]</code>. The default master stage further reduces those coefficients to scalar integrals. This represents the <strong>integral</strong>, not a pointwise-equivalent integrand. Rank-zero integrals are converted too. The normalisation matches FeynCalc's <code>ToPaVe</code>; no <code>(2 Pi)^(-D)</code> or renormalisation-scale factor is inserted. Equality input is correspondingly interpreted as equality of integrals.</p>
+<p>The measure applies to every term. If part of the calculation is already
+expressed in <code>PaVe</code>, <code>LoopTensorCoefficient</code> or <code>A0</code> through <code>D0</code>,
+<a href="../Options/LoopMomenta.html#combining-saved-integrals-with-raw-terms">combine the saved result with the new one</a>
+after integrating the raw terms.</p>
+<p>Set <code>TensorDecomposition -&gt; False</code> to retain integrand algebra. Empty <code>LoopMomenta -&gt; {}</code> also retains that workflow for expressions without saved integral coefficients. For ordinary integrand algebra with several declared loop momenta, use <code>False</code>. To evaluate the <a href="../Options/EvaluateIntegrals.html#Selected%20two-loop%20vacuum%20family">supported two-loop vacuum family</a> with <code>FeynGravSimplify</code>, declare both momenta, enable <code>EvaluateIntegrals</code>, and keep <code>TensorDecomposition -&gt; True</code>.</p>
+<p>FORM gathers polynomial loop tensors and produces the sum of distinct metric/chord placements, without averaging factorials or Gram-matrix inversion. Denominator cancellation precedes routing shifts and decomposition. The routing convention is <code>(q + r_j)^2 - m_j^2</code>; the first surviving chord is shifted to zero. This assumes a translation-invariant regularisation. Arbitrary finite polynomial ranks are supported structurally, with no promise that large ranks are inexpensive.</p>
+<p>Ordinary unit-power coefficients in symbolic <code>D</code> use <code>PaVe</code> with optional reduction and reordering disabled. Other cases use the inert scalar object</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">LoopTensorCoefficient[indices, chords, massesSquared, powers, dimension]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The chord list includes the leading zero; positive tensor labels refer to the subsequent chords. Pairs of zeros denote metrics; <code>{0}</code> denotes rank zero. Powers are positive integers. The same <code>I Pi^2</code> normalisation applies. The default scalar-master reduction lowers supported repeated powers. To retain them, disable both scalar-master and coefficient reduction. The optional reduction described below applies partial fractions and integration-by-parts identities in FORM. Explicit dimensions other than symbolic <code>D</code> remain recorded in this object. Both coefficient forms can be passed through subsequent converter calls.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">(* Retain the repeated denominator as a generalised coefficient. *)
+answer = FeynGravSimplify[FAD[{q, m}, {q, m}], LoopMomenta -&gt; {q},
+  ReduceToScalarMasters -&gt; False, ReduceLoopCoefficients -&gt; False, PaVeToABCD -&gt; False]
+
+(* Preserve a formal scaleless integral: this is the default. *)
+FeynGravSimplify[FAD[q], LoopMomenta -&gt; {q}, PaVeToABCD -&gt; False]
+
+(* Explicitly discard demonstrably scaleless integrals. *)
+FeynGravSimplify[FAD[q], LoopMomenta -&gt; {q}, DropScaleless -&gt; True, PaVeToABCD -&gt; False]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>DropScaleless -&gt; False</code> uses formal coefficients where automatic PaVe evaluation could discard a scaleless term. Empty families denote polynomial vacuum integrals. Odd vacuum tensors vanish by symmetry. With <code>True</code>, reconstruction discards polynomial vacuum integrals and massless families whose chord invariants all vanish; undecided cases remain. These objects do not separate ultraviolet and infrared contributions. FeynCalc's global scaleless settings are unchanged.</p>
+<p><a name="Optional reduction of repeated powers"></a></p>
+<h3 id="optional-reduction-of-repeated-powers">Optional reduction of repeated powers</h3>
+<p>With <code>ReduceToScalarMasters -&gt; False</code>, enable <code>ReduceLoopCoefficients -&gt; True</code> to lower repeated powers after tensor
+decomposition. It is <strong>off by default</strong> because the reduction may introduce
+inverse mass differences and Cayley determinants. Supply exceptional kinematics
+before export. Import rejects changed scalar-product definitions for a reduction job; re-export under the new kinematics. Substituting into a generic formula afterwards can create an
+indeterminate expression requiring a limit.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">result = FeynGravSimplify[
+  FVD[q, mu] FVD[q, nu] FAD[{q, m, 2}, {q + p, M}],
+  LoopMomenta -&gt; {q}, ReduceLoopCoefficients -&gt; True, ReduceToScalarMasters -&gt; False,
+  PaVeToABCD -&gt; False
+];
+
+(* Reduce a previously computed answer without repeating its tensor algebra.
+   Do not declare LoopMomenta: the input already represents integrals. *)
+reduced = FeynGravSimplify[answer, ReduceLoopCoefficients -&gt; True, ReduceToScalarMasters -&gt; False, PaVeToABCD -&gt; False];
+
+(* Separately authorise the removal of demonstrably scaleless integrals. *)
+reduced = FeynGravSimplify[answer,
+  ReduceLoopCoefficients -&gt; True, ReduceToScalarMasters -&gt; False, DropScaleless -&gt; True, PaVeToABCD -&gt; False];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The supported reduction uses same-route partial fractions, parameter-moment
+identities and fixed-dimension integration by parts. Nonsingular subfamilies
+with up to four distinct momentum routes are reduced to unit-power <code>PaVe</code>
+coefficients. Positive tensor labels may become higher-rank metric coefficients;
+this is an equivalent coefficient basis, not evaluation into logarithms or scalar
+masters. There is no hard-coded tensor-rank limit.</p>
+<p><code>LoopTensorCoefficient</code> remains for singular subfamilies, preserved scaleless
+integrals, families beyond the supported topology range and nonstandard
+coefficient dimensions. Reduction requires symbolic <code>D</code>; other dimensions remain formal in both new integrals and saved expressions. An integer dimension must not be substituted before resolving a zero times an ultraviolet pole. No such contribution is silently set to zero. The
+algorithm can generate scaleless pinches from an originally non-scaleless
+family; <code>DropScaleless</code> also governs those terms.</p>
+<p>For the coefficient discussed in the example, writing <code>s = SPD[p]</code> and <code>M</code> for
+the mass, reduction with scaleless terms dropped gives</p>
+<div class="arithmatex">\[
+C_{00}^{(1,2,1)}(0,-p,-p;0,0,M^2)
+=\left(\frac{D-1}{M^2s}-\frac{1}{M^4}\right)
+ B_{00}(s;0,0)+\frac{B_{00}(s;0,M^2)}{M^4}.
+\]</div>
+<p>This generic formula requires nonzero <code>M</code> and <code>s</code>. With <code>DropScaleless -&gt; False</code>,
+it additionally retains the formal massless-tadpole term
+<code>-LoopTensorCoefficient[{0,0},{0},{0},{2},D]/(M^2 s)</code>.
+See the <a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a>.</p>
+<p><a name="Scalar master reduction"></a></p>
+<h3 id="scalar-master-reduction">Scalar master reduction</h3>
+<p><code>ReduceToScalarMasters -&gt; True</code> is the default for export and calculation. With
+one declared loop momentum, supported tensor integrals through boxes reduce to
+scalar <code>PaVe[0, ...]</code> objects: the A0, B0, C0 and D0 basis. This does not evaluate
+those integrals, expand in D - 4 or extract ultraviolet poles.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">answer = FeynGravSimplify[
+  FVD[q, mu] FVD[q, nu] FAD[{q, m0}, {q + p, m1}],
+  LoopMomenta -&gt; {q}, PaVeToABCD -&gt; False];
+coefficients = FeynGravSimplify[expression, LoopMomenta -&gt; {q},
+  ReduceToScalarMasters -&gt; False, PaVeToABCD -&gt; False];
+masters = FeynGravSimplify[coefficients, ReduceToScalarMasters -&gt; True, PaVeToABCD -&gt; False];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Saved tensor <code>PaVe</code> and <code>LoopTensorCoefficient</code> objects can be reduced without
+reintegrating their multipliers. PaVe families are represented by their supplied
+invariants; no fictitious momentum vectors are introduced. Scalar masters use
+<code>PaVeAutoOrder -&gt; False</code> and <code>PaVeAutoReduce -&gt; False</code>.</p>
+<p>Enabled master reduction includes necessary repeated-power reduction even when
+<code>ReduceLoopCoefficients</code> retains its default False. With master reduction off,
+that older option keeps its previous meaning. <code>TensorDecomposition -&gt; False</code>
+leaves a newly supplied integrand unintegrated. Algebraic inputs with no integral
+coefficients and no declared loop retain their existing meaning.</p>
+<p>Reduction keeps symbolic D exactly. Generic identities may divide by Gram or
+Cayley determinants; specify exceptional kinematics before export rather than
+substituting them into a generic answer. Dedicated zero-momentum bubble
+identities handle equal and unequal masses. Cases without a safe implemented
+identity remain formal, with a partial-reduction message. A saved PaVe family is conservatively retained if a required subfamily has an unresolved singularity or a preserved scaleless multi-line integral; this avoids inventing momentum vectors for a formal remainder. Preserved scaleless
+pinches can also leave <code>LoopTensorCoefficient</code> in the answer; <code>DropScaleless</code>
+continues to control this independently. Preserving such objects does not
+separate their ultraviolet and infrared divergences.</p>
+<p>FORM reduces distinct coefficient keys before reassembling the amplitude. Final
+multipliers are collected by scalar integral and complete rational denominator
+product, with shared blocks and incremental import. Reduction may increase
+rational coefficient size and runtime; it is not a promise of smaller output.
+See the <a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a>.</p>
+<p>The manual workflow uses the same options on <code>FeynGravFORMExport</code>; the resulting FORM program is standalone. Tensor decomposition alone preserves repeated powers. The default scalar-master step can reduce them even when <code>ReduceLoopCoefficients -&gt; False</code>. Optional coefficient reduction returns ordinary PaVe coefficients where supported; it does not evaluate them analytically, perform Laurent expansions or choose a renormalisation prescription. Loop dependence hidden in unsupported functions, masses, polarisation vectors or opaque scalar abbreviations is rejected.</p>
+<p>Large scalar decomposition jobs retain the eligible pre-integration tensor
+optimisations. FORM combines rational coefficients in the dimension after
+decomposition, and the importer reads integral groups incrementally using the
+validated coefficient parser. This reduces intermediate work; the final
+expression must still fit in memory. See the
+<a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a>
+for measured results and limits.</p>
+<p><a name="Timing, progress and parallel execution"></a></p>
+<h2 id="timing-progress-and-parallel-execution">Timing, progress and parallel execution</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">result = FeynGravSimplify[expression,
+  TensorDecomposition -&gt; False, LoopMomenta -&gt; {l},
+  FORMThreads -&gt; 4,
+  ShowTiming -&gt; True,
+  ShowProgress -&gt; True,
+  PaVeToABCD -&gt; False
+];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>ShowTiming</code> prints separate <strong>export</strong>, <strong>backend execution</strong> and <strong>import</strong>
+wall times, plus a total for the public call. Additional intervals appear when
+UV/IR preparation or projection, integral evaluation or final PaVe conversion
+actually runs. The backend interval surrounds the complete runner, including
+launch, communication and cleanup. It measures neither engine-only algebra time
+nor summed TFORM worker CPU time. Export includes its internal planning and file
+publication; import ends before analytic postprocessing.</p>
+<p>The total also includes validation, availability checks, cleanup and reporting
+between stages. It is measured independently, not calculated by summing stages.
+Input construction before function entry and notebook formatting after return
+are excluded. Entered stages report their outcome; skipped stages are omitted,
+and an interrupted interval is not labelled complete. Early option refusals can
+precede timing/progress reports but still emit their native error summary. The
+total ends before that final error-summary emission. See
+<a href="../Options/ShowTiming.html">ShowTiming</a> for exact boundaries,
+including the restricted-method distinction.</p>
+<p>Existing failure-process <code>ElapsedSeconds</code> fields keep their original timing
+boundaries and can differ from the displayed backend interval. No calculation is
+repeated to obtain a timing. The returned value remains the FeynCalc expression.</p>
+<p>The first import in a fresh kernel can take longer than subsequent imports because of initialisation in the kernel and its dependencies. Measure the first call separately, then repeat the same saved result/mapping pair to measure subsequent calls:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">firstImportSeconds = First[AbsoluteTiming[
+  result = FeynGravFORMImport[job["ResultFile"], job["MappingFile"]];
+]];
+repeatedImportSeconds = Table[
+  First[AbsoluteTiming[
+    result = FeynGravFORMImport[job["ResultFile"], job["MappingFile"]];
+  ]],
+  {5}
+];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Run this after FORM has produced the result file, check <code>FailureQ[result]</code>, and keep the files and symbol definitions unchanged between measurements. Report the first-call time and repeated-call times separately. Do not infer a universal slowdown ratio or attribute it to a particular cache from these timings alone. The converter's identifier and token caches are local to each import.</p>
+<p>Use <code>AbsoluteTiming</code> to measure the complete call, including the availability check, export, execution and import:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">{elapsedSeconds, ignored} = AbsoluteTiming[
+  result = FeynGravSimplify[expression,
+    TensorDecomposition -&gt; False, LoopMomenta -&gt; {l}, FORMThreads -&gt; 4, ShowTiming -&gt; True, PaVeToABCD -&gt; False];
+];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The trailing semicolon suppresses display of the large expression. Mathematica's <code>Timing</code> measures kernel CPU time and does not include the external FORM process's CPU time, so it should not be compared with <code>ShowTiming</code> as though both measured elapsed time.</p>
+<p><code>ShowProgress</code> prints the check, export, execution and import stages, followed by completion or failure. During FORM execution it also prints elapsed time every ten seconds. These updates show that the process is still running; they are not a percentage, an estimate of remaining work or counts of processed terms. Long export/import stages retain their stage label without periodic updates.</p>
+<p>The default <code>FORMThreads -&gt; Automatic</code> prefers TFORM with <code>Min[8, $ProcessorCount]</code> workers. A missing or invalid processor count uses one worker. A one-worker automatic configuration selects serial FORM. If TFORM is missing, automatic selection falls back to serial FORM; an existing TFORM that fails its probe is reported without fallback. Explicit <code>FORMThreads -&gt; 1</code> selects serial FORM. Larger explicit integers require TFORM, are not capped, and do not fall back. An explicit <code>FORMExecutable</code> with automatic threads uses one worker; request a larger count explicitly to use that executable in parallel. Parallel probes require a TFORM banner and the requested number of workers. The check reports <code>ThreadingUnavailable</code> if the count differs or cannot be established.</p>
+<p>The check result records the resolved integer in <code>FORMThreads</code>, the original option in <code>RequestedFORMThreads</code>, and a <code>SelectionReason</code> (<code>AutomaticTFORM</code>, <code>TFORMNotFound</code>, <code>SerialProcessorCount</code>, <code>ExplicitExecutable</code>, or <code>ExplicitThreads</code>). <code>ShowProgress -&gt; True</code> reports the selected executable and worker count, explaining serial fallback. No checking or calculation installs software.</p>
+<p>TFORM must be installed separately if your FORM distribution does not include it. See the <a href="https://www.nikhef.nl/~form/maindir/publications/tform.pdf">official TFORM description</a>. Parallelism can reduce execution time, but scaling depends on expression structure, sorting, memory and disk activity. Increasing workers does not accelerate Mathematica export/import. Compare timings on a representative expression before selecting a worker count.</p>
+<p><a name="Explicit installation"></a></p>
+<h2 id="explicit-installation">Explicit installation</h2>
+<p><code>FeynGravFORMInstall[FORMThreads -&gt; n]</code> first checks the requested configuration; the default is <code>FORMThreads -&gt; Automatic</code>, which accepts a working serial fallback without installation. For <code>n &gt; 1</code>, both this check and verification after installation use TFORM with the requested worker count. With an explicit <code>n &gt; 1</code>, working ordinary FORM does not prevent installation when TFORM is missing. It leaves a working installation alone and reports an existing but unusable executable without reinstalling it. Only a missing executable triggers an installation attempt.</p>
+<p>Automatic installation currently supports Debian/Ubuntu Linux with <code>apt-get</code>. It runs <code>apt-get --no-remove -y install form</code>, using <code>pkexec --disable-internal-agent</code> for the system authentication dialog when the current process is not root. The package never collects passwords, changes repositories or launches installation from checking/calculating. The Debian/Ubuntu <code>form</code> package supplies both <code>form</code> and <code>tform</code>; the installation command is the same for either configuration. An active package-manager transaction is allowed to finish before a requested abort takes effect; installation has no calculation timeout.</p>
+<p>Unsupported platforms, absent authentication agents, denied authorization and package-manager failures return guidance and diagnostic information. Install manually using your distribution's package manager or obtain FORM from the <a href="https://github.com/form-dev/form">official project</a>. On Debian/Ubuntu the manual command is <code>sudo apt-get install form</code>. If package lists are stale, update them separately before retrying; the helper does not do that automatically. Installation succeeds only after a fresh arithmetic probe passes.</p>
+<p>For example, explicitly install and verify support for four TFORM workers:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravFORMCheck[FORMThreads -&gt; 4]
+FeynGravFORMInstall[FORMThreads -&gt; 4]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>A successful installation/check returns the availability association, including version, probe output and installation guidance. <code>Available -&gt; True</code> and <code>ExitCode -&gt; 0</code> mean the requested configuration passed its probe. Guidance is included even when nothing needed installing. Checking or installing with four workers does not change future calculation defaults: pass <code>FORMThreads -&gt; 4</code> to each calculation that should use them.</p>
+<p>If the package manager reports success but the requested executable is still missing or fails its probe, installation returns <code>InstallationVerificationFailed</code> with the check result and retained logs. Installation success requires the requested executable to work.</p>
+<p><a name="Command and option reference"></a></p>
+<h2 id="command-and-option-reference">Command and option reference</h2>
+<p>Public commands and converter-specific options belong to the <code>CalcFormConverter`</code> context. After loading, their short names are normally available through <code>$ContextPath</code>; a fully qualified name such as <code>CalcFormConverter`FeynGravFORMImport</code> also works. FeynCalc supplies tensor notation and its dimension/loop-momentum symbols; ordinary Wolfram options such as <code>TimeConstraint</code> retain their normal symbol identities.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Successful return</th>
+<th>Work performed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FeynGravSimplify[expr, opts]</code></td>
+<td>Reconstructed expression, or Boolean/symbolic equality</td>
+<td>Check, export, run, import, then clean up successful job files</td>
+</tr>
+<tr>
+<td><code>FeynGravFORMCheck[opts]</code></td>
+<td>Availability association; inspect <code>Available</code> and <code>Status</code></td>
+<td>Locate executable and run an arithmetic probe when found</td>
+</tr>
+<tr>
+<td><code>FeynGravFORMExport[expr, file, opts]</code></td>
+<td>Association with absolute <code>InputFile</code>, <code>MappingFile</code>, <code>ResultFile</code> paths</td>
+<td>Normalise with <code>FCI</code>, validate, write program and mapping; the result path is reserved for FORM</td>
+</tr>
+<tr>
+<td><code>FeynGravFORMImport[resultFile, mappingFile]</code></td>
+<td>Reconstructed FeynCalc internal expression</td>
+<td>Read and validate the two files, reconstruct exact expressions; no options</td>
+</tr>
+<tr>
+<td><code>FeynGravFORMInstall[FORMThreads -&gt; n]</code></td>
+<td>Availability association after a successful check</td>
+<td>Check existing installation; explicitly install only a missing requested engine on supported systems, then check again</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="comparing-results">Comparing results</h3>
+<p><code>FeynGravFORMImport</code> and <code>FeynGravSimplify[..., PaVeToABCD -&gt; False]</code> return equivalent algebraic expressions, not a canonical simplified form. Eligible grouped scalar coefficients expose inverse polynomial factors such as <code>1/(D-1)</code> to FORM rational arithmetic; other scalar abbreviations retain their opaque interpretation. After import, an expression can therefore differ structurally from a FeynCalc reference even when their difference is zero. Neither command automatically calls <code>Simplify</code>. Processed colour jobs do have a scalar-only presentation step: it collects identical colour tensor structures and factors rank-dependent coefficients into the documented Casimir form. This is not a call to <code>SUNSimplify</code> or a general tensor reduction in Mathematica.</p>
+<p>For a manageable scalar or already-contracted tensor example, compare the difference explicitly:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">If[!FailureQ[result],
+  difference = FCI[reference - result];
+  comparison = TimeConstrained[Simplify[difference], 30, $TimedOut];
+  verified = comparison === 0;
+];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Use applicable assumptions when needed. A nonzero or timed-out simplification is inconclusive; it is not by itself evidence of an incorrect result. Substituting a particular dimension checks only that dimension. This comparison can be expensive on large expressions, so apply it deliberately rather than to every imported result.</p>
+<p>Conversion and calculation errors return <code>Failure</code>. A check that finds missing or unusable FORM normally returns an association with <code>Available -&gt; False</code>; invalid options or inability to create a probe directory can instead return <code>Failure</code>. Check both cases:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">status = FeynGravFORMCheck[];
+available = AssociationQ[status] &amp;&amp; TrueQ[status["Available"]];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The check association always has <code>Available</code>, <code>Status</code>, <code>Executable</code>, <code>Version</code>, <code>RequestedEngine</code>, <code>FORMThreads</code>, <code>RequestedFORMThreads</code>, <code>SelectionReason</code>, and <code>InstallationGuidance</code>. When a probe ran it also reports <code>ExitCode</code>, <code>StandardOutput</code>, <code>StandardError</code>, and <code>Messages</code>. <code>RequestedEngine</code> describes the resolved worker configuration (after automatic fallback), not an independent identification of an explicitly chosen binary. <code>RequestedFORMThreads</code> preserves the original option. <code>Version</code> may be <code>Missing["NotReported"]</code>. On launch failure, <code>Messages</code> includes available Wolfram message identifiers and bounded rendered diagnostic text; <code>StandardError</code> remains subprocess output. The text is captured without printing kernel launch messages in the notebook. It may still be empty if Wolfram supplies no diagnostic, and it does not necessarily expose an OS error number. Successful probes and ordinary uncapped probes remove their directories. When a probe with a memory limit fails, inspect <code>JobDirectory</code> in the returned association for retained diagnostics.</p>
+<p>The table compares selected converter settings for the full FORM path.
+See <a href="FeynGravSimplify.html#options">all <code>FeynGravSimplify</code> options</a> for the
+complete list, including method selection, pole extraction and integral evaluation.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Accepted values</th>
+<th>Export default</th>
+<th>Check default</th>
+<th>FeynGravSimplify default</th>
+<th>Install default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Dimension</code></td>
+<td><code>Automatic</code>, a symbolic dimension other than <code>I</code>, or integer at least 2</td>
+<td><code>Automatic</code></td>
+<td>—</td>
+<td><code>Automatic</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>TensorDecomposition</code></td>
+<td><code>True</code> or <code>False</code></td>
+<td><code>True</code></td>
+<td>—</td>
+<td><code>True</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ReduceLoopCoefficients</code></td>
+<td><code>True</code> or <code>False</code></td>
+<td><code>False</code></td>
+<td>—</td>
+<td><code>False</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ReduceToScalarMasters</code></td>
+<td><code>True</code> or <code>False</code></td>
+<td><code>True</code></td>
+<td>—</td>
+<td><code>True</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>DropScaleless</code></td>
+<td><code>True</code> or <code>False</code></td>
+<td><code>False</code></td>
+<td>—</td>
+<td><code>False</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>LoopMomenta</code></td>
+<td>List of distinct unassigned symbols; one for enabled decomposition</td>
+<td><code>{}</code></td>
+<td>—</td>
+<td><code>{}</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>DiracAlgebra</code></td>
+<td><code>Automatic</code> or <code>False</code></td>
+<td><code>Automatic</code></td>
+<td>—</td>
+<td><code>Automatic</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ColourAlgebra</code></td>
+<td><code>True</code>, <code>Automatic</code> or <code>False</code></td>
+<td><code>True</code></td>
+<td>—</td>
+<td><code>True</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>OverwriteTarget</code></td>
+<td><code>True</code> or <code>False</code></td>
+<td><code>False</code></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>FORMExecutable</code></td>
+<td><code>Automatic</code>, executable name or path</td>
+<td>—</td>
+<td><code>Automatic</code></td>
+<td><code>Automatic</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>FORMThreads</code></td>
+<td>Automatic or positive integer worker count</td>
+<td>—</td>
+<td><code>Automatic</code></td>
+<td><code>Automatic</code></td>
+<td><code>Automatic</code></td>
+</tr>
+<tr>
+<td><code>TimeConstraint</code></td>
+<td>Positive numeric seconds or <code>Infinity</code></td>
+<td>—</td>
+<td><code>10</code></td>
+<td><code>Infinity</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>WorkingDirectory</code></td>
+<td><code>Automatic</code> or existing parent-directory path</td>
+<td>—</td>
+<td>—</td>
+<td><code>Automatic</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>KeepFiles</code></td>
+<td><code>True</code> or <code>False</code></td>
+<td>—</td>
+<td>—</td>
+<td><code>False</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ShowTiming</code></td>
+<td><code>True</code> or <code>False</code></td>
+<td>—</td>
+<td>—</td>
+<td><code>False</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ShowProgress</code></td>
+<td><code>True</code> or <code>False</code></td>
+<td>—</td>
+<td>—</td>
+<td><code>False</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>A dash means that command does not accept the option. <code>FeynGravFORMImport</code> has no option arguments. Installation accepts only <code>FORMThreads</code>; it does not accept an executable path or calculation timeout. Settings passed to one command do not change the defaults of later calls. Use <code>Options[FeynGravSimplify]</code> or <code>?FeynGravSimplify</code> to inspect the loaded interface.</p>
+<p><a name="Export options and failures"></a></p>
+<h2 id="export-options-and-failures">Export options and failures</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Export option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Dimension</code></td>
+<td><code>Automatic</code></td>
+<td>Infer one Lorentz space from the input; purely scalar inputs default to <code>D</code>. An explicit value must agree with existing tensor dimensions.</td>
+</tr>
+<tr>
+<td><code>TensorDecomposition</code></td>
+<td><code>True</code></td>
+<td>Interpret a single declared loop momentum as a one-loop integral; False retains integrand algebra.</td>
+</tr>
+<tr>
+<td><code>ReduceToScalarMasters</code></td>
+<td><code>True</code></td>
+<td>Reduce supported coefficients through boxes to scalar PaVe masters, including necessary power lowering.</td>
+</tr>
+<tr>
+<td><code>ReduceLoopCoefficients</code></td>
+<td><code>False</code></td>
+<td>Lower repeated powers in FORM; also accepts saved coefficients with no declared loop. May introduce inverse mass differences and Cayley determinants.</td>
+</tr>
+<tr>
+<td><code>DropScaleless</code></td>
+<td><code>False</code></td>
+<td>Retain formal scaleless integrals; True discards provably scaleless cases during reconstruction. Also applies when reducing saved coefficients.</td>
+</tr>
+<tr>
+<td><code>LoopMomenta</code></td>
+<td><code>{}</code></td>
+<td>Distinct integration-variable symbols. With one entry, standalone export performs one-loop decomposition by default. For several entries, export integrand algebra with <code>TensorDecomposition -&gt; False</code>. The <a href="../Options/EvaluateIntegrals.html#Selected%20two-loop%20vacuum%20family">two-loop evaluation</a> in <code>FeynGravSimplify</code> requires the public setting <code>True</code>.</td>
+</tr>
+<tr>
+<td><code>DiracAlgebra</code></td>
+<td><code>Automatic</code></td>
+<td>Simplify and order ordinary open chains and evaluate explicit Dirac traces; <code>False</code> selects translation only.</td>
+</tr>
+<tr>
+<td><code>ColourAlgebra</code></td>
+<td><code>True</code></td>
+<td>Reduce fundamental SU(N) colour expressions in FORM; <code>False</code> preserves colour objects and traces.</td>
+</tr>
+<tr>
+<td><code>OverwriteTarget</code></td>
+<td><code>False</code></td>
+<td>Refuse an existing input, mapping, or result path unless replacement is explicitly requested.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use a <code>.frm</code> filename. Paths may contain spaces and text such as <code>@home@</code>; quotes, angle brackets, backticks and line breaks are rejected. Literal backslashes in Unix paths are preserved; Windows separators are converted to forward slashes in the generated FORM program. Export does not create the destination directory. With replacement enabled, export stages both files and keeps recovery copies while replacing the program and mapping. A failed operation or abort before commit restores the previous pair; if restoration itself fails, <code>Failure["RollbackFailed", ...]</code> reports retained <code>RecoveryFiles</code>. This handles recoverable errors and Wolfram interrupts, not a machine crash or concurrent writers to the same paths. If temporary-file cleanup fails after a successful export, the returned association still contains the three paths and additionally contains <code>CleanupFailure</code>, a <code>Failure["CleanupFailed", ...]</code> whose <code>RetainedFiles</code> lists the affected paths. A warning also reports them. If export itself fails, its original failure tag is preserved with <code>RetainedFiles</code> added when cleanup fails. Export replaces only the program and mapping; it does not delete an existing result. After a successful export, FORM overwrites the result when run. Until then, any old result remains on disk and should not be treated as a new calculation, even if exporting the same expression produces a matching mapping digest.</p>
+<p>Invalid arguments, unsupported expressions, incompatible dimensions, invalid mappings, unknown result identifiers and malformed output return <code>Failure</code> objects. Inspect them with <code>FailureQ[job]</code> or <code>FailureQ[result]</code> before proceeding.</p>
+<p><a name="Supported vocabulary"></a></p>
+<h2 id="supported-vocabulary">Supported vocabulary</h2>
+<ul>
+<li>Exact integers, rationals, complex coefficients, scalar symbols, sums, products and scalar rational powers.</li>
+<li>Fully qualified symbols, including Greek/script names and identical names in distinct contexts.</li>
+<li><code>MT</code>, <code>MTD</code>, <code>FV</code>, <code>FVD</code>, <code>SP</code>, <code>SPD</code>, and corresponding internal <code>Pair</code>, <code>LorentzIndex</code>, and <code>Momentum</code> expressions. <code>FCI</code> performs lightweight normalisation.</li>
+<li>One consistent Lorentz space: four dimensions, a symbolic dimension such as <code>D</code>, or an integer dimension of at least two. Free indices are supported.</li>
+<li>Linear momentum routing with exact rational coefficients, including <code>-l</code>, <code>p-l</code> and <code>-l + (p - 2 q)/3</code>.</li>
+<li>Ordinary quadratic <code>FAD</code> / <code>FeynAmpDenominator[PropagatorDenominator[...], ...]</code>, including massless and massive lines, symbolic masses, repeated propagators and <a href="#inverse-propagators">negative integer powers</a>.</li>
+<li>Polarisation vector identities with phase <code>I</code> or <code>-I</code> and optional transversality.</li>
+<li>Rank-four Lorentz <code>LC</code>, <code>LCD</code>, legacy <code>LeviCivita</code> and internal <code>Eps</code>, with one consistent Lorentz space.</li>
+<li>Ordinary <code>GA</code>, <code>GAD</code>, <code>GS</code>, <code>GSD</code>, ordered Dirac words and supported <code>DiracTrace</code> expressions. A factor of an ordered product can contain a scalar identity term, as in <code>(GSD[p] + m) . GAD[mu]</code>.</li>
+<li>Fundamental SU(N) <code>SUNT</code>, <code>SUNTF</code>, <code>SUNF</code>, <code>SUND</code>, <code>SUNDelta</code>, <code>SUNFDelta</code>, <code>SUNTrace</code>, <code>SUNN</code>, <code>CA</code>, <code>CF</code> and whitelisted <code>SMP</code> scalar couplings.</li>
+<li>Scalar <code>A0</code>, <code>B0</code>, <code>C0</code>, <code>D0</code>, with respectively 1, 3, 6 and 10 positional arguments. Options on these shortcut master functions are unsupported. Ordinary tensor <code>PaVe</code> objects and <code>LoopTensorCoefficient</code> are supported as integral coefficients; scalar master output uses <code>PaVeAutoOrder -&gt; False</code> and <code>PaVeAutoReduce -&gt; False</code>.</li>
+</ul>
+<p>Spinors, explicit Dirac indices, gamma-five/projectors, Cartesian or mixed-space Levi-Civita tensors, unsupported noncommutative products, mixed Lorentz spaces, inexact numbers, nonlinear or symbolically weighted momentum routing, <code>SFAD</code>/<code>CFAD</code>, and unknown function heads are rejected. Unknown tensors are never automatically classified as scalars. Assigned symbols follow ordinary Wolfram Language evaluation; use unassigned symbols for symbolic inputs and imports.</p>
+<h3 id="exact-linear-momentum-routing">Exact linear momentum routing</h3>
+<p>In the full FORM workflow (<code>Method -&gt; Automatic</code> or <code>Method -&gt; "FORM"</code>),
+an integer or rational weight can multiply a sum of momenta. For example,
+<code>-l + (p - 2 q)/3</code> and <code>-l + p/3 - 2 q/3</code> give the same routing.
+You can leave the shift factored in a scalar product or a vector component.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Clear[l, p, q, v, mu, route];
+route = -l + (p - 2 q)/3;
+FeynGravSimplify[SPD[route, v] ==
+  -SPD[l, v] + SPD[p, v]/3 - 2 SPD[q, v]/3, Method -&gt; "FORM"]
+(* True *)
+FeynGravSimplify[FVD[route, mu] ==
+  -FVD[l, mu] + FVD[p, mu]/3 - 2 FVD[q, mu]/3, Method -&gt; "FORM"]
+(* True *)</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>FeynGravFORMExport</code> distributes the rational weights locally. It keeps a
+<a href="#Polarisation%20vectors">polarisation vector</a> intact. A symbolic factor
+can multiply the result, as in <code>a SPD[p + q, v]</code>. Inside a momentum slot,
+<code>a (p + q)</code> has a symbolic weight and <code>p q</code> is nonlinear. Both are rejected.
+The exporter does not expand general products to look for cancellations.</p>
+<h3 id="dimensions-and-symbol-identity">Dimensions and symbol identity</h3>
+<p><code>MT</code>, <code>FV</code>, and <code>SP</code> describe four-dimensional objects; <code>MTD</code>, <code>FVD</code>, and <code>SPD</code> describe the symbolic <code>D</code> space. The converter rejects mixtures rather than converting between them. Purely scalar input defaults to <code>D</code>. A symbolic dimension must be a single symbol: an explicit <code>D - 4</code> is an expression and is not accepted. For example, <code>FeynGravFORMExport[x + 1, file, Dimension -&gt; 4]</code> selects four dimensions when no tensor dimension contradicts it. <code>LoopMomenta -&gt; {q}</code> activates the default one-loop tensor decomposition. Empty LoopMomenta or TensorDecomposition -&gt; False retains integrand algebra. No on-shell kinematics are imposed.</p>
+<p>The mapping retains full symbol contexts: <code>Left`p</code> and <code>Right`p</code> remain distinct even though their short names match. Greek/script symbols are encoded as data, while FORM receives generated ASCII identifiers. The same symbol used as a scalar, vector and index is registered separately for each role. For UV, IR and Laurent evaluation, substituting the scalar dimension leaves equal-named momentum and index labels intact. Identifier numbering belongs to one export; never reuse a name such as <code>cfv1</code> across jobs without its mapping.</p>
+<p>After a successful export, inspect the dictionary without changing its file:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">mapping = Import[job["MappingFile"], "RawJSON"];
+Dataset[KeyTake[#, {"Name", "Kind", "Expression"}] &amp; /@ mapping["Entries"]]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>Name</code> is the generated FORM identifier, <code>Kind</code> is its scalar/vector/index/abbreviation/denominator role, and <code>Expression</code> is the restricted encoded definition. For example, a vector entry can map <code>cfv1</code> to <code>{"Symbol", "Global`p"}</code>. Keep the original JSON file unchanged: rewriting or reformatting it changes the correspondence digest even when the decoded data seems identical.</p>
+<p>Import reconstructs actual Wolfram symbols and allowed expression heads. Existing own-values, down-values or up-values can therefore affect evaluation. Use unassigned symbols and an appropriate kernel/context for saved calculations. The restricted parser prevents arbitrary source-text execution; it is not a sandbox for definitions already installed in the kernel. See <a href="SavedFiles.html">Saved calculations</a> for correspondence and compatibility requirements.</p>
+<p><a name="Polarisation vectors"></a></p>
+<h2 id="polarisation-vectors">Polarisation vectors</h2>
+<p>Lorentz components and scalar products support <code>Momentum[Polarization[p, I], dim]</code>
+and the complex conjugate identity <code>Momentum[Polarization[p, -I], dim]</code>, with
+<code>p</code> an unassigned symbol or an exact rational linear combination of momentum
+symbols, such as <code>-p2-p3-p4</code>. The entire polarisation of this momentum is one
+vector identity; it is never distributed over the sum. An optional <code>Transversality -&gt; True</code> or <code>False</code> is
+preserved. The two labels remain distinct vectors; they are not factors of <code>I</code>.
+This supports FeynGrav's <code>PolarizationTensor</code> after normalisation with <code>FCI</code>.
+FORM contracts these vectors, and import reconstructs their full identities,
+allowing FeynCalc's current scalar-product and transversality definitions to
+apply. No polarisation sum, normalisation or helicity condition is inferred.
+Use one Lorentz dimension throughout. Colour-labelled polarisations, other
+options and polarisation vectors in propagator routing remain unsupported.</p>
+<p><a name="Lorentz Levi-Civita tensors"></a></p>
+<h2 id="lorentz-levi-civita-tensors">Lorentz Levi-Civita tensors</h2>
+<p><code>LC</code>, <code>LCD</code>, legacy <code>LeviCivita</code> and internal <code>Eps</code> are supported after FCI
+normalisation. Exactly four slots are required, each a symbolic Lorentz index
+or supported momentum. Linear routing is distributed only inside those slots.
+<code>LCD</code> is rank four with dimensional indices, not a rank-D tensor. Numerical
+component indices, Cartesian tensors and mixed Lorentz spaces remain unsupported.
+The axion rule now supplies consistent dimensional <code>Eps</code> slots and momentum components.</p>
+<p>In symbolic dimension the exporter supports at most two rank-four epsilon
+tensors in each monomial. It counts powers and factors inside products
+of sums before contraction. Terms in a sum can each have their own pair.
+With three or more such factors, different pairings can change terms
+proportional to <span class="arithmatex">\(D-4\)</span>. These terms can contribute to a finite part after
+multiplication by a pole. Export returns <code>AmbiguousEpsilonProduct</code>. A full
+calculation can report that cause inside <code>ExportFailed</code>. Literal
+four-dimensional tensors retain their existing algebra. Choose that space
+only when the calculation itself is four-dimensional.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[LC[mu, nu, rho, sigma]^2]
+(* -24 under the default convention *)
+
+job = FeynGravFORMExport[LCD[mu, nu][p - q, r], "/absolute/path/epsilon.frm"];
+(* Run form epsilon.frm separately in its directory. *)
+result = FeynGravFORMImport[job["ResultFile"], job["MappingFile"]];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>FORM contracts epsilon pairs with <code>contract 0;</code>. Surviving tensors return as
+<code>Eps</code>. The supported <code>$LeviCivitaSign</code> values are -1, 1, -I and I; the converter
+never changes this variable. Export records the convention, and import requires
+the same setting even if FORM eliminated every epsilon. A mismatch returns
+<code>EpsilonConventionMismatch</code>. The algebra uses version two for epsilon tensors
+alone, version three for Dirac or colour translation, version four for Dirac
+processing or explicit traces, and version five for processed colour or colour
+traces. <a href="SavedFiles.html#supported-versions">Loop mappings</a> record the algebra
+version separately.</p>
+<h3 id="a-loop-momentum-shared-by-an-epsilon-tensor-and-a-gamma-matrix">A loop momentum shared by an epsilon tensor and a gamma matrix</h3>
+<p>The same loop momentum can occur in both tensors. For example, keep the
+rank-two coefficients of this bubble with external momentum <code>p</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[LCD[a, b, c][l] GSD[l] FAD[{l, m1}, {l - p, m2}],
+  Method -&gt; "FORM", LoopMomenta -&gt; {l},
+  ReduceToScalarMasters -&gt; False, PaVeToABCD -&gt; False]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>With masses squared <code>{m1^2, m2^2}</code> the result is equivalent to the following
+expression in FeynCalc notation.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">s = SPD[p, p];
+I Pi^2 (
+  PaVe[0, 0, {s}, {m1^2, m2^2}, PaVeAutoOrder -&gt; False, PaVeAutoReduce -&gt; False] *
+    LCD[a, b, c, nu] GAD[nu] +
+  PaVe[1, 1, {s}, {m1^2, m2^2}, PaVeAutoOrder -&gt; False, PaVeAutoReduce -&gt; False] *
+    LCD[a, b, c][p] GSD[p])</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The metric term contracts the fourth epsilon slot with the gamma matrix.
+The name <code>nu</code> represents a summed Lorentz index. Its printed name can change
+between imports. The second term contains two factors of the external
+momentum. Permuting the epsilon slots can change the displayed sign.
+See <a href="FeynGravFORMImport.html#generated-indices">importing a saved result</a>.</p>
+<p><a name="Dirac and colour translation"></a></p>
+<h2 id="dirac-and-colour-translation">Dirac and colour translation</h2>
+<p>The converter accepts ordinary <code>GA</code>, <code>GAD</code>, <code>GS</code>, <code>GSD</code> and internal <code>DiracGamma</code>,
+including ordered <code>Dot</code> products and scalar identity terms. Four-dimensional
+and D-dimensional objects must each belong to one consistent Lorentz space.
+Matrix products use <code>Dot</code>; multiplying separate implicit chains with <code>Times</code>
+returns <code>AmbiguousMatrixProduct</code>. One implicit open chain per term is supported, together with independent explicit Dirac traces. Explicit Dirac indices are not yet supported.</p>
+<p>Colour support accepts <code>SUNT</code> words, commuting <code>SUNTF</code> matrix elements,
+<code>SUNF</code>, <code>SUND</code>, <code>SUNDelta</code>, <code>SUNFDelta</code>, <code>SUNTrace</code>, <code>SUNN</code>, <code>CA</code>, <code>CF</code>, and <code>SMP[name_String]</code>.
+Colour indices are symbolic. <code>ColourAlgebra -&gt; Automatic</code> reduces the supported
+SU(N) structures; <code>False</code> preserves them. Unknown heads are still rejected. Ordinary
+FeynCalc evaluation (including FCI) may simplify input before conversion.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[MTD[mu, nu] GAD[mu]]
+(* DiracGamma[LorentzIndex[nu, D], D] *)
+
+FeynGravSimplify[(GSD[p] + m) . GAD[mu] SUNT[a, b]]
+
+job = FeynGravFORMExport[SMP["g_s"] GAD[mu] SUNT[a],
+    "/absolute/path/quark.frm"];
+(* Run form quark.frm separately in its directory. *)
+result = FeynGravFORMImport[job["ResultFile"], job["MappingFile"]];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Each result is represented as commuting coefficient times Dirac word times
+colour word. Colour ordering is preserved; Dirac ordering is preserved with <code>DiracAlgebra -&gt; False</code>, and canonically rewritten using the Clifford relation by default. The two matrix spaces
+commute with each other. With colour processing disabled, colour tensors are mapped as complete typed
+objects. With processing enabled, indices and explicit matrix elements are
+translated separately. Individual implicit generators are never treated as commuting scalars.</p>
+<p><code>DiracAlgebra -&gt; Automatic</code> (the default on export and calculation) contracts
+ordinary open chains, puts the remaining gamma arguments in a deterministic
+order and evaluates explicitly supplied <code>DiracTrace</code> expressions. It never
+traces an open chain implicitly. Four-dimensional and symbolic-dimensional
+traces use FORM's dimension-general <code>tracen</code> procedure.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[GAD[mu] . GAD[mu]]
+(* D *)
+FeynGravSimplify[DiracTrace[GAD[mu] . GAD[mu]]]
+(* 4 D, with the normal FeynCalc TraceOfOne setting *)
+FeynGravSimplify[DiracTrace[GSD[p] . GSD[q], TraceOfOne -&gt; n]]
+(* n Pair[Momentum[p, D], Momentum[q, D]] *)
+
+(* Preserve open-word ordering and return explicit traces unevaluated. *)
+FeynGravSimplify[GAD[nu] . GAD[mu], DiracAlgebra -&gt; False]
+FeynGravSimplify[DiracTrace[GAD[mu] . GAD[nu]], DiracAlgebra -&gt; False]
+
+(* The same processing is embedded in a standalone export. *)
+job = FeynGravFORMExport[DiracTrace[GSD[p] . GSD[q]] GAD[mu],
+    "/absolute/path/trace.frm", DiracAlgebra -&gt; Automatic];
+(* Execute form trace.frm, or tform -w4 trace.frm, separately. *)
+result = FeynGravFORMImport[job["ResultFile"], job["MappingFile"]];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Trace normalisation is captured from the effective <code>TraceOfOne</code> option during
+export. An explicit value and a value inherited from <code>SetOptions[DiracTrace, …]</code>
+undergo the same Lorentz-dimension check. Changing that setting before import
+does not reinterpret the saved result. Scalar terms inside a trace multiply
+its identity matrix. Products and non-negative integer powers of traces
+receive independent spin lines. Only
+<code>TraceOfOne</code> may differ from the current <code>DiracTrace</code> option defaults. Nested
+traces, implicit colour words inside a Dirac trace, and inverse/fractional
+trace powers are rejected. Commuting colour factors remain supported.</p>
+<p>Canonical ordering uses index identities first, then vector identities, sorted
+by their encoded context-qualified representations. It is a Clifford-algebra
+normal form, not a shortest-expression guarantee or a four-dimensional
+basis involving gamma-five. Reordering can expand a compact input.
+Gamma-five, chiral projectors, external spinors and arbitrary
+noncommutative heads remain excluded.</p>
+<p>Version-four mappings describe processed Dirac jobs and explicit traces.
+Processed colour jobs and newly supported colour traces use version five.
+Other translation-only gamma/colour jobs retain version three; older mappings remain
+readable. The FORM procedures are embedded in each exported file, so execution
+does not require access to the installed module's template directory.</p>
+<p>The <a href="../LibraryGeneration/Guide.html">library generator</a> now uses <code>FeynGravSimplify</code>.
+Its uncontracted quark–gluon rule retains dimensional gamma matrices, and
+regression tests compare that rule directly with independent FeynCalc algebra.
+Stored libraries are changed only when explicitly regenerated.</p>
+<p><a name="SU(N) colour algebra"></a></p>
+<h2 id="sun-colour-algebra">SU(N) colour algebra</h2>
+<p><code>ColourAlgebra -&gt; True</code> is the default for export and calculation.
+<code>Automatic</code> remains an equivalent enabling value for compatibility. It uses
+an embedded adaptation of the official FORM <code>SUn.prc</code> procedure. No extra
+installation, runtime download or access to FeynGrav's directory is needed by
+an exported program. Colour runs before configured Dirac processing.</p>
+<p>The conventions are one fundamental SU(N) group with symbolic <code>SUNN</code>,
+<code>tr(Ta Tb) = delta(a,b)/2</code>, <code>[Ta,Tb] = I f(a,b,c) Tc</code>, <code>CA = SUNN</code> and
+<code>CF = (SUNN^2-1)/(2 SUNN)</code>. The procedure's flavour multiplicity is one.
+Higher representations, multiple independent groups and numerical colour
+components are excluded. Symbolic labels retain their full Wolfram contexts.
+Lorentz, adjoint and fundamental index spaces remain distinct even when the
+same symbol labels all three. The scalar identities for <code>CA</code>, <code>CF</code> and <code>SUNN</code>
+leave momentum and index labels unchanged. For example,
+<code>FVD[p, CA] FVD[q, SUNN]</code> has two distinct free Lorentz indices.</p>
+<p>One-loop tensor decomposition rejects a loop momentum hidden in a preserved
+<code>SUNTrace</code> or in the <code>TraceOfOne</code> of a preserved <code>DiracTrace</code>. Enable the
+corresponding algebra or move the commuting factor outside the trace before
+integration. A colour or Lorentz index can still share the loop symbol.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[SUNT[a, a]]
+(* CF *)
+FeynGravSimplify[SUNT[a, b, a]]
+(* -SUNT[SUNIndex[b]]/(2 CA), equivalent to (CF-CA/2) SUNT[b] *)
+FeynGravSimplify[SUNTrace[SUNT[a, b, c]]]
+(* (SUND[a,b,c] + I SUNF[a,b,c])/4, in internal notation *)
+FeynGravSimplify[SUNTrace[SUNT[a,b,c,d]], ColourAlgebra -&gt; False]
+(* An unevaluated SUNTrace. *)
+
+(* Colour and Dirac settings are independent. *)
+FeynGravSimplify[DiracTrace[GAD[mu] . GAD[nu]] SUNT[a,a]]
+(* 4 CF MTD[mu,nu], in internal notation with default TraceOfOne. *)
+FeynGravSimplify[GAD[nu] . GAD[mu] SUNT[a,a], DiracAlgebra -&gt; False]
+
+job = FeynGravFORMExport[SUNF[a,c,d] SUNF[b,c,d],
+    "/absolute/path/colour.frm", ColourAlgebra -&gt; Automatic];
+(* Separately execute form colour.frm or tform -w4 colour.frm. *)
+FeynGravFORMImport[job["ResultFile"], job["MappingFile"]]
+(* CA SUNDelta[a,b], in internal notation. *)</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Empty traces reduce to N, one-generator traces to zero, two-generator traces
+to deltas and three-generator traces to <code>SUND</code> and <code>SUNF</code>. Longer irreducible
+traces remain <code>SUNTrace</code>. Cyclic permutations are equivalent; reversal is not
+silently identified with the original word. Trace bodies support commuting
+scalar coefficients and one implicit colour word, with local sum distribution.
+Nested traces, explicit <code>SUNTF</code> elements inside <code>SUNTrace</code>, and non-default
+unevaluated trace options are rejected.</p>
+<h3 id="promotion-to-explicit-fundamental-endpoints">Promotion to explicit fundamental endpoints</h3>
+<p>An implicit <code>SUNT</code> expression denotes a matrix. Its scalar identity summands
+therefore share the same endpoints. For example:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[SUNT[a] SUNTF[{a}, i, j] + SUNFDelta[i,j]]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Completeness connects the implicit line to the explicit one. The result uses
+two generated <strong>free</strong> fundamental indices, <code>left</code> and <code>right</code>, in a namespace
+<code>CalcFormConverter`ColourIndices`h&lt;expression digest&gt;`</code>. Schematically it is</p>
+<div class="codewrap"><pre class="highlight"><code class="language-text">(delta(left,j) delta(i,right) - delta(left,right) delta(i,j)/N)/2
++ delta(left,right) delta(i,j).</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Those endpoints must not be summed or discarded. The scalar identity branch
+has also acquired <code>delta(left,right)</code>. Promotion applies consistently to the
+whole result when any term loses an unambiguous implicit line. If every term
+retains that line, the importer reconstructs <code>SUNT</code> and scalar identities.</p>
+<p>The <a href="InfraredPoles.html">IR pole calculation</a> chooses one representation for
+the single and double poles together. For example, in</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[
+  (SUNFDelta[i,j] + (D-4) SUNT[a] SUNTF[{a},i,j]) C0[0,0,-1,0,0,0],
+  ResultPart -&gt; "IR"]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>the single pole needs explicit endpoints. The double pole therefore contains
+<code>-4 SUNFDelta[left,right] SUNFDelta[i,j]/EpsilonIR^2</code> in schematic notation.
+A vanishing pole coefficient imposes no endpoint requirement.</p>
+<p>Generated fundamental colour dummies use <code>d&lt;number&gt;</code> in the same namespace and are checked
+to occur exactly twice within each term. Separate implicit chains multiplied
+with <code>Times</code> remain ambiguous and unsupported; explicit <code>SUNTF</code> products can
+represent several lines.</p>
+<p>Import collects identical tensor factors and applies exact rational operations
+to their scalar coefficients, extracting <code>N^2-1 = 2 CA CF</code>. It does not call
+<code>SUNSimplify</code> or perform colour tensor algebra. This presentation prefers
+Casimirs but does not promise the shortest representation.</p>
+<p>See <code>FeynGravSimplify/CalcFormConverter/ThirdParty/FORMColour/README.md</code> (FORM colour procedure attribution in the package),
+<a href="SavedFiles.html#Conventions%20and%20integrity">format version five</a> and the
+<a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a>.</p>
+<p><a name="What FORM does"></a></p>
+<h2 id="what-form-does">What FORM does</h2>
+<p>Metrics, components and scalar products become native FORM objects. FORM performs polynomial algebra and tensor contractions, and <code>.sort</code> combines terms at module boundaries. The source retains sums as reusable preprocessor definitions; expansion happens in FORM. The exporter never calls <code>Calc</code>, <code>Contract</code>, <code>TID</code>, or expands the complete expression. Linear momentum routing and sums inside supported noncommutative products are distributed locally during serialisation; the complete tensor input is not globally expanded.</p>
+<p><strong>Keep each diagram factored.</strong> You can pass a weighted sum of diagrams directly to <code>FeynGravSimplify</code>. For example, if <code>bubble</code> and <code>tadpole</code> already include their symmetry factors, write</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravSimplify[bubble + tadpole, Method -&gt; "FORM", LoopMomenta -&gt; {k}]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Tensor contraction is linear. FORM can contract a large product in each summand separately and combine equal terms with <code>.sort</code> before multiplying the next factor. The resulting tensors and the remaining terms are added in <strong>one FORM job</strong>. General propagator cancellation, tensor decomposition, scalar-master reduction and coefficient simplification then see the combined expression. This preserves cancellations between diagrams and shares the work limits across the whole call. Omit <code>LoopMomenta</code> for an ordinary contraction without integration.</p>
+<p>The exporter selects this order automatically. After <code>FCI</code>, an eligible summand has at least two factors that are sums, a stage with at least 1,024 Wolfram leaves and a Lorentz index connecting two stages. Each inner sum must have consistent index multiplicities. Each index can occur at most twice per product, and every summand must have the same free indices. Separate diagrams may reuse the same dummy labels. A sum inside a power does not count as a separate stage.</p>
+<p>The planner attaches a polarisation vector or other tensor to its unique neighbouring sum when possible. It favours connected orders with fewer open indices in intermediate results. For up to eight stages it compares greedy orders starting from each tensor stage. Larger products use one deterministic greedy order. Individual products retain their previous staging rules, including the shorter form for small factors. FORM verifies index-pair symmetries before using them.</p>
+<p>Small or fully expanded sums and expressions with ambiguous index assignments retain the original evaluation order. Dirac, colour and epsilon expressions, previously represented integrals and the specialised UV and IR projections keep their existing processing. No new option is needed. Previously exported programs acquire the optimisation only when exported again. An execution error is reported without repeating the calculation.</p>
+<p>Staging also gives TFORM opportunities to distribute intermediate terms among workers. A single defining term has little work to distribute at first. See the <a href="https://form-dev.github.io/form-docs/master/manual/">FORM manual on parallelisation</a>.</p>
+<p>FORM temporarily stores normalised factors and completed contributions. It releases each staged summand's factors after contraction and the individual results after recombination. This can use memory or scratch space. The ordering heuristic cannot guarantee a speedup for every input. See <a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope and limitations</a>.</p>
+<p><strong>Measured example.</strong> For the combined one-loop graviton self-energy in conventional-gauge quadratic gravity, the median complete contraction took <strong>31.74 s</strong> in serial FORM and <strong>15.40 s</strong> in eight-worker TFORM on one test machine. The input was the weighted graviton bubble, ghost bubble and contact tadpole at generic off-shell momentum and symbolic <code>D</code>. Each median covers three calls after a warmup, including export and import. Both results agreed exactly with the sum of the three contracted diagrams. These times exclude input construction, verification and loop integration.</p>
+<p>Generated calculation programs suppress source echo with <code>#-</code>; errors and the dedicated result file remain available. The complete program is retained in <code>job.frm</code> when job files are kept.</p>
+<p>Propagators are commuting scalar identifiers. Each mapping entry stores its original FeynCalc definition, routing, mass, dimension, unit power and Feynman prescription; repeated occurrences/powers retain multiplicity except where removed by algebraic numerator cancellation. Radicals and inverse composite scalar expressions are also reversible scalar abbreviations. The numerator-cancellation stage exposes their quadratic polynomials transiently and restores surviving denominator identifiers. The bounded scalar-coefficient procedure can expose supported reciprocal-polynomial abbreviations; radicals and other unsupported abbreviations remain opaque. Import restores surviving mapped objects exactly, although an equivalent product of denominators need not have the same grouping as the original combined <code>FAD</code>.</p>
+<p>For inputs without saved integral coefficients, an empty <code>LoopMomenta</code> list or <code>TensorDecomposition -&gt; False</code> retains algebra-only processing: the result is an algebraically equivalent expression or integrand, with the original vertex phases and couplings. No loop-normalisation prefactor is introduced in this mode.</p>
+<p>With one declared loop momentum and <code>TensorDecomposition -&gt; True</code>, the result instead represents the integral through coefficient functions, with the <code>I Pi^2</code> normalisation described under <a href="#One-loop%20tensor%20decomposition">one-loop tensor decomposition</a>. Default <code>ReduceToScalarMasters -&gt; True</code> further reduces supported coefficients to scalar master integrals. These are symbolic integral representations, not pointwise-equivalent integrands or analytically evaluated scalar integrals. Previously computed integral coefficients can undergo further algebra and reduction without integrating their multipliers again.</p>
+<p>Neither workflow supplies diagram symmetry factors, closed-loop statistics signs, on-shell conditions, the Fourier-measure factor <code>(2 Pi)^(-D)</code>, a renormalisation-scale factor or a subtraction prescription. Account for those separately when assembling a diagram; see <a href="../../Conventions.html#Diagrams%20and%20loop%20integrals">diagram and loop conventions</a>.</p>
+<p>The importer parses a restricted arithmetic grammar with native Lorentz tensors, validated epsilon/gamma/colour objects and <code>cfA0</code>, <code>cfB0</code>, <code>cfC0</code>, <code>cfD0</code>. It does not evaluate source text, assignments or arbitrary function calls from the result. Mapping expressions use a restricted JSON tree with whitelisted heads. Import does not reduce integrals. Processed colour jobs receive the documented scalar-only coefficient presentation after reconstruction.</p>
+<p></p>
+<h2 id="error-messages-and-returned-failures">Error messages and returned failures</h2>
+<p><code>FeynGravSimplify</code> reports a failed public call through two complementary channels:
+a short native Wolfram message and the unchanged structured <code>Failure</code>. No new
+option is required. The message identifies the failed operation, a known cause
+and an existing retained diagnostic directory when available. It does not print
+the entire expression or process log, guess a physical cause, retry the job or
+select a different backend.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FeynGravSimplify::arg</code>, <code>::config</code></td>
+<td>Unsupported input or invalid/incompatible settings.</td>
+</tr>
+<tr>
+<td><code>FeynGravSimplify::loopmix</code></td>
+<td>A separate saved integral would be integrated again. <a href="../Options/LoopMomenta.html#combining-saved-integrals-with-raw-terms">Combine it after integration</a>.</td>
+</tr>
+<tr>
+<td><code>FeynGravSimplify::backend</code></td>
+<td>A required dependency or usable executable is unavailable.</td>
+</tr>
+<tr>
+<td><code>FeynGravSimplify::export</code>, <code>::execute</code>, <code>::import</code></td>
+<td>Input preparation, backend execution or result reconstruction failed.</td>
+</tr>
+<tr>
+<td><code>FeynGravSimplify::evaluate</code>, <code>::convert</code></td>
+<td>Requested integral evaluation or final PaVe conversion failed.</td>
+</tr>
+<tr>
+<td><code>FeynGravSimplify::uv</code>, <code>::ir</code></td>
+<td>The corresponding pole projection failed or refused its domain.</td>
+</tr>
+<tr>
+<td><code>FeynGravSimplify::timeout</code>, <code>::aborted</code></td>
+<td>A known timeout or returned abort failure.</td>
+</tr>
+<tr>
+<td><code>FeynGravSimplify::failed</code></td>
+<td>A failure without a more specific supported classification.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The message category is a display aid; the original failure tag and data remain
+authoritative. Nested <code>Cause</code> and <code>Check</code> details, <code>Stage</code>, <code>Process</code> and any
+<code>OriginalExpression</code> remain available in the returned object. Unknown or delayed
+metadata is not evaluated merely to compose a message. Raw launch diagnostics
+continue to be retained by the process runner even if the public summary is quiet.</p>
+<p>Use <code>FailureQ</code> to inspect the result. Native <code>Check</code> responds to messages, including
+valid-result warnings, and its fallback can replace the returned <code>Failure</code>.
+For example, to suppress only an import-error summary while retaining the result:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">result = Quiet[FeynGravSimplify[expr], FeynGravSimplify::import];
+FailureQ[result]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><code>Quiet[Check[call, fallback]]</code> hides displayed messages while allowing the inner
+<code>Check</code> to detect them. <code>Check[Quiet[call], fallback]</code> does not detect messages
+suppressed inside <code>Quiet</code>. Targeted <code>Off</code> also disables detection of that message;
+restore it with <code>On</code> when needed. Ordinary native suppression, including
+<code>General::stop</code> for repetitions, applies. Neither suppression nor the new summary
+changes the package's failure payload or erases retained logs.</p>
+<p>A valid partial reduction can emit <code>CalcFormImport::partialmasters</code> and still
+return an expression. Existing underlying diagnostics remain visible. Successful
+calls emit no new error summary; requested progress/timing, retained-file notices
+and valid-result warnings keep their own roles. Manual export/import/check/install
+commands keep their existing reporting contracts.</p>
+<p>During owned backend execution the full FORM and pole paths return their existing
+abort failures. Restricted methods clean up and rethrow an actual abort, retaining
+the existing <code>::files</code> notice when no returned failure can report that path.
+Unrelated caller <code>Throw</code>/abort control transfers are not converted into failures.
+These messages add no hard cancellation guarantee; the restricted native I/O
+limitation remains as described in <a href="Methods.html#native-process-io-limitation">method policies</a>.</p>
+<p>A successful full FORM job can already have been removed before later analytic
+processing or PaVe conversion fails. Use <code>KeepFiles -&gt; True</code> in advance when those
+files are needed. The summary reports only a directory that still exists; it does
+not promise files for an early refusal or recreate a deleted probe. IR mode keeps
+its job until projection succeeds. See <a href="SavedFiles.html">saved calculations</a>.</p>
+<p><a name="Troubleshooting"></a></p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p>A kernel launched from a desktop may have a different <code>PATH</code> from your terminal; supply an absolute <code>FORMExecutable</code> path. On Unix, discovery skips files with no execute permission bits. Explicit paths are still probed so launch failures retain their diagnostics. If the file exists but the check reports <code>LaunchFailed</code>, inspect the returned messages and the operating system's execution restrictions. Reinstalling FORM does not fix a sandbox that prevents Mathematica from launching processes. If <code>ProbeFailed</code> or a calculation failure occurs, inspect standard output/error; calculation log files are retained in <code>JobDirectory</code>.</p>
+<p>For a calculation failure, the payload is available as <code>failure[[2]]</code>; keys such as <code>Stage</code>, <code>Cause</code>, <code>Check</code>, <code>Process</code>, and <code>JobDirectory</code> depend on where it failed. A nested <code>Cause</code> preserves export/import diagnostics. <code>KeepFiles -&gt; True</code> still returns an expression, not a job association; the location is reported with <code>FeynGravSimplify::files</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Symptom or tag</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NotFound</code> / <code>FORMUnavailable</code></td>
+<td>Kernel <code>PATH</code>, explicit executable path, requested FORM versus TFORM configuration; inspect the nested <code>Check</code></td>
+</tr>
+<tr>
+<td><code>ThreadingUnavailable</code></td>
+<td>Use a working TFORM executable for <code>FORMThreads &gt; 1</code>; an ordinary FORM probe is insufficient</td>
+</tr>
+<tr>
+<td><code>InvalidOption</code> / <code>InvalidArguments</code></td>
+<td>Consult the command table; use actual Boolean values where required, and <code>Automatic</code> or a positive integer for <code>FORMThreads</code></td>
+</tr>
+<tr>
+<td><code>InvalidPath</code> / <code>FileExists</code></td>
+<td>Existing destination directory, <code>.frm</code> extension, permitted path characters and intentional <code>OverwriteTarget -&gt; True</code></td>
+</tr>
+<tr>
+<td><code>MixedDimensions</code> / <code>DimensionMismatch</code></td>
+<td>Use one Lorentz space throughout; setting <code>Dimension</code> does not convert tensors</td>
+</tr>
+<tr>
+<td><code>UnsupportedInversePropagator</code></td>
+<td>Inspect <code>failure[[2]]["Expression"]</code>. Use a <a href="#inverse-propagators">negative integer power of an ordinary quadratic FAD</a> with exact linear routing and a loop-independent mass.</td>
+</tr>
+<tr>
+<td><code>Unsupported…</code> during export</td>
+<td>Exact numbers, supported heads, rational linear momentum routing, ordinary quadratic denominators</td>
+</tr>
+<tr>
+<td><code>TimedOut</code> / <code>Aborted</code></td>
+<td>Retained calculation logs; choose a larger execution limit if appropriate. The availability probe remains a separate ten-second operation</td>
+</tr>
+<tr>
+<td><code>FORMFailed</code> / <code>MissingResult</code></td>
+<td>Exit code and logs; preserve the program/mapping/result together for diagnosis</td>
+</tr>
+<tr>
+<td><code>MappingMismatch</code></td>
+<td>Correct original mapping, unedited JSON text, and the dedicated result rather than console output</td>
+</tr>
+<tr>
+<td><code>InvalidMapping</code> / <code>UnknownIdentifier</code> / <code>InvalidResult</code></td>
+<td>Supported mapping version, declared names, result grammar, and unassigned imported symbols</td>
+</tr>
+<tr>
+<td><code>RollbackFailed</code></td>
+<td>Preserve the reported <code>RecoveryFiles</code> before attempting another export</td>
+</tr>
+<tr>
+<td><code>FORMUnusable</code> during installation</td>
+<td>Resolve the existing executable's launch/probe failure; the installer deliberately does not replace it</td>
+</tr>
+<tr>
+<td><code>AuthorizationUnavailable</code> / <code>InstallationFailed</code></td>
+<td>System authentication agent and retained package-manager diagnostics; manual installation is separate</td>
+</tr>
+<tr>
+<td>Long pause after FORM finishes</td>
+<td>Import and notebook formatting are separate stages; suppress large output with a semicolon and time the complete call</td>
+</tr>
+</tbody>
+</table></div>
+<p><a name="Performance guidance"></a></p>
+<h2 id="performance-guidance">Performance guidance</h2>
+<p>Use <a href="../../Benchmarks/index.html">Quick or Full benchmarks</a> to measure export, execution, import and complete calculations on your machine. <code>ShowTiming</code> reports the performed stages and the public-call total; <code>AbsoluteTiming</code> around the command provides an independent complete-call measurement. Preparation and validation should be outside isolated-stage timers.</p>
+<p>TFORM helps only when the generated work can be distributed. Worker overhead, memory, sorting and file I/O can dominate; compare serial FORM with several worker counts rather than assuming eight is fastest. Export caches and the repeated-factor importer help repeated expressions but need memory proportional to the distinct stored objects. Unsupported fast-parser shapes fall back to the general parser.</p>
+<p>Two complete runs of the same three-box input took 26.77 and 63.44 seconds on the test system. Timings depend on the workload and machine. Use the <a href="../../Benchmarks/index.html">benchmark notebooks</a> to measure your configuration and the <a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a> for the limits of the exact comparisons.</p>
+<h3 id="memory-when-importing-nested-groups">Memory when importing nested groups</h3>
+<p>For eligible grouped version-one results, the importer reads each nested coefficient into a restricted arithmetic tree and reconstructs held arithmetic from validated factor references, retaining factorisation. It interprets no FORM source as Wolfram code. The syntax scan uses Mathematica’s built-in virtual machine; no compiler installation or external process is required. Unsupported shapes use the existing smaller-piece and general parsers. Decoded-factor caches remain bounded and local to the import. Source text, tokens and the tree for one coefficient need memory alongside the growing final Mathematica expression. This is not a disk-backed expression format. See <a href="../../ScientificScope.html#Calculation%20and%20performance">calculation and performance limits</a>.</p>
+<p>For large calculations, suppress display inside the timer:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">AbsoluteTiming[result = FeynGravSimplify[expression];]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>This displays the elapsed time and <code>Null</code>, rather than formatting the complete result.</p>
+<h3 id="repeated-coefficients-in-large-amplitudes">Repeated coefficients in large amplitudes</h3>
+<p>With <code>ReduceLoopCoefficients -&gt; True</code>, distinct integral coefficients are
+reduced once, separately from their amplitude prefactors. Linear results are
+collected by the <strong>final</strong> coefficient: contributions to the same PaVe function
+share one multiplier. Within that multiplier, FORM collects complete products
+of exposed rational denominators and spectator propagators, retaining their
+powers. Equivalent shifted families with the same ordered masses and invariants
+share a PaVe key; no extra kinematic identities are imposed.</p>
+<p>Large commuting results retain shared numerator factors while their denominator
+products are exposed for collection. The file stores validated definitions and
+integral groups incrementally. Import reconstructs ordinary factored expressions;
+no private sharing objects remain. This is structural simplification, not a
+promise of a globally minimal rational expression. It can increase output size
+and execution time relative to leaving amplitude blocks opaque. Numerators
+with free Lorentz indices retain collection and sharing but bypass the optional
+common-factor pass.</p>
+<p>Products of integral coefficients retain the general reduction path. The final
+Mathematica expression and individual groups must still fit in memory. See the
+<a href="../../ScientificScope.html#Calculation%20and%20performance">scientific scope</a> for
+measured limits and the status of the large-expression checks.</p>
+<h2 id="reduction-scope">Reduction scope</h2>
+<p>Scalar-master reduction through boxes is enabled by default, with conservative retention of exceptional cases. Analytic evaluation, additional exceptional-kinematics identities and two-loop reduction are not implemented by this stage. Multiple loop momenta can be recorded, but this does not provide a two-loop reducer.</p>
+<p>A supplied script, <code>FeynGravSimplify/CalcFormConverter/Examples/ScalarBubble.wl</code>, defines the scalar-projected quadratic-gravity bubble before the symmetry factor and integration measure. Load FeynGrav and <code>FeynGravImportQuadraticGravity[1]</code> before evaluating <code>ScalarBubbleExample</code>. Loading that file only defines the example; it does not execute FORM.</p>
+<h3 id="rational-cancellation-in-final-master-coefficients">Rational cancellation in final master coefficients</h3>
+<p>Eligible scalar-master multipliers are now combined as exact rational functions
+inside FORM, after all contributions to that master have been assembled. For
+example, a multiplier <code>1/s - 1/(s+t) - t/(s (s+t))</code> reduces to zero instead of
+remaining split between different denominator groups. This applies to new loop
+calculations and supported saved PaVe coefficients on the shared output path.</p>
+<p>The pass keeps symbolic D and uses no additional kinematic identities. It does
+not use <code>$Assumptions</code>. Large or unsupported coefficients retain the existing
+factored/shared representation; the routine does not promise the shortest form
+for every expression. No new option is required. See <a href="../../ScientificScope.html#Calculation%20and%20performance">calculation scope</a> for the limits of the available checks.</p>
+<h3 id="supplied-kinematics-and-scalar-coupling-groups">Supplied kinematics and scalar coupling groups</h3>
+<p>The final scalar-coefficient path applies supported external scalar-product
+identities that you have already assigned, before sharing and rational work.
+For example, a supplied <code>SPD[p,p] = s</code> makes FORM use <code>s</code> consistently in both
+the numerator and denominator. No mass-shell, momentum-conservation or helicity
+condition is invented. Loop products and unsupported assignments keep their
+existing treatment. The mapping records the identities actually used; changing
+them before import returns <code>CoefficientConventionMismatch</code>. Re-export under the
+new definitions and import with the current converter.</p>
+<p>Native polynomial denominators also enter scalar-only rational arithmetic.
+For eligible scalar masters without polarisation vectors, the converter groups
+complete Laurent monomials in spectator parameters and simplifies their remaining
+coefficients separately. It identifies spectators structurally, excluding masses,
+dimensions, known invariants and mixed/unsupported denominator dependence.
+Existing grouping and arithmetic limits still apply; exhaustion restores the
+original master. There is no new public option and no promise of a fully
+simplified result.</p>
+<p>When bounded coefficient processing cannot complete, it preserves the original complete coefficient. FORM execution errors remain failures. If you used an earlier implementation of scalar coupling-group reduction, recompute the affected coefficients. There is no universal correction factor. <a href="../../ScientificScope.html#Calculation%20and%20performance">Scientific scope</a></p>
+<h3 id="polarisation-structures-in-scalar-master-coefficients">Polarisation structures in scalar-master coefficients</h3>
+<p>On the shared scalar-master output path, FORM can collect a multiplier as</p>
+<div class="arithmatex">\[
+\sum_\sigma P_\sigma R_\sigma,
+\]</div>
+<p>where each <span class="arithmatex">\(P_\sigma\)</span> is a complete product of scalar products containing
+polarisation vectors. Incoming and outgoing polarisation labels remain distinct.
+The remaining scalar coefficients receive bounded exact rational cancellation
+and, for small polynomials, factorisation. Exact zero groups disappear when the
+new representation is selected.</p>
+<p>This is automatic algebraic grouping. It adds no option or result head and
+imposes no transversality, momentum conservation, mass-shell conditions, helicity
+relations or <code>$Assumptions</code>. A constant multiplier belongs to the unit structure.
+Negative powers of polarisation products and unsupported tensor objects retain
+the existing calculation path. Selection limits can also preserve a large group
+or an entire master in its previous shared form. Completion does not mean that
+every coefficient has been fully simplified.</p>
+<p>A job-wide allowance limits speculative polarisation work to 1,024
+rational passes, in addition to the per-coefficient limits. When it is spent,
+the complete original master is restored and later masters keep their shared
+representation. A prefix that already loses the compactness comparison can also
+stop early. These choices preserve exact coefficients but may leave further
+cancellations undiscovered. They do not turn a FORM error or timeout into success.</p>
+<h2 id="coefficient-processing-and-its-limits">Coefficient processing and its limits</h2>
+<p>The FORM paths share a mapping-driven coefficient policy for eligible commuting
+scalar content. Existing tensor/matrix protections, dimension-only processing,
+bounded rational arithmetic and conservative fallback remain in force. The
+policy introduces no on-shell assumptions, numerical rationalisation or new
+integration rules. A successful calculation need not be maximally simplified.
+Larger QED checks remain unverified. See <a href="../../ScientificScope.html#Calculation%20and%20performance">calculation scope</a>.</p>
+<h3 id="collection-around-one-loop-reduction">Collection around one-loop reduction</h3>
+<p>Eligible complete coefficients are now combined before runtime repeated-power or
+scalar-master reduction, so an exact-zero weight can remove an integral from the
+reduction dictionary. This follows tensor decomposition; loop numerators keep
+their integration scope. Complete coefficients are collected again after
+reduction, including the smaller direct-output path. Products of integrals,
+protected algebra and oversized/unsupported coefficients retain conservative
+handling. This does not guarantee complete simplification or faster execution.
+Within one job, this collector reuses unchanged complete coefficients and
+remembers conservative rejections. Changed coefficients are reconsidered at the
+existing collection boundaries. Work or storage exhaustion preserves the full
+current expression; it can leave further simplification undone. No persistent
+cache, new option or automatic repeated whole-expression simplification is added.</p>
+<h2 id="work-limits">Work limits</h2>
+<p>Optional rational processing and full factorisation share job-wide allowances as well as local guards. Exhaustion preserves the complete original coefficient and can leave further simplification undone. These limits do not bound the entire calculation's time or memory and do not turn FORM failures into successful results.</p>
+<p><a id="organisation-and-future-reduction"></a><a id="export-preparation-and-large-scalar-master-results"></a></p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#contents">Contents</a></li>
+<li><a href="#getting-started">Getting started</a></li>
+<li><a href="#manual-workflow">Manual workflow</a></li>
+<li><a href="#automated-workflow">Automated workflow</a></li>
+<li><a href="#simplified-front-end">Simplified front end</a></li>
+<li><a href="#one-loop-tensor-decomposition">One-loop tensor decomposition</a></li>
+<li><a href="#timing-progress-and-parallel-execution">Timing, progress and parallel execution</a></li>
+<li><a href="#explicit-installation">Explicit installation</a></li>
+<li><a href="#command-and-option-reference">Command and option reference</a></li>
+<li><a href="#export-options-and-failures">Export options and failures</a></li>
+<li><a href="#supported-vocabulary">Supported vocabulary</a></li>
+<li><a href="#polarisation-vectors">Polarisation vectors</a></li>
+<li><a href="#lorentz-levi-civita-tensors">Lorentz Levi-Civita tensors</a></li>
+<li><a href="#dirac-and-colour-translation">Dirac and colour translation</a></li>
+<li><a href="#sun-colour-algebra">SU(N) colour algebra</a></li>
+<li><a href="#what-form-does">What FORM does</a></li>
+<li><a href="#error-messages-and-returned-failures">Error messages and returned failures</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#performance-guidance">Performance guidance</a></li>
+<li><a href="#reduction-scope">Reduction scope</a></li>
+<li><a href="#coefficient-processing-and-its-limits">Coefficient processing and its limits</a></li>
+<li><a href="#work-limits">Work limits</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

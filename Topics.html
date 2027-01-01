@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Commands by subject · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Commands by subject · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="assets/manual.css" rel="stylesheet"/>
+<script defer="" src="assets/manual.js"></script>
+</head>
+<body class="topics" data-home="index.html" data-index="assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="GettingStarted.html">Getting started</a></li>
+<li><a href="UserGuide.html">User guide</a></li>
+<li><a href="Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a aria-current="page" href="Topics.html">Commands by subject</a></li>
+<li><a href="Symbols.html">Alphabetical index</a></li>
+<li><a href="Models.html">Physical models</a></li>
+<li><a href="Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="Examples/index.html">Worked examples</a></li>
+<li><a href="Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="ScientificScope.html">Scientific scope</a></li>
+<li><a href="ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="Topics.html">Command reference</a></nav>
+<article><h1 id="commands-by-subject">Commands by subject</h1>
+<p>Look up commands, options and parameters by the calculation you want to perform. For a known name, use the <a href="Symbols.html">alphabetical index</a>.</p>
+<p>For a complete calculation, start with <a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify</code></a>. For an older name, see <a href="Compatibility.html">Compatibility and migration</a>.</p>
+<h2 id="calculation-and-integral-reduction">Calculation and integral reduction</h2>
+<ul>
+<li><a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify</code></a> — <span>Unified calculation front end: full converter pipeline by default, or an explicitly selected restricted external method.</span></li>
+<li><a href="Services/Calculation/FeynGravFORMCheck.html"><code>FeynGravFORMCheck</code></a> — <span>Probes FORM/TFORM on demand and reports availability, version and diagnostics.</span></li>
+<li><a href="Services/Calculation/FeynGravFORMExport.html"><code>FeynGravFORMExport</code></a> — <span>Exports a supported exact FeynCalc expression to a complete FORM program and a reversible JSON mapping.</span></li>
+<li><a href="Services/Calculation/FeynGravFORMImport.html"><code>FeynGravFORMImport</code></a> — <span>Reconstructs FeynCalc internal notation from a dedicated FORM result and its matching JSON mapping.</span></li>
+<li><a href="Services/Calculation/FeynGravFORMInstall.html"><code>FeynGravFORMInstall</code></a> — <span>Explicitly attempts to install missing FORM or TFORM on supported Debian/Ubuntu systems, with system authorisation, then checks the requested configuration.</span></li>
+<li><a href="Services/Calculation/LoopTensorCoefficient.html"><code>LoopTensorCoefficient</code></a> — <span>An inert output head for a normalised one-loop tensor coefficient.</span></li>
+</ul>
+<h2 id="calculation-and-service-options">Calculation and service options</h2>
+<ul>
+<li><a href="Services/Options/Assumptions.html"><code>Assumptions</code></a> — <span>Supply conditions that establish the selected integral's analytic domain and scale positivity, for example Assumptions -&gt; a &gt; 0 &amp;&amp; s &lt; 0 .</span></li>
+<li><a href="Services/FeynArtsIntegration/FeynGravCalculateAmplitude.html"><code>CalculationFunction</code></a> — <span>Selects the calculation function used by the FeynArts amplitude adapter.</span></li>
+<li><a href="Services/Options/ColourAlgebra.html"><code>ColourAlgebra</code></a> — <span>ColourAlgebra selects SU(N) reduction (True or Automatic) or preservation (False).</span></li>
+<li><a href="Services/Options/Dimension.html"><code>Dimension</code></a> — <span>Selects one Lorentz dimension.</span></li>
+<li><a href="Services/Options/DiracAlgebra.html"><code>DiracAlgebra</code></a> — <span>DiracAlgebra selects ordinary open-chain simplification and explicit trace evaluation in FORM (Automatic), or translation only (False).</span></li>
+<li><a href="Services/Options/DropScaleless.html"><code>DropScaleless</code></a> — <span>Boolean choice to retain formal scaleless terms ( False ) or discard demonstrably scaleless terms during coefficient reconstruction ( True ).</span></li>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#options-and-normalization"><code>DVVCoupling</code></a> — <span>Sets the nonzero gravitational coupling in the density-vierbein rules.</span></li>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#options-and-normalization"><code>DVVNormalization</code></a> — <span>Selects the canonical or manuscript normalization of the DVV rules.</span></li>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#options-and-normalization"><code>DVVRho</code></a> — <span>Sets the Lorentz-gauge contact coefficient used in the propagators.</span></li>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#options-and-normalization"><code>DVVScalarMass</code></a> — <span>Sets the mass of the minimally coupled scalar in density-vierbein gravity.</span></li>
+<li><a href="Services/Options/EvaluateIntegrals.html"><code>EvaluateIntegrals</code></a> — <span>ResultPart -&gt; "UV" or "IR" selects a separate analytic mode and requires this option to remain False ; see pole extraction .</span></li>
+<li><a href="Services/Options/FeynGravArchive.html"><code>FeynGravArchive</code></a> — <span>FeynGravArchive -&gt; Automatic downloads from GitHub; a ZIP filename uses that local archive instead.</span></li>
+<li><a href="Services/Options/FeynGravReference.html"><code>FeynGravReference</code></a> — <span>FeynGravReference selects an official GitHub branch, tag or commit; default: main.</span></li>
+<li><a href="Services/Options/FORMExecutable.html"><code>FORMExecutable</code></a> — <span>Selects Automatic , a nonempty executable name, or a path.</span></li>
+<li><a href="Services/Options/FORMMemoryLimit.html"><code>FORMMemoryLimit</code></a> — <span>This option places a hard aggregate RAM limit on each FORM/TFORM process tree, including its workers and small resource guard.</span></li>
+<li><a href="Services/Options/FORMThreads.html"><code>FORMThreads</code></a> — <span>Accepts Automatic or a positive integer.</span></li>
+<li><a href="Services/Options/GravitonOrder.html"><code>GravitonOrder</code></a> — <span>GravitonOrder is the FeynGravBuildModel option selecting the graviton vertex valence: 2 (default) builds the cubic and quartic vertices with the ghost sector, 3 additionally…</span></li>
+<li><a href="Services/Options/InstallFeynCalcDependency.html"><code>InstallFeynCalcDependency</code></a> — <span>InstallFeynCalcDependency -&gt; Automatic asks before invoking the official FeynCalc installer if needed.</span></li>
+<li><a href="Services/Options/InstallFeynGravTo.html"><code>InstallFeynGravTo</code></a> — <span>InstallFeynGravTo specifies the absolute destination directory.</span></li>
+<li><a href="Services/Options/IntegralEvaluationMethod.html"><code>IntegralEvaluationMethod</code></a> — <span>Automatic and "Native" use the same native analytic formulas.</span></li>
+<li><a href="Services/Options/IntegralScale.html"><code>IntegralScale</code></a> — <span>A positive real scalar mu inserts mu^(4-D) for each evaluated one-loop master.</span></li>
+<li><a href="Services/Options/KeepFiles.html"><code>KeepFiles</code></a> — <span>Boolean retention setting for successful temporary jobs.</span></li>
+<li><a href="Services/Options/LoopMomenta.html"><code>LoopMomenta</code></a> — <span>Supply a list of distinct, unassigned loop-momentum symbols.</span></li>
+<li><a href="Services/Options/Method.html"><code>Method</code></a> — <span>Selects Automatic or "FORM" for the full converter pipeline; "FORMBenchmark" selects the restricted FORM adapter.</span></li>
+<li><a href="Services/Options/OutputDirectory.html"><code>OutputDirectory</code></a> — <span>Generate<em> and Generate</em>Specific write extensionless libraries to the generator's Libs directory by default ( Automatic ), independently of Directory[] .</span></li>
+<li><a href="Services/Options/OverwriteFeynGrav.html"><code>OverwriteFeynGrav</code></a> — <span>OverwriteFeynGrav -&gt; Automatic asks before replacing an installation; True consents and False refuses.</span></li>
+<li><a href="Services/Options/OverwriteTarget.html"><code>OverwriteTarget</code></a> — <span>Boolean option for export only.</span></li>
+<li><a href="Services/Options/PaVeToABCD.html"><code>PaVeToABCD</code></a> — <span>Boolean option of FeynGravSimplify only.</span></li>
+<li><a href="Services/Options/ReduceLoopCoefficients.html"><code>ReduceLoopCoefficients</code></a> — <span>ReduceLoopCoefficients is an option for FeynGravFORMExport and FeynGravSimplify , default False.</span></li>
+<li><a href="Services/Options/ReduceToScalarMasters.html"><code>ReduceToScalarMasters</code></a> — <span>ReduceToScalarMasters is an option for FeynGravFORMExport and FeynGravSimplify , default True.</span></li>
+<li><a href="Services/Options/ResultPart.html"><code>ResultPart</code></a> — <span>Select the complete result, the classified one-loop UV poles, or the classified one-loop IR poles.</span></li>
+<li><a href="Services/Options/ShowProgress.html"><code>ShowProgress</code></a> — <span>Boolean progress display for ordinary calculation calls: stages and elapsed execution time, not a completion percentage.</span></li>
+<li><a href="Services/Options/ShowTiming.html"><code>ShowTiming</code></a> — <span>Boolean timing display, independent of ShowProgress .</span></li>
+<li><a href="Services/Options/TensorDecomposition.html"><code>TensorDecomposition</code></a> — <span>TensorDecomposition is an option for FeynGravFORMExport and FeynGravSimplify , default True.</span></li>
+<li><a href="Services/Options/TimeConstraint.html"><code>TimeConstraint</code></a> — <span>Use a positive number of seconds or Infinity .</span></li>
+<li><a href="Services/Options/Transversality.html"><code>Transversality</code></a> — <span>The three FeynGrav polarisation commands accept True , False and Automatic .</span></li>
+<li><a href="Services/Options/Verbose.html"><code>Verbose</code></a> — <span>The default False suppresses import diagnostics.</span></li>
+<li><a href="Services/Options/WorkingDirectory.html"><code>WorkingDirectory</code></a> — <span>Existing parent directory for unique temporary FORM jobs; Automatic uses the system temporary directory.</span></li>
+</ul>
+<h2 id="models-and-interaction-rules">Models and interaction rules</h2>
+<ul>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#fields-and-conventions"><code>DensityVierbein`DVVFields</code></a> — <span>Lists density-vierbein field species, index slots and symmetries.</span></li>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#fields-and-conventions"><code>FeynGrav`DVVFields</code></a> — <span>Lists density-vierbein field species, index slots and symmetries.</span></li>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#options-and-normalization"><code>DVVLorentzScale</code></a> — <span>Sets the mass scale in the default Lorentz-gauge coefficient.</span></li>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#tensor-helpers"><code>DensityVierbein`DVVMetricMap</code></a> — <span>Gives the linear map from density-vierbein fluctuations to the metric perturbation.</span></li>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#tensor-helpers"><code>FeynGrav`DVVMetricMap</code></a> — <span>Gives the linear map from density-vierbein fluctuations to the metric perturbation.</span></li>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#propagators"><code>DensityVierbein`DVVPropagator</code></a> — <span>Returns a propagator for an ordered pair of density-vierbein fields.</span></li>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#propagators"><code>FeynGrav`DVVPropagator</code></a> — <span>Returns a propagator for an ordered pair of density-vierbein fields.</span></li>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#tensor-helpers"><code>DensityVierbein`DVVTensor</code></a> — <span>Returns a tensor used in the density-vierbein auxiliary constraint.</span></li>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#tensor-helpers"><code>FeynGrav`DVVTensor</code></a> — <span>Returns a tensor used in the density-vierbein auxiliary constraint.</span></li>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#vertices"><code>DensityVierbein`DVVVertex</code></a> — <span>Returns a density-vierbein interaction for the specified incoming fields.</span></li>
+<li><a href="Models/GeneralRelativity/DensityVierbein.html#vertices"><code>FeynGrav`DVVVertex</code></a> — <span>Returns a density-vierbein interaction for the specified incoming fields.</span></li>
+<li><a href="Models/GeneralRelativity/GhostVectorPropagator.html"><code>GhostVectorPropagator</code></a> — <span>Returns the ordered ghost–antighost propagator for the gravitational Faddeev–Popov vector ghosts in conventional GR.</span></li>
+<li><a href="Models/QuadraticGravity/GhostVectorPropagatorHD.html"><code>GhostVectorPropagatorHD</code></a> — <span>Ghost propagator for higher-derivative gauge fixing; depends on GaugeFixingEpsilonHD0 and GaugeFixingEpsilonHD1 , including their inverse combinations.</span></li>
+<li><a href="Models/AxionVector/GravitonAxionVectorVertex.html"><code>FeynGrav`GravitonAxionVectorVertex</code></a> — <span>Public context FeynGrav` .</span></li>
+<li><a href="Models/Fermion/GravitonFermionVertex.html"><code>FeynGrav`GravitonFermionVertex</code></a> — <span>Incoming fermion and antifermion momenta, then mass; returns a Dirac-matrix expression.</span></li>
+<li><a href="Models/GeneralRelativity/GravitonGhostVertex.html"><code>GravitonGhostVertex</code></a> — <span>Returns the cubic interaction of one conventional GR graviton with a ghost and an antighost.</span></li>
+<li><a href="Models/QuadraticGravity/GravitonGhostVertexHD.html"><code>GravitonGhostVertexHD</code></a> — <span>Same leg order with higher-derivative ghost gauge fixing; depends on GaugeFixingEpsilonHD0 and GaugeFixingEpsilonHD1 .</span></li>
+<li><a href="Models/YangMills/GravitonGluonGhostVertex.html"><code>FeynGrav`GravitonGluonGhostVertex</code></a> — <span>Gluon–ghost interaction in the existing library interface, with three index–colour–momentum groups.</span></li>
+<li><a href="Models/YangMills/GravitonGluonVertex.html"><code>FeynGrav`GravitonGluonVertex</code></a> — <span>l = 2, 3, 4 gluons, each supplied as momentum–Lorentz-index–colour-index.</span></li>
+<li><a href="Models/Vector/GravitonMassiveVectorVertex.html"><code>FeynGrav`GravitonMassiveVectorVertex</code></a> — <span>Each vector is specified by index then momentum, followed by their mass.</span></li>
+<li><a href="Models/GeneralRelativity/GravitonPropagator.html"><code>GravitonPropagator</code></a> — <span>Returns the conventional general-relativity graviton propagator in FeynCalc notation.</span></li>
+<li><a href="Models/GeneralRelativity/CheungRemmen/GravitonPropagatorAuxiliaryCR.html"><code>GravitonPropagatorAuxiliaryCR</code></a> — <span>Returns the algebraic auxiliary-field propagator in Cheung–Remmen variables.</span></li>
+<li><a href="Models/GeneralRelativity/CheungRemmen/GravitonPropagatorCR.html"><code>GravitonPropagatorCR</code></a> — <span>Returns the graviton propagator in Cheung–Remmen variables.</span></li>
+<li><a href="Models/MassiveSpin2/GravitonPropagatorMassive.html"><code>GravitonPropagatorMassive</code></a> — <span>Massive-gravity propagator with the implemented 1/(D-1) trace subtraction.</span></li>
+<li><a href="Models/YangMills/GravitonQuarkGluonVertex.html"><code>FeynGrav`GravitonQuarkGluonVertex</code></a> — <span>Quark–antiquark–gluon coupling; the gluon is specified by its Lorentz and colour indices.</span></li>
+<li><a href="Models/RaritaSchwinger/Vertices.html#arguments-and-field-ordering"><code>FeynGrav`GravitonRaritaSchwingerGaugeFixingVertex</code></a> — <span>Retrieves the stored gauge-fixing graviton vertex.</span></li>
+<li><a href="Models/RaritaSchwinger/Vertices.html#arguments-and-field-ordering"><code>FeynGrav`GravitonRaritaSchwingerGhostVertex</code></a> — <span>Retrieves the stored spinor-ghost graviton vertex.</span></li>
+<li><a href="Models/RaritaSchwinger/Vertices.html#arguments-and-field-ordering"><code>FeynGrav`GravitonRaritaSchwingerVertex</code></a> — <span>Retrieves the stored classical spin-3/2 graviton vertex.</span></li>
+<li><a href="Models/Scalar/GravitonScalarPotentialVertex.html"><code>FeynGrav`GravitonScalarPotentialVertex</code></a> — <span>Scalar-potential vertex with the supplied potential coupling; no scalar momentum arguments.</span></li>
+<li><a href="Models/Scalar/GravitonScalarVertex.html"><code>FeynGrav`GravitonScalarVertex</code></a> — <span>Two incoming scalar momenta and their mass; minimal scalar coupling to n gravitons.</span></li>
+<li><a href="Models/Vector/GravitonVectorGhostVertex.html"><code>FeynGrav`GravitonVectorGhostVertex</code></a> — <span>Two incoming momenta of the massless-vector Faddeev–Popov ghosts.</span></li>
+<li><a href="Models/Vector/GravitonVectorVertex.html"><code>FeynGrav`GravitonVectorVertex</code></a> — <span>Massless-vector vertex; depends on the vector gauge value used during import.</span></li>
+<li><a href="Models/GeneralRelativity/GravitonVertex.html"><code>FeynGrav`GravitonVertex</code></a> — <span>Returns a stored conventional Einstein–Hilbert graviton self-interaction vertex.</span></li>
+<li><a href="Models/GeneralRelativity/CheungRemmen/GravitonVertexCRBBh.html"><code>GravitonVertexCRBBh</code></a> — <span>Returns the cubic interaction of two auxiliary fields B and one CR graviton.</span></li>
+<li><a href="Models/GeneralRelativity/CheungRemmen/GravitonVertexCRBhh.html"><code>GravitonVertexCRBhh</code></a> — <span>Returns the cubic interaction of one auxiliary field B and two CR gravitons.</span></li>
+<li><a href="Models/GeneralRelativity/CheungRemmen/GravitonVertexCRhhh.html"><code>GravitonVertexCRhhh</code></a> — <span>Returns the cubic interaction of three CR graviton fields.</span></li>
+<li><a href="Models/YangMills/GravitonYMGhostVertex.html"><code>FeynGrav`GravitonYMGhostVertex</code></a> — <span>Two Yang–Mills ghost momenta and colour labels.</span></li>
+<li><a href="Models/Horndeski/HorndeskiG2.html"><code>FeynGrav`HorndeskiG2</code></a> — <span>s = a + 2 b scalar momenta; graviton indices only.</span></li>
+<li><a href="Models/Horndeski/HorndeskiG3.html"><code>FeynGrav`HorndeskiG3</code></a> — <span>s = a + 2 b + 1 ; graviton triples.</span></li>
+<li><a href="Models/Horndeski/HorndeskiG4.html"><code>FeynGrav`HorndeskiG4</code></a> — <span>s = a + 2 b ; graviton triples.</span></li>
+<li><a href="Models/Horndeski/HorndeskiG5.html"><code>FeynGrav`HorndeskiG5</code></a> — <span>s = a + 2 b + 1 ; graviton triples.</span></li>
+<li><a href="Models/RaritaSchwinger/Propagators.html#commands"><code>FeynGrav`MasslessRaritaSchwingerPropagator</code></a> — <span>Returns the massless spin-3/2 propagator in the strict gamma-trace gauge.</span></li>
+<li><a href="Models/RaritaSchwinger/Propagators.html#commands"><code>RaritaSchwingerPropagators`MasslessRaritaSchwingerPropagator</code></a> — <span>Returns the massless spin-3/2 propagator in the strict gamma-trace gauge.</span></li>
+<li><a href="Models/Vector/ProcaPropagator.html"><code>ProcaPropagator</code></a> — <span>Massive-vector propagator, with numerator -I (MTD[mu,nu] - FVD[p,mu] FVD[p,nu]/m^2) .</span></li>
+<li><a href="Models/QuadraticGravity/QuadraticGravityPropagator.html"><code>QuadraticGravityPropagator</code></a> — <span>Quadratic-gravity propagator with conventional gauge fixing, using the current GaugeFixingEpsilon .</span></li>
+<li><a href="Models/QuadraticGravity/QuadraticGravityPropagatorHD.html"><code>QuadraticGravityPropagatorHD</code></a> — <span>Quadratic-gravity propagator with higher-derivative gauge fixing, using all three HD gauge parameters.</span></li>
+<li><a href="Models/QuadraticGravity/QuadraticGravityVertex.html"><code>FeynGrav`QuadraticGravityVertex</code></a> — <span>r &gt;= 3 graviton legs in one flat list, followed by the two quadratic-gravity mass parameters.</span></li>
+<li><a href="Models/RaritaSchwinger/Propagators.html#commands"><code>FeynGrav`RaritaSchwingerGhostPropagator</code></a> — <span>Returns an ordered propagator for the specified spinor ghost species.</span></li>
+<li><a href="Models/RaritaSchwinger/Propagators.html#commands"><code>RaritaSchwingerPropagators`RaritaSchwingerGhostPropagator</code></a> — <span>Returns an ordered propagator for the specified spinor ghost species.</span></li>
+<li><a href="Models/RaritaSchwinger/Propagators.html#commands"><code>FeynGrav`RaritaSchwingerMixedPropagator</code></a> — <span>Returns one ordered mixed vector–spinor/multiplier propagator.</span></li>
+<li><a href="Models/RaritaSchwinger/Propagators.html#commands"><code>RaritaSchwingerPropagators`RaritaSchwingerMixedPropagator</code></a> — <span>Returns one ordered mixed vector–spinor/multiplier propagator.</span></li>
+<li><a href="Models/RaritaSchwinger/Propagators.html#commands"><code>FeynGrav`RaritaSchwingerMultiplierPropagator</code></a> — <span>Returns the multiplier propagator, which vanishes in this gauge.</span></li>
+<li><a href="Models/RaritaSchwinger/Propagators.html#commands"><code>RaritaSchwingerPropagators`RaritaSchwingerMultiplierPropagator</code></a> — <span>Returns the multiplier propagator, which vanishes in this gauge.</span></li>
+<li><a href="Models/RaritaSchwinger/ExternalStates.html#spin-projector"><code>FeynGrav`RaritaSchwingerProjector</code></a> — <span>Returns the spin-3/2 projector.</span></li>
+<li><a href="Models/RaritaSchwinger/ExternalStates.html#spin-projector"><code>RaritaSchwingerStates`RaritaSchwingerProjector</code></a> — <span>Returns the spin-3/2 projector.</span></li>
+<li><a href="Models/RaritaSchwinger/Propagators.html#commands"><code>FeynGrav`RaritaSchwingerPropagator</code></a> — <span>Returns the ordered propagator of a massive spin-3/2 field.</span></li>
+<li><a href="Models/RaritaSchwinger/Propagators.html#commands"><code>RaritaSchwingerPropagators`RaritaSchwingerPropagator</code></a> — <span>Returns the ordered propagator of a massive spin-3/2 field.</span></li>
+<li><a href="Models/RaritaSchwinger/ExternalStates.html#completeness-and-normalization"><code>FeynGrav`RaritaSchwingerSpinSum</code></a> — <span>Returns the massive spin-3/2 completeness numerator.</span></li>
+<li><a href="Models/RaritaSchwinger/ExternalStates.html#completeness-and-normalization"><code>RaritaSchwingerStates`RaritaSchwingerSpinSum</code></a> — <span>Returns the massive spin-3/2 completeness numerator.</span></li>
+<li><a href="Models/ScalarGaussBonnet/ScalarGaussBonnet.html"><code>FeynGrav`ScalarGaussBonnet</code></a> — <span>n &gt;= 2 graviton legs, followed by the scalar–Gauss–Bonnet coupling; no separate scalar momentum argument.</span></li>
+<li><a href="Models/Scalar/ScalarPropagator.html"><code>ScalarPropagator</code></a> — <span>Scalar propagator I FAD[{p,m}] ; m = 0 is supported.</span></li>
+</ul>
+<h2 id="fields-parameters-and-conventions">Fields, parameters and conventions</h2>
+<ul>
+<li><a href="Parameters/Gravity/Kappa.html"><code>\[Kappa]</code></a> — <span>Gravitational coupling in the expansion of the metric about flat spacetime.</span></li>
+<li><a href="Parameters/Conventions/D.html"><code>D</code></a> — <span>Spacetime dimension in FeynCalc Lorentz tensors and the dimensional continuation of the four-dimensional physical actions.</span></li>
+<li><a href="Parameters/GaugeFixing/GaugeFixingEpsilon.html"><code>GaugeFixingEpsilon</code></a> — <span>Conventional GR and quadratic-gravity propagators use its value when called.</span></li>
+<li><a href="Parameters/GaugeFixing/GaugeFixingEpsilonCR.html"><code>GaugeFixingEpsilonCR</code></a> — <span>The Cheung–Remmen graviton propagator uses its value when called.</span></li>
+<li><a href="Parameters/GaugeFixing/GaugeFixingEpsilonHD.html"><code>GaugeFixingEpsilonHD</code></a> — <span>Overall higher-derivative graviton gauge contribution.</span></li>
+<li><a href="Parameters/GaugeFixing/GaugeFixingEpsilonHD0.html"><code>GaugeFixingEpsilonHD0</code></a> — <span>Used by the HD graviton and ghost propagators and the cubic HD ghost vertex.</span></li>
+<li><a href="Parameters/GaugeFixing/GaugeFixingEpsilonHD1.html"><code>GaugeFixingEpsilonHD1</code></a> — <span>Surviving longitudinal HD gauge combination in the package convention.</span></li>
+<li><a href="Parameters/GaugeFixing/GaugeFixingEpsilonSUNYM.html"><code>GaugeFixingEpsilonSUNYM</code></a> — <span>Substituted into Yang–Mills libraries during FeynGravImportSUNYM .</span></li>
+<li><a href="Parameters/GaugeFixing/GaugeFixingEpsilonVector.html"><code>GaugeFixingEpsilonVector</code></a> — <span>Substituted into massless-vector libraries during FeynGravImportVectors .</span></li>
+<li><a href="Parameters/ScalarGaussBonnet/GaussBonnetG1.html"><code>GaussBonnetG1</code></a> — <span>Couples the scalar linearly to the Gauss–Bonnet invariant.</span></li>
+<li><a href="Parameters/ScalarGaussBonnet/GaussBonnetG2.html"><code>GaussBonnetG2</code></a> — <span>Couples the square of the scalar to the Gauss–Bonnet invariant.</span></li>
+<li><a href="Parameters/Horndeski/John/JohnBeta.html"><code>JohnBeta</code></a> — <span>Sets the scalar derivative coupling to the Einstein tensor in the John model.</span></li>
+<li><a href="Parameters/YangMills/QuarkMass.html"><code>QuarkMass</code></a> — <span>Mass of the one fundamental Dirac flavour in the native GR-SU-N-Yang-Mills model; zero is a supported specialisation.</span></li>
+<li><a href="Parameters/Scalar/ScalarLambda3.html"><code>ScalarLambda3</code></a> — <span>Sets the cubic scalar self-interaction in the native scalar action.</span></li>
+<li><a href="Parameters/Scalar/ScalarLambda4.html"><code>ScalarLambda4</code></a> — <span>Sets the quartic scalar self-interaction in the native scalar action.</span></li>
+<li><a href="Parameters/Scalar/ScalarMass.html"><code>ScalarMass</code></a> — <span>Arbitrary scalar mass in the native minimal-scalar, John and Einstein–scalar–Gauss–Bonnet models.</span></li>
+<li><a href="Parameters/Conventions/SUNN.html"><code>SUNN</code></a> — <span>Number of colours N in FeynCalc SU(N) notation.</span></li>
+<li><a href="Parameters/YangMills/YangMillsCoupling.html"><code>YangMillsCoupling</code></a> — <span>Native SU(N) gauge coupling g_s.</span></li>
+</ul>
+<h2 id="polarisations-and-projectors">Polarisations and projectors</h2>
+<ul>
+<li><a href="Services/Projectors/GaugeProjector.html"><code>GaugeProjector</code></a> — <span>The index arguments are Lorentz indices and the final argument is momentum.</span></li>
+<li><a href="Services/Projectors/GaugeProjectorBar.html"><code>GaugeProjectorBar</code></a> — <span>The index arguments are Lorentz indices and the final argument is momentum.</span></li>
+<li><a href="Services/Projectors/NieuwenhuizenOperator.html"><code>NieuwenhuizenOperator</code></a> — <span>Linear combination in exactly this coefficient order: 1, 2, 0, 0Bar, 0BarBar .</span></li>
+<li><a href="Services/Projectors/NieuwenhuizenOperator0.html"><code>NieuwenhuizenOperator0</code></a> — <span>theta(mu,nu) theta(alpha,beta)/3 .</span></li>
+<li><a href="Services/Projectors/NieuwenhuizenOperator0Bar.html"><code>NieuwenhuizenOperator0Bar</code></a> — <span>omega(mu,nu) omega(alpha,beta) .</span></li>
+<li><a href="Services/Projectors/NieuwenhuizenOperator0BarBar.html"><code>NieuwenhuizenOperator0BarBar</code></a> — <span>theta(mu,nu) omega(alpha,beta) + omega(mu,nu) theta(alpha,beta) , without an extra square-root normalisation.</span></li>
+<li><a href="Services/Projectors/NieuwenhuizenOperator1.html"><code>NieuwenhuizenOperator1</code></a> — <span>Half the sum of the four mixed theta omega terms.</span></li>
+<li><a href="Services/Projectors/NieuwenhuizenOperator2.html"><code>NieuwenhuizenOperator2</code></a> — <span>Symmetrised transverse identity minus theta(mu,nu) theta(alpha,beta)/3 .</span></li>
+<li><a href="Services/Projectors/NieuwenhuizenOperatorExpansion.html"><code>NieuwenhuizenOperatorExpansion</code></a> — <span>Returns {z1,z2,z0,zb,zbb} only after symmetry checks, coefficient extraction and complete reconstruction verification; requires usable FORM.</span></li>
+<li><a href="Services/Projectors/NieuwenhuizenOperatorInverse.html"><code>NieuwenhuizenOperatorInverse</code></a> — <span>The implemented D-dependent inverse in the same basis, assuming its scalar denominators are nonzero.</span></li>
+<li><a href="Services/Polarisation/PolarizationTensor.html"><code>PolarizationTensor</code></a> — <span>Four-dimensional product of two polarisation vectors with the same momentum and phase.</span></li>
+<li><a href="Services/Polarisation/PolarizationTensorD.html"><code>PolarizationTensorD</code></a> — <span>The corresponding D-dimensional factorised product.</span></li>
+<li><a href="Services/Polarisation/PolarizationVectorD.html"><code>PolarizationVectorD</code></a> — <span>D-dimensional Pair[LorentzIndex[mu,D], Momentum[Polarization[p,phase,...],D]] .</span></li>
+</ul>
+<h2 id="feynarts-diagram-generation">FeynArts diagram generation</h2>
+<ul>
+<li><a href="Services/FeynArtsIntegration/FeynGravBuildModel.html"><code>FeynGravBuildModel</code></a> — <span>Optional pure-GR companion interface.</span></li>
+<li><a href="Services/FeynArtsIntegration/FeynGravCalculateAmplitude.html"><code>FeynGravCalculateAmplitude</code></a> — <span>Optional pure-GR companion interface.</span></li>
+<li><a href="Services/FeynArtsIntegration/FeynGravCreateAmplitude.html"><code>FeynGravCreateAmplitude</code></a> — <span>Optional pure-GR companion interface.</span></li>
+<li><a href="Services/FeynArtsIntegration/FeynGravValidateProcess.html"><code>FeynGravValidateProcess</code></a> — <span>Optional pure-GR companion interface.</span></li>
+<li><a href="Services/FeynArtsIntegration/FeynGravWithAllowedProcess.html"><code>FeynGravWithAllowedProcess</code></a> — <span>Optional pure-GR companion interface.</span></li>
+</ul>
+<h2 id="library-generation-and-management">Library generation and management</h2>
+<ul>
+<li><a href="Services/LibraryGeneration/CheckGravitonAxionVector.html"><code>CheckGravitonAxionVector</code></a> — <span>CheckGravitonAxionVector (without brackets) prints canonical filenames for the scalar-axion–vector interaction libraries in the generator's Libs directory, including…</span></li>
+<li><a href="Services/LibraryGeneration/CheckGravitonFermions.html"><code>CheckGravitonFermions</code></a> — <span>CheckGravitonFermions (without brackets) prints canonical filenames for the Dirac-fermion interaction libraries in the generator's Libs directory and returns Null.</span></li>
+<li><a href="Services/LibraryGeneration/CheckGravitonRaritaSchwinger.html"><code>CheckGravitonRaritaSchwinger</code></a> — <span>After loading Libs/Generator.wl in a fresh generator kernel, evaluate this command without brackets .</span></li>
+<li><a href="Services/LibraryGeneration/CheckGravitonScalars.html"><code>CheckGravitonScalars</code></a> — <span>CheckGravitonScalars (without brackets) prints canonical filenames for the scalar kinetic and scalar potential interaction libraries in the generator's Libs directory and returns…</span></li>
+<li><a href="Services/LibraryGeneration/CheckGravitonSUNYM.html"><code>CheckGravitonSUNYM</code></a> — <span>CheckGravitonSUNYM (without brackets) prints canonical filenames for the SU(N) Yang-Mills interaction libraries in the generator's Libs directory and returns Null.</span></li>
+<li><a href="Services/LibraryGeneration/CheckGravitonVectors.html"><code>CheckGravitonVectors</code></a> — <span>CheckGravitonVectors (without brackets) prints canonical filenames for the massive-vector, massless-vector and vector-ghost interaction libraries in the generator's Libs directory…</span></li>
+<li><a href="Services/LibraryGeneration/CheckGravitonVertex.html"><code>CheckGravitonVertex</code></a> — <span>CheckGravitonVertex (without brackets) prints canonical GravitonVertex_n filenames in the generator's Libs directory and returns Null.</span></li>
+<li><a href="Services/LibraryGeneration/CheckHorndeskiG2.html"><code>CheckHorndeskiG2</code></a> — <span>CheckHorndeskiG2 (without brackets) prints canonical HorndeskiG2_a_b_n filenames in the generator's Libs directory and returns Null.</span></li>
+<li><a href="Services/LibraryGeneration/CheckHorndeskiG3.html"><code>CheckHorndeskiG3</code></a> — <span>CheckHorndeskiG3 (without brackets) prints canonical HorndeskiG3_a_b_n filenames in the generator's Libs directory and returns Null.</span></li>
+<li><a href="Services/LibraryGeneration/CheckHorndeskiG4.html"><code>CheckHorndeskiG4</code></a> — <span>CheckHorndeskiG4 (without brackets) prints canonical HorndeskiG4_a_b_n filenames in the generator's Libs directory and returns Null.</span></li>
+<li><a href="Services/LibraryGeneration/CheckHorndeskiG5.html"><code>CheckHorndeskiG5</code></a> — <span>CheckHorndeskiG5 (without brackets) prints canonical HorndeskiG5_a_b_n filenames in the generator's Libs directory and returns Null.</span></li>
+<li><a href="Services/LibraryGeneration/CheckQuadraticGravityVertex.html"><code>CheckQuadraticGravityVertex</code></a> — <span>CheckQuadraticGravityVertex (without brackets) prints canonical QuadraticGravityVertex_n filenames in the generator's Libs directory and returns Null.</span></li>
+<li><a href="Services/LibraryGeneration/CheckScalarGaussBonnet.html"><code>CheckScalarGaussBonnet</code></a> — <span>CheckScalarGaussBonnet (without brackets) prints canonical ScalarGaussBonnet_n filenames in the generator's Libs directory and returns Null.</span></li>
+<li><a href="Services/LibraryManagement/FeynGravImportAxionVectorVertex.html"><code>FeynGravImportAxionVectorVertex</code></a> — <span>Flat axion–photon rule and direct contacts through n graviton pairs.</span></li>
+<li><a href="Services/LibraryManagement/FeynGravImportFermions.html"><code>FeynGravImportFermions</code></a> — <span>Fermion files for 1 through n graviton triples.</span></li>
+<li><a href="Services/LibraryManagement/FeynGravImportGravitons.html"><code>FeynGravImportGravitons</code></a> — <span>GravitonVertex_j , 1 &lt;= j &lt;= n ; j + 2 graviton legs.</span></li>
+<li><a href="Services/LibraryManagement/FeynGravImportHorndeskiG2.html"><code>FeynGravImportHorndeskiG2</code></a> — <span>All available G2 files; no order argument.</span></li>
+<li><a href="Services/LibraryManagement/FeynGravImportHorndeskiG3.html"><code>FeynGravImportHorndeskiG3</code></a> — <span>All available G3 files; no order argument.</span></li>
+<li><a href="Services/LibraryManagement/FeynGravImportHorndeskiG4.html"><code>FeynGravImportHorndeskiG4</code></a> — <span>All available G4 files; no order argument.</span></li>
+<li><a href="Services/LibraryManagement/FeynGravImportHorndeskiG5.html"><code>FeynGravImportHorndeskiG5</code></a> — <span>All available G5 files; no order argument.</span></li>
+<li><a href="Services/LibraryManagement/FeynGravImportQuadraticGravity.html"><code>FeynGravImportQuadraticGravity</code></a> — <span>QuadraticGravityVertex_j , where j + 2 is the number of graviton legs.</span></li>
+<li><a href="Services/LibraryManagement/FeynGravImportRaritaSchwinger.html"><code>FeynGravImportRaritaSchwinger</code></a> — <span>Imports the classical RS, strict gamma-trace multiplier and crossed-ghost libraries together, from one through n graviton insertions. n defaults to 2 and must be a positive integer.</span></li>
+<li><a href="Services/LibraryManagement/FeynGravImportScalarGaussBonnet.html"><code>FeynGravImportScalarGaussBonnet</code></a> — <span>Files for 2 through n graviton triples; requires n &gt;= 2 .</span></li>
+<li><a href="Services/LibraryManagement/FeynGravImportScalars.html"><code>FeynGravImportScalars</code></a> — <span>Scalar kinetic and potential files for 1 through n graviton pairs.</span></li>
+<li><a href="Services/LibraryManagement/FeynGravImportSUNYM.html"><code>FeynGravImportSUNYM</code></a> — <span>Six Yang–Mills file families: two-, three- and four-gluon, quark–gluon, ghost and gluon–ghost.</span></li>
+<li><a href="Services/LibraryManagement/FeynGravImportVectors.html"><code>FeynGravImportVectors</code></a> — <span>Massive vector, massless vector and vector ghost files through n .</span></li>
+<li><a href="Services/LibraryGeneration/FeynGravLibrariesGeneratorFORMInformation.html"><code>FeynGravLibrariesGeneratorFORMInformation</code></a> — <span>FeynGravLibrariesGeneratorFORMInformation[] calls CalcFormCheck and returns its availability and diagnostic association.</span></li>
+<li><a href="Services/LibraryGeneration/FeynGravLibrariesGeneratorPrintFORMStatus.html"><code>FeynGravLibrariesGeneratorPrintFORMStatus</code></a> — <span>FeynGravLibrariesGeneratorPrintFORMStatus[] calls FeynGravLibrariesGeneratorFORMInformation[], prints the availability and diagnostic association, and returns it.</span></li>
+<li><a href="Services/LibraryManagement/FeynGravLibraryInformation.html"><code>FeynGravLibraryInformation</code></a> — <span>FeynGravLibraryInformation[] returns an association keyed by fully qualified importer names.</span></li>
+<li><a href="Services/LibraryGeneration/GenerateGravitonAxionVector.html"><code>GenerateGravitonAxionVector</code></a> — <span>GenerateGravitonAxionVector[n, opts] generates the scalar-axion–vector interaction libraries for every order from 0 through n .</span></li>
+<li><a href="Services/LibraryGeneration/GenerateGravitonAxionVectorSpecific.html"><code>GenerateGravitonAxionVectorSpecific</code></a> — <span>GenerateGravitonAxionVectorSpecific[n, opts] generates the scalar-axion–vector interaction libraries for exactly n external gravitons: GravitonAxionVectorVertex_n.</span></li>
+<li><a href="Services/LibraryGeneration/GenerateGravitonFermions.html"><code>GenerateGravitonFermions</code></a> — <span>GenerateGravitonFermions[n, opts] generates the Dirac-fermion interaction libraries for every graviton order from 1 through n, calling the same family builders as…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateGravitonFermionsSpecific.html"><code>GenerateGravitonFermionsSpecific</code></a> — <span>GenerateGravitonFermionsSpecific[n, opts] generates the Dirac-fermion interaction libraries for exactly n external gravitons: GravitonFermionVertex_n. n must be an explicit…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateGravitonRaritaSchwinger.html"><code>GenerateGravitonRaritaSchwinger</code></a> — <span>Generates the three spin-3/2 libraries for every graviton order from 1 through the positive integer n , in order: classical RS, multiplier, then crossed ghost coefficient.</span></li>
+<li><a href="Services/LibraryGeneration/GenerateGravitonRaritaSchwingerSpecific.html"><code>GenerateGravitonRaritaSchwingerSpecific</code></a> — <span>For a positive integer n , generates exactly three extensionless files: GravitonRaritaSchwingerVertex_n , GravitonRaritaSchwingerGaugeFixingVertex_n and…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateGravitonScalars.html"><code>GenerateGravitonScalars</code></a> — <span>GenerateGravitonScalars[n, opts] generates the scalar kinetic and scalar potential interaction libraries for every graviton order from 1 through n, calling the same family…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateGravitonScalarsSpecific.html"><code>GenerateGravitonScalarsSpecific</code></a> — <span>GenerateGravitonScalarsSpecific[n, opts] generates the scalar kinetic and scalar potential interaction libraries for exactly n external gravitons: GravitonScalarVertex_n and…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateGravitonSUNYM.html"><code>GenerateGravitonSUNYM</code></a> — <span>GenerateGravitonSUNYM[n, opts] generates the SU(N) Yang-Mills interaction libraries for every graviton order from 1 through n, calling the same family builders as…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateGravitonSUNYMSpecific.html"><code>GenerateGravitonSUNYMSpecific</code></a> — <span>GenerateGravitonSUNYMSpecific[n, opts] generates the SU(N) Yang-Mills interaction libraries for exactly n external gravitons: GravitonQuarkGluonVertex_n, GravitonGluonVertex_n,…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateGravitonVectors.html"><code>GenerateGravitonVectors</code></a> — <span>GenerateGravitonVectors[n, opts] generates the massive-vector, massless-vector and vector-ghost interaction libraries for every graviton order from 1 through n, calling the same…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateGravitonVectorsSpecific.html"><code>GenerateGravitonVectorsSpecific</code></a> — <span>GenerateGravitonVectorsSpecific[n, opts] generates the massive-vector, massless-vector and vector-ghost interaction libraries for exactly n external gravitons:…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateGravitonVertex.html"><code>GenerateGravitonVertex</code></a> — <span>GenerateGravitonVertex[n, opts] generates GravitonVertex_j for j = 1 through n, corresponding to 3 through n + 2 external gravitons. n must be an explicit positive integer.</span></li>
+<li><a href="Services/LibraryGeneration/GenerateGravitonVertexSpecific.html"><code>GenerateGravitonVertexSpecific</code></a> — <span>GenerateGravitonVertexSpecific[n, opts] generates GravitonVertex_n for the general-relativity graviton vertex with n + 2 external gravitons. n is the library order, not the number…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateHorndeskiG2.html"><code>GenerateHorndeskiG2</code></a> — <span>GenerateHorndeskiG2[numberOfScalars, n, opts] generates selected G2 libraries for graviton orders 1 through n. numberOfScalars is an explicit non-negative integer upper bound on…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateHorndeskiG2Specific.html"><code>GenerateHorndeskiG2Specific</code></a> — <span>GenerateHorndeskiG2Specific[a, b, n, opts] generates HorndeskiG2_a_b_n from the uncontracted G2 rule, with n external gravitons and a + 2 b scalar momentum entries. a and b must…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateHorndeskiG3.html"><code>GenerateHorndeskiG3</code></a> — <span>GenerateHorndeskiG3[numberOfScalars, n, opts] generates selected G3 libraries for graviton orders 1 through n. numberOfScalars is an explicit non-negative integer upper bound on…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateHorndeskiG3Specific.html"><code>GenerateHorndeskiG3Specific</code></a> — <span>GenerateHorndeskiG3Specific[a, b, n, opts] generates HorndeskiG3_a_b_n from the uncontracted G3 rule, with n external gravitons and a + 2 b + 1 scalar momentum entries. a and b…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateHorndeskiG4.html"><code>GenerateHorndeskiG4</code></a> — <span>GenerateHorndeskiG4[numberOfScalars, n, opts] generates selected G4 libraries for graviton orders 1 through n. numberOfScalars is an explicit non-negative integer upper bound on…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateHorndeskiG4Specific.html"><code>GenerateHorndeskiG4Specific</code></a> — <span>GenerateHorndeskiG4Specific[a, b, n, opts] generates HorndeskiG4_a_b_n from the uncontracted G4 rule, with n external gravitons and a + 2 b scalar momentum entries. a and b must…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateHorndeskiG5.html"><code>GenerateHorndeskiG5</code></a> — <span>GenerateHorndeskiG5[numberOfScalars, n, opts] generates selected G5 libraries for graviton orders 1 through n. numberOfScalars is an explicit non-negative integer upper bound on…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateHorndeskiG5Specific.html"><code>GenerateHorndeskiG5Specific</code></a> — <span>GenerateHorndeskiG5Specific[a, b, n, opts] generates HorndeskiG5_a_b_n from the uncontracted G5 rule, with n external gravitons and a + 2 b + 1 scalar momentum entries. a and b…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateQuadraticGravityVertex.html"><code>GenerateQuadraticGravityVertex</code></a> — <span>GenerateQuadraticGravityVertex[n, opts] generates QuadraticGravityVertex_j for j = 1 through n, corresponding to 3 through n + 2 external gravitons. n must be an explicit positive…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateQuadraticGravityVertexSpecific.html"><code>GenerateQuadraticGravityVertexSpecific</code></a> — <span>GenerateQuadraticGravityVertexSpecific[n, opts] generates QuadraticGravityVertex_n for the quadratic-gravity graviton vertex with n + 2 external gravitons. n is the library order,…</span></li>
+<li><a href="Services/LibraryGeneration/GenerateScalarGaussBonnet.html"><code>GenerateScalarGaussBonnet</code></a> — <span>GenerateScalarGaussBonnet[n, opts] generates scalar–Gauss–Bonnet libraries for orders 2 through n. n must be an explicit positive integer.</span></li>
+<li><a href="Services/LibraryGeneration/GenerateScalarGaussBonnetSpecific.html"><code>GenerateScalarGaussBonnetSpecific</code></a> — <span>GenerateScalarGaussBonnetSpecific[n, opts] generates ScalarGaussBonnet_n for exactly n external gravitons. n must be an explicit integer at least 2.</span></li>
+</ul>
+<h2 id="rule-construction">Rule construction</h2>
+<ul>
+<li><a href="Services/RuleConstruction/CETensor/CETensor.html"><code>CETensor</code></a> — <span>Averaged perturbative coefficient of Sqrt[-g] times any finite positive number of inverse vierbeins.</span></li>
+<li><a href="Services/RuleConstruction/CETensor/CETensorPlain.html"><code>CETensorPlain</code></a> — <span>Ordered perturbative coefficient of Sqrt[-g] times any finite positive number of inverse vierbeins.</span></li>
+<li><a href="Services/RuleConstruction/CTensorGeneral/CTensorGeneral.html"><code>CTensorGeneral</code></a> — <span>Averaged perturbative coefficient of Sqrt[-g] times a product of inverse metrics.</span></li>
+<li><a href="Services/RuleConstruction/CTensorGeneral/CTensorPlainGeneral.html"><code>CTensorPlainGeneral</code></a> — <span>Ordered coefficient of Sqrt[-g] times a product of zero through seven inverse metrics, without symmetrisation.</span></li>
+<li><a href="Services/RuleConstruction/Contracts.html#public-functions"><code>DummyArray</code></a> — <span>Signature and index requirements for DummyArray.</span></li>
+<li><a href="Services/RuleConstruction/Contracts.html#public-functions"><code>DummyArrayK</code></a> — <span>Signature and index requirements for DummyArrayK.</span></li>
+<li><a href="Services/RuleConstruction/ETensor/ETensor.html"><code>ETensor</code></a> — <span>Perturbative coefficient of the lowered vierbein, averaged over perturbation-pair permutations and flips.</span></li>
+<li><a href="Services/RuleConstruction/ETensor/ETensorPlain.html"><code>ETensorPlain</code></a> — <span>Ordered perturbative coefficient of the lowered vierbein.</span></li>
+<li><a href="Services/RuleConstruction/GammaTensor/GammaTensor.html"><code>GammaTensor</code></a> — <span>Six-index coefficient tensor used to construct the first-order connection.</span></li>
+<li><a href="Services/RuleConstruction/GravitonAxionVectorVertex/GravitonAxionVectorVertex.html"><code>GravitonAxionVectorVertex`GravitonAxionVectorVertex</code></a> — <span>Constructs the two-photon vertex of the covariant axion interaction .</span></li>
+<li><a href="Services/RuleConstruction/GravitonAxionVectorVertex/GravitonAxionVectorVertexUncontracted.html"><code>GravitonAxionVectorVertexUncontracted</code></a> — <span>Constructs the two-photon vertex of the covariant axion interaction .</span></li>
+<li><a href="Services/RuleConstruction/GravitonFermionVertex/GravitonFermionVertex.html"><code>GravitonFermionVertex`GravitonFermionVertex</code></a> — <span>Constructs the torsion-free Dirac coupling using the vierbein and spin connection.</span></li>
+<li><a href="Services/RuleConstruction/GravitonFermionVertex/GravitonFermionVertexUncontracted.html"><code>GravitonFermionVertexUncontracted</code></a> — <span>Constructs the torsion-free Dirac coupling using the vierbein and spin connection.</span></li>
+<li><a href="Services/RuleConstruction/GravitonSUNYM/GravitonFourGluonVertex.html"><code>GravitonFourGluonVertex</code></a> — <span>Constructs the four-gluon coupling to gravitons.</span></li>
+<li><a href="Services/RuleConstruction/GravitonSUNYM/GravitonFourGluonVertexUncontracted.html"><code>GravitonFourGluonVertexUncontracted</code></a> — <span>Constructs the four-gluon coupling to gravitons.</span></li>
+<li><a href="Services/RuleConstruction/GravitonSUNYM/GravitonGluonGhostVertex.html"><code>GravitonSUNYM`GravitonGluonGhostVertex</code></a> — <span>Constructs the gluon–Yang–Mills-ghost coupling.</span></li>
+<li><a href="Services/RuleConstruction/GravitonSUNYM/GravitonGluonGhostVertexUncontracted.html"><code>GravitonGluonGhostVertexUncontracted</code></a> — <span>Constructs the gluon–Yang–Mills-ghost coupling.</span></li>
+<li><a href="Services/RuleConstruction/GravitonSUNYM/GravitonGluonVertex.html"><code>GravitonSUNYM`GravitonGluonVertex</code></a> — <span>Constructs the two-gluon coupling, including the explicit Yang–Mills gauge parameter.</span></li>
+<li><a href="Services/RuleConstruction/GravitonSUNYM/GravitonGluonVertexUncontracted.html"><code>GravitonGluonVertexUncontracted</code></a> — <span>Constructs the two-gluon coupling, including the explicit Yang–Mills gauge parameter.</span></li>
+<li><a href="Services/RuleConstruction/GravitonVectorVertex/GravitonMassiveVectorVertex.html"><code>GravitonVectorVertex`GravitonMassiveVectorVertex</code></a> — <span>Constructs the Proca coupling with two vector index–momentum groups and explicit mass.</span></li>
+<li><a href="Services/RuleConstruction/GravitonVectorVertex/GravitonMassiveVectorVertexUncontracted.html"><code>GravitonMassiveVectorVertexUncontracted</code></a> — <span>Constructs the Proca coupling with two vector index–momentum groups and explicit mass.</span></li>
+<li><a href="Services/RuleConstruction/GravitonSUNYM/GravitonQuarkGluonVertex.html"><code>GravitonSUNYM`GravitonQuarkGluonVertex</code></a> — <span>Constructs the quark–antiquark–gluon coupling.</span></li>
+<li><a href="Services/RuleConstruction/GravitonSUNYM/GravitonQuarkGluonVertexUncontracted.html"><code>GravitonQuarkGluonVertexUncontracted</code></a> — <span>Constructs the quark–antiquark–gluon coupling.</span></li>
+<li><a href="Services/RuleConstruction/RaritaSchwinger.html#interfaces-and-ordering"><code>GravitonRaritaSchwingerGaugeFixingVertex`GravitonRaritaSchwingerGaugeFixingVertex</code></a> — <span>Constructs the gauge-fixing graviton vertex.</span></li>
+<li><a href="Services/RuleConstruction/RaritaSchwinger.html#interfaces-and-ordering"><code>GravitonRaritaSchwingerGaugeFixingVertexUncontracted</code></a> — <span>Constructs the gauge-fixing graviton vertex before contraction.</span></li>
+<li><a href="Services/RuleConstruction/RaritaSchwinger.html#interfaces-and-ordering"><code>GravitonRaritaSchwingerGhostVertex`GravitonRaritaSchwingerGhostVertex</code></a> — <span>Constructs the spinor-ghost graviton vertex.</span></li>
+<li><a href="Services/RuleConstruction/RaritaSchwinger.html#interfaces-and-ordering"><code>GravitonRaritaSchwingerGhostVertexUncontracted</code></a> — <span>Constructs the spinor-ghost graviton vertex before contraction.</span></li>
+<li><a href="Services/RuleConstruction/RaritaSchwinger.html#interfaces-and-ordering"><code>GravitonRaritaSchwingerVertex`GravitonRaritaSchwingerVertex</code></a> — <span>Constructs the classical spin-3/2 graviton vertex.</span></li>
+<li><a href="Services/RuleConstruction/RaritaSchwinger.html#interfaces-and-ordering"><code>GravitonRaritaSchwingerVertexUncontracted</code></a> — <span>Constructs the classical spin-3/2 graviton vertex before contraction.</span></li>
+<li><a href="Services/RuleConstruction/GravitonScalarVertex/GravitonScalarPotentialVertex.html"><code>GravitonScalarVertex`GravitonScalarPotentialVertex</code></a> — <span>Constructs the scalar-potential coupling with the explicit signed action coefficient.</span></li>
+<li><a href="Services/RuleConstruction/GravitonScalarVertex/GravitonScalarPotentialVertexUncontracted.html"><code>GravitonScalarPotentialVertexUncontracted</code></a> — <span>Constructs the scalar-potential coupling with the explicit signed action coefficient.</span></li>
+<li><a href="Services/RuleConstruction/GravitonScalarVertex/GravitonScalarVertex.html"><code>GravitonScalarVertex`GravitonScalarVertex</code></a> — <span>Constructs the minimal two-scalar coupling, including the explicit scalar mass.</span></li>
+<li><a href="Services/RuleConstruction/GravitonScalarVertex/GravitonScalarVertexUncontracted.html"><code>GravitonScalarVertexUncontracted</code></a> — <span>Constructs the minimal two-scalar coupling, including the explicit scalar mass.</span></li>
+<li><a href="Services/RuleConstruction/GravitonSUNYM/GravitonThreeGluonVertex.html"><code>GravitonThreeGluonVertex</code></a> — <span>Constructs the three-gluon coupling to gravitons.</span></li>
+<li><a href="Services/RuleConstruction/GravitonSUNYM/GravitonThreeGluonVertexUncontracted.html"><code>GravitonThreeGluonVertexUncontracted</code></a> — <span>Constructs the three-gluon coupling to gravitons.</span></li>
+<li><a href="Services/RuleConstruction/GravitonVectorVertex/GravitonVectorGhostVertex.html"><code>GravitonVectorVertex`GravitonVectorGhostVertex</code></a> — <span>Constructs the coupling of gravity to the Abelian-vector Faddeev–Popov ghosts.</span></li>
+<li><a href="Services/RuleConstruction/GravitonVectorVertex/GravitonVectorGhostVertexUncontracted.html"><code>GravitonVectorGhostVertexUncontracted</code></a> — <span>Constructs the coupling of gravity to the Abelian-vector Faddeev–Popov ghosts.</span></li>
+<li><a href="Services/RuleConstruction/GravitonVectorVertex/GravitonVectorVertex.html"><code>GravitonVectorVertex`GravitonVectorVertex</code></a> — <span>Constructs the massless Abelian-vector coupling, including an explicit gauge parameter after the vector legs.</span></li>
+<li><a href="Services/RuleConstruction/GravitonVectorVertex/GravitonVectorVertexUncontracted.html"><code>GravitonVectorVertexUncontracted</code></a> — <span>Constructs the massless Abelian-vector coupling, including an explicit gauge parameter after the vector legs.</span></li>
+<li><a href="Services/RuleConstruction/GravitonVertex/GravitonVertex.html"><code>GravitonVertex`GravitonVertex</code></a> — <span>Constructs the conventional Einstein–Hilbert graviton interaction from one flat list of index–index–momentum triples, including quadratic order as allowed by the source contract.</span></li>
+<li><a href="Services/RuleConstruction/GravitonVertex/GravitonVertexUncontracted.html"><code>GravitonVertexUncontracted</code></a> — <span>Constructs the conventional Einstein–Hilbert graviton interaction from one flat list of index–index–momentum triples, including quadratic order as allowed by the source contract.</span></li>
+<li><a href="Services/RuleConstruction/GravitonSUNYM/GravitonYMGhostVertex.html"><code>GravitonSUNYM`GravitonYMGhostVertex</code></a> — <span>Constructs the Yang–Mills ghost coupling to gravity; each ghost is specified by incoming momentum and adjoint colour.</span></li>
+<li><a href="Services/RuleConstruction/GravitonSUNYM/GravitonYMGhostVertexUncontracted.html"><code>GravitonYMGhostVertexUncontracted</code></a> — <span>Constructs the Yang–Mills ghost coupling to gravity; each ghost is specified by incoming momentum and adjoint colour.</span></li>
+<li><a href="Services/RuleConstruction/HorndeskiG2/HorndeskiG2.html"><code>HorndeskiG2`HorndeskiG2</code></a> — <span>Constructs the G2 monomial interaction with unit monomial coupling.</span></li>
+<li><a href="Services/RuleConstruction/HorndeskiG2/HorndeskiG2Uncontracted.html"><code>HorndeskiG2Uncontracted</code></a> — <span>Constructs the G2 monomial interaction with unit monomial coupling.</span></li>
+<li><a href="Services/RuleConstruction/HorndeskiG3/HorndeskiG3.html"><code>HorndeskiG3`HorndeskiG3</code></a> — <span>Constructs the G3 monomial interaction with unit monomial coupling.</span></li>
+<li><a href="Services/RuleConstruction/HorndeskiG3/HorndeskiG3Uncontracted.html"><code>HorndeskiG3Uncontracted</code></a> — <span>Constructs the G3 monomial interaction with unit monomial coupling.</span></li>
+<li><a href="Services/RuleConstruction/HorndeskiG4/HorndeskiG4.html"><code>HorndeskiG4`HorndeskiG4</code></a> — <span>Constructs the G4 monomial interaction with unit monomial coupling.</span></li>
+<li><a href="Services/RuleConstruction/HorndeskiG4/HorndeskiG4Uncontracted.html"><code>HorndeskiG4Uncontracted</code></a> — <span>Constructs the G4 monomial interaction with unit monomial coupling.</span></li>
+<li><a href="Services/RuleConstruction/HorndeskiG5/HorndeskiG5.html"><code>HorndeskiG5`HorndeskiG5</code></a> — <span>Constructs the G5 monomial interaction with unit monomial coupling.</span></li>
+<li><a href="Services/RuleConstruction/HorndeskiG5/HorndeskiG5Uncontracted.html"><code>HorndeskiG5Uncontracted</code></a> — <span>Constructs the G5 monomial interaction with unit monomial coupling.</span></li>
+<li><a href="Services/RuleConstruction/Contracts.html#public-functions"><code>indexArraySymmetrization</code></a> — <span>Signature and index requirements for indexArraySymmetrization.</span></li>
+<li><a href="Services/RuleConstruction/Contracts.html#public-functions"><code>indexArraySymmetrization3</code></a> — <span>Signature and index requirements for indexArraySymmetrization3.</span></li>
+<li><a href="Services/RuleConstruction/ITensor/ITensor.html"><code>ITensor</code></a> — <span>Cyclic metric product eta(sigma1,rho2) ... eta(sigman,rho1) , averaged over permutations of the index pairs and swaps within each pair.</span></li>
+<li><a href="Services/RuleConstruction/ITensor/ITensorPlain.html"><code>ITensorPlain</code></a> — <span>Ordered cyclic metric product eta(sigma1,rho2) ... eta(sigman,rho1) .</span></li>
+<li><a href="Services/RuleConstruction/Contracts.html#public-functions"><code>MTDWrapper</code></a> — <span>Signature and index requirements for MTDWrapper.</span></li>
+<li><a href="Services/RuleConstruction/QuadraticGravityVertex/QuadraticGravityVertex.html"><code>QuadraticGravityVertex`QuadraticGravityVertex</code></a> — <span>Constructs the Einstein–Hilbert plus curvature-squared graviton rule with explicit mass parameters m0 and m2.</span></li>
+<li><a href="Services/RuleConstruction/ScalarGaussBonnet/ScalarGaussBonnet.html"><code>ScalarGaussBonnet`ScalarGaussBonnet</code></a> — <span>Constructs the scalar–Gauss–Bonnet curvature contribution with at least two graviton legs.</span></li>
+<li><a href="Services/RuleConstruction/QuadraticGravityVertex/VertexRicciSquare.html"><code>VertexRicciSquare</code></a> — <span>Constructs the Ricci-tensor-squared contribution used by the quadratic-gravity rule; it does not by itself add the full quadratic-gravity mass coefficients.</span></li>
+</ul>
+<h2 id="installation-and-package-information">Installation and package information</h2>
+<ul>
+<li><a href="Services/PackageInformation/DisplayInitializationMessages.html"><code>DisplayInitializationMessages</code></a> — <span>DisplayInitializationMessages[] reprints the FeynGrav introduction and returns Null .</span></li>
+<li><a href="Services/PackageInformation/FeynGravCommands.html"><code>FeynGravCommands</code></a> — <span>FeynGravCommands[] prints the main command list and returns Null .</span></li>
+<li><a href="Services/PackageInformation/FeynGravConventions.html"><code>FeynGravConventions</code></a> — <span>Prints a fully visible, static report and returns Null .</span></li>
+<li><a href="Services/PackageInformation/FeynGravHowToCite.html"><code>FeynGravHowToCite</code></a> — <span>FeynGravHowToCite[] prints the FeynGrav publications to cite for the version and features used, with reference links, then returns Null.</span></li>
+<li><a href="Services/PackageInformation/FeynGravInitialized.html"><code>FeynGravInitialized</code></a> — <span>This flag becomes True when all required companions and default library orders finish loading.</span></li>
+<li><a href="Services/Installation/InstallFeynGrav.html"><code>InstallFeynGrav</code></a> — <span>Downloads, validates and installs a FeynGrav archive.</span></li>
+</ul></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#calculation-and-integral-reduction">Calculation and integral reduction</a></li>
+<li><a href="#calculation-and-service-options">Calculation and service options</a></li>
+<li><a href="#models-and-interaction-rules">Models and interaction rules</a></li>
+<li><a href="#fields-parameters-and-conventions">Fields, parameters and conventions</a></li>
+<li><a href="#polarisations-and-projectors">Polarisations and projectors</a></li>
+<li><a href="#feynarts-diagram-generation">FeynArts diagram generation</a></li>
+<li><a href="#library-generation-and-management">Library generation and management</a></li>
+<li><a href="#rule-construction">Rule construction</a></li>
+<li><a href="#installation-and-package-information">Installation and package information</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

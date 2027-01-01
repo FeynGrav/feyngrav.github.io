@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="PolarizationVectorD · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>PolarizationVectorD · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="polarizationvectord">PolarizationVectorD</h1>
+<p class="source-links"><a href="index.html">Group overview</a> · <a href="../../index.html">Documentation index</a></p>
+<p><strong>Symbol:</strong> <code>FeynGrav`PolarizationVectorD</code>. <strong>Baseline:</strong> 5.0.0.</p>
+<p>D-dimensional <code>Pair[LorentzIndex[mu,D], Momentum[Polarization[p,phase,...],D]]</code>.</p>
+<h2 id="syntax-and-arguments">Syntax and arguments</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">PolarizationVectorD[p, mu, phase : I, opts]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Momentum comes first. <code>p</code>, <code>mu</code> and <code>nu</code> (where present) must be standalone symbols. The optional positional phase defaults to <code>I</code>; pass <code>I</code> or <code>-I</code>. The latter denotes complex conjugation, not a helicity or multiplicative factor.</p>
+<h2 id="options-and-result">Options and result</h2>
+<p>The sole option is <a href="../Options/Transversality.html"><code>Transversality</code></a>. A value in the call takes precedence over this command’s own <code>SetOptions</code> setting. Inspect it with <code>Options[PolarizationVectorD]</code>. The initial value <code>Automatic</code> leaves the option out of <code>Polarization</code>, so FeynCalc's current default applies (initially <code>False</code>). A Boolean choice overrides that default.</p>
+<p><code>Transversality -&gt; True</code> imposes a zero momentum–polarisation contraction only. It does not impose mass shell, null polarisation or normalisation. A factorised spin-2 tensor is transverse and traceless for a nonzero massless on-shell momentum when the underlying vector is transverse and null. The D-dimensional shortcut is not a complete polarisation basis.</p>
+<h2 id="example">Example</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`
+PolarizationVectorD[p, mu, -I, Transversality -&gt; True]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>No vertex library is required. Unmatched patterns can remain unevaluated rather than returning <code>Failure</code>. The four-dimensional <code>PolarizationVector</code> is supplied by FeynCalc, not introduced by FeynGrav.</p>
+<p>See <a href="index.html">the group overview</a> and <a href="../../Conventions.html">common polarisation conventions</a>.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#syntax-and-arguments">Syntax and arguments</a></li>
+<li><a href="#options-and-result">Options and result</a></li>
+<li><a href="#example">Example</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

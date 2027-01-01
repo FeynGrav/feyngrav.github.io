@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="FeynGrav 5.0.0 release notes · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>FeynGrav 5.0.0 release notes · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="assets/manual.css" rel="stylesheet"/>
+<script defer="" src="assets/manual.js"></script>
+<script defer="" src="assets/math-config.js"></script>
+<script defer="" src="assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="index.html" data-index="assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="GettingStarted.html">Getting started</a></li>
+<li><a href="UserGuide.html">User guide</a></li>
+<li><a href="Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="Topics.html">Commands by subject</a></li>
+<li><a href="Symbols.html">Alphabetical index</a></li>
+<li><a href="Models.html">Physical models</a></li>
+<li><a href="Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="Examples/index.html">Worked examples</a></li>
+<li><a href="Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="ScientificScope.html">Scientific scope</a></li>
+<li><a aria-current="page" href="ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="ReleaseNotes-5.0.0.html">Release notes</a></nav>
+<article><h1 id="feyngrav-500-release-notes">FeynGrav 5.0.0 release notes</h1>
+<p class="source-links"><a href="index.html">Documentation index</a> · <a href="GettingStarted.html">Getting started</a></p>
+<p>These notes describe the changes since <a href="ReleaseNotes-4.2.0.html">FeynGrav 4.2.0</a>, including the supported domains, compatibility changes and results that need recomputing.</p>
+<h2 id="loading-packages-and-libraries">Loading packages and libraries</h2>
+<p>FeynGrav checks that each required companion actually finishes loading. A failed or aborted initialisation restores the caller’s context and leaves <code>FeynGrav`FeynGravInitialized</code> false. After repairing a damaged file, retry the load with <code>Get["FeynGrav`"]</code>.</p>
+<p>Library imports check file integrity and the structure of the vertex. If an import fails, the affected family retains its previous definitions and import records. When adding an order from the current generator, include its matching checksum. See <a href="UserGuide.html#Interaction%20libraries">interaction libraries</a>.</p>
+<p>All thirteen library importers now return <code>Failure["InvalidImportArguments", …]</code> for malformed calls. For example, a Horndeski importer accepts options only. Code that tested for an unevaluated call can use <code>FailureQ</code>. See <a href="Services/LibraryManagement/index.html#argument-errors">argument errors</a> for the other failure tags.</p>
+<p>The three polarisation wrappers now inherit the current FeynCalc <code>Polarization</code> setting when <code>Transversality -&gt; Automatic</code>. A wrapper’s own Boolean default takes precedence over that inherited setting. An explicit Boolean option on a call takes precedence over both. Check saved calculations that relied on <code>SetOptions</code> with these wrappers and recompute affected contractions. See the <a href="Reference.html#Conventions%20report">conventions report</a>.</p>
+<p><a name="Cheung–Remmen cubic vertices"></a></p>
+<h2 id="cheungremmen-cubic-vertices">Cheung–Remmen cubic vertices</h2>
+<p>Recompute diagrams that use these three direct commands. The 5.0.0
+Feynman rules include <span class="arithmatex">\(i\)</span> times the labelled derivative of the
+<a href="https://arxiv.org/html/2510.17320v3#S3.EGx94">coordinate action, Eqs. (94)–(96)</a>
+with incoming waves <span class="arithmatex">\(e^{ip\cdot x}\)</span>. The table compares the complete
+returned tensors, using the same arguments in both versions.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>5.0.0 result relative to 4.2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GravitonVertexCRhhh</code></td>
+<td>Multiply by <span class="arithmatex">\(i\)</span></td>
+</tr>
+<tr>
+<td><code>GravitonVertexCRBhh</code></td>
+<td>Multiply by <span class="arithmatex">\(-i\)</span></td>
+</tr>
+<tr>
+<td><code>GravitonVertexCRBBh</code></td>
+<td>Multiply by <span class="arithmatex">\(2i\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>These factors describe the change already included in 5.0.0. Remove any
+manual compensation for the old factors. A sum of diagrams with different
+vertex content can require different corrections term by term.
+The cubic argument order, cubic coupling powers and conventional GR libraries are unchanged.
+See the <a href="Models/GeneralRelativity/CheungRemmen/index.html#Cubic%20rules">field definitions and verification limits</a>.</p>
+<p>The <a href="Models/GeneralRelativity/CheungRemmen/GravitonPropagatorCR.html">CR graviton propagator</a>
+now includes the inverse kinetic prefactor <span class="arithmatex">\(\kappa^{D-4}\)</span>. Recompute
+dimensionally continued exchanges and remove any manual correction for this
+factor. At <span class="arithmatex">\(D=4\)</span> the prefactor is one. The auxiliary propagator is unchanged
+by this normalisation correction.</p>
+<h2 id="yangmills-signs-and-saved-calculations">Yang–Mills signs and saved calculations</h2>
+<p>Reimport the one- and two-graviton <strong>three-gluon</strong> libraries, then recompute
+amplitudes using those direct vertices. The native <code>GR-SU-N-Yang-Mills</code> model
+corrects the <strong>gluon–ghost</strong> contacts with zero, one and two gravitons.
+Regenerate affected native amplitudes from the updated model. The native
+three-gluon vertices, ordinary direct ghost rule and ghost kinetic terms
+retain their signs. Do not compensate by changing the overall coupling.
+See <a href="Models/YangMills/NativeModel.html#momentum-routing-and-ghost-order">momentum routing and ghost order</a>.</p>
+<h2 id="checks-before-reusing-symbolic-results">Checks before reusing symbolic results</h2>
+<ul>
+<li>Rebuild products of <a href="Services/RuleConstruction/Contracts.html">uncontracted rules</a>
+  if two vertices shared an internal index. Use a separate call for each
+  vertex. When reusing a saved expression, rename its dummy indices first.
+  This also applies to summed colour indices in custom four-gluon libraries.</li>
+<li>Recompute vertices or propagators built with specialised contraction,
+  conversion or dimension defaults. In particular, check open quark lines,
+  Yang–Mills contacts with repeated labels and terms proportional to <code>D - 4</code>.
+  Recreate any <a href="Services/LibraryGeneration/Guide.html">custom libraries</a>
+  generated with assigned formal momenta or a fixed dimension.</li>
+<li>Rebuild amplitudes constructed with modified FeynArts model definitions,
+  gauge substitutions or scalar products on temporary momentum labels.
+  The <a href="Services/FeynArtsIntegration/FeynGravCreateAmplitude.html">amplitude bridge</a>
+  checks model state before reuse. Run it in a fresh kernel if the model changed.</li>
+<li>
+<p>Revisit <a href="Services/Options/EvaluateIntegrals.html">scalar integrals</a> and
+  <a href="Services/Options/ResultPart.html">pole terms</a> affected by dimension inference
+  inside saved coefficients, external propagators, Casimir identities or
+  trace normalisations. An assigned inverse must be defined before cancellation.
+  For example, apply <code>x != 0</code> when an invariant uses <code>1/x</code> and take any limit
+  separately. Check that the chosen assumptions really hold in the calculation.</p>
+</li>
+<li>
+<p>Recompute Laurent and IR coefficients when a routed scalar product or
+  a kinematic equality changes the leading regulator power. Check
+  <a href="Services/Options/Assumptions.html">the assumptions</a> at fixed kinematics.</p>
+</li>
+<li>A represented integral in an inherited <code>TraceOfOne</code> counts towards the
+  same <a href="Services/Options/ResultPart.html">one-loop restrictions</a> as an explicit
+  value. Recompute affected pole terms.</li>
+<li>For a dimensional monomial with more than two rank-four epsilon tensors,
+  the <a href="Services/Calculation/Guide.html#Lorentz%20Levi-Civita%20tensors">exporter</a>
+  refuses the ambiguous pairing. Revisit such results with an explicit
+  prescription. Taking a four-dimensional limit early can lose finite terms.</li>
+<li>Rebuild pure-GR trees if a saved <code>FCFAConvert</code> index-name list could
+  have replaced a momentum label. The <a href="Services/FeynArtsIntegration/FeynGravCreateAmplitude.html">tree bridge</a>
+  now fixes its conversion options.</li>
+</ul>
+<h2 id="axionphoton-contact-correction">Axion–photon contact correction</h2>
+<p>The covariant action <span class="arithmatex">\(+\theta\int d^4x\,\sqrt{-g}\,a F_{\mu\nu}\widetilde F^{\mu\nu}/4\)</span> is metric independent at fixed <span class="arithmatex">\(a,A_\mu\)</span>. The previous one- and two-graviton contacts came from varying the determinant while holding the upper epsilon fixed. The corrected libraries give zero at both orders. <code>FeynGravImportAxionVectorVertex[0]</code> makes the original flat axion–photon rule available through the main package, and the default import includes all three shipped orders.</p>
+<p>Recompute results that used any direct graviton contact from this interaction. This includes cancellations involving a contact diagram. Flat-only calculations retain their value at the same <code>theta</code>. When matching the literal coefficient <span class="arithmatex">\(\lambda\)</span> in <em>FeynGrav 3.0</em>, Eq. (69), use <span class="arithmatex">\(\theta=2\lambda\)</span>. Regenerate private axion libraries from the corrected constructor and reimport before recalculating. <a href="Models/AxionVector/index.html">Axion action and worked calls</a></p>
+<h2 id="migration-from-pre-release-numerical-integration">Migration from pre-release numerical integration</h2>
+<p>FeynGrav 5.0.0 limits <a href="Services/Options/EvaluateIntegrals.html">integral evaluation</a>
+to analytic formulas. If you used a pre-release v5 build, remove
+<code>IntegralEvaluationMethod -&gt; "Numerical"</code> and the <code>WorkingPrecision</code>,
+<code>AccuracyGoal</code> and <code>PrecisionGoal</code> options from <code>FeynGravSimplify</code> calls
+and defaults. These settings are rejected even when evaluation is disabled.
+There is no automatic replacement or numerical fallback.</p>
+<p>Use <code>Automatic</code> or <code>"Native"</code> for supported Laurent and <code>"ExactD"</code> results.
+For a decimal approximation, apply <code>N</code> to the analytic answer after substituting
+values within its domain. For example, with <code>a</code> and <code>eps</code> unassigned, the
+following evaluates the finite tadpole coefficient at squared mass <code>3</code>.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">series = FeynGravSimplify[A0[a],
+  EvaluateIntegrals -&gt; {eps, 0, 0}, Assumptions -&gt; a &gt; 0];
+If[FailureQ[series], series, N[SeriesCoefficient[series, 0] /. a -&gt; 3, 20]]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Unsupported kinematics and unavailable regulator orders still return <code>Failure</code>.
+See the <a href="Compatibility.html#updating-pre-release-integral-calls">migration instructions and expected result</a>.</p>
+<h2 id="native-analytic-master-evaluation">Native analytic master evaluation</h2>
+<p>Explicit integral evaluation no longer calls Package-X/FeynHelpers. Automatic
+and Native use supported native formulas; the former PackageX selector is
+refused before FORM starts. Domains outside the proved native coverage fail
+explicitly rather than requiring installation.</p>
+<p>Timelike B0 also supports unequal positive masses and one massless line, with
+normal/pseudothreshold limits and the causal imaginary part. These new branches
+supply poles and finite terms; additional regulator depth is not inferred.</p>
+<p>Native C0 evaluation now includes one-mass collinear triangles and their
+direct soft endpoints, and massive soft exchange at spacelike/zero transfer.
+Their pole and finite coefficients are checked with parameter moments and
+Beta/Gamma limits; the separate IR selector keeps its declared coverage.</p>
+<p>Finite massive Euclidean C0/D0 now have native projective dilogarithm
+expressions, including formerly adapter-only examples, massless internal
+endpoints and direct coincident-root limits. Negative pair invariants and proved
+projective charts define the supported domain. No imaginary-part projection
+or numerical fallback is used.</p>
+<p>The finite Euclidean formulas now also accept null pair invariants when all
+internal masses are positive, subject to their existing chart guards. A direct
+parameter primitive handles the equal-mass C0(0,s,s) spacelike limit. Massless
+infrared cases keep their separate conditions.</p>
+<p>Massive triangles with one timelike and two spacelike pair invariants now
+have a guarded finite native continuation below, at and above the normal
+pair threshold. Explicit generalized-dilogarithm corrections preserve the
+causal imaginary part, checked independently with simplex logarithms and cut
+residues. Multiple-cut and unresolved charts remain outside this branch.</p>
+<p>The one-timelike-pair massive triangle also accepts one or two null remaining
+pair invariants, including unequal masses and normal-threshold boundaries.
+The same causal formula and chart/order guards apply; no numerical limiting
+substitution is used.</p>
+<p>Positive-mass boxes with one timelike and five spacelike pair invariants now
+have a finite causal expression below, at and above the normal threshold,
+with positive Cayley determinant and resolved real projective roots.
+Independent polynomial-log integrals and cut residues check the generalized-
+dilogarithm branches and all propagator permutations.</p>
+<p>These positive-mass triangle and box charts now permit several simultaneous
+normal cuts. Box roots retain their distinct causal boundary sides and the
+associated residues. Nonpositive opposing pairs and noncoincident boundaries
+remain required. The positive-mass box also accepts a negative nonzero Cayley
+determinant: nonreal auxiliary roots use exact generalized-dilogarithm branch
+corrections. This does not allow complex masses or unresolved projective charts.
+Unknown root sides and further exceptional limits are refused.</p>
+<p>Finite massive C0 also supports three positive real invariants with positive
+Gram determinant, nonzero stationary value T and resolved causal branches.
+The formula preserves the logarithm phases on both sides of T=0; the T=0 point
+itself is excluded. Independent simplex integration checks complete complex
+values, supplemented by boundary identities and serial/TFORM public comparisons.
+No additional positive epsilon orders or general exceptional-limit continuation
+are inferred. See the <a href="Services/Options/EvaluateIntegrals.html#native-laurent-coverage">analytic coverage and verification contract</a>.</p>
+<p>Explicit evaluation of already represented scalar masters preserves invalid
+reduction-option values for normal validation; bypassing redundant reduction
+does not silently accept invalid settings.</p>
+<p>One-mass collinear triangles now retain the causal single pole and finite
+coefficient when their non-null invariants cross the mass threshold. Separate
+logarithm and dilogarithm boundary values are checked by independently
+subtracted parameter moments. Direct soft-endpoint continuation includes the
+double pole and its finite Gamma/scale contributions; the dilogarithm boundary
+there is distinguished from that of the generic branch.</p>
+<p>Equal-mass triangles with one null and two equal invariants now have a direct
+finite continuation below and above the normal threshold. The causal imaginary
+part follows from both parameter roots; the exact coincident threshold is
+explicitly excluded instead of using singular substitutions.</p>
+<p>One-cut positive-mass boxes also accept null remaining pair invariants when
+the determinant and projective chart are resolved. Unequal masses and normal
+thresholds are included. Existing compact equal-mass scattering expressions
+keep their priority on overlapping inputs.</p>
+<p>The physical massless on-shell box now accepts all consistent propagator
+relabellings, using the same separately continued channel logarithms and
+finite-order formula. This corrects an ordering-dependent native-domain refusal.</p>
+<p>Massless boxes now have a guarded common-phase continuation to nonnegative
+pair invariants. Pole-generated finite phase terms are retained. Consistent
+propagator relabellings of the all-null box use the existing formula instead
+of failing solely because of argument order.</p>
+<p>Massless boxes with up to three non-null external legs now also support
+mixed-sign real invariants with proved signs and resolved product winding.
+Individual causal logarithms and dilogarithm continuation retain branch terms.
+Unknown winding and exceptional denominators remain explicit refusals; the
+four-non-null-leg case uses a separate finite formula for six real nonzero
+invariants and nonzero Cayley determinant. It retains real-root boundary sides
+and complex-root branch corrections; unresolved and exceptional cases fail.</p>
+<p>Finite boxes with one or two positive squared masses and other lines massless
+now have a native causal formula for six real nonzero pair invariants and a
+resolved nonzero-Cayley chart. It preserves phase and root-side information;
+null-distance infrared endpoints remain separate.</p>
+<p>Zero-invariant C0/D0 with unequal nonnegative masses and at most one massless
+line now use finite logarithmic divided differences with direct repeated-mass
+limits. Existing equal-mass Gamma and separately supported infrared branches
+are preserved; unknown mass relations remain explicit failures.</p>
+<p>Zero-invariant D0 with two or three massless lines and positive remaining
+masses now supplies its infrared pole and finite term. Independent Beta and
+parameter integrals verify the finite evanescent contributions and zero UV
+projection; the entirely scaleless box is excluded.</p>
+<p>A one-mass collinear D0 family now supplies its single IR pole and finite
+coefficient for one null leg and five spacelike invariants. Independent
+parameter subtraction checks the pole and finite normalization. Direct
+one-mass soft/collinear limits add their double-pole patterns, including four
+null external legs, with independent dimension-recurrence checks.</p>
+<p>Adjacent two-mass infrared D0 families now include their below-threshold pole
+and finite terms, with direct zero-invariant and equal-mass limits. Independent
+dimension recurrences check the coefficients; unknown cuts and singular
+relations remain explicit failures.</p>
+<p>Soft D0 families with opposite massive lines or three massive lines now
+supply single infrared poles and finite terms in their declared real domains.
+Equal-mass and regular zero-invariant endpoints are checked independently;
+pseudothreshold and physical-cut extensions are not assumed.</p>
+<p>An equal-mass D0 with four null external legs now supports its declared
+physical scattering region below, at and above the normal threshold. Explicit
+dilogarithm boundary values preserve the causal imaginary part; independent
+parameter integrals check it. Generic unequal-mass physical continuation and
+additional regulator orders remain outside this branch.</p>
+<p>Massless off-shell C0 now includes positive and zero discriminants in the
+spacelike region, and causal finite continuations for individually proved real
+nonzero invariant signs. The explicit logarithm phases preserve the imaginary
+parts; no real-part projection is used. Massless-internal D0 adds spacelike non-null external legs,
+including finite four-leg boxes and the documented infrared-divergent patterns.
+Independent parameter and recurrence checks preserve the measure and pole
+normalization; unsupported continuations and insufficient orders fail explicitly.</p>
+<p>The massless C0 triangle with one null external invariant now has native pole
+and finite terms for proved real sign domains, including the equal-invariant
+limit. Represented scalar masters are preserved before analytic evaluation, so
+an unnecessary second reduction cannot replace this supported limit with an
+unresolved coefficient. Raw/tensor reduction and default symbolic calculation
+retain their contracts. See <a href="Services/Options/EvaluateIntegrals.html">the evaluation guide</a>.</p>
+<h2 id="one-loop-infrared-poles">One-loop infrared poles</h2>
+<p>The explicit <a href="Services/Calculation/InfraredPoles.html">IR mode</a> returns classified
+single/double poles in supported unit-power one-loop families, with regular
+complete multipliers and explicit branch assumptions. FORM now expands and
+collects both pole coefficients on certified jobs, retaining the first derivative
+of a double-pole multiplier. An explicit IR request preserves the IR pole of a
+retained scaleless integral for either Boolean <code>DropScaleless</code> setting.
+Independent parameter
+moments, selected Package-X comparisons and tensor denominator identities check
+the implemented triangle and on-shell massless box domains. Serial FORM and
+TFORM, evanescent coefficients, scale convolution and cancellation are checked.
+This does not provide arbitrary mass/kinematic continuation, repeated-power IR
+extraction, general multiloop poles or a complete UV/IR/finite split.</p>
+<h2 id="models-and-rule-generation">Models and rule generation</h2>
+<p>Version 5.0.0 adds the Dirac spin-3/2 sector, a massive Compton scattering example and improvements to the geometric helpers used to construct rules. The following sections give the orders and amplitudes checked for each addition.</p>
+<p>The unified calculation interface, one-loop coefficient/master reduction,
+scalar and Yang–Mills models, native quadratic gravity and optional native GR
+quintic workflow belong to the inherited baseline. Consult the
+<a href="ReleaseNotes-4.2.0.html">4.2.0 release notes</a> for their introduction and limits.</p>
+<h2 id="unified-complete-calculation-command">Unified complete-calculation command</h2>
+<p>The public <code>CalcFormCalculate</code> command has been removed without an alias.
+Use <a href="Services/Calculation/FeynGravSimplify.html"><code>FeynGravSimplify</code></a>. Its existing
+<code>PaVeToABCD -&gt; True</code> default returns supported named integrals; choose <code>False</code>
+when retaining the old raw PaVe representation. Move old calculation defaults
+and retained-files message selectors to the surviving command, then restart
+the kernel. See the <a href="Services/Calculation/CalcFormCalculate.html">migration guide</a>.</p>
+<p>Standalone conversion/check/install commands remain available. Library
+construction, the FeynArts adapter and staged benchmarks use explicit FORM
+settings and retain their previous raw representation. The runtime algorithms,
+mathematical conventions, failure payloads and process ownership are preserved.</p>
+<h2 id="calculation-timing-and-error-messages">Calculation timing and error messages</h2>
+<p><a href="Services/Options/ShowTiming.html"><code>ShowTiming -&gt; True</code></a> now reports separate
+export, backend execution and import wall times, along with performed analytic
+stages and an independently measured total. The backend interval includes
+process communication and cleanup, not just FORM algebra. Input construction
+before entry and notebook rendering after return are outside the displayed
+intervals. <a href="Services/Options/ShowProgress.html"><code>ShowProgress</code></a> remains independent;
+final completion follows requested integral evaluation and PaVe conversion.</p>
+<p>Failed <code>FeynGravSimplify</code> calls emit a concise native Wolfram message identifying
+the operation, known cause and an existing diagnostic location when available.
+The original <code>Failure</code> data is preserved. No new option, automatic retry or
+backend fallback is introduced. Messages obey native suppression and are
+independent of progress/timing flags; the final summary follows the existing
+total-time interval. Code using <code>Check</code> can now detect this summary and return
+its own fallback. Use <code>FailureQ</code> when testing the returned result, and follow
+the <a href="Services/Calculation/Guide.html#error-messages-and-returned-failures">Quiet/Check guidance</a>.</p>
+<p>Successful results retain their existing warnings and retained-file notices.
+A valid partial reduction is not a failed call. Early refusals may create no
+files, and later analytic/conversion failures can occur after full-job cleanup;
+see <a href="Services/Calculation/SavedFiles.html">saved diagnostics</a>.
+Focused message, option, loading, cancellation and small serial FORM/TFORM checks
+preserve the tested mathematical outputs and failure payloads. They add no
+full-amplitude or cross-platform validation claim and do not change the documented
+native process-I/O cancellation limits.</p>
+<h2 id="explicit-one-loop-uv-poles">Explicit one-loop UV poles</h2>
+<p><a href="Services/Options/ResultPart.html"><code>ResultPart -&gt; "UV"</code></a> selects the complete
+classified one-loop UV pole terms in <code>FeynGravSimplify</code>. The <code>All</code> default
+preserves ordinary calculations. The UV mode accepts supported raw integrands
+and represented tensor/named integrals, collects their full coefficients and
+removes finite remnants after pole cancellation. Output uses FeynCalc's
+<code>EpsilonUV = D-4</code> convention; raw integrations retain the existing <code>I Pi^2</code>
+normalisation. Either Boolean <code>DropScaleless</code> value is accepted: UV extraction
+locally preserves scaleless pole information before projection, including on
+conservative fallback paths. Ordinary <code>All</code> uses the requested dropping policy.
+A zero discarded before entry cannot
+be recovered.</p>
+<p>Eligible UV calls now prune finite tensor sectors before enumeration and
+substitute exact residues in FORM before import. Saved linear integral
+expressions also use early residue assembly. Conservative regularity checks and
+bounded planning retain the existing path when early selection is not justified.</p>
+<p>UV residue import also handles rational dimension coefficients from graviton
+contractions. Certified residues use their scalar coefficient at four dimensions
+for the final simple pole, preserving symbolic tensor dimensions and avoiding
+an unnecessary whole-expression series expansion.
+External-momentum propagators in a declared one-loop UV calculation are treated
+as coefficient factors, so they are not mistaken for unresolved loop integrals
+at the final projection.</p>
+<p>Independent weighted tensor residues, serial/TFORM comparisons and the complete
+shifted massive QED box UV sum are checked. Genuine singular integral coefficients,
+unsupported integrals and ambiguous pole provenance fail explicitly. IR-only
+extraction, the complete UV/IR/finite split and general multiloop classification
+are not part of this feature. The linked guide supplies worked checks and the
+required option settings.</p>
+<h2 id="density-vierbein-hilbert-sector">Density-vierbein Hilbert sector</h2>
+<p>The <a href="Models/GeneralRelativity/DensityVierbein.html">DVV interface</a> supplies
+the full propagator matrix and thirteen elementary bulk vertex classes
+for pure Hilbert gravity, including the moving auxiliary constraint and
+its normalization determinant. It retains symbolic D and offers canonical
+and manuscript coupling conventions. Rules load directly with the package.
+Public <code>SetOptions</code> defaults for the DVV propagator and vertex commands
+survive main-package reloads, while explicit call options take precedence.
+The model guide states the complete augmented action and gauge/ghost sectors.</p>
+<p>Independent symbolic action comparisons and the complete four-graviton tree
+check the implementation. The tree agrees with conventional GR across the
+full physical polarization basis at arbitrary nondegenerate scattering angle,
+with both external gauge sectors and Lorentz-gauge independence checked.
+Complete five-graviton trees additionally agree with conventional GR for the
+full physical polarization basis at two exact four-dimensional kinematic
+points. All diffeomorphism and Lorentz directions on every leg pass, and
+both powers of the Lorentz-gauge contact cancel. These point checks do not
+establish general five-point momentum dependence.
+The same interface supplies a minimally coupled massive real scalar through
+the <code>"Scalar"</code> species and <code>DVVScalarMass</code> option (default zero). Its kinetic
+vertices stop at two Theta legs. The mass term retains symbolic dimension:
+it stops at four Theta legs in four dimensions and is generally nonpolynomial.
+Independent action comparisons cover six Theta legs. The complete scalar-pair
+annihilation tree agrees with conventional GR at exact scattering angle and
+mass-to-energy ratio, for the full physical polarization basis and both gauge
+sectors.</p>
+<p>The <a href="Models/GeneralRelativity/DensityVierbeinLoops.html">loop guide</a> specifies
+dimensional regularization and the relative constrained measure. Production
+auxiliary/multiplier and determinant vertices reproduce their one-loop
+cancellation through six background insertions in D=3,4. The complete massive
+scalar contribution to the graviton two-point function agrees with the
+independent metric result at symbolic D, including the seagull, tadpole,
+nonlinear field map and flat-vacuum cosmological term. UV counterterms, finite
+form factors, Ward identities and the scalar threshold are checked. General
+pure-gravity loop amplitudes, gravity checks beyond five points and additional
+matter models remain outside this addition.</p>
+<p>The standalone <a href="Models/GeneralRelativity/DensityVierbeinFeynArts.html">native DVV bundle</a>
+contains all twelve field species, their full mixed propagators, thirteen
+elementary gravity classes and six scalar classes. Exact symbolic-D native
+contacts and FeynCalc conversion, complete physical gravity/scalar trees and
+selected Ward replacements are checked. Ghost bubble and triangle integrands
+agree with independent action expansions, including both mixed gauge-ghost
+orientations and the compensating determinant fields. These unintegrated
+checks do not claim a renormalized pure-graviton loop amplitude.</p>
+<h2 id="dirac-spin-32-sector">Dirac spin-3/2 sector</h2>
+<p>FeynGrav 5.0.0 supplies massive and massless flat-space propagators,
+including the mixed multiplier and crossed commuting-ghost blocks, plus
+optional classical, multiplier and ghost interaction libraries through two
+gravitons. See the <a href="Models/RaritaSchwinger/Propagators.html">propagator</a> and
+<a href="Models/RaritaSchwinger/Vertices.html">vertex</a> guides for the selected action
+and conventions. The massless BRST interpretation requires a fixed Ricci-flat
+background; this does not introduce unrestricted massless dynamical gravity.</p>
+<p>New <a href="Models/RaritaSchwinger/ExternalStates.html">massive external-state commands</a>
+provide the spin-3/2 projector and separate particle/antiparticle spin sums.
+They use existing FeynCalc tensors and ordered Dirac products, retain formal
+symbolic-D coefficients, and assign no on-shell scalar products. Physical
+state counting is four-dimensional. Checks include symbolic projector and
+Dirac identities, the signed propagator residues, exact boosted-state
+completeness and FORM compatibility.</p>
+<p>The <a href="Models/RaritaSchwinger/Compton.html">massive Compton notebook</a> includes
+all four exchange/contact diagrams, a spin-averaged physical result and exact
+complete-amplitude Ward checks. Both graviton legs, both remaining helicities
+and arbitrary gauge vectors are checked with symbolic energy and angle,
+evaluating both terms of each symmetric gauge-tensor replacement. Independent
+exact checks at two regular kinematic points anchor the routing, vertex phases
+and normalization to the action, compare spin sums with four explicit physical
+states, and test pole numerators, reversed-process conjugation and a boosted
+frame. All eleven notebook input cells have evaluated outputs; this is kernel
+validation, not front-end rendering certification.</p>
+<p>Other amplitudes, public helicity-wavefunction commands, loop validation and
+native FeynArts support remain separate. The Compton checks do not establish
+an unrestricted high-energy completion of the massive theory.</p>
+<p>Installer dependency detection now requires the spin-3/2 propagator and
+external-state companions when the selected main source names them. Older
+archives remain supported; optional vertex libraries are not made mandatory
+for startup. Local-archive checks cover the six shipped spin-3/2 libraries.</p>
+<h2 id="form-shared-output-import-correction">FORM shared-output import correction</h2>
+<p>Shared-expression bookkeeping now preserves dependencies when contributions from
+different parent expressions, or from numerator and denominator factors, have
+opposite signs. Previously, dependency discovery could omit required definitions,
+leaving unresolved internal references in otherwise completed FORM output and
+causing import to fail. Repeated references are deduplicated before metadata
+registration; ordinary scalar denominators remain part of the coefficient.</p>
+<p>The correction preserves the public options, mathematical reduction rules and
+output format. Focused serial FORM and TFORM regressions and a complete retained
+calculation agree exactly with the unshared-output reference. These checks do not
+establish correctness or performance for all amplitudes.</p>
+<h2 id="general-inverse-vierbein-coefficients">General inverse-vierbein coefficients</h2>
+<p><code>CETensorPlain</code> and <code>CETensor</code> now accept any finite positive number of inverse
+vierbein factors. Existing one- and two-factor calls preserve their coefficients
+and argument meanings. Ordered construction uses consecutive-block convolution;
+symmetrised construction uses closed metric cycles and labelled open chains,
+preserving repeated-index multiplicities. See the <a href="Services/RuleConstruction/CETensor/index.html">CETensor reference</a>.</p>
+<p>Exact legacy comparisons cover one and two factors through fourth order.
+Independent finite-component matrix expansions also cover those orders, with
+three and four factors checked through second order. These helper checks do not
+establish a spin-3/2 interaction model or unlimited-order performance.</p>
+<h2 id="lowered-vierbein-coefficient-construction">Lowered-vierbein coefficient construction</h2>
+<p><code>ETensorPlain</code> now builds direct ordered metric chains for distinct symbolic
+indices. <code>ETensor</code> uses a subset recurrence for the averaged open chains, with
+local caches and no internal public-plain cache or parallel permutation list.
+Repeated and composite indices retain the legacy auxiliary-metric contraction
+semantics. Signatures, exact coefficients, symbolic dimension and failure
+behaviour are preserved. See the <a href="Services/RuleConstruction/ETensor/index.html">ETensor reference</a>.</p>
+<p>Exact legacy comparisons and independent matrix-square-root checks cover orders
+zero through four. The checks include repeated indices, symbolic-D vierbein-square
+identities, existing Dirac consumers and FORM transport. The expanded output
+still grows factorially; performance depends on the input and perturbative order.</p>
+<h2 id="inverse-metric-density-coefficient-construction">Inverse-metric density coefficient construction</h2>
+<p><code>CTensorGeneral</code> now constructs closed metric cycles and labelled open chains
+with local subset caches. <code>CTensorPlainGeneral</code> uses a unified suffix convolution
+that preserves the existing order of inverse-metric blocks and the determinant.
+Both two-argument interfaces, the zero-to-seven-factor limit, exact coefficient
+normalisation and repeated-index multiplicities are unchanged. Neither helper
+introduces an explicit Lorentz-index contraction. See the
+<a href="Services/RuleConstruction/CTensorGeneral/index.html">CTensorGeneral reference</a>.</p>
+<p>Exact legacy comparisons cover zero, one and two inverse metrics through fourth
+order and every supported factor count through second order. Independent exact
+matrix expansions cover zero through two factors through fourth order. Additional
+checks cover repeated indices, symbolic-D identities, existing matter and gravity
+rules, CETensor dependencies and FORM transport. Expanded output can still grow
+factorially; performance depends on the input and order.</p>
+<h2 id="metric-cycle-construction-and-repeated-pair-correction">Metric-cycle construction and repeated-pair correction</h2>
+<p><code>ITensor</code> now uses a cached path recurrence with one fixed pair and orientation,
+avoiding explicit permutation lists while preserving its one-list interface and
+symbolic-D metric representation. <code>ITensorPlain</code> retains its existing construction.</p>
+<p><strong>Changed results:</strong> the previous average undercounted inputs when identical
+ordered pairs occurred more than once after the first pair. Corrected results
+are multiplied by the product of factorials of those tail-pair multiplicities.
+Three identical pairs now give twice the previous result; four give six times
+it. Pair-exchange symmetry is restored. Inputs with distinct tail pairs, and all
+orders zero through two, are unchanged. Reload the rule file and recompute any
+affected direct calls and derived results. See the
+<a href="Services/RuleConstruction/ITensor/ITensor.html#repeated-pair-correction-in-500">ITensor correction and examples</a>.</p>
+<p>Exact full labelled-average checks cover generic inputs through fifth order and
+repeated inputs through fourth order; independent matrix-trace checks cover
+fourth order. Existing GammaTensor and selected gravity/matter and C/CE consumers
+remain unchanged. Stored libraries and notebooks have not been regenerated.
+The expanded output still grows factorially; measured speedups are workload dependent.</p>
+<h2 id="dirac-rule-construction-and-repeated-leg-correction">Dirac-rule construction and repeated-leg correction</h2>
+<p>The contracted and uncontracted Dirac rule constructors now evaluate the
+labelled graviton sum using weighted subsets. The symmetric kinetic/mass
+contribution is computed once; the spin-connection contribution uses one term
+per nonempty subset with its exact factorial weight. Public signatures, gamma
+order, symbolic dimension and contraction boundaries are preserved.</p>
+<p><strong>Changed results:</strong> direct construction with identical complete graviton
+triples previously lost their labelled multiplicities. Supported corrected
+results acquire the product of factorials of those triple multiplicities;
+two identical legs give twice the former result. Repeating only momenta does
+not cause this correction. Reload and recompute affected direct calls and
+custom derived results. See the <a href="Services/RuleConstruction/GravitonFermionVertex/GravitonFermionVertex.html#labelled-symmetrisation-and-coincident-legs">Dirac construction reference</a>.</p>
+<p>Exact symbolic-D comparisons with the full labelled sum cover generic orders
+zero through three and selected repeated-leg cases. Independent exact rational projections of a four-dimensional Dirac-action
+expansion cover the same orders and sampled coincident states. FORM transport and separately generated distinct-leg libraries agree
+through the checked orders one to three. Installed libraries, model bundles and
+notebooks are unchanged. This is an optimisation of existing Dirac rules, not
+a spin-3/2 implementation or a change to other interaction generators.</p>
+<h2 id="massless-vector-construction-and-repeated-leg-correction">Massless-vector construction and repeated-leg correction</h2>
+<p>Massless-vector gauge-fixing connection terms now select one or two
+ordered distinguished graviton positions instead of enumerating every
+permutation. The remaining legs contribute their exact factorial weights.
+Contracted and uncontracted constructors share this calculation, preserving
+their signatures, input limits, symbolic dimension and gauge parameter.</p>
+<p><strong>Changed results:</strong> identical complete graviton triples previously lost
+multiplicity in the connection sums. Only those contributions acquire the
+product of factorials of the duplicate-triple counts. The direct terms
+remain unchanged; there is no overall rescaling of the full vertex.
+Both two-gluon wrappers inherit this correction with unchanged colour
+normalisation. Reload and recompute affected direct calls and derived results.
+See the <a href="Services/RuleConstruction/GravitonVectorVertex/GravitonVectorVertex.html#labelled-connection-sums-and-coincident-legs">vector construction reference</a>.</p>
+<p>Exact comparisons include generic and selected repeated-leg rules through
+three gravitons, independent rational four-dimensional action projections,
+and FORM transport. Labelled combinatorial checks cover up to seven legs,
+including all-coincident and multiple duplicate groups. This does not
+certify full expanded vertices at those higher orders. Proca and vector-ghost
+rules, stored libraries, model bundles and notebooks are unchanged.</p>
+<h2 id="g2-rule-construction">G2 rule construction</h2>
+<p>The G2 constructors now use weighted partial pairings of labelled scalar
+legs instead of enumerating all scalar permutations. Each pairing carries
+<span class="arithmatex">\(a!2^b b!\)</span>, with the independent <span class="arithmatex">\(n!\)</span> graviton factor unchanged. The shared
+C tensor is computed once and checked before enumeration. Both public
+interfaces, symbolic dimension, coupling conventions and the seven-metric
+limit are preserved.</p>
+<p>This changes no coefficients, including for repeated momenta and indices.
+The uncontracted expression can have a different organisation of terms and
+fresh dummy indices; it remains the same tensor and still defers contraction.
+Exact old/new comparisons, independent symbolic one-/two-graviton action
+projections, negative controls and FORM transport cover the selected finite
+cases described in the <a href="Services/RuleConstruction/HorndeskiG2/HorndeskiG2.html#weighted-scalar-pairings">G2 reference</a>.
+Six sampled generated libraries remain byte-identical. Stored libraries,
+model bundles and notebooks are unchanged.</p>
+<h2 id="g3-rule-construction">G3 rule construction</h2>
+<p>G3 constructors now choose the Hessian scalar and use weighted partial
+pairings for the remaining derivative scalars, replacing full scalar
+permutation enumeration. Graviton sums use one symmetric direct term with
+weight <span class="arithmatex">\(n!\)</span> and labelled connection-leg choices with weight <span class="arithmatex">\((n-1)!\)</span>.
+The scalar weight <span class="arithmatex">\(a!2^b b!\)</span> applies to both terms.</p>
+<p>Public interfaces, exact coefficients, repeated-leg multiplicities,
+symbolic dimension, coupling conventions and the existing <span class="arithmatex">\(n\geq1\)</span>,
+<span class="arithmatex">\(b\leq5\)</span> limits are preserved. Raw output can have a different organisation
+and fresh dummy indices; its tensor and final-contraction boundary are
+unchanged. Selected exact comparisons, independent symbolic action checks,
+integration-by-parts identities, negative controls and FORM transport are
+described in the <a href="Services/RuleConstruction/HorndeskiG3/HorndeskiG3.html#weighted-hessian-and-scalar-pairings">G3 reference</a>.
+Matched sampled generation medians improved about 2.93x for (a,b,n)=(0,1,3)
+and 1.99x for (0,2,1), while the smallest cases were nearly unchanged.
+Six sampled generated libraries remain byte-identical. Stored libraries,
+model bundles and notebooks are unchanged.</p>
+<h2 id="g4-and-g5-rule-construction">G4 and G5 rule construction</h2>
+<p>G4 and G5 now use weighted scalar pairings and distinguished graviton
+choices instead of full labelled permutations in public construction.
+Hessian roles remain ordered, kinetic pairs carry <span class="arithmatex">\(a!2^q q!\)</span>, and each
+selection of <span class="arithmatex">\(r\)</span> differentiated metric legs carries <span class="arithmatex">\((n-r)!\)</span>.
+The existing connection-placement coefficients, public interfaces,
+raw contraction boundaries, caching policies, symbolic dimension and
+seven-metric dependency bounds are preserved. G5 contracted construction
+now contracts each ordered geometric seed before applying the weighted
+scalar momentum assignments, using linearity.</p>
+<p>This changes no coefficients, including for repeated momenta and indices.
+Selected old/new tensor and sector comparisons, independent symbolic action
+projections, negative controls and FORM checks are described in the
+<a href="Services/RuleConstruction/HorndeskiG4/HorndeskiG4.html#weighted-scalar-and-graviton-roles">G4</a>
+and <a href="Services/RuleConstruction/HorndeskiG5/HorndeskiG5.html#weighted-scalar-and-graviton-roles">G5</a>
+references. Matched sampled first-call generation medians improved about
+4.03x for G4 (a,b,n)=(0,2,1), 10.05x for G5 (0,2,1), and 32.44x for G5
+(4,0,2). G4 (4,0,2) was about 5% slower; no universal gain is claimed.
+All eight sampled generated libraries remain byte-identical. Stored
+libraries, model bundles and notebooks are unchanged.</p>
+<h2 id="compatibility-and-migration">Compatibility and migration</h2>
+<p>Find an older command, option, model name or loader in the <a href="Compatibility.html">compatibility and migration index</a>.</p>
+<p>If your notebook loads the FORM converter directly, replace
+<code>CalcFormConverter/CalcFormConverter.wl</code> with
+<code>FeynGravSimplify/FeynGravSimplify.wl</code> in its <code>Get</code> call. Loading FeynGrav
+already provides these commands. Existing saved FORM results and their matching
+mapping files can be imported through the new entry point.
+For a standard installation, the complete replacement is</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">Get[FileNameJoin[{$UserBaseDirectory, "Applications", "FeynGrav", "FeynGravSimplify", "FeynGravSimplify.wl"}]]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p><a href="Services/Calculation/Guide.html#Manual%20workflow">Standalone loading and manual workflow</a></p>
+<p>For notebooks written for the restricted external backend in 4.2.0, select <code>Method -&gt; Automatic</code> or <code>Method -&gt; "FORM"</code> and remove options specific to the former executable. Set <code>FORMExecutable</code> or <code>FORMThreads</code> if you need to choose the FORM binary or worker count. The <a href="Services/Calculation/Methods.html">method reference</a> lists supported inputs and options.</p>
+<p>Review the ITensor, Dirac and massless-vector repeated-leg corrections above before reusing saved results. <a href="UserGuide.html#Requirements">Requirements</a></p>
+<h2 id="verification-and-saved-results">Verification and saved results</h2>
+<p>Example 08 now contains recalculated UV and infrared results for the five native scalar–gravity diagrams, including the half-weight identical-graviton bubble. Independent checks cover its off-shell UV tensor and the displayed leading long-distance coefficients. Examples 07, 09 and 11 have refreshed projector, coupling and Ward displays. The conventional pure-GR one-loop bridge remains restricted to its independently verified model fingerprint. <a href="Examples/index.html#Verification%20and%20saved-output%20status">Example verification</a></p>
+<p>The <a href="ScientificScope.html">scientific scope</a> identifies the verified interaction orders and kinematics. The <a href="Examples/index.html#Verification%20and%20saved-output%20status">example index</a> identifies the results saved in each notebook.</p>
+<h2 id="installation-and-version-identification">Installation and version identification</h2>
+<p>To install the 5.0.0 ZIP, use the accompanying <code>install.m</code> and select it with <code>FeynGravArchive</code>. The 4.2.0 installer expects the earlier converter layout. The installer defaults to <code>main</code> when no archive or reference is supplied. <a href="UserGuide.html#loading-a-local-installation">Local installation and loading</a></p>
+<p>The startup banner reads <strong>FeynGrav 5.0.0</strong>. Use the libraries and manual supplied with the same version.</p>
+<h2 id="einstein-and-curvature-square-rule-construction">Einstein and curvature-square rule construction</h2>
+<p>Einstein–Hilbert and quadratic-gravity rules now select ordered distinguished
+graviton occurrences instead of enumerating every full permutation. The
+remaining symmetric C coefficient supplies the exact (n-r)! weight. Existing
+phases, coupling/mass coefficients, public interfaces and symbolic D remain
+unchanged. Generic distinct-leg comparisons pass; direct calls with identical
+complete graviton triples now retain their previously missing multiplicities.
+Recompute affected repeated-triple calls. Ordinary distinct-leg Einstein and
+quadratic-gravity libraries are unchanged.</p>
+<p>The same construction is used for the repaired Gauss–Bonnet expansion.
+<strong>Changed results:</strong> its former three-graviton source disagreed with the full
+curvature action; the four-and-higher branch also contained malformed connection
+arguments. The new LL, 2LQ and QQ curvature sectors agree with independent
+raised-connection expansions through four gravitons. <code>ScalarGaussBonnet_3</code> is
+regenerated and corrected. Reload/import and recompute results derived from
+the previous order-three library or higher-order source. The two-graviton
+source/library and existing native model contacts are unchanged.</p>
+<p>See the <a href="Models/ScalarGaussBonnet/Derivation.html">Gauss–Bonnet derivation</a>,
+<a href="Services/RuleConstruction/GravitonVertex/GravitonVertex.html">Einstein rule</a>
+and <a href="Services/RuleConstruction/QuadraticGravityVertex/QuadraticGravityVertex.html">quadratic-gravity rule</a>.
+Verification is finite and does not establish unrestricted higher-order
+amplitudes or loops. Performance depends on order and final expanded size.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#loading-packages-and-libraries">Loading packages and libraries</a></li>
+<li><a href="#cheungremmen-cubic-vertices">Cheung–Remmen cubic vertices</a></li>
+<li><a href="#yangmills-signs-and-saved-calculations">Yang–Mills signs and saved calculations</a></li>
+<li><a href="#checks-before-reusing-symbolic-results">Checks before reusing symbolic results</a></li>
+<li><a href="#axionphoton-contact-correction">Axion–photon contact correction</a></li>
+<li><a href="#migration-from-pre-release-numerical-integration">Migration from pre-release numerical integration</a></li>
+<li><a href="#native-analytic-master-evaluation">Native analytic master evaluation</a></li>
+<li><a href="#one-loop-infrared-poles">One-loop infrared poles</a></li>
+<li><a href="#models-and-rule-generation">Models and rule generation</a></li>
+<li><a href="#unified-complete-calculation-command">Unified complete-calculation command</a></li>
+<li><a href="#calculation-timing-and-error-messages">Calculation timing and error messages</a></li>
+<li><a href="#explicit-one-loop-uv-poles">Explicit one-loop UV poles</a></li>
+<li><a href="#density-vierbein-hilbert-sector">Density-vierbein Hilbert sector</a></li>
+<li><a href="#dirac-spin-32-sector">Dirac spin-3/2 sector</a></li>
+<li><a href="#form-shared-output-import-correction">FORM shared-output import correction</a></li>
+<li><a href="#general-inverse-vierbein-coefficients">General inverse-vierbein coefficients</a></li>
+<li><a href="#lowered-vierbein-coefficient-construction">Lowered-vierbein coefficient construction</a></li>
+<li><a href="#inverse-metric-density-coefficient-construction">Inverse-metric density coefficient construction</a></li>
+<li><a href="#metric-cycle-construction-and-repeated-pair-correction">Metric-cycle construction and repeated-pair correction</a></li>
+<li><a href="#dirac-rule-construction-and-repeated-leg-correction">Dirac-rule construction and repeated-leg correction</a></li>
+<li><a href="#massless-vector-construction-and-repeated-leg-correction">Massless-vector construction and repeated-leg correction</a></li>
+<li><a href="#g2-rule-construction">G2 rule construction</a></li>
+<li><a href="#g3-rule-construction">G3 rule construction</a></li>
+<li><a href="#g4-and-g5-rule-construction">G4 and G5 rule construction</a></li>
+<li><a href="#compatibility-and-migration">Compatibility and migration</a></li>
+<li><a href="#verification-and-saved-results">Verification and saved results</a></li>
+<li><a href="#installation-and-version-identification">Installation and version identification</a></li>
+<li><a href="#einstein-and-curvature-square-rule-construction">Einstein and curvature-square rule construction</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

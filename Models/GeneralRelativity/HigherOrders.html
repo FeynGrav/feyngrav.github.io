@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Native-model order limits · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Native-model order limits · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../Models.html">Physical models</a></nav>
+<article><h1 id="native-model-order-limits">Native-model order limits</h1>
+<p>The supplied native model stops at <strong>κ² per vertex</strong>. Generating or importing additional FeynGrav libraries does not enlarge its saved FeynArts vertex inventory. A diagram made from allowed vertices can have a total coupling order above κ². Higher-order native models need separate construction and scientific validation; successful file generation alone does not establish a physical amplitude.</p>
+<p class="source-links"><a href="NativeModel.html">Native model guide</a> · <a href="../../Services/LibraryGeneration/Guide.html">Library-generation guide</a></p>
+<p>Pure-graviton library order <code>n</code> means <code>n + 2</code> graviton legs. The current model supplies the three- and four-graviton contacts. The opt-in order-three model adds the five-graviton contact needed for a complete five-point tree.</p>
+<p><code>FeynGravBuildModel</code> accepts <code>GravitonOrder -&gt; 2</code> (default) or <code>3</code>. Order three requires <code>Libs/GravitonVertex_3</code>. With the verified generic library, the quintic contact uses one FeynArts component. Its 722 permutation representatives reproduce all 76,230 monomials when the five momenta are supplied. A changed library uses the general basis builder. Start with unassigned external kinematics in a fresh kernel.</p>
+<h2 id="five-graviton-scattering">Five-graviton scattering</h2>
+<p>For two incoming and three outgoing gravitons, request <code>Adjacencies -&gt; {3,4,5}</code> in native FeynArts and check that all 26 labelled trees have insertions. There is one quintic contact, ten cubic–quartic exchanges and fifteen exchanges built from three cubic vertices. Each graph has unit topology weight. Construct one exchange from each family and permute <strong>both the momenta and the polarisation tensors</strong> to obtain the other channels. Applying the physical external states before summing the diagrams avoids expanding the full free-index tree.</p>
+<p>At one exact, conserved massless point in four dimensions, all 25 exchange contributions agreed separately with an independent contraction of the stored vertices. The complete tree cancelled exactly for a pure-gauge replacement on each of the five legs. Removing the contact gave a nonzero residual in all 20 tested components. Along a separate conserving, on-shell deformation, the coefficient of the leading soft pole agreed exactly with the universal soft factor times the four-graviton amplitude, also for each hard emitting leg separately. These are physical projections and a leading soft limit. The open-index, symbolic-<code>D</code> comparison applies to the quintic <strong>contact</strong>. <a href="https://arxiv.org/abs/1404.4091">Leading soft-graviton theorem</a></p>
+<p>The order-three build took about 10 seconds in a bounded check, and the saved model initialised in 2.3 seconds. From a fresh kernel and the saved order-three model, one full run through construction, exact physical projection and comparison took 57.74 seconds, with a highest recorded 277 MiB for the process tree. This timing uses the three graph families at one four-dimensional point. Use native FeynArts for five-point construction. The optional process bridge covers its documented lower multiplicities. <a href="../../Services/FeynArtsIntegration/Guide.html#Optional%20model%20building">Native model and bridge guide</a></p>
+<!-- Compatibility anchors for former guide sections. -->
+<p><a id="adding-higher-order-graviton-vertices"></a><a id="five-gravitons-the-existing-order-three-builder"></a><a id="six-or-more-gravitons-extend-the-builder-first"></a></p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#five-graviton-scattering">Five-graviton scattering</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

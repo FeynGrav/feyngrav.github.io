@@ -1,0 +1,23 @@
+{
+  "publicationStatus": "pre-release",
+  "stableRelease": "v4.2.0",
+  "package": "FeynGrav",
+  "version": "5.0.0",
+  "sourceCommit": "8c8fec0146f7d3a5e1f700c440ff5ced23c6c822",
+  "draftContentSHA256": null,
+  "compatibilityEntries": 43,
+  "manualPages": 320,
+  "reachableManualPages": 320,
+  "htmlPages": 322,
+  "symbolEntries": 267,
+  "distinctShortNames": 234,
+  "localLinksAndAssetsCheckedPerMount": 12800,
+  "mountsChecked": [
+    "/",
+    "/FeynGrav/"
+  ],
+  "sourceCodeBlocksPreserved": 398,
+  "displayEquations": 166,
+  "densityVierbeinDisplayEquations": 23,
+  "notebooksMatchedToGit": 3
+}

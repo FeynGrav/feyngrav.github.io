@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="GR + SU(N) Yang–Mills model · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>GR + SU(N) Yang–Mills model · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+<script defer="" src="../../assets/math-config.js"></script>
+<script defer="" src="../../assets/mathjax-3.2.2.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../../Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../../Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../../Models.html">Physical models</a></nav>
+<article><h1 id="gr-sun-yangmills-model">GR + SU(N) Yang–Mills model</h1>
+<p><a href="../../index.html">Documentation home</a></p>
+<p><code>GR-SU-N-Yang-Mills</code> supplies a standalone native model for SU(N)
+Yang–Mills and one fundamental Dirac quark flavour coupled to Einstein gravity,
+through <span class="arithmatex">\(\kappa^2\)</span> per vertex. The quark mass remains arbitrary.</p>
+<h2 id="action-and-conventions">Action and conventions</h2>
+<p>Use <span class="arithmatex">\(g_{\mu\nu}=\eta_{\mu\nu}+\kappa h_{\mu\nu}\)</span>, all vertex momenta incoming,
+the package curvature convention. The bosonic/ghost action is</p>
+<div class="arithmatex">\[
+S=\int d^Dx\,\sqrt{-g}\left[-\frac{2}{\kappa^2}R
+ -\frac14 g^{\mu\rho}g^{\nu\sigma}F^a_{\mu\nu}F^a_{\rho\sigma}
+ -\frac12(\nabla_\mu A^{a\mu})^2
+ +g^{\mu\nu}\partial_\mu\bar c^a
+   (\partial_\nu c^a+g_s f^{abc} A^b_\nu c^c)\right]
+ +S_{\mathrm{gf,GR}}+S_{\mathrm{FP,GR}},
+\]</div>
+<p>where <span class="arithmatex">\(F^a_{\mu\nu}=\partial_\mu A^a_\nu-\partial_\nu A^a_\mu
++g_s f^{abc}A^b_\mu A^c_\nu\)</span>. This is the symbolic-D continuation of the
+four-dimensional action. No four-dimensional tensor identity is imposed.
+The fixed source settings are <code>GaugeFixingEpsilon = 2</code> and
+<code>GaugeFixingEpsilonSUNYM = -1</code>. The latter gives the covariant Feynman-gauge
+term displayed above. Changing package settings after loading does not alter
+this explicit snapshot.</p>
+<p>Add the symmetrised Dirac action</p>
+<div class="arithmatex">\[
+S_q=\int d^Dx\,\sqrt{-g}\left[
+ \frac{i}{2}\bar q e_a{}^\mu\gamma^a\overleftrightarrow{D}_\mu q
+ -m\bar q q\right],\qquad D_\mu=\nabla_\mu-i g_s T^a A^a_\mu.
+\]</div>
+<p>The spin connection is torsion-free and the vierbein is the symmetric square
+root of the metric. The flat interaction is <span class="arithmatex">\(+g_s\bar q\gamma^\mu T^a A^a_\mu q\)</span>.
+There is one flavour, not an implicit flavour sum.</p>
+<p></p>
+<h3 id="momentum-routing-and-ghost-order">Momentum routing and ghost order</h3>
+<p>Write <span class="arithmatex">\(\partial_\mu\mapsto i\sigma p_\mu\)</span> with all momenta incoming.
+Direct FeynGrav rules use <span class="arithmatex">\(\sigma=+1\)</span> and native FeynArts rows use <span class="arithmatex">\(\sigma=-1\)</span>.
+Let <span class="arithmatex">\(V=\sqrt{-g}\)</span> and <span class="arithmatex">\(G(x,y)=g^{\mu\nu}x_\mu y_\nu\)</span>. Contract the gluons
+with test covectors <span class="arithmatex">\(A_i\)</span>. The cubic term in <span class="arithmatex">\(-VF^2/4\)</span> gives</p>
+<div class="arithmatex">\[
+\mathcal V_{AAA}=-\sigma g_s f^{abc} V
+\left[G(A_1,A_2)G(p_1-p_2,A_3)+\text{cyclic}\right].
+\]</div>
+<p>In the ordered row <span class="arithmatex">\((A^a,\bar c^b,c^c)\)</span> the ghost interaction is
+<span class="arithmatex">\(+\sigma g_s f^{abc} V G(p_{\bar c},A)\)</span>. In the direct argument order
+<span class="arithmatex">\((A^a,c^b,\bar c^c)\)</span> the same colour factor appears with a minus sign
+because the last two colour labels have been exchanged. Thus the direct
+rule uses <span class="arithmatex">\(-g_s f^{abc} V G(p_3,A)\)</span> and the native row uses
+<span class="arithmatex">\(-g_s f^{abc} V G(p_2,A)\)</span>. The kinetic coefficient
+<span class="arithmatex">\(-i\delta^{bc} V G(p_{\bar c},p_c)\)</span> is independent of <span class="arithmatex">\(\sigma\)</span>.
+These expressions precede any external Grassmann permutation.
+Labelled metric derivatives give the corresponding graviton contacts.</p>
+<p>For a canonical <code>{-F,F,...}</code> row, the builder
+maps the source fermion momentum to <code>-mom2</code>, the antifermion momentum to <code>-mom1</code>,
+and <strong>every graviton source momentum to <code>-momj</code></strong>. Gamma order is preserved.
+Reversing only the fermion momenta gives an incorrect two-graviton spin term.
+An independent expansion of the Dirac action checks this spinor map.</p>
+<p>The unassigned parameters are <code>FeynGrav`\[Kappa]</code>,
+<code>FeynGrav`YangMillsCoupling</code> (<span class="arithmatex">\(g_s\)</span>), <code>FeynGrav`QuarkMass</code> (<span class="arithmatex">\(m\)</span>), and <code>FeynCalc`SUNN</code> (<span class="arithmatex">\(N\)</span>).
+The Lorentz dimension is <code>D</code>; the adjoint dimension is <span class="arithmatex">\(N^2-1\)</span>.
+Generator normalisation is <span class="arithmatex">\(\mathrm{tr}(T^a T^b)=\delta^{ab}/2\)</span>.
+Specialise parameters by replacement after conversion, for example
+<code>expr /. {QuarkMass -&gt; m, YangMillsCoupling -&gt; gs, SUNN -&gt; 3}</code>. Do not assign numeric values
+before model initialisation.</p>
+<h2 id="fields-propagators-and-ghosts">Fields, propagators and ghosts</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Field</th>
+<th>Indices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T[1]</code></td>
+<td>Graviton</td>
+<td>Two Lorentz indices</td>
+</tr>
+<tr>
+<td><code>V[1]</code></td>
+<td>Massless gauge field</td>
+<td>One Lorentz and one adjoint index</td>
+</tr>
+<tr>
+<td><code>F[1]</code>, <code>-F[1]</code></td>
+<td>Quark, antiquark</td>
+<td>One fundamental colour index; ordered Dirac chain</td>
+</tr>
+<tr>
+<td><code>S[1]</code>, <code>-S[1]</code></td>
+<td>Gravitational ghost, antighost</td>
+<td>One Lorentz index</td>
+</tr>
+<tr>
+<td><code>U[1]</code>, <code>-U[1]</code></td>
+<td>YM ghost, antighost</td>
+<td>One adjoint index; Lorentz scalar</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>S</code> here is a <strong>Grassmann vector ghost</strong>, not a physical scalar. Its generic propagator
+and couplings contain no Dirac matrices. This model-local use of a supported
+FeynArts head lets the two ghost species have distinct kinematic index lists
+without modifying FeynArts. Both ghosts and the quark have native Grassmann statistics and arrows.
+The old pure-YM bundle used <code>F[1]</code> for the gravitational ghost. Update explicit
+ghost selections to <code>S[1]</code> and restart; the model name is unchanged.
+Do not reuse the GR-only model's <code>U[1]</code> interpretation in this model.</p>
+<p>With the ordered ghost–antighost convention, the gravitational ghost line is
+<span class="arithmatex">\(-i\eta_{\mu\nu}/(p^2+i0)\)</span>, the gauge line is
+<span class="arithmatex">\(-i\delta^{ab}\eta_{\mu\nu}/(p^2+i0)\)</span> and the YM ghost line is
+<span class="arithmatex">\(+i\delta^{ab}/(p^2+i0)\)</span>. The graviton propagator and GR vertices equal the
+accepted <code>GR</code> rules. Only the quark is massive. Along its physical fermion
+flow the propagator is <span class="arithmatex">\(i(\not p+m)/(p^2-m^2+i0)\)</span>. The native generic encoding
+uses <code>I (-slash[mom]+Mass)</code> because FeynArts routes <code>mom</code> oppositely on that
+ordered line. Its external spinors follow the same convention. Fundamental
+colour runs over symbolic N, independently of <code>QuarkMass</code>.</p>
+<p>The GR gauge condition depends only on the metric. Ordering gauge conditions
+as GR then YM, and transformations as diffeomorphisms then YM, gives a triangular
+Faddeev–Popov operator:</p>
+<div class="arithmatex">\[
+\mathcal M=\begin{pmatrix}M_{\rm diff}&amp;0\\
+\delta_{\rm diff}(\nabla\!\cdot\!A)&amp;M_{\rm YM}\end{pmatrix},\qquad
+\det\mathcal M=\det M_{\rm diff}\det M_{\rm YM}.
+\]</div>
+<p>The model represents these two diagonal determinants with independent ghosts.
+The off-diagonal entry need not vanish; the factorised determinant representation
+does not include a mixed ghost coupling for it. This statement concerns the
+gauge-fixed determinant, not equality of arbitrary ghost Green functions with
+an unredefined full BRST ghost action. The existing linear GR ghost action has
+only its cubic interaction. The covariant YM ghost action supplies the contacts
+listed below.</p>
+<h2 id="complete-finite-inventory">Complete finite inventory</h2>
+<p>Here <code>T</code>, <code>V</code>, <code>F</code>, <code>S</code>, <code>U</code> denote the classes above; a pair of ghost letters means
+one antighost and one ghost, with that order in coupling rows.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Families</th>
+<th>Coupling powers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TTT</code>, <code>TTTT</code>, <code>TSS</code></td>
+<td><span class="arithmatex">\(\kappa\)</span>, <span class="arithmatex">\(\kappa^2\)</span>, <span class="arithmatex">\(\kappa\)</span></td>
+</tr>
+<tr>
+<td><code>TVV</code>, <code>TTVV</code></td>
+<td><span class="arithmatex">\(\kappa\)</span>, <span class="arithmatex">\(\kappa^2\)</span></td>
+</tr>
+<tr>
+<td><code>VVV</code>, <code>TVVV</code>, <code>TTVVV</code></td>
+<td><span class="arithmatex">\(g_s\)</span>, <span class="arithmatex">\(\kappa g_s\)</span>, <span class="arithmatex">\(\kappa^2 g_s\)</span></td>
+</tr>
+<tr>
+<td><code>VVVV</code>, <code>TVVVV</code>, <code>TTVVVV</code></td>
+<td><span class="arithmatex">\(g_s^2\)</span>, <span class="arithmatex">\(\kappa g_s^2\)</span>, <span class="arithmatex">\(\kappa^2 g_s^2\)</span></td>
+</tr>
+<tr>
+<td><code>TUU</code>, <code>TTUU</code></td>
+<td><span class="arithmatex">\(\kappa\)</span>, <span class="arithmatex">\(\kappa^2\)</span></td>
+</tr>
+<tr>
+<td><code>VUU</code>, <code>TVUU</code>, <code>TTVUU</code></td>
+<td><span class="arithmatex">\(g_s\)</span>, <span class="arithmatex">\(\kappa g_s\)</span>, <span class="arithmatex">\(\kappa^2 g_s\)</span></td>
+</tr>
+<tr>
+<td><code>FFV</code></td>
+<td><span class="arithmatex">\(g_s\)</span></td>
+</tr>
+<tr>
+<td><code>FFT</code>, <code>FFTT</code></td>
+<td><span class="arithmatex">\(\kappa\)</span>, <span class="arithmatex">\(\kappa^2\)</span></td>
+</tr>
+<tr>
+<td><code>FFTV</code>, <code>FFTTV</code></td>
+<td><span class="arithmatex">\(\kappa g_s\)</span>, <span class="arithmatex">\(\kappa^2 g_s\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>There are 21 families. <code>FF</code> means an antiquark–quark pair. <code>FFTTV</code> is the
+five-leg <span class="arithmatex">\(hh\bar q q A\)</span> contact. There is no <span class="arithmatex">\(\bar q q AA\)</span> contact in this
+first-order Dirac action and no quark–ghost vertex. Quadratic terms, including
+the quark mass, are in propagators, not separate two-leg insertions.
+<code>TTVVV</code>, <code>TVVVV</code> and <code>TTVUU</code> have five legs; <code>TTVVVV</code> has six.
+Use <code>Adjacencies -&gt; {3,4,5,6}</code> for processes admitting them. Restricting to
+<code>{3,4}</code> omits permitted contacts. The cutoff is on each vertex, not the total
+coupling order of a graph assembled from several vertices.</p>
+<h2 id="load-and-construct-diagrams">Load and construct diagrams</h2>
+<p>Start a fresh kernel:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-wl">$LoadAddOns = {"FeynArts"};
+&lt;&lt; FeynGrav`;
+model = "GR-SU-N-Yang-Mills";
+InitializeModel[model, GenericModel -&gt; model];
+topologies = CreateTopologies[0, 2 -&gt; 2, Adjacencies -&gt; {3, 4, 5, 6}];
+insertions = InsertFields[topologies, {V[1], V[1]} -&gt; {V[1], V[1]},
+  Model -&gt; model, GenericModel -&gt; model, InsertionLevel -&gt; {Classes}];
+Paint[insertions, ColumnsXRows -&gt; {3, 3}, Numbering -&gt; Simple];
+raw = CreateFeynAmp[insertions, Truncated -&gt; True,
+  MomentumConservation -&gt; True, PreFactor -&gt; 1];
+diagrams = FCFAConvert[raw, IncomingMomenta -&gt; {p1, p2},
+  OutgoingMomenta -&gt; {p3, p4}, ChangeDimension -&gt; D,
+  LorentzIndexNames -&gt; {\[Mu]1, \[Mu]2, \[Mu]3, \[Mu]4},
+  List -&gt; True, SMP -&gt; False, DropSumOver -&gt; False];</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>This produces seven diagrams: the four-gauge-field contact, three gauge exchanges
+and three graviton exchanges. For <code>{V[1],V[1]} -&gt; {V[1],T[1]}</code> there are four:
+the <code>TVVV</code> contact and three gauge exchanges. For
+<code>{V[1],V[1]} -&gt; {T[1],T[1]}</code> there are four: the <code>TTVV</code> contact, s-channel
+graviton exchange and t/u-channel gauge exchange. Supply five or six external
+Lorentz-index names, respectively. Native graph factors already supply the tree
+weights; do not multiply by guessed symmetry factors.</p>
+<p><code>MomentumConservation -&gt; True</code> resolves internal routing at each vertex.
+<code>PreFactor -&gt; 1</code> retains the source normalisation. <code>Truncated -&gt; True</code> removes
+external wavefunctions: the converted result has one free index per gauge
+field and two per graviton. Contract with your D-dimensional polarisation
+vectors/tensors, conjugating outgoing states, then impose the desired kinematics.
+The generic outgoing graviton marker is not a FeynCalc tensor shortcut; the
+truncated open-index workflow avoids treating it as one.</p>
+<p>Keep colour sums during conversion. For a fixed external-colour amplitude,
+only explicitly marked external <code>SumOver[...,External]</code> factors can be stripped
+as external-state markers. An internal adjoint sum must either remain explicit
+or be translated to a valid repeated-index contraction before <code>SUNSimplify</code>.
+Check each expanded monomial, not the occurrence count of a factored expression.
+Never blanket-replace all <code>SumOver</code>/<code>IndexSum</code> objects by 1. The model uses a
+symbolic <code>NoUnfold[N^2-1]</code> range, rather than an eight-component SU(3) list.</p>
+<p>The same standalone workflow can load just FeynCalc and patched FeynArts: append
+this model directory to <code>FeynArts`$ModelPath</code> before <code>InitializeModel</code>. Neither
+model file executes FeynGrav, reads <code>Libs</code>, calls FORM nor invokes a builder.
+See the <a href="../FeynArts.html#Common%20loading%20workflow">common loading guide</a>.
+The optional pure-GR bridge retains its existing process restrictions.</p>
+<p>For an evaluated <span class="arithmatex">\(AA \to Ah\)</span> calculation, see
+example 12 (<code>Examples/12. Yang_Mills_Graviton_Emission_Tree_Level_FeynArts.nb</code>).
+It displays all four diagrams, constructs the fixed-colour on-shell amplitude
+and checks each gauge-field leg plus the graviton with an arbitrary gauge vector.
+Its final subsection gives a four-dimensional helicity expression in h1, h2, h3,
+h4, s and t, with graviton helicity 2h4. Its explicit scalar-product assignments
+come after the general symbolic-D amplitude and Ward checks.
+See the <a href="../../Examples/index.html#Verification%20and%20saved-output%20status">per-notebook verification and saved-output status</a> for the recorded evaluation scope and display limitations.</p>
+<h2 id="verification-and-limits">Verification and limits</h2>
+<p>Off-shell metric variations and longitudinal identities check the signed
+direct three-gluon and gluon–ghost rules with one and two gravitons.
+For the native model, the action fixes the signs of <code>VVV</code>, <code>TVVV</code>, <code>TTVVV</code>,
+<code>VUU</code>, <code>TVUU</code> and <code>TTVUU</code>. The two dressed ghost insertions can also be
+checked against <code>TUU</code> and <code>TTUU</code> by replacing the ghost derivative with the
+gauge connection and keeping the same external permutation. Comparing
+a model with its builder alone cannot determine this relative sign.</p>
+<p>Native contact comparisons cover the 21 supplied families, including all five quark contacts.
+Independent quark checks include kinetic, mass and spin-connection interactions.
+Direct external-leg Ward checks pass for the selected AA → Ah and AA → hh trees with symbolic D and N. Each tested graviton is replaced by a pure-gauge tensor with an arbitrary remaining vector; other external gravitons use factorised transverse traceless states. These are selected physical tree checks, not a proof of every tensor component or process. See <a href="../../ScientificScope.html#Yang%E2%80%93Mills%20and%20fermions">scientific scope</a>.</p>
+<p>Loop amplitudes, renormalisation, extra flavours, other gauge choices and higher orders are not validated by these checks.</p>
+<p><strong>Upgrading older rules.</strong> Recompute expressions that used the earlier direct
+three-gluon libraries with one or two gravitons or the earlier native
+<code>VUU</code>, <code>TVUU</code> or <code>TTVUU</code> interactions. The native three-gluon couplings and
+the direct ghost rules keep their previous signs. A global sign change of
+<span class="arithmatex">\(g_s\)</span> would also change unaffected vertices.</p>
+<p>An earlier correction restored missing <span class="arithmatex">\(\kappa^n\)</span> factors in mixed cubic
+and quartic gluon and quark–gluon rules and their one- and two-graviton
+libraries. Restart the kernel and recompute affected expressions after
+updating. Saved notebook outputs retain their previous values.</p>
+<h2 id="quark-workflow-and-verification">Quark workflow and verification</h2>
+<p>Use <code>{-F[1],F[1]} -&gt; {T[1],V[1]}</code> for <span class="arithmatex">\(\bar q q\to hA\)</span>. There are four diagrams:
+the contact, s-channel gluon and t/u quark exchanges. For <span class="arithmatex">\(\bar q q\to AA\)</span>,
+the four diagrams are s-channel gluon/graviton and t/u quarks. For
+<span class="arithmatex">\(\bar q q\to hh\)</span>, they are the contact, s-channel graviton and t/u quarks.
+The <span class="arithmatex">\(qq\to qq\)</span> process has t/u gluon and graviton exchanges with their native
+identical-fermion signs.</p>
+<p>Example 13 (<code>Examples/13. Quark_Graviton_Emission_Tree_Level_FeynArts.nb</code>)
+loads the package/model, displays all four <span class="arithmatex">\(\bar q q\to hA\)</span> graphs, sets massive
+on-shell Mandelstam kinematics, computes the open Dirac matrix with
+<code>FeynGravSimplify[..., Method -&gt; "FORM"]</code>, and attaches external spinors for
+presentation. It uses conjugated outgoing polarisations, keeps D/N/m symbolic,
+and tests both gauge symmetries with the external Dirac equations. Before FORM,
+expand composite momentum arguments and slashed sums so momentum conservation
+also reaches internal Dirac chains. No helicity or D = 4 limit is required.</p>
+<p>The checked quark sector includes independent off-shell kinetic/mass/spin-connection rules, all five native contacts, massive and massless reference comparisons, and selected tree Ward tests. Wrong-normalisation, missing-contact and sign changes fail the corresponding checks. See <a href="../../ScientificScope.html#Yang%E2%80%93Mills%20and%20fermions">scientific scope</a> and <a href="../../Examples/index.html#Verification%20and%20saved-output%20status">notebook status</a>. The five-leg comparison is a contact check, not full 2→3 scattering. The closed ghost comparison checks its combinatorial sign, not a loop amplitude. Setting <span class="arithmatex">\(g_s=0\)</span> recovers the tested quark–gravity sector; it does not remove gravity from the other fields. Setting <span class="arithmatex">\(\kappa=0\)</span> recovers the tested massive quark–gluon sector.</p>
+<p><a href="HigherOrders.html">Native-model order limits</a>.</p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#action-and-conventions">Action and conventions</a></li>
+<li><a href="#fields-propagators-and-ghosts">Fields, propagators and ghosts</a></li>
+<li><a href="#complete-finite-inventory">Complete finite inventory</a></li>
+<li><a href="#load-and-construct-diagrams">Load and construct diagrams</a></li>
+<li><a href="#verification-and-limits">Verification and limits</a></li>
+<li><a href="#quark-workflow-and-verification">Quark workflow and verification</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

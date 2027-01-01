@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Dimension · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Dimension · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="dimension">Dimension</h1>
+<p class="source-links"><a href="index.html">Group overview</a> · <a href="../../index.html">Documentation index</a></p>
+<p><strong>Symbol:</strong> <code>FeynCalc`Dimension</code>. <strong>Baseline:</strong> 5.0.0.</p>
+<p>This page describes only FeynGrav’s use of this dependency-owned option.</p>
+<h2 id="meaning-and-accepted-values">Meaning and accepted values</h2>
+<p>Selects one Lorentz dimension. The FORM method accepts <code>Automatic</code>, a symbolic
+dimension other than <code>I</code>, or an integer of at least 2. An explicit value must
+agree with the input. Mixed Lorentz spaces are rejected.</p>
+<p><code>Automatic</code> reads the dimensions of <code>Momentum</code> and <code>LorentzIndex</code> in the original
+input. An untagged object of either kind denotes four dimensions. If neither
+occurs, the default is <code>D</code>. For a scalar expression such as <code>(d - 4) B0[-3, 1, 1]</code>,
+specify <code>Dimension -&gt; d</code> to identify the regulator dimension.</p>
+<p>The inferred symbol survives contraction, even when the last tensor disappears.
+<a href="EvaluateIntegrals.html">Integral evaluation</a> and <a href="ResultPart.html">pole extraction</a>
+use that same symbol.</p>
+<h2 id="owners-and-initial-defaults">Owners and initial defaults</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command or family</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../Calculation/CalcFormExport.html">CalcFormExport</a></td>
+<td><code>Automatic</code></td>
+</tr>
+<tr>
+<td><a href="../Calculation/FeynGravFORMExport.html">FeynGravFORMExport</a></td>
+<td><code>Automatic</code></td>
+</tr>
+<tr>
+<td><a href="../Calculation/FeynGravSimplify.html">FeynGravSimplify</a></td>
+<td><code>Automatic</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>These are initial defaults, not a report of the current kernel. Inspect <code>Options[command]</code> for commands with option stores. The optional FeynArts amplitude adapter accepts only its explicit forwarding whitelist; its wrapper behaviour is documented on its own page. Passing an option in one call does not change another command's defaults.</p>
+<h2 id="related-documentation">Related documentation</h2>
+<ul>
+<li><a href="../Calculation/Guide.html">Converter option reference</a></li>
+<li><a href="../Calculation/Methods.html">Method policies</a></li>
+<li><a href="../LibraryGeneration/Guide.html">Library generator</a></li>
+<li><a href="../../UserGuide.html">Installation guide</a></li>
+</ul></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#meaning-and-accepted-values">Meaning and accepted values</a></li>
+<li><a href="#owners-and-initial-defaults">Owners and initial defaults</a></li>
+<li><a href="#related-documentation">Related documentation</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

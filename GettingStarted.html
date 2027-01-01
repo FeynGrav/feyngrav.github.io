@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Getting started with FeynGrav · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Getting started with FeynGrav · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="assets/manual.css" rel="stylesheet"/>
+<script defer="" src="assets/manual.js"></script>
+</head>
+<body class="" data-home="index.html" data-index="assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="index.html">Overview</a></li>
+<li><a aria-current="page" href="GettingStarted.html">Getting started</a></li>
+<li><a href="UserGuide.html">User guide</a></li>
+<li><a href="Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="Topics.html">Commands by subject</a></li>
+<li><a href="Symbols.html">Alphabetical index</a></li>
+<li><a href="Models.html">Physical models</a></li>
+<li><a href="Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="Services/Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="Services/FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="Examples/index.html">Worked examples</a></li>
+<li><a href="Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="ScientificScope.html">Scientific scope</a></li>
+<li><a href="ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="UserGuide.html">User guide</a></nav>
+<article><h1 id="getting-started-with-feyngrav">Getting started with FeynGrav</h1>
+<p class="source-links"><a href="index.html">Documentation index</a> · <a href="Conventions.html">Common conventions</a></p>
+<p>This manual accompanies <strong>FeynGrav 5.0.0</strong>. When upgrading from 4.2.0, consult the <a href="ReleaseNotes-5.0.0.html">release notes</a> for changes to commands, rules and previously calculated results.</p>
+<p>FeynGrav is an extension of FeynCalc. It supplies gravitational Feynman rules as symbolic FeynCalc expressions in Mathematica. You can use its propagators and vertices to construct diagrams,
+use supplied FeynArts models to generate selected processes, and simplify
+supported expressions with <code>FeynGravSimplify</code> and FORM.</p>
+<p>See the <a href="index.html#dependencies">dependency list</a> to choose the tools for your workflow. Begin with the short session below, then read the
+<a href="Conventions.html">common conventions</a> before assembling an amplitude.</p>
+<h2 id="install-and-load-the-package">Install and load the package</h2>
+<p>Follow the <a href="UserGuide.html#Requirements">requirements and installation guide</a>
+if FeynGrav is not installed. FeynCalc is required. FORM is needed when you
+execute a FORM calculation; it is not needed for the short session below.
+FeynArts is required only for workflows that use it.</p>
+<p>The installer defaults to the current public <code>main</code> branch. To install this version from a ZIP, use the <code>install.m</code> supplied with it and select the archive explicitly. In a fresh kernel the banner should read <strong>FeynGrav 5.0.0</strong>. <a href="UserGuide.html#loading-a-local-installation">Local installation and loading</a></p>
+<p>Start a fresh Mathematica kernel and evaluate:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">&lt;&lt; FeynGrav`</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>FeynGrav loads FeynCalc when needed and imports the default graviton, scalar,
+fermion and vector libraries through their documented order 2. Additional
+sectors require their own library imports; consult the
+<a href="UserGuide.html#Interaction%20libraries">library guide</a>.</p>
+<p>If you plan to use FeynArts, start instead with the
+<a href="Models/FeynArts.html#Common%20loading%20workflow">native-model loading instructions</a>
+in a fresh kernel. They arrange for FeynArts to be loaded before FeynGrav.</p>
+<h2 id="retrieve-a-propagator-and-an-interaction-vertex">Retrieve a propagator and an interaction vertex</h2>
+<p>With <code>p</code>, <code>p1</code>, <code>p2</code> and <code>m</code> unassigned, evaluate:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">ScalarPropagator[p, m]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>This returns the scalar propagator <code>I FAD[{p, m}]</code> in FeynCalc notation.
+<code>m</code> is the mass, rather than its square. The factor of <code>I</code> is already included.</p>
+<p>Now retrieve the interaction of one graviton with two massive scalar fields:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">vertex = GravitonScalarVertex[{\[Mu], \[Nu]}, p1, p2, m];
+vertex</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The pair <code>{\[Mu], \[Nu]}</code> contains the graviton's Lorentz indices, and <code>p1</code>
+and <code>p2</code> are incoming scalar momenta. The result retains symbolic <code>D</code>, mass
+and gravitational coupling. This command returns a vertex; it does not build
+a complete scattering amplitude. The semicolon stores the result without
+printing it, and the following line displays it.</p>
+<p>For a complete calculation, choose a notebook from the
+<a href="Examples/index.html">numbered examples</a>. Each example lists its additional
+requirements. Read its normalisation and kinematics before adapting it.</p>
+<h2 id="inspect-conventions-and-command-help">Inspect conventions and command help</h2>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravConventions[]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>This prints the fixed conventions together with relevant current settings and
+loaded-library information. It changes no settings. The
+<a href="Conventions.html">common-conventions page</a> explains their mathematical meaning.</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">FeynGravCommands[]</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>Use this list to discover the interface. Evaluate a help query in a separate
+input cell:</p>
+<div class="codewrap"><pre class="highlight"><code class="language-mathematica">?GravitonScalarVertex</code></pre><button aria-label="Copy code" class="copy" type="button">Copy</button></div>
+<p>The same <code>?FunctionName</code> syntax works for other commands, such as
+<code>?FeynGravSimplify</code>. The <a href="Reference.html">command reference</a> gives signatures, options
+and restrictions. An unavailable vertex can remain unevaluated; that does
+not mean the interaction is zero.</p>
+<h2 id="choose-your-next-page">Choose your next page</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>What you want to do</th>
+<th>Read next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set up a calculation</td>
+<td><a href="UserGuide.html">Installation, libraries and troubleshooting</a></td>
+</tr>
+<tr>
+<td>Understand signs, dimensions and normalisations</td>
+<td><a href="Conventions.html">Common conventions</a></td>
+</tr>
+<tr>
+<td>Find rules for a physical model</td>
+<td><a href="Models.html">Model index</a>, starting with <a href="Models/GeneralRelativity/index.html">general relativity</a></td>
+</tr>
+<tr>
+<td>Look up a command, option or parameter</td>
+<td><a href="Reference.html">Command reference</a></td>
+</tr>
+<tr>
+<td>Construct and simplify an amplitude</td>
+<td><a href="Examples/index.html">Example notebooks</a>; <a href="Services/Calculation/Guide.html#simplified-front-end">FeynGravSimplify guide</a></td>
+</tr>
+<tr>
+<td>Generate additional interaction libraries</td>
+<td><a href="Services/RuleConstruction/index.html">Rule constructors</a> and <a href="Services/LibraryGeneration/Guide.html">library generation</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="interpret-a-result">Interpret a result</h2>
+<p>Rules include their prescribed couplings and factors of <code>I</code>. When assembling
+diagrams manually, you must supply the appropriate diagram weights, closed-loop
+signs and integration normalisation. When using FeynArts, account for the
+factors it already supplies. See <a href="Conventions.html#Diagrams%20and%20loop%20integrals">diagram and loop conventions</a>.</p>
+<p>Keep symbolic <code>D</code> unless your calculation calls for a specific dimensional
+prescription. On-shell conditions, helicity assignments and renormalisation
+are separate steps. Use a fresh kernel for independent examples: scalar-product
+assignments and other settings persist between evaluations.</p>
+<p>Model guides state their supported interactions and verified scope. A passing
+example or a recorded tree-level check does not establish every process or
+loop order. See <a href="ScientificScope.html">Scientific scope</a> for the checked cases and limitations.</p>
+<p>For citation instructions, evaluate <code>FeynGravHowToCite[]</code> or read
+<a href="UserGuide.html#Citations%20and%20licence">citations and licence</a>.</p>
+<p><strong>Continue with <a href="Conventions.html">Common conventions</a>.</strong></p></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#install-and-load-the-package">Install and load the package</a></li>
+<li><a href="#retrieve-a-propagator-and-an-interaction-vertex">Retrieve a propagator and an interaction vertex</a></li>
+<li><a href="#inspect-conventions-and-command-help">Inspect conventions and command help</a></li>
+<li><a href="#choose-your-next-page">Choose your next page</a></li>
+<li><a href="#interpret-a-result">Interpret a result</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Projectors and operator decomposition · FeynGrav 5.0.0 pre-release manual for the FeynCalc extension for gravity." name="description"/>
+<title>Projectors and operator decomposition · FeynGrav documentation</title>
+<link href="data:," rel="icon"/>
+<link href="../../assets/manual.css" rel="stylesheet"/>
+<script defer="" src="../../assets/manual.js"></script>
+</head>
+<body class="" data-home="../../index.html" data-index="../../assets/search-index.js">
+<a class="skip" href="#fg-content">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+<a aria-label="FeynGrav documentation home" class="brand" href="../../index.html">Feyn<span>Grav</span></a>
+<span aria-hidden="true" class="brand-divider"></span><span class="kind">Documentation</span>
+<span class="build-state"><span class="version">v5.0.0</span> <span class="stage">Pre-release</span></span>
+<button aria-haspopup="dialog" aria-label="Search the manual" class="search-trigger" type="button"><span aria-hidden="true" class="glass"></span><span class="search-full">Search the manual</span><span class="search-short">Search</span><kbd>/</kbd></button>
+<button aria-controls="fg-nav" aria-expanded="false" class="menu" type="button">Menu</button>
+</div></header>
+<div aria-label="Release status" class="release-notice" role="note">
+<strong>FeynGrav 5.0.0 pre-release manual.</strong> For the current stable version, see <a href="https://github.com/BorisNLatosh/FeynGrav/releases/tag/v4.2.0">FeynGrav 4.2.0 on GitHub</a>.
+  </div>
+<div class="layout">
+<aside class="side" id="fg-nav">
+<nav aria-label="Manual navigation">
+<section><h2>Manual</h2><ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../GettingStarted.html">Getting started</a></li>
+<li><a href="../../UserGuide.html">User guide</a></li>
+<li><a href="../../Conventions.html">Conventions</a></li>
+</ul></section>
+<section><h2>Reference</h2><ul>
+<li><a href="../../Topics.html">Commands by subject</a></li>
+<li><a href="../../Symbols.html">Alphabetical index</a></li>
+<li><a href="../../Models.html">Physical models</a></li>
+<li><a href="../../Parameters/index.html">Parameters</a></li>
+</ul></section>
+<section><h2>Calculations</h2><ul>
+<li><a href="../Calculation/index.html">Calculation and FORM</a></li>
+<li><a href="../FeynArtsIntegration/index.html">FeynArts</a></li>
+<li><a href="../../Examples/index.html">Worked examples</a></li>
+<li><a href="../../Benchmarks/index.html">Benchmarks</a></li>
+</ul></section>
+<section><h2>Compatibility and migration</h2><ul>
+<li><a href="../../Compatibility.html">Older names and replacements</a></li>
+</ul></section>
+<section><h2>About this version</h2><ul>
+<li><a href="../../ScientificScope.html">Scientific scope</a></li>
+<li><a href="../../ReleaseNotes-5.0.0.html">Release notes</a></li>
+</ul></section>
+</nav>
+</aside>
+<main id="fg-content" tabindex="-1">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../../index.html">Manual</a><span aria-hidden="true">/</span><a class="crumb-section" href="../index.html">Service functions</a></nav>
+<article><h1 id="projectors-and-operator-decomposition">Projectors and operator decomposition</h1>
+<p class="source-links"><a href="../../index.html">Documentation index</a> · <a href="../../Symbols.html">Complete symbol index</a></p>
+<p>These public helpers are loaded from <code>Nieuwenhuizen</code>. All tensor objects are D-dimensional; the package retains the fixed <code>1/3</code> coefficients in <a href="NieuwenhuizenOperator0.html"><code>NieuwenhuizenOperator0</code></a> and <a href="NieuwenhuizenOperator2.html"><code>NieuwenhuizenOperator2</code></a>. Do not replace them by <code>1/(D-1)</code> when interpreting this interface: the implemented basis and inverse use these conventions.</p>
+<p>The transverse and longitudinal tensors are respectively <code>theta = eta - p p/p^2</code> and <code>omega = p p/p^2</code>. Their implementation uses FeynCalc propagator notation for inverse momentum squares. No singularity check at <code>p^2 = 0</code> is performed.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Returned object</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="GaugeProjector.html"><code>GaugeProjector[mu, nu, p]</code></a></td>
+<td><code>theta(mu,nu)</code>.</td>
+</tr>
+<tr>
+<td><a href="GaugeProjectorBar.html"><code>GaugeProjectorBar[mu, nu, p]</code></a></td>
+<td><code>omega(mu,nu)</code>.</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperator1.html"><code>NieuwenhuizenOperator1[mu, nu, alpha, beta, p]</code></a></td>
+<td>Half the sum of the four mixed <code>theta omega</code> terms.</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperator2.html"><code>NieuwenhuizenOperator2[mu, nu, alpha, beta, p]</code></a></td>
+<td>Symmetrised transverse identity minus <code>theta(mu,nu) theta(alpha,beta)/3</code>.</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperator0.html"><code>NieuwenhuizenOperator0[mu, nu, alpha, beta, p]</code></a></td>
+<td><code>theta(mu,nu) theta(alpha,beta)/3</code>.</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperator0Bar.html"><code>NieuwenhuizenOperator0Bar[mu, nu, alpha, beta, p]</code></a></td>
+<td><code>omega(mu,nu) omega(alpha,beta)</code>.</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperator0BarBar.html"><code>NieuwenhuizenOperator0BarBar[mu, nu, alpha, beta, p]</code></a></td>
+<td><code>theta(mu,nu) omega(alpha,beta) + omega(mu,nu) theta(alpha,beta)</code>, without an extra square-root normalisation.</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperator.html"><code>NieuwenhuizenOperator[z1, z2, z0, zb, zbb, mu, nu, alpha, beta, p]</code></a></td>
+<td>Linear combination in exactly this coefficient order: <code>1, 2, 0, 0Bar, 0BarBar</code>.</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperatorInverse.html"><code>NieuwenhuizenOperatorInverse[z1, z2, z0, zb, zbb, mu, nu, alpha, beta, p]</code></a></td>
+<td>The implemented D-dependent inverse in the same basis, assuming its scalar denominators are nonzero. Singular cases are not diagnosed automatically.</td>
+</tr>
+<tr>
+<td><code>Nieuwenhuizen`Private`NieuwenhuizenSymmetryCheck[T, mu, nu, alpha, beta, p]</code></td>
+<td>Internal helper, not an exported command. Checks both within-pair swaps and exchange of the two pairs. Returns <code>True</code>, <code>False</code>, or a diagnostic <code>Failure</code>; requires usable FORM.</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperatorExpansion.html"><code>NieuwenhuizenOperatorExpansion[T, mu, nu, alpha, beta, p]</code></a></td>
+<td>Returns <code>{z1,z2,z0,zb,zbb}</code> only after symmetry checks, coefficient extraction and complete reconstruction verification; requires usable FORM.</td>
+</tr>
+</tbody>
+</table></div>
+<p>There are no <code>LongForm</code> options. Projector constructors accept symbolic expressions rather than lists or associations for each argument. Structural errors return <code>Failure</code>, and incoming dependency failures propagate. Expansion is limited to tensors representable by this five-element basis with scalar coefficients. Unsupported residual tensor structures, inconclusive verification and calculation failures have distinct diagnostics. Check <code>FailureQ</code> before using coefficients; a failed FORM call is not a failed physical symmetry identity.</p>
+<h2 id="individual-pages">Individual pages</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Kind</th>
+<th>Audience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="GaugeProjector.html"><code>Nieuwenhuizen`GaugeProjector</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="GaugeProjectorBar.html"><code>Nieuwenhuizen`GaugeProjectorBar</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperator.html"><code>Nieuwenhuizen`NieuwenhuizenOperator</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperator0.html"><code>Nieuwenhuizen`NieuwenhuizenOperator0</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperator0Bar.html"><code>Nieuwenhuizen`NieuwenhuizenOperator0Bar</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperator0BarBar.html"><code>Nieuwenhuizen`NieuwenhuizenOperator0BarBar</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperator1.html"><code>Nieuwenhuizen`NieuwenhuizenOperator1</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperator2.html"><code>Nieuwenhuizen`NieuwenhuizenOperator2</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperatorExpansion.html"><code>Nieuwenhuizen`NieuwenhuizenOperatorExpansion</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+<tr>
+<td><a href="NieuwenhuizenOperatorInverse.html"><code>Nieuwenhuizen`NieuwenhuizenOperatorInverse</code></a></td>
+<td>command</td>
+<td>user</td>
+</tr>
+</tbody>
+</table></div></article>
+<footer><span>FeynGrav 5.0.0</span><span>Source revision <code title="8c8fec0146f7d3a5e1f700c440ff5ced23c6c822">8c8fec01</code></span><a href="#fg-content">Back to top ↑</a></footer>
+</main>
+<aside aria-label="On this page" class="outline">
+<p>On this page</p><nav><ul>
+<li><a href="#individual-pages">Individual pages</a></li>
+</ul></nav>
+</aside>
+</div>
+<dialog aria-label="Search the FeynGrav manual" id="fg-search">
+<form class="search-form" method="dialog"><span aria-hidden="true" class="glass"></span><label class="sr-only" for="fg-query">Search commands, topics and guides</label><input autocomplete="off" id="fg-query" placeholder="Search commands, topics and guides" spellcheck="false" type="search"/><button aria-label="Close search" id="fg-close" type="button">Esc</button></form>
+<p aria-live="polite" class="search-note"></p>
+<ul class="hits"></ul>
+</dialog>
+</body></html>
