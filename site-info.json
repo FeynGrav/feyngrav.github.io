@@ -1,6 +1,7 @@
 {
   "publicationStatus": "pre-release",
-  "stableRelease": "v4.2.0",
+  "edition": "transition",
+  "releaseStatusURL": "https://github.com/FeynGrav/FeynGrav/releases",
   "package": "FeynGrav",
   "version": "5.0.0",
   "sourceCommit": "8c8fec0146f7d3a5e1f700c440ff5ced23c6c822",
